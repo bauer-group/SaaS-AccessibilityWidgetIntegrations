@@ -3,5 +3,12 @@ packages:
 
 # next@15 pins postcss to an exact, vulnerable 8.4.31 (no patched release of
 # that line exists). Lift only next's copy onto a patched postcss 8.5.x.
+#
+# glob/minimatch advisories are fixed only in glob >=14.0.6 and minimatch
+# 11.0.10, but rimraf 6, readdir-glob and @vercel/nft pin older majors.
+# Range-keyed so only the vulnerable copies move; minimatch 3.x (eslint 9)
+# is not affected and stays untouched.
 overrides:
   'next>postcss': ^8.5.23
+  'glob@>=9.0.0 <14.0.6': ^14.0.8
+  'minimatch@>=7.0.0 <11.0.10': ^11.0.10
