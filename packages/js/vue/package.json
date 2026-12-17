@@ -46,9 +46,9 @@
     "vue": ">=3.3"
   },
   "devDependencies": {
-    "rimraf": "^6.0.1",
+    "rimraf": "^6.1.5",
     "typescript": "^5.8.0",
-    "vue": "^3.5.0"
+    "vue": "^3.5.47"
   },
   "sideEffects": false,
   "publishConfig": {

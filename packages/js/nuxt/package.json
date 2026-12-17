@@ -37,7 +37,7 @@
     "nuxt": ">=3.10"
   },
   "devDependencies": {
-    "nuxt": "^4.6.4",
+    "nuxt": "^4.7.1",
     "typescript": "^5.8.0"
   },
   "sideEffects": false,

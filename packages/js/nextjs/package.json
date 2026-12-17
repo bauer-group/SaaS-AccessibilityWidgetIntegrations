@@ -52,10 +52,10 @@
     "@bauer-group/accessibility-widget-react": "workspace:^"
   },
   "devDependencies": {
-    "@types/react": "^19.1.0",
+    "@types/react": "^19.3.3",
     "next": "^15.5.29",
-    "react": "^19.1.0",
-    "rimraf": "^6.0.1",
+    "react": "^19.3.1",
+    "rimraf": "^6.1.5",
     "typescript": "^5.8.0"
   },
   "sideEffects": false,
