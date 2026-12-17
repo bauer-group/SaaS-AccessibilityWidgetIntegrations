@@ -41,10 +41,10 @@
     "@types/node": "^24.0.0",
     "eslint": "^9.20.0",
     "globals": "^15.14.0",
-    "prettier": "^3.4.2",
-    "rimraf": "^6.0.1",
+    "prettier": "^3.10.3",
+    "rimraf": "^6.1.5",
     "typescript": "^5.8.0",
-    "typescript-eslint": "^8.20.0"
+    "typescript-eslint": "^8.75.0"
   },
   "prettier": {
     "printWidth": 100,
