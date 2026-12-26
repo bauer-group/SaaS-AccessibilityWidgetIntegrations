@@ -24,24 +24,25 @@
     "bauer-group"
   ],
   "type": "module",
-  "main": "./src/index.js",
-  "svelte": "./src/index.js",
+  "main": "./dist/index.js",
+  "svelte": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "svelte": "./src/index.js",
-      "import": "./src/index.js"
+      "svelte": "./dist/index.js",
+      "import": "./dist/index.js"
     }
   },
   "files": [
-    "src",
     "dist",
+    "src",
     "README.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
+    "test": "node test/js-consumer.mjs && tsc -p test/tsconfig.json",
     "clean": "rimraf dist tsconfig.build.tsbuildinfo"
   },
   "peerDependencies": {
