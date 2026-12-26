@@ -4,6 +4,16 @@ All notable changes to this project are documented here. This file is maintained
 automatically by [semantic-release](https://github.com/semantic-release/semantic-release)
 on every release to `main`.
 
+## [3.1.0](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/compare/v3.0.0...v3.1.0) (2026-12-26)
+
+### 🚀 Features
+
+* **config:** added the panel links of widget 2.1 ([c9177e7](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/c9177e7439276cf82ea7c9ad7ebf592d36534bf5))
+
+### 🐛 Bug Fixes
+
+* **shopware:** renamed the feature settings that blocked installation ([d88a79e](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/d88a79ecf5878440539300018758a4b8dbda7256))
+
 ## [3.0.0](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/compare/v2.2.0...v3.0.0) (2026-12-26)
 
 ### ⚠ BREAKING CHANGES
