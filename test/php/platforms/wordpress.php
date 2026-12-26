@@ -5,16 +5,23 @@
 declare(strict_types=1);
 
 const ABSPATH = '/';
-$GLOBALS['wp'] = ['option' => [], 'html' => ''];
+$GLOBALS['wp'] = ['html' => ''];
 
-function add_action(string $hook, callable|string $callback): void {}
+function add_action(string $hook, callable|string $callback): void
+{
+    $GLOBALS['actions'][$hook][] = $callback;
+}
+function remove_action(string $hook, string $callback): void
+{
+    $GLOBALS['actions'][$hook] = array_diff($GLOBALS['actions'][$hook], [$callback]);
+}
 function get_option(string $name, mixed $default = false): mixed
 {
-    return $name === 'accessibility_widget_options' ? $GLOBALS['wp']['option'] : $GLOBALS['wp'][$name] ?? $default;
+    return $GLOBALS['wp'][$name] ?? $default;
 }
 function update_option(string $name, mixed $value): void
 {
-    $GLOBALS['wp'][$name === 'accessibility_widget_options' ? 'option' : $name] = $value;
+    $GLOBALS['wp'][$name] = $value;
 }
 function wp_parse_args(array $args, array $defaults): array
 {
@@ -54,32 +61,49 @@ function wp_add_inline_script(string $handle, string $code): void
     $GLOBALS['wp']['html'] .= '<script>' . $code . '</script>';
 }
 
-require $root . '/packages/cms/wordpress/accessibility-widget/accessibility-widget.php';
+require $root . '/packages/cms/wordpress/bauer-group-accessibility-widget/bauer-group-accessibility-widget.php';
 
 $render = static function (array $stored): string {
     // The settings page stores every value as a string.
     $GLOBALS['wp'] = [
-        'option' => array_map(static fn ($v) => is_bool($v) ? ($v ? '1' : '') : (string) $v, $stored),
+        'bgaw_options' => array_map(static fn ($v) => is_bool($v) ? ($v ? '1' : '') : (string) $v, $stored),
         'html' => '',
     ];
-    accessibility_widget_enqueue();
+    bgaw_enqueue();
 
     return $GLOBALS['wp']['html'];
 };
 
 $migrate = static function (string $shortcut): string {
-    $GLOBALS['wp'] = ['option' => ['keyboardShortcut' => $shortcut, 'cssPath' => '/a.css'], 'html' => ''];
-    accessibility_widget_upgrade();
-    $migrated = $GLOBALS['wp']['option'];
-    if (isset($migrated['cssPath'])) {
-        throw new LogicException('The update must remove options that are gone.');
+    $old = ['keyboardShortcut' => $shortcut, 'cssPath' => '/a.css', 'position' => 'top-left'];
+
+    // From 2.x: renames the option, removes options that are gone, replaces the old default shortcut.
+    $GLOBALS['wp'] = ['accessibility_widget_options' => $old, 'html' => ''];
+    bgaw_upgrade();
+    $migrated = $GLOBALS['wp']['bgaw_options'];
+    if (isset($migrated['cssPath']) || $migrated['position'] !== 'top-left') {
+        throw new LogicException('Wrong settings after an update from 2.x: ' . json_encode($migrated));
     }
 
     // Only once: an admin may choose the old shortcut again.
-    $GLOBALS['wp']['option']['keyboardShortcut'] = 'ctrl+alt+a';
-    accessibility_widget_upgrade();
-    if ($GLOBALS['wp']['option']['keyboardShortcut'] !== 'ctrl+alt+a') {
+    $GLOBALS['wp']['bgaw_options']['keyboardShortcut'] = 'ctrl+alt+a';
+    bgaw_upgrade();
+    if ($GLOBALS['wp']['bgaw_options']['keyboardShortcut'] !== 'ctrl+alt+a') {
         throw new LogicException('The update must not run twice.');
+    }
+
+    // From 3.x, whose own update has run: every shortcut is the admin's choice.
+    $GLOBALS['wp'] = ['accessibility_widget_options' => ['keyboardShortcut' => $shortcut], 'accessibility_widget_settings_version' => 1, 'html' => ''];
+    bgaw_upgrade();
+    if ($GLOBALS['wp']['bgaw_options'] !== ['keyboardShortcut' => $shortcut]) {
+        throw new LogicException('Wrong settings after an update from 3.x.');
+    }
+
+    // Settings of the new plugin win over those of the old one.
+    $GLOBALS['wp'] = ['accessibility_widget_options' => $old, 'bgaw_options' => ['position' => 'top-right'], 'html' => ''];
+    bgaw_upgrade();
+    if ($GLOBALS['wp']['bgaw_options'] !== ['position' => 'top-right']) {
+        throw new LogicException('The update must not overwrite settings of the new plugin.');
     }
 
     return $migrated['keyboardShortcut'];

@@ -59,14 +59,14 @@ The update replaces a stored shortcut `ctrl+alt+a` with `alt+shift+k`, once. Oth
 
 With Composer, first get the new version, for example `composer require bauer-group/accessibility-widget-magento:^3.0`.
 
-| System    | After installing the new version                                                                                                          |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| WordPress | Nothing to do, apart from the optimizer exclusion above.                                                                                  |
-| Drupal    | `drush updatedb`, then export the configuration again if your site does that.                                                             |
-| TYPO3     | `typo3 extension:setup`, then `typo3 upgrade:run accessibilityWidgetDefaultShortcut` (or the upgrade wizard in the backend).              |
-| Shopware  | `bin/console plugin:refresh`, `plugin:update AccessibilityWidget`, `cache:clear`; with a ZIP, click **Update** under My extensions        |
-| Magento   | `bin/magento setup:upgrade`, `cache:flush`; in production mode also `setup:di:compile` and `setup:static-content:deploy` before the flush |
-| Shopify   | Replace the block, section and snippet, merge the labels from `locales-to-merge/` again and check the shortcut in the block by hand.      |
+| System    | After installing the new version                                                                                                                         |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| WordPress | Since 3.2 the plugin has a new name and folder: install and activate it, then delete the old one. Settings are kept. Mind the optimizer exclusion above. |
+| Drupal    | `drush updatedb`, then export the configuration again if your site does that.                                                                            |
+| TYPO3     | `typo3 extension:setup`, then `typo3 upgrade:run accessibilityWidgetDefaultShortcut` (or the upgrade wizard in the backend).                             |
+| Shopware  | `bin/console plugin:refresh`, `plugin:update AccessibilityWidget`, `cache:clear`; with a ZIP, click **Update** under My extensions                       |
+| Magento   | `bin/magento setup:upgrade`, `cache:flush`; in production mode also `setup:di:compile` and `setup:static-content:deploy` before the flush                |
+| Shopify   | Replace the block, section and snippet, merge the labels from `locales-to-merge/` again and check the shortcut in the block by hand.                     |
 
 ---
 
@@ -131,11 +131,11 @@ Das Update ersetzt ein gespeichertes Tastenkürzel `ctrl+alt+a` einmalig durch `
 
 Mit Composer zuerst die neue Version holen, zum Beispiel `composer require bauer-group/accessibility-widget-magento:^3.0`.
 
-| System    | Nach der Installation der neuen Version                                                                                                             |
-| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| WordPress | Nichts zu tun, außer der Ausnahme für die JavaScript-Optimierung oben.                                                                              |
-| Drupal    | `drush updatedb`, danach die Konfiguration erneut exportieren, falls Ihre Website das nutzt.                                                        |
-| TYPO3     | `typo3 extension:setup`, dann `typo3 upgrade:run accessibilityWidgetDefaultShortcut` (oder der Upgrade-Assistent im Backend).                       |
-| Shopware  | `bin/console plugin:refresh`, `plugin:update AccessibilityWidget`, `cache:clear`; mit ZIP unter „Meine Erweiterungen“ auf **Aktualisieren** klicken |
-| Magento   | `bin/magento setup:upgrade`, `cache:flush`; im Produktionsmodus vor dem Flush auch `setup:di:compile` und `setup:static-content:deploy`             |
-| Shopify   | Block, Sektion und Snippet ersetzen, die Beschriftungen aus `locales-to-merge/` erneut zusammenführen und das Tastenkürzel im Block selbst prüfen.  |
+| System    | Nach der Installation der neuen Version                                                                                                                                                          |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| WordPress | Seit 3.2 hat das Plugin einen neuen Namen und Ordner: installieren und aktivieren, dann das alte löschen. Die Einstellungen bleiben. An die Ausnahme für die JavaScript-Optimierung oben denken. |
+| Drupal    | `drush updatedb`, danach die Konfiguration erneut exportieren, falls Ihre Website das nutzt.                                                                                                     |
+| TYPO3     | `typo3 extension:setup`, dann `typo3 upgrade:run accessibilityWidgetDefaultShortcut` (oder der Upgrade-Assistent im Backend).                                                                    |
+| Shopware  | `bin/console plugin:refresh`, `plugin:update AccessibilityWidget`, `cache:clear`; mit ZIP unter „Meine Erweiterungen“ auf **Aktualisieren** klicken                                              |
+| Magento   | `bin/magento setup:upgrade`, `cache:flush`; im Produktionsmodus vor dem Flush auch `setup:di:compile` und `setup:static-content:deploy`                                                          |
+| Shopify   | Block, Sektion und Snippet ersetzen, die Beschriftungen aus `locales-to-merge/` erneut zusammenführen und das Tastenkürzel im Block selbst prüfen.                                               |

@@ -111,7 +111,7 @@ jobs:
   deploy-wordpress-org:
     name: 🌐 Deploy to WordPress.org
     needs: [resolve, package-zips]
-    # Do not enable with this SLUG: it belongs to another vendor, see docs/distribution.md.
+    # Enable once WordPress.org has approved the plugin, see docs/distribution.md.
     if: ${{ vars.PUBLISH_WORDPRESS_ORG == 'true' }}
     continue-on-error: true
     runs-on: ubuntu-latest
@@ -122,16 +122,30 @@ jobs:
         with:
           ref: ${{ needs.resolve.outputs.tag }}
 
+      - name: 📦 Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      # The action copies BUILD_DIR as it is, so give it the content of the ZIP for WordPress.org.
+      - name: 🗜️ Build and unpack the plugin
+        run: |
+          node scripts/package-plugins.mjs "$VERSION"
+          unzip -q "dist-artifacts/wordpress-org/$SLUG.zip" -d dist-artifacts/wordpress-org
+        env:
+          SLUG: bauer-group-accessibility-widget
+          VERSION: ${{ needs.resolve.outputs.version }}
+
       - name: 🚀 WordPress.org plugin deploy (SVN)
-        uses: 10up/action-wordpress-plugin-deploy@v2
+        uses: 10up/action-wordpress-plugin-deploy@2.3.0
         with:
           generate-zip: true
         env:
           SVN_USERNAME: ${{ secrets.WPORG_SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.WPORG_SVN_PASSWORD }}
-          SLUG: accessibility-widget
+          SLUG: bauer-group-accessibility-widget
           VERSION: ${{ needs.resolve.outputs.version }}
-          BUILD_DIR: packages/cms/wordpress/accessibility-widget
+          BUILD_DIR: dist-artifacts/wordpress-org/bauer-group-accessibility-widget
 
   deploy-drupal-org:
     name: 🌐 Deploy to Drupal.org

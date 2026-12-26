@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-namespace BauerGroup\AccessibilityWidget;
+namespace BauerGroup\AccessibilityWidget\WordPress;
 
 /**
  * Turns stored plugin settings into window.AccessibilityWidgetConfig.

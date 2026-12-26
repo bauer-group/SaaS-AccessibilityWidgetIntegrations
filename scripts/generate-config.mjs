@@ -260,7 +260,9 @@ function fieldDefault(f) {
 }
 
 // ── WordPress emitters ──────────────────────────────────────────────────────
-const WP_DIR = 'packages/cms/wordpress/accessibility-widget';
+/** Slug, folder and text domain; `accessibility-widget` belongs to another vendor on WordPress.org. */
+const WP_SLUG = 'bauer-group-accessibility-widget';
+const WP_DIR = `packages/cms/wordpress/${WP_SLUG}`;
 
 /** Plugin chrome strings (not in the schema) that still need DE+EN. */
 const WP_CHROME = [
@@ -269,6 +271,10 @@ const WP_CHROME = [
     de: 'Konfiguration des Lazy-Loading-Widgets. Es wird vom CDN geladen und bleibt automatisch aktuell.',
   },
   { en: 'Documentation', de: 'Dokumentation' },
+  {
+    en: 'BAUER GROUP Accessibility Widget has replaced the old plugin “Accessibility Widget” and taken over its settings. You can delete the old plugin.',
+    de: 'BAUER GROUP Accessibility Widget hat das alte Plugin „Accessibility Widget“ ersetzt und dessen Einstellungen übernommen. Das alte Plugin kann gelöscht werden.',
+  },
 ];
 
 /** Flatten a neutral field to English strings (WordPress translates via gettext). */
@@ -307,7 +313,7 @@ function emitWpSchema() {
  * Do not edit by hand — run \`pnpm generate-config\` to regenerate.
  *
  * English label/help strings are the gettext msgids; German lives in
- * languages/accessibility-widget-de_DE.(po|mo).
+ * languages/${WP_SLUG}-de_DE.(po|mo).
  */
 
 if (!defined('ABSPATH')) {
@@ -323,7 +329,7 @@ const poEscape = (s) => s.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\
 
 function poFile(pairs, lang, translated) {
   const headerFields = [
-    'Project-Id-Version: accessibility-widget\\n',
+    `Project-Id-Version: ${WP_SLUG}\\n`,
     'MIME-Version: 1.0\\n',
     'Content-Type: text/plain; charset=UTF-8\\n',
     'Content-Transfer-Encoding: 8bit\\n',
@@ -1156,7 +1162,11 @@ function validateSchema() {
 // ── PHP config builder ──────────────────────────────────────────────────────
 /** One copy of config/php/ConfigBuilder.php per plugin: the ZIPs share no package. */
 const PHP_BUILDERS = [
-  { file: `${WP_DIR}/inc/ConfigBuilder.php`, namespace: 'BauerGroup\\AccessibilityWidget' },
+  {
+    file: `${WP_DIR}/inc/ConfigBuilder.php`,
+    // Not the namespace of versions up to 3.1: the old plugin can be active next to this one.
+    namespace: 'BauerGroup\\AccessibilityWidget\\WordPress',
+  },
   { file: `${DRUPAL_DIR}/src/ConfigBuilder.php`, namespace: 'Drupal\\accessibility_widget' },
   { file: `${TYPO3_DIR}/Classes/ConfigBuilder.php`, namespace: 'BauerGroup\\AccessibilityWidget' },
   { file: `${SHOPWARE_DIR}/src/ConfigBuilder.php`, namespace: 'BauerGroup\\AccessibilityWidget' },
@@ -1215,10 +1225,10 @@ const TARGETS = [
 
   // WordPress — generated config descriptor + gettext catalogs (DE+EN).
   { file: `${WP_DIR}/inc/config-schema.php`, mode: 'full', content: emitWpSchema },
-  { file: `${WP_DIR}/languages/accessibility-widget.pot`, mode: 'full', content: emitWpPot },
-  { file: `${WP_DIR}/languages/accessibility-widget-de_DE.po`, mode: 'full', content: emitWpPoDe },
+  { file: `${WP_DIR}/languages/${WP_SLUG}.pot`, mode: 'full', content: emitWpPot },
+  { file: `${WP_DIR}/languages/${WP_SLUG}-de_DE.po`, mode: 'full', content: emitWpPoDe },
   {
-    file: `${WP_DIR}/languages/accessibility-widget-de_DE.mo`,
+    file: `${WP_DIR}/languages/${WP_SLUG}-de_DE.mo`,
     mode: 'full',
     binary: true,
     content: emitWpMoDe,

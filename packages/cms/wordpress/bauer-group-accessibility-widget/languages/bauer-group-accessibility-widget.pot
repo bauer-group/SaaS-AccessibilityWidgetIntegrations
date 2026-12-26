@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: accessibility-widget\n"
+"Project-Id-Version: bauer-group-accessibility-widget\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -232,4 +232,7 @@ msgid "Configure the lazy-loading widget. It loads from the CDN and stays curren
 msgstr ""
 
 msgid "Documentation"
+msgstr ""
+
+msgid "BAUER GROUP Accessibility Widget has replaced the old plugin “Accessibility Widget” and taken over its settings. You can delete the old plugin."
 msgstr ""

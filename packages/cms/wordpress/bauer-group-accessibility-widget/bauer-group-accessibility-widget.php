@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin Name:       Accessibility Widget
- * Description:       BAUER GROUP Accessibility Widget — BFSG / EN 301 549 / WCAG 2.2 AA. Loaded from the CDN, always current.
+ * Plugin Name:       BAUER GROUP Accessibility Widget
+ * Description:       Accessibility panel for your visitors — BFSG / EN 301 549 / WCAG 2.2 AA. Loaded from the CDN, always current.
  * Version:           3.1.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
@@ -9,16 +9,15 @@
  * Author URI:        https://www.bauer-group.com
  * License:           MIT
  * License URI:       https://opensource.org/licenses/MIT
- * Text Domain:       accessibility-widget
+ * Text Domain:       bauer-group-accessibility-widget
  * Domain Path:       /languages
  * Update URI:        https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations
  */
 
-// Keep the Update URI header: the slug accessibility-widget belongs to another
-// vendor on WordPress.org. Without the header WordPress would offer that plugin
-// as an update of this one and replace it.
+// Keep the Update URI header until WordPress.org has approved the plugin. Without
+// it, anyone who gets this slug there first could offer their code as our update.
 
-use BauerGroup\AccessibilityWidget\ConfigBuilder;
+use BauerGroup\AccessibilityWidget\WordPress\ConfigBuilder;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -26,17 +25,17 @@ if (!defined('ABSPATH')) {
 
 require_once __DIR__ . '/inc/ConfigBuilder.php';
 
-define('ACCESSIBILITY_WIDGET_VERSION', '3.1.0');
-define('ACCESSIBILITY_WIDGET_SLUG', 'accessibility-widget');
+define('BGAW_VERSION', '3.1.0');
+define('BGAW_SLUG', 'bauer-group-accessibility-widget');
 
 /** Settings option key. */
-const ACCESSIBILITY_WIDGET_OPTION = 'accessibility_widget_options';
+const BGAW_OPTION = 'bgaw_options';
 
-/** Raise this when accessibility_widget_upgrade() has something new to migrate. */
-const ACCESSIBILITY_WIDGET_SETTINGS_VERSION = 1;
+/** Raise this when bgaw_upgrade() has something new to migrate. */
+const BGAW_SETTINGS_VERSION = 1;
 
 /** The generated config schema (groups + fields + defaults + asset metadata). */
-function accessibility_widget_schema(): array
+function bgaw_schema(): array
 {
     static $schema = null;
     if ($schema === null) {
@@ -46,22 +45,22 @@ function accessibility_widget_schema(): array
 }
 
 /** Translate a generated (variable) string against this plugin's text domain. */
-function accessibility_widget_t(string $text): string
+function bgaw_t(string $text): string
 {
     // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- strings are generated; catalogs ship with the plugin.
-    return $text === '' ? '' : translate($text, 'accessibility-widget');
+    return $text === '' ? '' : translate($text, 'bauer-group-accessibility-widget');
 }
 
 /** Load the German (and any other) translations. */
 add_action('init', static function (): void {
-    load_plugin_textdomain('accessibility-widget', false, dirname(plugin_basename(__FILE__)) . '/languages');
+    load_plugin_textdomain('bauer-group-accessibility-widget', false, dirname(plugin_basename(__FILE__)) . '/languages');
 });
 
 /** Defaults map (key => stored string), derived from the schema. */
-function accessibility_widget_defaults(): array
+function bgaw_defaults(): array
 {
     $defaults = [];
-    foreach (accessibility_widget_schema()['fields'] as $field) {
+    foreach (bgaw_schema()['fields'] as $field) {
         $value = $field['default'] ?? '';
         if (is_bool($value)) {
             $value = $value ? '1' : '';
@@ -71,65 +70,85 @@ function accessibility_widget_defaults(): array
     return $defaults;
 }
 
-/** Bring settings that an older plugin version stored up to date, once. */
-function accessibility_widget_upgrade(): void
+/** Take over the settings of the plugin's versions up to 3.1, once. */
+function bgaw_upgrade(): void
 {
-    if ((int) get_option('accessibility_widget_settings_version', 0) >= ACCESSIBILITY_WIDGET_SETTINGS_VERSION) {
+    if ((int) get_option('bgaw_settings_version', 0) >= BGAW_SETTINGS_VERSION) {
         return;
     }
 
-    $stored = get_option(ACCESSIBILITY_WIDGET_OPTION);
-    if (is_array($stored)) {
-        // Options that widget 2.0 no longer has.
-        unset($stored['respectReducedMotion'], $stored['cssPath'], $stored['cssIntegrity']);
-        // The old default is a VoiceOver command. Custom and empty (= off) shortcuts stay.
-        if (($stored['keyboardShortcut'] ?? null) === 'ctrl+alt+a') {
-            $stored['keyboardShortcut'] = 'alt+shift+k';
+    // Up to 3.1 the plugin was called accessibility-widget and used these names.
+    $stored = get_option('accessibility_widget_options');
+    if (is_array($stored) && get_option(BGAW_OPTION) === false) {
+        // Below 1, the settings are from before 3.0 and widget 2.0.
+        if ((int) get_option('accessibility_widget_settings_version', 0) < 1) {
+            unset($stored['respectReducedMotion'], $stored['cssPath'], $stored['cssIntegrity']);
+            // The old default is a VoiceOver command. Custom and empty (= off) shortcuts stay.
+            if (($stored['keyboardShortcut'] ?? null) === 'ctrl+alt+a') {
+                $stored['keyboardShortcut'] = 'alt+shift+k';
+            }
         }
-        update_option(ACCESSIBILITY_WIDGET_OPTION, $stored);
+        update_option(BGAW_OPTION, $stored);
     }
-    update_option('accessibility_widget_settings_version', ACCESSIBILITY_WIDGET_SETTINGS_VERSION);
+    update_option('bgaw_settings_version', BGAW_SETTINGS_VERSION);
 }
-add_action('plugins_loaded', 'accessibility_widget_upgrade');
+add_action('plugins_loaded', 'bgaw_upgrade');
+
+/** Silence the plugin's version up to 3.1, which can be active next to this one. */
+function bgaw_replace_old_plugin(): void
+{
+    if (!function_exists('accessibility_widget_enqueue') || !function_exists('accessibility_widget_sanitize')) {
+        return;
+    }
+    remove_action('wp_enqueue_scripts', 'accessibility_widget_enqueue');
+    remove_action('admin_menu', 'accessibility_widget_settings_page');
+    add_action('admin_notices', static function (): void {
+        if (current_user_can('activate_plugins')) {
+            $text = bgaw_t('BAUER GROUP Accessibility Widget has replaced the old plugin “Accessibility Widget” and taken over its settings. You can delete the old plugin.');
+            echo '<div class="notice notice-warning"><p>' . esc_html($text) . '</p></div>';
+        }
+    });
+}
+add_action('plugins_loaded', 'bgaw_replace_old_plugin');
 
 /** Enqueue the inline config + the deferred loader on every front-end page. */
-function accessibility_widget_enqueue(): void
+function bgaw_enqueue(): void
 {
-    $schema = accessibility_widget_schema();
-    $opts = wp_parse_args(get_option(ACCESSIBILITY_WIDGET_OPTION, []), accessibility_widget_defaults());
+    $schema = bgaw_schema();
+    $opts = wp_parse_args(get_option(BGAW_OPTION, []), bgaw_defaults());
     ['config' => $config, 'loader' => $loader] = ConfigBuilder::build($schema, static fn (array $field) => $opts[$field['key']] ?? null);
 
-    wp_register_script('accessibility-widget-inline-config', '', [], ACCESSIBILITY_WIDGET_VERSION, true);
-    wp_enqueue_script('accessibility-widget-inline-config');
-    wp_add_inline_script('accessibility-widget-inline-config', 'window.AccessibilityWidgetConfig = ' . ConfigBuilder::toJson($config) . ';', 'before');
+    wp_register_script('bgaw-config', '', [], BGAW_VERSION, true);
+    wp_enqueue_script('bgaw-config');
+    wp_add_inline_script('bgaw-config', 'window.AccessibilityWidgetConfig = ' . ConfigBuilder::toJson($config) . ';', 'before');
 
     wp_enqueue_script(
-        'accessibility-widget-loader',
+        'bgaw-loader',
         esc_url($loader),
         [],
         null, // The CDN URL carries the major version; no query string.
         ['strategy' => 'defer', 'in_footer' => true]
     );
 }
-add_action('wp_enqueue_scripts', 'accessibility_widget_enqueue');
+add_action('wp_enqueue_scripts', 'bgaw_enqueue');
 
 /** Register the single array option with a schema-driven sanitizer. */
-function accessibility_widget_register_settings(): void
+function bgaw_register_settings(): void
 {
-    register_setting(ACCESSIBILITY_WIDGET_SLUG, ACCESSIBILITY_WIDGET_OPTION, [
+    register_setting(BGAW_SLUG, BGAW_OPTION, [
         'type' => 'array',
-        'sanitize_callback' => 'accessibility_widget_sanitize',
+        'sanitize_callback' => 'bgaw_sanitize',
         'default' => [],
     ]);
 }
-add_action('admin_init', 'accessibility_widget_register_settings');
+add_action('admin_init', 'bgaw_register_settings');
 
 /** Sanitize every submitted field against the schema (whitelists + escaping). */
-function accessibility_widget_sanitize($input): array
+function bgaw_sanitize($input): array
 {
     $input = is_array($input) ? $input : [];
     $out = [];
-    foreach (accessibility_widget_schema()['fields'] as $field) {
+    foreach (bgaw_schema()['fields'] as $field) {
         $key = $field['key'];
         $raw = $input[$key] ?? null;
         switch ($field['type']) {
@@ -168,26 +187,26 @@ function accessibility_widget_sanitize($input): array
 }
 
 /** Settings page (Settings → Accessibility Widget). */
-function accessibility_widget_settings_page(): void
+function bgaw_settings_page(): void
 {
     add_options_page(
         'Accessibility Widget',
         'Accessibility Widget',
         'manage_options',
-        ACCESSIBILITY_WIDGET_SLUG,
-        'accessibility_widget_render_settings'
+        BGAW_SLUG,
+        'bgaw_render_settings'
     );
 }
-add_action('admin_menu', 'accessibility_widget_settings_page');
+add_action('admin_menu', 'bgaw_settings_page');
 
 /** Render one table row for a field, switching on its type. */
-function accessibility_widget_render_field(array $field, array $opts): void
+function bgaw_render_field(array $field, array $opts): void
 {
     $key = $field['key'];
     $id = 'aw_' . $key;
-    $name = ACCESSIBILITY_WIDGET_OPTION . '[' . $key . ']';
+    $name = BGAW_OPTION . '[' . $key . ']';
     $value = (string) ($opts[$key] ?? ($field['default'] ?? ''));
-    $label = accessibility_widget_t($field['label']);
+    $label = bgaw_t($field['label']);
 
     echo '<tr><th scope="row"><label for="' . esc_attr($id) . '">' . esc_html($label) . '</label></th><td>';
     switch ($field['type']) {
@@ -195,7 +214,7 @@ function accessibility_widget_render_field(array $field, array $opts): void
         case 'feature_state':
             echo '<select id="' . esc_attr($id) . '" name="' . esc_attr($name) . '">';
             foreach ($field['options'] as $opt) {
-                $opt_label = !empty($field['optionsTranslatable']) ? accessibility_widget_t($opt['label']) : $opt['label'];
+                $opt_label = !empty($field['optionsTranslatable']) ? bgaw_t($opt['label']) : $opt['label'];
                 echo '<option value="' . esc_attr($opt['value']) . '" ' . selected($value, $opt['value'], false) . '>' . esc_html($opt_label) . '</option>';
             }
             echo '</select>';
@@ -204,8 +223,8 @@ function accessibility_widget_render_field(array $field, array $opts): void
             echo '<input type="checkbox" id="' . esc_attr($id) . '" name="' . esc_attr($name) . '" value="1" ' . checked($value, '1', false) . ' />';
             break;
         case 'int':
-            $min = isset($field['min']) ? ' min="' . esc_attr((string) $field['min']) . '"' : '';
-            echo '<input type="number" id="' . esc_attr($id) . '" name="' . esc_attr($name) . '" value="' . esc_attr($value) . '"' . $min . ' class="small-text" />';
+            // An empty min sets no limit.
+            echo '<input type="number" id="' . esc_attr($id) . '" name="' . esc_attr($name) . '" value="' . esc_attr($value) . '" min="' . esc_attr((string) ($field['min'] ?? '')) . '" class="small-text" />';
             break;
         case 'url':
             // Not type="url": browsers reject a path such as /accessibility there.
@@ -215,21 +234,21 @@ function accessibility_widget_render_field(array $field, array $opts): void
             echo '<input type="text" id="' . esc_attr($id) . '" name="' . esc_attr($name) . '" value="' . esc_attr($value) . '" class="regular-text" />';
     }
     if (!empty($field['help'])) {
-        echo '<p class="description">' . esc_html(accessibility_widget_t($field['help'])) . '</p>';
+        echo '<p class="description">' . esc_html(bgaw_t($field['help'])) . '</p>';
     }
     echo '</td></tr>';
 }
 
 /** Render the grouped settings form. */
-function accessibility_widget_render_settings(): void
+function bgaw_render_settings(): void
 {
     if (!current_user_can('manage_options')) {
         return;
     }
-    $schema = accessibility_widget_schema();
-    $opts = wp_parse_args(get_option(ACCESSIBILITY_WIDGET_OPTION, []), accessibility_widget_defaults());
-    $intro = accessibility_widget_t('Configure the lazy-loading widget. It loads from the CDN and stays current automatically.');
-    $docs = accessibility_widget_t('Documentation');
+    $schema = bgaw_schema();
+    $opts = wp_parse_args(get_option(BGAW_OPTION, []), bgaw_defaults());
+    $intro = bgaw_t('Configure the lazy-loading widget. It loads from the CDN and stays current automatically.');
+    $docs = bgaw_t('Documentation');
     ?>
     <div class="wrap">
       <h1>Accessibility Widget</h1>
@@ -238,14 +257,14 @@ function accessibility_widget_render_settings(): void
         <a href="https://github.com/bauer-group/SaaS-AccessibilityWidget" target="_blank" rel="noopener"><?php echo esc_html($docs); ?></a>
       </p>
       <form method="post" action="options.php">
-        <?php settings_fields(ACCESSIBILITY_WIDGET_SLUG); ?>
+        <?php settings_fields(BGAW_SLUG); ?>
         <?php foreach ($schema['groups'] as $group): ?>
-          <h2><?php echo esc_html(accessibility_widget_t($group['label'])); ?></h2>
+          <h2><?php echo esc_html(bgaw_t($group['label'])); ?></h2>
           <table class="form-table" role="presentation">
             <?php
             foreach ($schema['fields'] as $field) {
                 if ($field['group'] === $group['id']) {
-                    accessibility_widget_render_field($field, $opts);
+                    bgaw_render_field($field, $opts);
                 }
             }
             ?>

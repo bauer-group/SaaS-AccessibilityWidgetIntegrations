@@ -109,17 +109,34 @@ version to offer an update and to run the plugin's migrations.
 
 ## WordPress.org
 
-> **Not ready:** the slug `accessibility-widget` belongs to another vendor there. The
-> plugin first needs its own slug, which means renaming the folder, the main file, the
-> text domain and `SLUG` in `release-artifacts.yml`. Until then the `Update URI` header
-> must stay: without it, WordPress offers the other vendor's plugin as an update of this
-> one and replaces it. Remove the header only from the build for WordPress.org.
+The plugin's slug is `bauer-group-accessibility-widget`: WordPress.org derives it from the
+plugin name, and `accessibility-widget` belongs to another vendor there.
 
-1. Submit the plugin once at https://wordpress.org/plugins/developers/add/ (review).
-2. After approval, add secrets `WPORG_SVN_USERNAME` / `WPORG_SVN_PASSWORD` and set
+1. Create the WordPress.org account `bauergroup`, the name under `Contributors` in
+   `readme.txt` (user names there allow only a-z and 0-9, so no hyphen). Sign in and submit the ZIP at
+   https://wordpress.org/plugins/developers/add/. Build it with
+   `node scripts/package-plugins.mjs`: `dist-artifacts/wordpress-org/` holds the version for
+   the review, without the `Update URI` header. Do not submit the ZIP from the GitHub Release.
+2. After approval, remove the `Update URI` header, its comment and the check in
+   `test/php/run.php`. Until then the header protects every site that installed the ZIP
+   from GitHub: whoever gets the slug first could otherwise offer their code as an update.
+   Then add secrets `WPORG_SVN_USERNAME` / `WPORG_SVN_PASSWORD` and set
    the repo variable `PUBLISH_WORDPRESS_ORG=true`.
 3. Each release then deploys via SVN (`10up/action-wordpress-plugin-deploy`), reading
-   the stable tag from `readme.txt`. `.distignore` keeps `README.md` out of the build.
+   the stable tag from `readme.txt`. It uploads the content of the ZIP for WordPress.org.
+4. Sites that installed a ZIP from GitHub with the `Update URI` header never get updates
+   from WordPress.org. They have to install a version without the header by hand once; say
+   so in the release notes of the first one.
+
+Two [guidelines](https://developer.wordpress.org/plugins/wordpress-org/detailed-plugin-guidelines/)
+the review will look at:
+
+- **Guideline 8, scripts from a CDN:** allowed only for a service. The plugin embeds a
+  service that BAUER GROUP hosts; `readme.txt` documents it under "External services".
+- **Guideline 10, credits:** "Powered by" links in the plugin's code must be off by default.
+  Services may brand their output if the service does it and not the plugin. Our link comes
+  from the hosted widget, so it stays on. If the review objects, change the default of
+  `hidePoweredBy` for WordPress.
 
 ## Drupal.org
 

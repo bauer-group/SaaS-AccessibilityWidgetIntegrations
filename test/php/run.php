@@ -134,10 +134,20 @@ foreach (['statementUrl', 'feedbackUrl', 'easyLanguageUrl', 'signLanguageUrl'] a
 }
 
 if ($platform === 'wordpress') {
-    // Another vendor owns the slug on WordPress.org; see the note in the plugin header.
-    $plugin = file_get_contents("$root/packages/cms/wordpress/accessibility-widget/accessibility-widget.php");
+    // Until the slug on WordPress.org is ours; see the note in the plugin header.
+    $plugin = file_get_contents("$root/packages/cms/wordpress/bauer-group-accessibility-widget/bauer-group-accessibility-widget.php");
     preg_match('~^ \* Update URI:\s+https://([^/\s]+)~m', $plugin, $match);
     $same('updates never come from WordPress.org', 'github.com', $match[1] ?? null);
+
+    // Plugin versions up to 3.1 can be active next to this one and must not load the widget, too.
+    foreach (['enqueue', 'sanitize', 'settings_page'] as $name) {
+        eval("function accessibility_widget_$name() {}");
+    }
+    add_action('wp_enqueue_scripts', 'accessibility_widget_enqueue');
+    add_action('admin_menu', 'accessibility_widget_settings_page');
+    bgaw_replace_old_plugin();
+    $same('only the new plugin loads the widget', ['bgaw_enqueue'], $GLOBALS['actions']['wp_enqueue_scripts']);
+    $same('only the new plugin has a settings page', ['bgaw_settings_page'], $GLOBALS['actions']['admin_menu']);
 }
 if ($platform === 'typo3') {
     $html = $render([], new \TYPO3\CMS\Core\Security\ContentSecurityPolicy\ConsumableNonce());

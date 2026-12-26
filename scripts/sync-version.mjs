@@ -31,14 +31,14 @@ const JS_PKGS = ['react', 'vue', 'angular', 'svelte', 'nextjs', 'nuxt', 'astro']
  */
 const REGEX_TARGETS = [
   {
-    file: 'packages/cms/wordpress/accessibility-widget/accessibility-widget.php',
+    file: 'packages/cms/wordpress/bauer-group-accessibility-widget/bauer-group-accessibility-widget.php',
     edits: [
       { re: /^( \* Version:\s+)(\S+)()$/m },
-      { re: /(define\('ACCESSIBILITY_WIDGET_VERSION',\s*')([^']+)('\);)/ },
+      { re: /(define\('BGAW_VERSION',\s*')([^']+)('\);)/ },
     ],
   },
   {
-    file: 'packages/cms/wordpress/accessibility-widget/readme.txt',
+    file: 'packages/cms/wordpress/bauer-group-accessibility-widget/readme.txt',
     edits: [{ re: /^(Stable tag:\s*)(\S+)()$/m }],
   },
   {

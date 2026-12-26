@@ -6,7 +6,8 @@
  *
  * Uses `git archive` so each ZIP contains the plugin under its required root
  * folder name (stores reject a wrong structure) and exactly the committed files
- * — no node_modules, no build cruft; only Shopware's composer.json gets a version. Output lands in dist-artifacts/.
+ * — no node_modules, no build cruft — except for the changes listed
+ * under `rewrite`. Output lands in dist-artifacts/.
  *
  * The version defaults to the root package.json version (which semantic-release
  * has bumped at the released tag); pass an explicit version to override.
@@ -32,67 +33,93 @@ if (!SEMVER.test(version)) {
   process.exit(1);
 }
 
+/** Shopware reads the version from composer.json; without it, every ZIP counts as 1.0.0, so the
+ *  Administration never offers an update and never runs the plugin's update(). */
+const withVersion = (manifest) => {
+  const { name, ...rest } = JSON.parse(manifest);
+  return `${JSON.stringify({ name, version, ...rest }, null, 2)}\n`;
+};
+
+/** The review of WordPress.org rejects this header; the ZIP from GitHub needs it until the slug
+ *  is ours, see the comment below it. */
+const withoutUpdateUri = (php) =>
+  php.replace(/^ \* Update URI:.*\n \*\/\n\n(\/\/.*\n)+\n/m, ' */\n\n');
+
+const WP_SLUG = 'bauer-group-accessibility-widget';
+/** WordPress.org accepts no hidden files and reads readme.txt instead of README.md. */
+const WP_EXCLUDE = ['README.md'];
+
 /**
  * src     — path of the plugin within the repo
  * folder  — required root folder name inside the ZIP
- * name    — artifact file stem (platform-prefixed for a tidy release page)
- * hasVersionInComposer — write the version into composer.json inside the ZIP.
- *   Shopware reads it from there; without it, every ZIP counts as 1.0.0, so the
- *   Administration never offers an update and never runs the plugin's update().
+ * out     — path of the ZIP in dist-artifacts/; only those at its top go to the release page,
+ *   where the platform prefix keeps them tidy
+ * exclude — files left out
+ * rewrite — [file, change]: a file whose content differs from the repo
  */
 const PLUGINS = [
   {
-    src: 'packages/cms/wordpress/accessibility-widget',
-    folder: 'accessibility-widget',
-    name: 'wordpress-accessibility-widget',
+    src: `packages/cms/wordpress/${WP_SLUG}`,
+    folder: WP_SLUG,
+    out: `wordpress-accessibility-widget-${version}`,
+    exclude: WP_EXCLUDE,
+  },
+  {
+    src: `packages/cms/wordpress/${WP_SLUG}`,
+    folder: WP_SLUG,
+    out: `wordpress-org/${WP_SLUG}`,
+    exclude: WP_EXCLUDE,
+    rewrite: [`${WP_SLUG}.php`, withoutUpdateUri],
   },
   {
     src: 'packages/cms/typo3/accessibility_widget',
     folder: 'accessibility_widget',
-    name: 'typo3-accessibility-widget',
+    out: `typo3-accessibility-widget-${version}`,
   },
   {
     src: 'packages/cms/drupal/accessibility_widget',
     folder: 'accessibility_widget',
-    name: 'drupal-accessibility-widget',
+    out: `drupal-accessibility-widget-${version}`,
   },
   {
     src: 'packages/shop/shopify',
     folder: 'accessibility-widget',
-    name: 'shopify-accessibility-widget',
+    out: `shopify-accessibility-widget-${version}`,
   },
   {
     src: 'packages/shop/shopware/AccessibilityWidget',
     folder: 'AccessibilityWidget',
-    name: 'shopware-accessibility-widget',
-    hasVersionInComposer: true,
+    out: `shopware-accessibility-widget-${version}`,
+    rewrite: ['composer.json', withVersion],
   },
   {
     src: 'packages/shop/magento/BauerGroup_AccessibilityWidget',
     folder: 'BauerGroup_AccessibilityWidget',
-    name: 'magento-accessibility-widget',
+    out: `magento-accessibility-widget-${version}`,
   },
 ];
 
-mkdirSync(OUT, { recursive: true });
+mkdirSync(join(OUT, 'wordpress-org'), { recursive: true });
 
 const built = [];
-for (const { src, folder, name, hasVersionInComposer } of PLUGINS) {
-  const out = join(OUT, `${name}-${version}.zip`);
+for (const { src, folder, out, exclude = [], rewrite } of PLUGINS) {
+  const zip = join(OUT, `${out}.zip`);
   // No shell: args are passed literally, so the version can never inject.
   // HEAD:<src> archives that subtree; --prefix nests it under the required folder.
-  const args = ['archive', '--format=zip', `--prefix=${folder}/`, '-o', out];
-  if (hasVersionInComposer) {
-    const manifest = execFileSync('git', ['show', `HEAD:${src}/composer.json`], { cwd: ROOT });
-    const { name: composerName, ...rest } = JSON.parse(manifest);
-    const content = JSON.stringify({ name: composerName, version, ...rest }, null, 2);
-    args.push(`--add-virtual-file=${folder}/composer.json:${content}\n`);
-    args.push(`HEAD:${src}`, ':(exclude)composer.json');
-  } else {
-    args.push(`HEAD:${src}`);
+  const args = ['archive', '--format=zip', `--prefix=${folder}/`, '-o', zip];
+  const omit = [...exclude];
+  if (rewrite) {
+    const [file, change] = rewrite;
+    const content = execFileSync('git', ['show', `HEAD:${src}/${file}`], {
+      cwd: ROOT,
+      encoding: 'utf8',
+    });
+    args.push(`--add-virtual-file=${folder}/${file}:${change(content)}`);
+    omit.push(file);
   }
+  args.push(`HEAD:${src}`, ...omit.map((file) => `:(exclude)${file}`));
   execFileSync('git', args, { cwd: ROOT, stdio: 'inherit' });
-  built.push(out);
+  built.push(zip);
 }
 
 console.log(`\nBuilt ${built.length} plugin artifacts (version ${version}):`);

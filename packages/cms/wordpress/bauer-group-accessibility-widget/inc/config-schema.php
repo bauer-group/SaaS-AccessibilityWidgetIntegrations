@@ -4,7 +4,7 @@
  * Do not edit by hand — run `pnpm generate-config` to regenerate.
  *
  * English label/help strings are the gettext msgids; German lives in
- * languages/accessibility-widget-de_DE.(po|mo).
+ * languages/bauer-group-accessibility-widget-de_DE.(po|mo).
  */
 
 if (!defined('ABSPATH')) {
