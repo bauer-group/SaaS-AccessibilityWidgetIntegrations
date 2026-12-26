@@ -4,8 +4,8 @@
     "outDir": "./dist",
     "rootDir": "./src",
     "experimentalDecorators": true,
-    "emitDecoratorMetadata": true,
-    "useDefineForClassFields": false
+    "useDefineForClassFields": false,
+    "types": []
   },
   "include": ["src/**/*"],
   "exclude": ["dist", "node_modules"]

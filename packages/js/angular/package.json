@@ -38,9 +38,10 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "ngc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
-    "clean": "rimraf dist tsconfig.build.tsbuildinfo"
+    "test": "ngc -p test/tsconfig.json",
+    "clean": "rimraf dist"
   },
   "peerDependencies": {
     "@angular/common": ">=19",
@@ -49,10 +50,12 @@
   },
   "devDependencies": {
     "@angular/common": "^22.3.4",
+    "@angular/compiler": "^22.3.4",
+    "@angular/compiler-cli": "^22.3.4",
     "@angular/core": "^22.3.4",
     "rimraf": "^6.1.5",
     "rxjs": "^7.8.0",
-    "typescript": "^5.8.0",
+    "typescript": "~6.0.0",
     "zone.js": "^0.16.4"
   },
   "sideEffects": false,
