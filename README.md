@@ -70,7 +70,7 @@ All integrations use this CDN `v2` path by default. The tag carries no SRI hash,
 
 ### Configuration
 
-Every integration exposes the **full** widget configuration surface — appearance, behaviour, content, the 19 accessibility features, and advanced self-hosting (`corePath` + SRI). The CMS/shop admin UIs ship **bilingual (EN + DE)** and render in the backend's language. All options are defined once in [`config/widget-config.mjs`](./config/widget-config.mjs) and the native settings (WordPress fields, TYPO3 Extension Configuration, Drupal form, Magento `system.xml`, Shopware `config.xml`, Shopify theme block) plus the typed `WidgetConfig` TS surface are generated from it via `pnpm generate-config` (CI guards drift with `generate-config:check`). See the generated **[configuration reference](./docs/configuration.md)**.
+Every integration exposes the **full** widget configuration surface — appearance, behaviour, content, the 19 accessibility features, and advanced self-hosting (`corePath` + SRI). The CMS/shop admin UIs ship **bilingual (EN + DE)** and render in the backend's language; for Shopify there is one block file per language. All options are defined once in [`config/widget-config.mjs`](./config/widget-config.mjs) and the native settings (WordPress fields, TYPO3 Extension Configuration, Drupal form, Magento `system.xml`, Shopware `config.xml`, Shopify theme block) plus the typed `WidgetConfig` TS surface are generated from it via `pnpm generate-config` (CI guards drift with `generate-config:check`). See the generated **[configuration reference](./docs/configuration.md)**.
 
 ### Upgrading from 2.x
 
@@ -158,7 +158,7 @@ Alle Integrationen nutzen standardmäßig diesen CDN-`v2`-Pfad. Das Tag trägt k
 
 ### Konfiguration
 
-Jede Integration bildet die **vollständige** Widget-Konfiguration ab — Darstellung, Verhalten, Inhalt, die 19 Barrierefreiheits-Funktionen und erweitertes Self-Hosting (`corePath` + SRI). Die CMS-/Shop-Oberflächen sind **zweisprachig (EN + DE)** und zeigen die Sprache des Backends. Alle Optionen werden einmalig in [`config/widget-config.mjs`](./config/widget-config.mjs) definiert; die nativen Einstellungen (WordPress-Felder, TYPO3 Extension Configuration, Drupal-Formular, Magento `system.xml`, Shopware `config.xml`, Shopify-Theme-Block) sowie das typisierte `WidgetConfig`-TS-Interface werden daraus per `pnpm generate-config` generiert (CI prüft Drift mit `generate-config:check`). Siehe die generierte **[Konfigurations-Referenz](./docs/configuration.md)**.
+Jede Integration bildet die **vollständige** Widget-Konfiguration ab — Darstellung, Verhalten, Inhalt, die 19 Barrierefreiheits-Funktionen und erweitertes Self-Hosting (`corePath` + SRI). Die CMS-/Shop-Oberflächen sind **zweisprachig (EN + DE)** und zeigen die Sprache des Backends; für Shopify gibt es eine Block-Datei je Sprache. Alle Optionen werden einmalig in [`config/widget-config.mjs`](./config/widget-config.mjs) definiert; die nativen Einstellungen (WordPress-Felder, TYPO3 Extension Configuration, Drupal-Formular, Magento `system.xml`, Shopware `config.xml`, Shopify-Theme-Block) sowie das typisierte `WidgetConfig`-TS-Interface werden daraus per `pnpm generate-config` generiert (CI prüft Drift mit `generate-config:check`). Siehe die generierte **[Konfigurations-Referenz](./docs/configuration.md)**.
 
 ### Umstieg von 2.x
 

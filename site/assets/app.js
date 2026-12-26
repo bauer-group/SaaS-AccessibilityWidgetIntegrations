@@ -102,14 +102,15 @@ function cardHTML(item) {
     </div>`;
   const desc = `<p class="card-desc">${esc(item.desc[lang])}</p>`;
 
+  const copyBox = (code) => `
+      <div class="card-install">
+        <pre><code>${esc(code)}</code></pre>
+        <button type="button" class="copy-btn" data-copy-text="${esc(code)}"><span>${t('copy')}</span></button>
+      </div>`;
+
   let body;
   if (item.delivery === 'npm') {
-    const cmd = `npm i ${item.npm}`;
-    body = `
-      <div class="card-install">
-        <pre><code>${esc(cmd)}</code></pre>
-        <button type="button" class="copy-btn" data-copy-text="${esc(cmd)}"><span>${t('copy')}</span></button>
-      </div>
+    body = `${copyBox(`npm i ${item.npm}`)}
       <div class="link-row">
         <a href="https://www.npmjs.com/package/${encodeURIComponent(item.npm)}" target="_blank" rel="noopener">npm ↗</a>
         <a href="${sourceUrl}" target="_blank" rel="noopener">${t('card_source')} ↗</a>
@@ -126,7 +127,7 @@ function cardHTML(item) {
     const markets = (item.markets || [])
       .map((m) => `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.label)} ↗</a>`)
       .join('');
-    body = `
+    body = `${item.snippet ? copyBox(item.snippet) : ''}
       <div class="card-actions">${dl}</div>
       <div class="link-row">
         ${markets}

@@ -27,44 +27,44 @@
     Link targets as the widget accepts them: http, https, mailto or a path on
     this site. It would drop anything else and show no link.
   endcomment
-  assign _statementUrl = statementUrl | default: '' | strip
-  assign _head = _statementUrl | slice: 0, 2 | url_encode | replace: '%5C', '%2F'
-  assign _scheme = _statementUrl | split: ':' | first | downcase
+  assign _statement_url = statementUrl | default: '' | strip
+  assign _head = _statement_url | slice: 0, 2 | url_encode | replace: '%5C', '%2F'
+  assign _scheme = _statement_url | split: ':' | first | downcase
   if _head == '%2F%2F'
-    assign _statementUrl = ''
-  elsif _statementUrl contains ':'
+    assign _statement_url = ''
+  elsif _statement_url contains ':'
     unless _scheme == 'http' or _scheme == 'https' or _scheme == 'mailto' or _scheme contains '/' or _scheme contains '?' or _scheme contains '#'
-      assign _statementUrl = ''
+      assign _statement_url = ''
     endunless
   endif
-  assign _feedbackUrl = feedbackUrl | default: '' | strip
-  assign _head = _feedbackUrl | slice: 0, 2 | url_encode | replace: '%5C', '%2F'
-  assign _scheme = _feedbackUrl | split: ':' | first | downcase
+  assign _feedback_url = feedbackUrl | default: '' | strip
+  assign _head = _feedback_url | slice: 0, 2 | url_encode | replace: '%5C', '%2F'
+  assign _scheme = _feedback_url | split: ':' | first | downcase
   if _head == '%2F%2F'
-    assign _feedbackUrl = ''
-  elsif _feedbackUrl contains ':'
+    assign _feedback_url = ''
+  elsif _feedback_url contains ':'
     unless _scheme == 'http' or _scheme == 'https' or _scheme == 'mailto' or _scheme contains '/' or _scheme contains '?' or _scheme contains '#'
-      assign _feedbackUrl = ''
+      assign _feedback_url = ''
     endunless
   endif
-  assign _easyLanguageUrl = easyLanguageUrl | default: '' | strip
-  assign _head = _easyLanguageUrl | slice: 0, 2 | url_encode | replace: '%5C', '%2F'
-  assign _scheme = _easyLanguageUrl | split: ':' | first | downcase
+  assign _easy_language_url = easyLanguageUrl | default: '' | strip
+  assign _head = _easy_language_url | slice: 0, 2 | url_encode | replace: '%5C', '%2F'
+  assign _scheme = _easy_language_url | split: ':' | first | downcase
   if _head == '%2F%2F'
-    assign _easyLanguageUrl = ''
-  elsif _easyLanguageUrl contains ':'
+    assign _easy_language_url = ''
+  elsif _easy_language_url contains ':'
     unless _scheme == 'http' or _scheme == 'https' or _scheme == 'mailto' or _scheme contains '/' or _scheme contains '?' or _scheme contains '#'
-      assign _easyLanguageUrl = ''
+      assign _easy_language_url = ''
     endunless
   endif
-  assign _signLanguageUrl = signLanguageUrl | default: '' | strip
-  assign _head = _signLanguageUrl | slice: 0, 2 | url_encode | replace: '%5C', '%2F'
-  assign _scheme = _signLanguageUrl | split: ':' | first | downcase
+  assign _sign_language_url = signLanguageUrl | default: '' | strip
+  assign _head = _sign_language_url | slice: 0, 2 | url_encode | replace: '%5C', '%2F'
+  assign _scheme = _sign_language_url | split: ':' | first | downcase
   if _head == '%2F%2F'
-    assign _signLanguageUrl = ''
-  elsif _signLanguageUrl contains ':'
+    assign _sign_language_url = ''
+  elsif _sign_language_url contains ':'
     unless _scheme == 'http' or _scheme == 'https' or _scheme == 'mailto' or _scheme contains '/' or _scheme contains '?' or _scheme contains '#'
-      assign _signLanguageUrl = ''
+      assign _sign_language_url = ''
     endunless
   endif
 -%}
@@ -99,17 +99,17 @@
     {%- if buttonLabel != blank %}
     buttonLabel: {{ buttonLabel | json }},
     {%- endif %}
-    {%- if _statementUrl != blank %}
-    statementUrl: {{ _statementUrl | json }},
+    {%- if _statement_url != blank %}
+    statementUrl: {{ _statement_url | json }},
     {%- endif %}
-    {%- if _feedbackUrl != blank %}
-    feedbackUrl: {{ _feedbackUrl | json }},
+    {%- if _feedback_url != blank %}
+    feedbackUrl: {{ _feedback_url | json }},
     {%- endif %}
-    {%- if _easyLanguageUrl != blank %}
-    easyLanguageUrl: {{ _easyLanguageUrl | json }},
+    {%- if _easy_language_url != blank %}
+    easyLanguageUrl: {{ _easy_language_url | json }},
     {%- endif %}
-    {%- if _signLanguageUrl != blank %}
-    signLanguageUrl: {{ _signLanguageUrl | json }},
+    {%- if _sign_language_url != blank %}
+    signLanguageUrl: {{ _sign_language_url | json }},
     {%- endif %}
     {%- if disclaimer != blank %}
     disclaimer: {{ disclaimer | json }},

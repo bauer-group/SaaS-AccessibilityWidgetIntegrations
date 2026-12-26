@@ -66,7 +66,7 @@ With Composer, first get the new version, for example `composer require bauer-gr
 | TYPO3     | `typo3 extension:setup`, then `typo3 upgrade:run accessibilityWidgetDefaultShortcut` (or the upgrade wizard in the backend).                             |
 | Shopware  | `bin/console plugin:refresh`, `plugin:update AccessibilityWidget`, `cache:clear`; with a ZIP, click **Update** under My extensions                       |
 | Magento   | `bin/magento setup:upgrade`, `cache:flush`; in production mode also `setup:di:compile` and `setup:static-content:deploy` before the flush                |
-| Shopify   | Replace the block, section and snippet, merge the labels from `locales-to-merge/` again and check the shortcut in the block by hand.                     |
+| Shopify   | Replace the block, section and snippet and check the shortcut in the block by hand. Since 3.2 no labels have to be merged.                               |
 
 ---
 
@@ -138,4 +138,4 @@ Mit Composer zuerst die neue Version holen, zum Beispiel `composer require bauer
 | TYPO3     | `typo3 extension:setup`, dann `typo3 upgrade:run accessibilityWidgetDefaultShortcut` (oder der Upgrade-Assistent im Backend).                                                                    |
 | Shopware  | `bin/console plugin:refresh`, `plugin:update AccessibilityWidget`, `cache:clear`; mit ZIP unter „Meine Erweiterungen“ auf **Aktualisieren** klicken                                              |
 | Magento   | `bin/magento setup:upgrade`, `cache:flush`; im Produktionsmodus vor dem Flush auch `setup:di:compile` und `setup:static-content:deploy`                                                          |
-| Shopify   | Block, Sektion und Snippet ersetzen, die Beschriftungen aus `locales-to-merge/` erneut zusammenführen und das Tastenkürzel im Block selbst prüfen.                                               |
+| Shopify   | Block, Sektion und Snippet ersetzen und das Tastenkürzel im Block selbst prüfen. Seit 3.2 müssen keine Beschriftungen mehr übernommen werden.                                                    |

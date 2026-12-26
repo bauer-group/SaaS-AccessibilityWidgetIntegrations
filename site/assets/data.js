@@ -25,6 +25,8 @@ export const CDN_SNIPPET =
  *   'npm'  → installed via a package manager (JS/TS frameworks)
  *   'zip'  → downloaded and installed manually (CMS / shop plugins)
  *
+ * snippet     → code to paste, shown above the download
+ *
  * assetPrefix matches the release asset filename built by package-plugins.mjs,
  * e.g. "wordpress-accessibility-widget" → wordpress-accessibility-widget-1.0.0.zip
  */
@@ -205,9 +207,10 @@ export const INTEGRATIONS = [
     assetPrefix: 'shopify-accessibility-widget',
     req: { en: 'Shopify OS 2.0 · Liquid', de: 'Shopify OS 2.0 · Liquid' },
     desc: {
-      en: 'Block, section and snippet for your OS 2.0 theme.',
-      de: 'Block, Sektion und Snippet für dein OS-2.0-Theme.',
+      en: 'Copy the code. In the theme editor, choose Footer → Add section → Custom Liquid, paste it and save. The ZIP is for theme developers.',
+      de: 'Code kopieren. Im Theme-Editor Footer → Sektion hinzufügen → Benutzerdefiniertes Liquid wählen, einfügen, speichern. Das ZIP ist für Theme-Entwickler.',
     },
+    snippet: CDN_SNIPPET,
     source: 'packages/shop/shopify',
   },
   {

@@ -138,7 +138,7 @@ const emitTsRuntime = () =>
 // ── shared i18n (stable key + en + de for every translatable schema string) ─
 /**
  * The canonical translatable set. `key` is a stable identifier for keyed-i18n
- * platforms (TYPO3 `LLL:`, Shopify `t:`); `en`/`de` drive gettext-style catalogs
+ * platforms (TYPO3 `LLL:`); `en`/`de` drive gettext-style catalogs
  * (WordPress, Drupal, Magento) which key by the English source string.
  */
 function i18nEntries() {
@@ -759,8 +759,11 @@ return ${phpValue(data)};
 // tri-states collapse to two comma-separated fields (Shopify only).
 const SHOPIFY_DIR = 'packages/shop/shopify';
 const SHOPIFY_NAME = 'Accessibility Widget';
-/** Own top-level key: themes already use `settings` in their schema locale files. */
-const SHOPIFY_I18N = 'accessibility_widget';
+/**
+ * One block per editor language, because Shopify takes one string per label. Its only way to
+ * translate them, the locale files of the theme, would have to be merged by hand after every update.
+ */
+const SHOPIFY_BLOCK_DIRS = { en: 'blocks', de: 'blocks-de' };
 const SHOPIFY_BEGIN =
   '{%- comment -%} BEGIN GENERATED: accessibility-widget config (scripts/generate-config.mjs) {%- endcomment -%}';
 const SHOPIFY_END = '{%- comment -%} END GENERATED {%- endcomment -%}';
@@ -776,9 +779,9 @@ const shopifySettingType = (o) =>
           ? 'checkbox'
           : 'text';
 
-function shopifyScalarSetting(o) {
-  const s = { type: shopifySettingType(o), id: o.key, label: `t:${SHOPIFY_I18N}.${o.key}.label` };
-  if (o.i18n.help.en) s.info = `t:${SHOPIFY_I18N}.${o.key}.info`;
+function shopifyScalarSetting(o, lang) {
+  const s = { type: shopifySettingType(o), id: o.key, label: o.i18n.label[lang] };
+  if (o.i18n.help[lang]) s.info = o.i18n.help[lang];
   if (o.default !== undefined) s.default = o.default;
   if (o.type === 'int' && o.min !== undefined) s.min = o.min;
   if (o.type === 'enum') {
@@ -787,22 +790,40 @@ function shopifyScalarSetting(o) {
   return s;
 }
 
+/** The two comma-separated fields that stand for all features. */
+const SHOPIFY_FEATURE_FIELDS = [
+  {
+    id: 'initiallyEnabled',
+    label: { en: 'Initially enabled features', de: 'Standardmäßig aktivierte Funktionen' },
+    info: {
+      en: 'Comma-separated feature IDs to enable by default: ',
+      de: 'Kommagetrennte Funktions-IDs, standardmäßig aktiviert: ',
+    },
+  },
+  {
+    id: 'disabledFeatures',
+    label: { en: 'Hidden features', de: 'Ausgeblendete Funktionen' },
+    info: {
+      en: 'Comma-separated feature IDs to hide: ',
+      de: 'Kommagetrennte Funktions-IDs, die ausgeblendet werden: ',
+    },
+  },
+];
+
 /** The Shopify schema settings array (headers + scalars + 2 feature fields). */
-function shopifySettings() {
+function shopifySettings(lang) {
+  const featureIds = S.FEATURES.map((f) => f.id).join(', ');
   const out = [];
   for (const g of S.GROUPS) {
-    out.push({ type: 'header', content: `t:${SHOPIFY_I18N}.group.${g.id}` });
+    out.push({ type: 'header', content: g.label[lang] });
     if (g.id === 'features') {
-      for (const id of ['initiallyEnabled', 'disabledFeatures']) {
-        out.push({
-          type: 'text',
-          id,
-          label: `t:${SHOPIFY_I18N}.${id}.label`,
-          info: `t:${SHOPIFY_I18N}.${id}.info`,
-        });
+      for (const { id, label, info } of SHOPIFY_FEATURE_FIELDS) {
+        out.push({ type: 'text', id, label: label[lang], info: info[lang] + featureIds });
       }
     } else {
-      for (const o of SCALARS.filter((s) => s.group === g.id)) out.push(shopifyScalarSetting(o));
+      for (const o of SCALARS.filter((s) => s.group === g.id)) {
+        out.push(shopifyScalarSetting(o, lang));
+      }
     }
   }
   return out;
@@ -812,17 +833,17 @@ function shopifySettings() {
 function shopifyRenderArgs() {
   const ids = [];
   for (const g of S.GROUPS) {
-    if (g.id === 'features') ids.push('initiallyEnabled', 'disabledFeatures');
+    if (g.id === 'features') ids.push(...SHOPIFY_FEATURE_FIELDS.map((f) => f.id));
     else for (const o of SCALARS.filter((s) => s.group === g.id)) ids.push(o.key);
   }
   return ids.map((id) => `  ${id}: block.settings.${id}`).join(',\n');
 }
 
-function emitShopifyBlock() {
+function emitShopifyBlock(lang) {
   // Without a preset the theme editor does not offer the block.
   const schema = {
     name: SHOPIFY_NAME,
-    settings: shopifySettings(),
+    settings: shopifySettings(lang),
     presets: [{ name: SHOPIFY_NAME }],
   };
   return `{%- comment -%}
@@ -860,16 +881,20 @@ ${JSON.stringify(schema, null, 2)}
 
 const LINKS = SCALARS.filter((o) => o.validate === 'url-safe').map((o) => o.key);
 
-/** Liquid that empties `_<key>` unless the widget would accept the link target. */
+/** Liquid variable for a link, in the snake case that `shopify theme check` asks for. */
+const shopifyLinkVar = (key) => `_${key.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`)}`;
+
+/** Liquid that empties the variable unless the widget would accept the link target. */
 function shopifyLinkCheck(key) {
-  return `  assign _${key} = ${key} | default: '' | strip
-  assign _head = _${key} | slice: 0, 2 | url_encode | replace: '%5C', '%2F'
-  assign _scheme = _${key} | split: ':' | first | downcase
+  const name = shopifyLinkVar(key);
+  return `  assign ${name} = ${key} | default: '' | strip
+  assign _head = ${name} | slice: 0, 2 | url_encode | replace: '%5C', '%2F'
+  assign _scheme = ${name} | split: ':' | first | downcase
   if _head == '%2F%2F'
-    assign _${key} = ''
-  elsif _${key} contains ':'
+    assign ${name} = ''
+  elsif ${name} contains ':'
     unless _scheme == 'http' or _scheme == 'https' or _scheme == 'mailto' or _scheme contains '/' or _scheme contains '?' or _scheme contains '#'
-      assign _${key} = ''
+      assign ${name} = ''
     endunless
   endif`;
 }
@@ -929,8 +954,8 @@ ${LINKS.map(shopifyLinkCheck).join('\n')}
     buttonLabel: {{ buttonLabel | json }},
     {%- endif %}
 ${LINKS.map(
-  (key) => `    {%- if _${key} != blank %}
-    ${key}: {{ _${key} | json }},
+  (key) => `    {%- if ${shopifyLinkVar(key)} != blank %}
+    ${key}: {{ ${shopifyLinkVar(key)} | json }},
     {%- endif %}`,
 ).join('\n')}
     {%- if disclaimer != blank %}
@@ -942,33 +967,6 @@ ${LINKS.map(
 </script>
 <script src="{{ _loader | escape }}" defer data-aw-loader="1"></script>
 `;
-}
-
-function emitShopifyLocale(lang) {
-  const settings = { group: {} };
-  for (const g of S.GROUPS) settings.group[g.id] = g.label[lang];
-  for (const o of SCALARS) {
-    settings[o.key] = { label: o.i18n.label[lang] };
-    if (o.i18n.help.en) settings[o.key].info = o.i18n.help[lang];
-  }
-  const ids = S.FEATURES.map((f) => f.id).join(', ');
-  const prefixEnabled =
-    lang === 'de'
-      ? 'Kommagetrennte Funktions-IDs, standardmäßig aktiviert: '
-      : 'Comma-separated feature IDs to enable by default: ';
-  const prefixDisabled =
-    lang === 'de'
-      ? 'Kommagetrennte Funktions-IDs, die ausgeblendet werden: '
-      : 'Comma-separated feature IDs to hide: ';
-  settings.initiallyEnabled = {
-    label: lang === 'de' ? 'Standardmäßig aktivierte Funktionen' : 'Initially enabled features',
-    info: prefixEnabled + ids,
-  };
-  settings.disabledFeatures = {
-    label: lang === 'de' ? 'Ausgeblendete Funktionen' : 'Hidden features',
-    info: prefixDisabled + ids,
-  };
-  return `${JSON.stringify({ [SHOPIFY_I18N]: settings }, null, 2)}\n`;
 }
 
 // ── TYPO3 emitters ──────────────────────────────────────────────────────────
@@ -1106,7 +1104,8 @@ function emitConfigDocs() {
     '',
     'Every integration exposes the same options of `window.AccessibilityWidgetConfig`,',
     'generated from [`config/widget-config.mjs`](../config/widget-config.mjs). Labels and',
-    'help are shipped in **English and German**; each admin UI renders in its own language.',
+    'help are shipped in **English and German**; each admin UI renders in its own language',
+    '(Shopify has one block file per language).',
     '',
     '**Flattened admin settings → runtime shape:**',
     '',
@@ -1295,33 +1294,23 @@ const TARGETS = [
     content: emitShopwareConfigSchema,
   },
 
-  // Shopify — theme block, its section, region-patched snippet body, locale catalogs.
+  // Shopify — theme block, its section, region-patched snippet body.
   {
     file: `${SHOPIFY_DIR}/sections/accessibility-widget.liquid`,
     mode: 'full',
     content: emitShopifySection,
   },
-  {
-    file: `${SHOPIFY_DIR}/blocks/accessibility-widget.liquid`,
+  ...Object.entries(SHOPIFY_BLOCK_DIRS).map(([lang, dir]) => ({
+    file: `${SHOPIFY_DIR}/${dir}/accessibility-widget.liquid`,
     mode: 'full',
-    content: emitShopifyBlock,
-  },
+    content: () => emitShopifyBlock(lang),
+  })),
   {
     file: `${SHOPIFY_DIR}/snippets/accessibility-widget.liquid`,
     mode: 'region',
     begin: SHOPIFY_BEGIN,
     end: SHOPIFY_END,
     inner: emitShopifySnippetRegion,
-  },
-  {
-    file: `${SHOPIFY_DIR}/locales-to-merge/en.default.schema.json`,
-    mode: 'full',
-    content: () => emitShopifyLocale('en'),
-  },
-  {
-    file: `${SHOPIFY_DIR}/locales-to-merge/de.schema.json`,
-    mode: 'full',
-    content: () => emitShopifyLocale('de'),
   },
 
   // TYPO3 — Extension Configuration template + descriptor + XLIFF (en + de).

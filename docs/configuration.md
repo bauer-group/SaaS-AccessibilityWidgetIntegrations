@@ -4,7 +4,8 @@
 
 Every integration exposes the same options of `window.AccessibilityWidgetConfig`,
 generated from [`config/widget-config.mjs`](../config/widget-config.mjs). Labels and
-help are shipped in **English and German**; each admin UI renders in its own language.
+help are shipped in **English and German**; each admin UI renders in its own language
+(Shopify has one block file per language).
 
 **Flattened admin settings → runtime shape:**
 

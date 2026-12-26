@@ -52,17 +52,20 @@ jobs:
       - name: 🧬 Config sync drift check
         run: pnpm generate-config:check
 
-      # Checks the files inside a minimal theme, with the labels merged as the README says.
+      # Checks the files inside a minimal theme, once per language of the block.
       - name: 🛍️ Shopify theme check
         env:
           SHOPIFY_CLI_NO_ANALYTICS: '1'
         run: |
           set -euo pipefail
-          theme="$RUNNER_TEMP/shopify-theme"
-          mkdir -p "$theme"
-          cp -r packages/shop/shopify/{blocks,sections,snippets} "$theme/"
-          cp -r packages/shop/shopify/locales-to-merge "$theme/locales"
-          npx --yes @shopify/cli@5 theme check --path "$theme" --fail-level warning --no-color
+          for blocks in blocks blocks-de; do
+            theme="$RUNNER_TEMP/shopify-$blocks"
+            mkdir -p "$theme/locales"
+            echo '{}' > "$theme/locales/en.default.json"
+            cp -r packages/shop/shopify/{sections,snippets} "$theme/"
+            cp -r "packages/shop/shopify/$blocks" "$theme/blocks"
+            npx --yes @shopify/cli@5 theme check --path "$theme" --fail-level warning --no-color
+          done
 
       - name: 🏗️ Build
         run: pnpm build

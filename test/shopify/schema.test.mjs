@@ -10,7 +10,11 @@ const read = (path) =>
   readFileSync(new URL(`../../packages/shop/shopify/${path}`, import.meta.url), 'utf8');
 const schemaOf = (path) => JSON.parse(read(path).match(/{% schema %}([\s\S]*){% endschema %}/)[1]);
 
-for (const path of ['blocks/accessibility-widget.liquid', 'sections/accessibility-widget.liquid']) {
+for (const path of [
+  'blocks/accessibility-widget.liquid',
+  'blocks-de/accessibility-widget.liquid',
+  'sections/accessibility-widget.liquid',
+]) {
   test(`${path} can be added in the theme editor`, () => {
     const schema = schemaOf(path);
     assert.ok(schema.presets.length > 0);
@@ -18,16 +22,17 @@ for (const path of ['blocks/accessibility-widget.liquid', 'sections/accessibilit
   });
 }
 
-for (const file of ['en.default.schema.json', 'de.schema.json']) {
-  test(`${file} has every label of the block`, () => {
-    const locale = JSON.parse(read(`locales-to-merge/${file}`));
-    assert.deepEqual(Object.keys(locale), ['accessibility_widget'], 'must not clash with a theme');
-    const keys = JSON.stringify(schemaOf('blocks/accessibility-widget.liquid')).match(
-      /(?<="t:)[^"]+/g,
-    );
-    for (const key of keys) {
-      const label = key.split('.').reduce((node, part) => node?.[part], locale);
-      assert.equal(typeof label, 'string', key);
+test('the German block differs from the English one only in its labels', () => {
+  const [en, de] = ['blocks', 'blocks-de'].map((dir) => `${dir}/accessibility-widget.liquid`);
+  const withoutLabels = (path) => read(path).replace(/^\s*"(?:label|info|content)": ".*\n/gm, '');
+  assert.equal(withoutLabels(de), withoutLabels(en));
+
+  const german = schemaOf(de).settings;
+  schemaOf(en).settings.forEach(({ id, info, content }, i) => {
+    for (const text of [info, content].filter(Boolean)) {
+      // A `t:` key would need labels in the locale files of the theme.
+      assert.ok(!text.startsWith('t:') && !JSON.stringify(german[i]).includes('"t:'), id);
     }
+    if (info) assert.notEqual(german[i].info, info, `${id} has no German help`);
   });
-}
+});

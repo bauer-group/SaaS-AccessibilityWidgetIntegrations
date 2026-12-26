@@ -35,13 +35,13 @@
   "settings": [
     {
       "type": "header",
-      "content": "t:accessibility_widget.group.appearance"
+      "content": "Appearance"
     },
     {
       "type": "select",
       "id": "position",
-      "label": "t:accessibility_widget.position.label",
-      "info": "t:accessibility_widget.position.info",
+      "label": "Position",
+      "info": "Where the floating button appears.",
       "default": "bottom-right",
       "options": [
         {
@@ -65,39 +65,39 @@
     {
       "type": "number",
       "id": "offsetX",
-      "label": "t:accessibility_widget.offsetX.label",
-      "info": "t:accessibility_widget.offsetX.info",
+      "label": "Horizontal offset (px)",
+      "info": "Distance from the screen edge.",
       "default": 20,
       "min": 0
     },
     {
       "type": "number",
       "id": "offsetY",
-      "label": "t:accessibility_widget.offsetY.label",
-      "info": "t:accessibility_widget.offsetY.info",
+      "label": "Vertical offset (px)",
+      "info": "Distance from the screen edge.",
       "default": 20,
       "min": 0
     },
     {
       "type": "number",
       "id": "zIndex",
-      "label": "t:accessibility_widget.zIndex.label",
-      "info": "t:accessibility_widget.zIndex.info",
+      "label": "z-index",
+      "info": "Stacking order of the widget. Increase if it sits behind other elements.",
       "default": 2147483646,
       "min": 0
     },
     {
       "type": "color",
       "id": "primaryColor",
-      "label": "t:accessibility_widget.primaryColor.label",
-      "info": "t:accessibility_widget.primaryColor.info",
+      "label": "Brand color",
+      "info": "Color of the floating button.",
       "default": "#0058a3"
     },
     {
       "type": "select",
       "id": "locale",
-      "label": "t:accessibility_widget.locale.label",
-      "info": "t:accessibility_widget.locale.info",
+      "label": "Language",
+      "info": "Widget UI language. \"Auto\" detects the browser/page language.",
       "default": "auto",
       "options": [
         {
@@ -265,8 +265,8 @@
     {
       "type": "select",
       "id": "fallbackLocale",
-      "label": "t:accessibility_widget.fallbackLocale.label",
-      "info": "t:accessibility_widget.fallbackLocale.info",
+      "label": "Fallback language",
+      "info": "Used with \"Auto\" when the widget supports neither the page language nor the browser language.",
       "default": "en",
       "options": [
         {
@@ -430,25 +430,25 @@
     {
       "type": "text",
       "id": "buttonLabel",
-      "label": "t:accessibility_widget.buttonLabel.label",
-      "info": "t:accessibility_widget.buttonLabel.info"
+      "label": "Button label",
+      "info": "Accessible label for the button. Empty uses the localized default."
     },
     {
       "type": "header",
-      "content": "t:accessibility_widget.group.behavior"
+      "content": "Behavior"
     },
     {
       "type": "checkbox",
       "id": "draggableFab",
-      "label": "t:accessibility_widget.draggableFab.label",
-      "info": "t:accessibility_widget.draggableFab.info",
+      "label": "Draggable button",
+      "info": "Let visitors drag the button to reposition it.",
       "default": false
     },
     {
       "type": "select",
       "id": "textSizeMode",
-      "label": "t:accessibility_widget.textSizeMode.label",
-      "info": "t:accessibility_widget.textSizeMode.info",
+      "label": "Font size method",
+      "info": "\"zoom\" enlarges the whole page, \"rem\" only text sized in rem or em. Use \"rem\" if tooltips or menus appear in the wrong place.",
       "default": "zoom",
       "options": [
         {
@@ -464,109 +464,109 @@
     {
       "type": "checkbox",
       "id": "hideOnPrint",
-      "label": "t:accessibility_widget.hideOnPrint.label",
-      "info": "t:accessibility_widget.hideOnPrint.info",
+      "label": "Hide on print",
+      "info": "Hide the widget on printed pages.",
       "default": true
     },
     {
       "type": "text",
       "id": "keyboardShortcut",
-      "label": "t:accessibility_widget.keyboardShortcut.label",
-      "info": "t:accessibility_widget.keyboardShortcut.info",
+      "label": "Keyboard shortcut",
+      "info": "Shortcut to open the widget (e.g. alt+shift+k). Empty disables it.",
       "default": "alt+shift+k"
     },
     {
       "type": "text",
       "id": "storageKey",
-      "label": "t:accessibility_widget.storageKey.label",
-      "info": "t:accessibility_widget.storageKey.info",
+      "label": "Storage key",
+      "info": "localStorage key for saved visitor preferences. Change only to avoid conflicts.",
       "default": "accessibility-widget"
     },
     {
       "type": "checkbox",
       "id": "hidePoweredBy",
-      "label": "t:accessibility_widget.hidePoweredBy.label",
-      "info": "t:accessibility_widget.hidePoweredBy.info",
+      "label": "Hide \"powered by\"",
+      "info": "Hide the provider credit in the widget panel.",
       "default": false
     },
     {
       "type": "checkbox",
       "id": "debug",
-      "label": "t:accessibility_widget.debug.label",
-      "info": "t:accessibility_widget.debug.info",
+      "label": "Debug logging",
+      "info": "Log diagnostic messages to the browser console.",
       "default": false
     },
     {
       "type": "header",
-      "content": "t:accessibility_widget.group.content"
+      "content": "Content"
     },
     {
       "type": "text",
       "id": "statementUrl",
-      "label": "t:accessibility_widget.statementUrl.label",
-      "info": "t:accessibility_widget.statementUrl.info"
+      "label": "Accessibility statement URL",
+      "info": "Link to your accessibility statement: an http(s) or mailto URL, or a path such as /accessibility."
     },
     {
       "type": "text",
       "id": "feedbackUrl",
-      "label": "t:accessibility_widget.feedbackUrl.label",
-      "info": "t:accessibility_widget.feedbackUrl.info"
+      "label": "Feedback page URL",
+      "info": "Page or e-mail address where visitors report a barrier, such as /contact or mailto:access@example.com."
     },
     {
       "type": "text",
       "id": "easyLanguageUrl",
-      "label": "t:accessibility_widget.easyLanguageUrl.label",
-      "info": "t:accessibility_widget.easyLanguageUrl.info"
+      "label": "Easy read page URL",
+      "info": "Link to your own page in easy read. The widget does not simplify any text."
     },
     {
       "type": "text",
       "id": "signLanguageUrl",
-      "label": "t:accessibility_widget.signLanguageUrl.label",
-      "info": "t:accessibility_widget.signLanguageUrl.info"
+      "label": "Sign language page URL",
+      "info": "Link to your own page or video in sign language. The widget does not translate anything."
     },
     {
       "type": "text",
       "id": "disclaimer",
-      "label": "t:accessibility_widget.disclaimer.label",
-      "info": "t:accessibility_widget.disclaimer.info"
+      "label": "Disclaimer text",
+      "info": "Short note shown in the widget panel."
     },
     {
       "type": "header",
-      "content": "t:accessibility_widget.group.features"
+      "content": "Features"
     },
     {
       "type": "text",
       "id": "initiallyEnabled",
-      "label": "t:accessibility_widget.initiallyEnabled.label",
-      "info": "t:accessibility_widget.initiallyEnabled.info"
+      "label": "Initially enabled features",
+      "info": "Comma-separated feature IDs to enable by default: fontSize, lineHeight, letterSpacing, textSpacing, textAlign, contrast, grayscale, saturation, invertColors, dyslexiaFont, highlightLinks, pauseAnimations, hideImages, bigCursor, focusOutline, readingMask, readingGuide, tts, structureNav"
     },
     {
       "type": "text",
       "id": "disabledFeatures",
-      "label": "t:accessibility_widget.disabledFeatures.label",
-      "info": "t:accessibility_widget.disabledFeatures.info"
+      "label": "Hidden features",
+      "info": "Comma-separated feature IDs to hide: fontSize, lineHeight, letterSpacing, textSpacing, textAlign, contrast, grayscale, saturation, invertColors, dyslexiaFont, highlightLinks, pauseAnimations, hideImages, bigCursor, focusOutline, readingMask, readingGuide, tts, structureNav"
     },
     {
       "type": "header",
-      "content": "t:accessibility_widget.group.advanced"
+      "content": "Advanced / self-hosting"
     },
     {
       "type": "text",
       "id": "assetBase",
-      "label": "t:accessibility_widget.assetBase.label",
-      "info": "t:accessibility_widget.assetBase.info"
+      "label": "Asset base URL",
+      "info": "Empty loads from the BAUER GROUP CDN (recommended, always current). To self-host, enter the folder with the loader, the core and the i18n folder of one 2.x release; the feedback, easy read and sign language links need 2.1 or later."
     },
     {
       "type": "text",
       "id": "corePath",
-      "label": "t:accessibility_widget.corePath.label",
-      "info": "t:accessibility_widget.corePath.info"
+      "label": "Core script URL",
+      "info": "Only if the core is not in the same folder as the loader. The i18n folder must be next to the core."
     },
     {
       "type": "text",
       "id": "coreIntegrity",
-      "label": "t:accessibility_widget.coreIntegrity.label",
-      "info": "t:accessibility_widget.coreIntegrity.info"
+      "label": "Core SRI hash",
+      "info": "Subresource Integrity hash of a self-hosted core. Update it with every new core file, otherwise the browser blocks the widget. Has no effect while the asset base URL and the core URL are empty."
     }
   ],
   "presets": [
