@@ -70,7 +70,7 @@ All integrations use this CDN `v1` path by default (no SRI — the floating tag 
 
 ### Configuration
 
-Every integration exposes the **full** widget configuration surface — appearance, behaviour, content, the 15 accessibility features, and advanced self-hosting (`corePath`/`cssPath` + SRI). The CMS/shop admin UIs ship **bilingual (EN + DE)** and render in the backend's language. All options are defined once in [`config/widget-config.mjs`](./config/widget-config.mjs) and the native settings (WordPress fields, TYPO3 Extension Configuration, Drupal form, Magento `system.xml`, Shopware `config.xml`, Shopify app block) plus the typed `WidgetConfig` TS surface are generated from it via `pnpm generate-config` (CI guards drift with `generate-config:check`). See the generated **[configuration reference](./docs/configuration.md)**.
+Every integration exposes the **full** widget configuration surface — appearance, behaviour, content, the 15 accessibility features, and advanced self-hosting (`corePath`/`cssPath` + SRI). The CMS/shop admin UIs ship **bilingual (EN + DE)** and render in the backend's language. All options are defined once in [`config/widget-config.mjs`](./config/widget-config.mjs) and the native settings (WordPress fields, TYPO3 Extension Configuration, Drupal form, Magento `system.xml`, Shopware `config.xml`, Shopify theme block) plus the typed `WidgetConfig` TS surface are generated from it via `pnpm generate-config` (CI guards drift with `generate-config:check`). See the generated **[configuration reference](./docs/configuration.md)**.
 
 ## Contributing
 

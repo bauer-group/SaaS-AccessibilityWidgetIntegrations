@@ -8,12 +8,18 @@
 
 **No assets to host** — the widget loads from the BAUER GROUP CDN (floating `v1` tag) and stays current automatically.
 
-## Embedding as a theme app block (Online Store 2.0)
+## Embedding as a section (Online Store 2.0)
 
-1. Add the two Liquid files to your theme (download the `shopify-accessibility-widget-<version>.zip` from the [GitHub Releases](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/releases/latest)):
+1. Download `shopify-accessibility-widget-<version>.zip` from the [GitHub Releases](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/releases/latest) and copy these files into your theme:
    - `blocks/accessibility-widget.liquid` → theme `blocks/`
+   - `sections/accessibility-widget.liquid` → theme `sections/`
    - `snippets/accessibility-widget.liquid` → theme `snippets/`
-2. Theme editor → **Add block** → **Accessibility Widget**.
+2. Add the setting labels. **Merge, do not copy:** your theme already has files with these names, and replacing them would delete its own labels. Add the `accessibility_widget` object
+   - from `locales-to-merge/en.default.schema.json` to your theme's `locales/*.default.schema.json`
+   - from `locales-to-merge/de.schema.json` to `locales/de.schema.json`, if your theme has one
+3. Theme editor → **Footer** → **Add section** → **Accessibility Widget**. The widget then loads on every page that shows the footer. Its options are on the block inside the section.
+
+In sections that accept theme blocks you can use **Add block** → **Accessibility Widget** instead. The widget then loads only where that section is shown. Use one of the two ways, not both.
 
 ## Embedding via `theme.liquid` (classic)
 
@@ -27,7 +33,7 @@
 
 ## Configuration
 
-In the theme editor the block exposes every option, grouped under **Appearance / Behavior / Content / Features / Advanced** headers and shown **bilingual (EN + DE)** in the admin language. Because Shopify caps a block at 25 settings, the 15 accessibility features are two compact comma-separated fields (**Initially enabled** / **Hidden**) — every other option is a dedicated control. Full option list: **[configuration reference](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
+In the theme editor the block exposes every option, grouped under **Appearance / Behavior / Content / Features / Advanced** headers and shown **bilingual (EN + DE)** in the admin language. To keep the list short, the accessibility features are two comma-separated fields (**Initially enabled** / **Hidden**); every other option is a dedicated control. Full option list: **[configuration reference](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
 
 ## License
 
@@ -45,12 +51,18 @@ MIT · © 2026 BAUER GROUP — the widget loaded at runtime is separately licens
 
 **Keine Assets zu hosten** — das Widget lädt vom BAUER GROUP CDN (floating `v1`-Tag) und bleibt automatisch aktuell.
 
-### Einbindung als Theme-App-Block (Online Store 2.0)
+### Einbindung als Sektion (Online Store 2.0)
 
-1. Die zwei Liquid-Dateien ins Theme einfügen (`shopify-accessibility-widget-<version>.zip` von den [GitHub Releases](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/releases/latest) laden):
+1. `shopify-accessibility-widget-<version>.zip` von den [GitHub Releases](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/releases/latest) laden und diese Dateien ins Theme kopieren:
    - `blocks/accessibility-widget.liquid` → Theme-`blocks/`
+   - `sections/accessibility-widget.liquid` → Theme-`sections/`
    - `snippets/accessibility-widget.liquid` → Theme-`snippets/`
-2. Theme-Editor → **Block hinzufügen** → **Accessibility Widget**.
+2. Beschriftungen der Einstellungen ergänzen. **Zusammenführen, nicht kopieren:** Ihr Theme hat bereits Dateien mit diesen Namen; ein Ersetzen würde die eigenen Beschriftungen des Themes löschen. Das Objekt `accessibility_widget` übernehmen
+   - aus `locales-to-merge/en.default.schema.json` in die `locales/*.default.schema.json` Ihres Themes
+   - aus `locales-to-merge/de.schema.json` in `locales/de.schema.json`, falls Ihr Theme diese Datei hat
+3. Theme-Editor → **Footer** → **Sektion hinzufügen** → **Accessibility Widget**. Das Widget lädt dann auf jeder Seite, die den Footer zeigt. Die Optionen liegen am Block innerhalb der Sektion.
+
+In Sektionen, die Theme-Blöcke zulassen, geht stattdessen auch **Block hinzufügen** → **Accessibility Widget**. Das Widget lädt dann nur dort, wo diese Sektion erscheint. Nur einen der beiden Wege nutzen, nicht beide.
 
 ### Einbindung per `theme.liquid` (klassisch)
 
@@ -64,7 +76,7 @@ MIT · © 2026 BAUER GROUP — the widget loaded at runtime is separately licens
 
 ### Konfiguration
 
-Im Theme-Editor bietet der Block jede Option, gruppiert unter **Darstellung / Verhalten / Inhalt / Funktionen / Erweitert** und **zweisprachig (EN + DE)** in der Admin-Sprache. Da Shopify einen Block auf 25 Einstellungen begrenzt, sind die 15 Barrierefreiheits-Funktionen zwei kompakte kommagetrennte Felder (**Standardmäßig aktiviert** / **Ausgeblendet**) — jede andere Option ist ein eigenes Steuerelement. Komplette Optionsliste: **[Konfigurations-Referenz](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
+Im Theme-Editor bietet der Block jede Option, gruppiert unter **Darstellung / Verhalten / Inhalt / Funktionen / Erweitert** und **zweisprachig (EN + DE)** in der Admin-Sprache. Damit die Liste kurz bleibt, sind die Barrierefreiheits-Funktionen zwei kommagetrennte Felder (**Standardmäßig aktiviert** / **Ausgeblendet**); jede andere Option ist ein eigenes Steuerelement. Komplette Optionsliste: **[Konfigurations-Referenz](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
 
 ### Lizenz
 
