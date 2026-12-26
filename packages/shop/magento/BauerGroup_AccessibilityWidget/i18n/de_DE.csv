@@ -34,7 +34,7 @@
 "Debug logging","Debug-Protokollierung"
 "Log diagnostic messages to the browser console.","Diagnosemeldungen in der Browser-Konsole ausgeben."
 "Accessibility statement URL","URL der Barrierefreiheitserklärung"
-"Link to your accessibility statement.","Link zu Ihrer Barrierefreiheitserklärung."
+"Link to your accessibility statement: an http(s) or mailto URL, or a path such as /accessibility.","Link zu Ihrer Barrierefreiheitserklärung: http(s)- oder mailto-URL oder ein Pfad wie /barrierefreiheit."
 "Disclaimer text","Haftungsausschluss-Text"
 "Short note shown in the widget panel.","Kurzer Hinweis im Widget-Panel."
 "Asset base URL","Asset-Basis-URL"

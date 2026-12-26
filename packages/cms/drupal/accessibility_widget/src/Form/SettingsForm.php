@@ -94,7 +94,9 @@ final class SettingsForm extends ConfigFormBase {
         break;
 
       case 'url':
-        $element['#type'] = 'url';
+        // Not '#type' => 'url': it rejects a path such as /accessibility.
+        $element['#type'] = 'textfield';
+        $element['#maxlength'] = 2048;
         $element['#default_value'] = (string) $default;
         break;
 
@@ -128,7 +130,9 @@ final class SettingsForm extends ConfigFormBase {
       if (($field['validate'] ?? '') === 'url-safe' && !ConfigBuilder::isSafeUrl($value)) {
         $form_state->setErrorByName(
           $field['key'],
-          $de ? 'Bitte eine gültige http(s)-URL eingeben.' : 'Enter a valid http(s) URL.'
+          $de
+            ? 'Bitte eine http(s)- oder mailto-URL oder einen Pfad wie /barrierefreiheit eingeben.'
+            : 'Enter an http(s) or mailto URL, or a path such as /accessibility.'
         );
       }
     }

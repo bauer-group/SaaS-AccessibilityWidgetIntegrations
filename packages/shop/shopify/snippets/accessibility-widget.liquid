@@ -22,6 +22,21 @@
   assign _loader = _base | append: '/accessibility-widget-loader.min.js'
   assign _enabled = initiallyEnabled | default: '' | replace: ' ', '' | split: ','
   assign _disabled = disabledFeatures | default: '' | replace: ' ', '' | split: ','
+
+  comment
+    Link targets as the widget accepts them: http, https, mailto or a path on
+    this site. It would drop anything else and show no link.
+  endcomment
+  assign _statement = statementUrl | default: '' | strip
+  assign _head = _statement | slice: 0, 2 | url_encode | replace: '%5C', '%2F'
+  assign _scheme = _statement | split: ':' | first | downcase
+  if _head == '%2F%2F'
+    assign _statement = ''
+  elsif _statement contains ':'
+    unless _scheme == 'http' or _scheme == 'https' or _scheme == 'mailto' or _scheme contains '/' or _scheme contains '?' or _scheme contains '#'
+      assign _statement = ''
+    endunless
+  endif
 -%}
 <script>
   window.AccessibilityWidgetConfig = {
@@ -42,9 +57,9 @@
     {%- if buttonLabel != blank %}
     buttonLabel: {{ buttonLabel | json }},
     {%- endif %}
-    {%- if statementUrl != blank %}{%- assign _scheme = statementUrl | split: ':' | first | downcase %}{%- unless _scheme == 'javascript' or _scheme == 'data' %}
-    statementUrl: {{ statementUrl | json }},
-    {%- endunless %}{%- endif %}
+    {%- if _statement != blank %}
+    statementUrl: {{ _statement | json }},
+    {%- endif %}
     {%- if disclaimer != blank %}
     disclaimer: {{ disclaimer | json }},
     {%- endif %}

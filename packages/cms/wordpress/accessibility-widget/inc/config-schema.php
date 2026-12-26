@@ -306,7 +306,7 @@ return [
       'group' => 'content',
       'type' => 'url',
       'label' => 'Accessibility statement URL',
-      'help' => 'Link to your accessibility statement.',
+      'help' => 'Link to your accessibility statement: an http(s) or mailto URL, or a path such as /accessibility.',
       'validate' => 'url-safe',
       'nullable' => true,
     ],

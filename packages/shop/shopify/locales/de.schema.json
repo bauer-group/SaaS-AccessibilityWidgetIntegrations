@@ -65,7 +65,7 @@
     },
     "statementUrl": {
       "label": "URL der Barrierefreiheitserklärung",
-      "info": "Link zu Ihrer Barrierefreiheitserklärung."
+      "info": "Link zu Ihrer Barrierefreiheitserklärung: http(s)- oder mailto-URL oder ein Pfad wie /barrierefreiheit."
     },
     "disclaimer": {
       "label": "Haftungsausschluss-Text",

@@ -99,12 +99,29 @@ final class ConfigBuilder
         ) ?: '{}';
     }
 
-    /** True for http/https/mailto/tel or relative URLs; rejects javascript:/data:. */
+    /**
+     * True for an http, https or mailto URL and for a path, query or fragment on
+     * the same site: the rule the widget applies to links. It drops anything else
+     * (tel:, javascript:, //host), so accepting such a value here would store a
+     * link that never shows up.
+     */
     public static function isSafeUrl(string $url): bool
     {
-        $scheme = strtolower((string) parse_url($url, PHP_URL_SCHEME));
+        // Browsers ignore these characters when they parse a URL, so they must not hide a scheme.
+        $url = preg_replace('/^[\p{Z}\p{Cc}\x{FEFF}]+|[\p{Z}\p{Cc}\x{FEFF}]+$|[\t\n\r]/u', '', $url) ?? '';
 
-        return $scheme === '' || in_array($scheme, ['http', 'https', 'mailto', 'tel'], true);
+        if ($url === '' || preg_match('~^[/\\\\]{2}~', $url)) {
+            return false;
+        }
+        if (!preg_match('~^([a-z][a-z0-9+.-]*):(.*)$~is', $url, $match)) {
+            return true;
+        }
+
+        return match (strtolower($match[1])) {
+            'http', 'https' => (bool) preg_match('~^[/\\\\]*[^\s/\\\\?#]+(?:[/\\\\?#]|$)~', $match[2]),
+            'mailto' => true,
+            default => false,
+        };
     }
 
     /**

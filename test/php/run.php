@@ -102,6 +102,16 @@ $same('own origin: core', 'https://cdn.example/aw/accessibility-widget-core.min.
 $same('own core', '/aw/core.js', $config['corePath']);
 $same('core integrity', 'sha384-abc', $config['coreIntegrity']);
 
+// The widget drops every other link target, so the plugins must not pass one on.
+foreach (['/accessibility', 'statement.html', '?page=1', '#top', 'https://example.com/a', 'mailto:a@example.com'] as $url) {
+    [$config] = $run(['statementUrl' => $url]);
+    $same("link target $url is kept", $url, $config['statementUrl'] ?? null);
+}
+foreach (['tel:+49123', '//example.com', '\\\\example.com', '/\\example.com', 'javascript:alert(1)', "java\tscript:alert(1)", 'data:text/html,x', 'https://'] as $url) {
+    [$config] = $run(['statementUrl' => $url]);
+    $same("link target $url is dropped", false, isset($config['statementUrl']));
+}
+
 foreach ($failures as $failure) {
     fwrite(STDERR, "  ✕ $platform: $failure\n");
 }

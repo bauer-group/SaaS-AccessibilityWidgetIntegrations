@@ -161,7 +161,7 @@ export const FEATURE_KEY_PREFIX = 'feature_';
  *   emptyMeansDefault  empty ⇒ omit the key (asset overrides; resolved at inject)
  *   runtimeKey   dotted path override for nesting (e.g. 'offset.x')
  *   special      'keyboardShortcut' ⇒ empty string maps to runtime `false`
- *   validate     'url-safe' ⇒ reject javascript:/data: schemes
+ *   validate     'url-safe' ⇒ only http, https, mailto and same-site paths (the widget's rule)
  *   min/max      int bounds
  *   i18n         { label:{en,de}, help:{en,de} }  — BOTH languages required
  */
@@ -358,8 +358,8 @@ export const OPTIONS = [
     i18n: {
       label: { en: 'Accessibility statement URL', de: 'URL der Barrierefreiheitserklärung' },
       help: {
-        en: 'Link to your accessibility statement.',
-        de: 'Link zu Ihrer Barrierefreiheitserklärung.',
+        en: 'Link to your accessibility statement: an http(s) or mailto URL, or a path such as /accessibility.',
+        de: 'Link zu Ihrer Barrierefreiheitserklärung: http(s)- oder mailto-URL oder ein Pfad wie /barrierefreiheit.',
       },
     },
   },

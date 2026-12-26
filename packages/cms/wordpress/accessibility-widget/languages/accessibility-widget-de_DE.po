@@ -105,8 +105,8 @@ msgstr "Diagnosemeldungen in der Browser-Konsole ausgeben."
 msgid "Accessibility statement URL"
 msgstr "URL der Barrierefreiheitserklärung"
 
-msgid "Link to your accessibility statement."
-msgstr "Link zu Ihrer Barrierefreiheitserklärung."
+msgid "Link to your accessibility statement: an http(s) or mailto URL, or a path such as /accessibility."
+msgstr "Link zu Ihrer Barrierefreiheitserklärung: http(s)- oder mailto-URL oder ein Pfad wie /barrierefreiheit."
 
 msgid "Disclaimer text"
 msgstr "Haftungsausschluss-Text"

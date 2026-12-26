@@ -34,7 +34,7 @@
 "Debug logging","Debug logging"
 "Log diagnostic messages to the browser console.","Log diagnostic messages to the browser console."
 "Accessibility statement URL","Accessibility statement URL"
-"Link to your accessibility statement.","Link to your accessibility statement."
+"Link to your accessibility statement: an http(s) or mailto URL, or a path such as /accessibility.","Link to your accessibility statement: an http(s) or mailto URL, or a path such as /accessibility."
 "Disclaimer text","Disclaimer text"
 "Short note shown in the widget panel.","Short note shown in the widget panel."
 "Asset base URL","Asset base URL"

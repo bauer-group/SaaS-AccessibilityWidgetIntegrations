@@ -182,8 +182,8 @@
       <name>statementUrl</name>
       <label>Accessibility statement URL</label>
       <label lang="de-DE">URL der Barrierefreiheitserklärung</label>
-      <helpText>Link to your accessibility statement.</helpText>
-      <helpText lang="de-DE">Link zu Ihrer Barrierefreiheitserklärung.</helpText>
+      <helpText>Link to your accessibility statement: an http(s) or mailto URL, or a path such as /accessibility.</helpText>
+      <helpText lang="de-DE">Link zu Ihrer Barrierefreiheitserklärung: http(s)- oder mailto-URL oder ein Pfad wie /barrierefreiheit.</helpText>
     </input-field>
 
     <input-field type="text">

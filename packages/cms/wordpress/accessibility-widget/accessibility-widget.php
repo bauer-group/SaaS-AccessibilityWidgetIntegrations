@@ -180,7 +180,8 @@ function accessibility_widget_render_field(array $field, array $opts): void
             echo '<input type="number" id="' . esc_attr($id) . '" name="' . esc_attr($name) . '" value="' . esc_attr($value) . '"' . $min . ' class="small-text" />';
             break;
         case 'url':
-            echo '<input type="url" id="' . esc_attr($id) . '" name="' . esc_attr($name) . '" value="' . esc_attr($value) . '" class="large-text" />';
+            // Not type="url": browsers reject a path such as /accessibility there.
+            echo '<input type="text" inputmode="url" id="' . esc_attr($id) . '" name="' . esc_attr($name) . '" value="' . esc_attr($value) . '" class="large-text" />';
             break;
         default: // color, string
             echo '<input type="text" id="' . esc_attr($id) . '" name="' . esc_attr($name) . '" value="' . esc_attr($value) . '" class="regular-text" />';

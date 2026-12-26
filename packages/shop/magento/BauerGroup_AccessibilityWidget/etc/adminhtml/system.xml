@@ -88,7 +88,7 @@
         <label>Content</label>
         <field id="statementUrl" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Accessibility statement URL</label>
-          <comment>Link to your accessibility statement.</comment>
+          <comment>Link to your accessibility statement: an http(s) or mailto URL, or a path such as /accessibility.</comment>
         </field>
         <field id="disclaimer" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Disclaimer text</label>

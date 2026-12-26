@@ -41,7 +41,7 @@ help are shipped in **English and German**; each admin UI renders in its own lan
 
 | Key | Type | Default | Description (EN) | Beschreibung (DE) |
 | --- | --- | --- | --- | --- |
-| `statementUrl` | url | — | Link to your accessibility statement. | Link zu Ihrer Barrierefreiheitserklärung. |
+| `statementUrl` | url | — | Link to your accessibility statement: an http(s) or mailto URL, or a path such as /accessibility. | Link zu Ihrer Barrierefreiheitserklärung: http(s)- oder mailto-URL oder ein Pfad wie /barrierefreiheit. |
 | `disclaimer` | string | — | Short note shown in the widget panel. | Kurzer Hinweis im Widget-Panel. |
 
 ## Features — Funktionen

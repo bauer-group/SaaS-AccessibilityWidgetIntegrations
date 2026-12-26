@@ -407,8 +407,8 @@ return [
         'de' => 'URL der Barrierefreiheitserklärung',
       ],
       'help' => [
-        'en' => 'Link to your accessibility statement.',
-        'de' => 'Link zu Ihrer Barrierefreiheitserklärung.',
+        'en' => 'Link to your accessibility statement: an http(s) or mailto URL, or a path such as /accessibility.',
+        'de' => 'Link zu Ihrer Barrierefreiheitserklärung: http(s)- oder mailto-URL oder ein Pfad wie /barrierefreiheit.',
       ],
       'validate' => 'url-safe',
       'nullable' => true,
