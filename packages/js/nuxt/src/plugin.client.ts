@@ -18,10 +18,11 @@ export type {
 } from './widget-config.generated.js';
 
 /**
- * Nuxt client-only plugin. Copy BOTH `plugin.client.ts` and its sibling
- * `widget-config.generated.ts` from this package's `src/` into your Nuxt
- * `plugins/` folder (keep them together) — e.g. as
- * `plugins/accessibility-widget.client.ts`. By default the widget loads from the
+ * Nuxt plugin; does nothing on the server. Copy this file as `index.ts`, together
+ * with its sibling `widget-config.generated.ts`, into a folder of their own:
+ * `app/plugins/accessibility-widget/` (Nuxt 3: `plugins/accessibility-widget/`).
+ * Directly in `plugins/`, Nuxt would register the config file as a plugin, too.
+ * By default the widget loads from the
  * CDN `v1` tag — no config needed. To self-host/mirror, override via
  * `runtimeConfig.public.accessibilityWidget`
  * in nuxt.config.ts:

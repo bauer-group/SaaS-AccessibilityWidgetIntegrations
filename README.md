@@ -27,7 +27,7 @@ This repository bundles the ready-to-use **integrations**. The widget **core** (
 | [`@bauer-group/accessibility-widget-angular`](./packages/js/angular/) | Angular ≥ 19       |
 | [`@bauer-group/accessibility-widget-svelte`](./packages/js/svelte/)   | Svelte ≥ 5         |
 | [`@bauer-group/accessibility-widget-nextjs`](./packages/js/nextjs/)   | Next.js App Router |
-| [`@bauer-group/accessibility-widget-nuxt`](./packages/js/nuxt/)       | Nuxt 3             |
+| [`@bauer-group/accessibility-widget-nuxt`](./packages/js/nuxt/)       | Nuxt 3 / 4         |
 | [`@bauer-group/accessibility-widget-astro`](./packages/js/astro/)     | Astro ≥ 5          |
 
 The wrappers are **dependency-free** and load the widget from the **CDN (floating `v1` tag)** by default — the integration may age, the widget stays current. Self-hosting is an optional override.
@@ -111,7 +111,7 @@ Dieses Repository bündelt die einsatzfertigen **Integrationen**. Der **Core** d
 | [`@bauer-group/accessibility-widget-angular`](./packages/js/angular/) | Angular ≥ 19       |
 | [`@bauer-group/accessibility-widget-svelte`](./packages/js/svelte/)   | Svelte ≥ 5         |
 | [`@bauer-group/accessibility-widget-nextjs`](./packages/js/nextjs/)   | Next.js App Router |
-| [`@bauer-group/accessibility-widget-nuxt`](./packages/js/nuxt/)       | Nuxt 3             |
+| [`@bauer-group/accessibility-widget-nuxt`](./packages/js/nuxt/)       | Nuxt 3 / 4         |
 | [`@bauer-group/accessibility-widget-astro`](./packages/js/astro/)     | Astro ≥ 5          |
 
 Die Wrapper sind **abhängigkeitsfrei** und laden das Widget standardmäßig vom **CDN (floating `v1`-Tag)** — die Integration darf veralten, das Widget bleibt aktuell. Self-Hosting ist ein optionaler Override.

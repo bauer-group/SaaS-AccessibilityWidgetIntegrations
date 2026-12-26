@@ -119,10 +119,10 @@ export const INTEGRATIONS = [
     onColor: '#0b1020',
     delivery: 'npm',
     npm: '@bauer-group/accessibility-widget-nuxt',
-    req: { en: 'Nuxt 3', de: 'Nuxt 3' },
+    req: { en: 'Nuxt 3 / 4', de: 'Nuxt 3 / 4' },
     desc: {
-      en: 'Nuxt 3 plugin that registers the widget.',
-      de: 'Nuxt-3-Plugin, das das Widget registriert.',
+      en: 'Nuxt 3 and 4 plugin that registers the widget.',
+      de: 'Plugin für Nuxt 3 und 4, das das Widget registriert.',
     },
     source: 'packages/js/nuxt',
   },

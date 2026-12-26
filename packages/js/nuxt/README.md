@@ -2,7 +2,7 @@
 
 <a id="english"></a>
 
-> Nuxt 3 client plugin for the BAUER GROUP Accessibility Widget.
+> Nuxt 3 and 4 client plugin for the BAUER GROUP Accessibility Widget.
 
 **🇬🇧 English** · [🇩🇪 Deutsch](#-deutsch)
 
@@ -14,11 +14,12 @@ npm install @bauer-group/accessibility-widget-nuxt
 
 **No assets to host** — the widget loads from the BAUER GROUP CDN (floating `v1` tag) and stays current automatically.
 
-1. Copy **both** plugin files into your `plugins/` folder (keep them together):
+1. Copy **both** plugin files into a folder of their own (Nuxt 3: `plugins/accessibility-widget/` without `app/`). Name the first one `index.ts`, otherwise Nuxt does not find it:
 
 ```bash
-cp node_modules/@bauer-group/accessibility-widget-nuxt/src/plugin.client.ts plugins/accessibility-widget.client.ts
-cp node_modules/@bauer-group/accessibility-widget-nuxt/src/widget-config.generated.ts plugins/widget-config.generated.ts
+mkdir -p app/plugins/accessibility-widget
+cp node_modules/@bauer-group/accessibility-widget-nuxt/src/plugin.client.ts app/plugins/accessibility-widget/index.ts
+cp node_modules/@bauer-group/accessibility-widget-nuxt/src/widget-config.generated.ts app/plugins/accessibility-widget/
 ```
 
 2. Done — the widget loads on every page. To configure it, add `accessibilityWidget` to `runtimeConfig.public` in `nuxt.config.ts`:
@@ -49,7 +50,7 @@ MIT · © 2026 BAUER GROUP — the widget loaded at runtime is separately licens
 
 ## 🇩🇪 Deutsch
 
-> Nuxt-3-Client-Plugin für das BAUER GROUP Accessibility Widget.
+> Client-Plugin des BAUER GROUP Accessibility Widgets für Nuxt 3 und 4.
 
 [🇬🇧 English](#english) · **🇩🇪 Deutsch**
 
@@ -61,11 +62,12 @@ npm install @bauer-group/accessibility-widget-nuxt
 
 **Keine Assets zu hosten** — das Widget lädt vom BAUER GROUP CDN (floating `v1`-Tag) und bleibt automatisch aktuell.
 
-1. **Beide** Plugin-Dateien in den `plugins/`-Ordner kopieren (zusammen lassen):
+1. **Beide** Plugin-Dateien in einen eigenen Ordner kopieren (Nuxt 3: `plugins/accessibility-widget/` ohne `app/`). Die erste muss `index.ts` heißen, sonst findet Nuxt sie nicht:
 
 ```bash
-cp node_modules/@bauer-group/accessibility-widget-nuxt/src/plugin.client.ts plugins/accessibility-widget.client.ts
-cp node_modules/@bauer-group/accessibility-widget-nuxt/src/widget-config.generated.ts plugins/widget-config.generated.ts
+mkdir -p app/plugins/accessibility-widget
+cp node_modules/@bauer-group/accessibility-widget-nuxt/src/plugin.client.ts app/plugins/accessibility-widget/index.ts
+cp node_modules/@bauer-group/accessibility-widget-nuxt/src/widget-config.generated.ts app/plugins/accessibility-widget/
 ```
 
 2. Fertig — das Widget lädt auf jeder Seite. Zur Konfiguration `accessibilityWidget` in `runtimeConfig.public` in `nuxt.config.ts` ergänzen:

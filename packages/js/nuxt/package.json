@@ -31,7 +31,8 @@
     "README.md"
   ],
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node test/install.mjs"
   },
   "peerDependencies": {
     "nuxt": ">=3.10"

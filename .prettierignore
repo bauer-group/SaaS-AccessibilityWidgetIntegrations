@@ -2,6 +2,7 @@ node_modules
 dist
 build
 .output
+packages/js/nuxt/test/.app
 coverage
 pnpm-lock.yaml
 *.min.js
