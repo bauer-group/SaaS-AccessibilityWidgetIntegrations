@@ -11,8 +11,19 @@ namespace Magento\Store\Model {
     }
 }
 
+namespace Magento\Framework\App\Config {
+    interface ScopeConfigInterface {}
+}
+
+namespace Magento\Framework\View\Element\Block {
+    interface ArgumentInterface {}
+}
+
 namespace {
-    final class StubScopeConfig
+    use BauerGroup\AccessibilityWidget\ViewModel\Loader;
+    use Magento\Framework\App\Config\ScopeConfigInterface;
+
+    final class StubScopeConfig implements ScopeConfigInterface
     {
         public function __construct(private readonly array $stored) {}
 
@@ -26,32 +37,40 @@ namespace {
 
     final class StubBlock
     {
-        public function __construct(private readonly StubScopeConfig $scopeConfig) {}
+        public function __construct(private readonly Loader $viewModel) {}
 
-        public function getData(string $key): object
+        public function getData(string $key): ?object
         {
-            return $this->scopeConfig;
+            return $key === 'view_model' ? $this->viewModel : null;
         }
     }
 
-    final class StubEscaper
+    /** Behaves like SecureHtmlRenderer on a page whose policy forbids inline scripts. */
+    final class StubSecureRenderer
     {
-        public function escapeUrl(string $url): string
+        public function renderTag(string $tag, array $attributes, ?string $content = null, bool $textContent = true): string
         {
-            return htmlspecialchars($url, ENT_QUOTES);
+            if ((string) $content === '' && !preg_match('~^https?://~', $attributes['src'] ?? '')) {
+                throw new InvalidArgumentException('Either remote URL or hashable content is required to whitelist');
+            }
+            $html = '<' . $tag;
+            foreach ($attributes + ['nonce' => 'test-nonce'] as $name => $value) {
+                $html .= " $name=\"" . htmlspecialchars($value, ENT_QUOTES) . '"';
+            }
+
+            return $html . '>' . ($textContent ? htmlspecialchars((string) $content) : $content) . "</$tag>";
         }
     }
 
     $dir = $root . '/packages/shop/magento/BauerGroup_AccessibilityWidget';
-    if (is_file($dir . '/Model/ConfigBuilder.php')) {
-        require $dir . '/Model/ConfigBuilder.php';
-    }
+    require $dir . '/Model/ConfigBuilder.php';
+    require $dir . '/ViewModel/Loader.php';
 
     return static function (array $stored) use ($dir): string {
-        $block = new StubBlock(new StubScopeConfig($stored));
-        $escaper = new StubEscaper();
+        $block = new StubBlock(new Loader(new StubScopeConfig($stored)));
+        $secureRenderer = new StubSecureRenderer();
         ob_start();
-        (static function () use ($dir, $block, $escaper): void {
+        (static function () use ($dir, $block, $secureRenderer): void {
             require $dir . '/view/frontend/templates/loader.phtml';
         })();
 

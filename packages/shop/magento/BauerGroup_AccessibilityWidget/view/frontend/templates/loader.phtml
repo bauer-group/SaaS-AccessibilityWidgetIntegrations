@@ -1,7 +1,7 @@
 <?php
 /**
  * @var \Magento\Framework\View\Element\Template $block
- * @var \Magento\Framework\Escaper $escaper
+ * @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer
  *
  * The widget loads from the CDN (floating v1 tag) and stays current
  * automatically; no assets are bundled. Set accessibility_widget/advanced/assetBase
@@ -14,17 +14,15 @@ declare(strict_types=1);
 
 use BauerGroup\AccessibilityWidget\Model\ConfigBuilder;
 
-/** @var array{cdnBase: string, assetFiles: array<string, string>, fields: array<int, array<string, mixed>>} $schema */
-$schema = require dirname(__DIR__, 3) . '/config-schema.php';
+/** @var \BauerGroup\AccessibilityWidget\ViewModel\Loader $viewModel */
+$viewModel = $block->getData('view_model');
+['config' => $config, 'loader' => $loader] = $viewModel->getWidget();
 
-$scopeConfig = $block->getData('scopeConfig')
-    ?? \Magento\Framework\App\ObjectManager::getInstance()->get(\Magento\Framework\App\Config\ScopeConfigInterface::class);
-['config' => $config, 'loader' => $loader] = ConfigBuilder::build(
-    $schema,
-    static fn (array $field): ?string => $scopeConfig->getValue($field['path'], \Magento\Store\Model\ScopeInterface::SCOPE_STORE)
-);
+// renderTag() adds the CSP nonce that the checkout requires, and escapes the
+// attributes itself; "false" keeps it from escaping the JSON.
+$configScript = 'window.AccessibilityWidgetConfig = ' . ConfigBuilder::toJson($config) . ';';
+$loaderAttributes = ['src' => $loader, 'defer' => 'defer', 'data-aw-loader' => '1'];
+// The blank content is needed: without it renderTag() throws for a relative loader URL.
 ?>
-<script>
-  window.AccessibilityWidgetConfig = <?= /* @noEscape */ ConfigBuilder::toJson($config) ?>;
-</script>
-<script src="<?= $escaper->escapeUrl($loader) ?>" defer data-aw-loader="1"></script>
+<?= /* @noEscape */ $secureRenderer->renderTag('script', [], $configScript, false) ?>
+<?= /* @noEscape */ $secureRenderer->renderTag('script', $loaderAttributes, ' ', false) ?>

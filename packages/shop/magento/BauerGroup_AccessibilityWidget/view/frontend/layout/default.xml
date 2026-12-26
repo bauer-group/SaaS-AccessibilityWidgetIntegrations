@@ -7,7 +7,11 @@
              name="accessibility.widget.loader"
              template="BauerGroup_AccessibilityWidget::loader.phtml"
              ifconfig="accessibility_widget/general/enabled"
-             after="-"/>
+             after="-">
+        <arguments>
+          <argument name="view_model" xsi:type="object">BauerGroup\AccessibilityWidget\ViewModel\Loader</argument>
+        </arguments>
+      </block>
     </referenceBlock>
   </body>
 </page>

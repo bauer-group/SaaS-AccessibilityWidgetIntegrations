@@ -118,6 +118,10 @@ if ($platform === 'wordpress') {
     preg_match('~^ \* Update URI:\s+https://([^/\s]+)~m', $plugin, $match);
     $same('updates never come from WordPress.org', 'github.com', $match[1] ?? null);
 }
+if ($platform === 'magento') {
+    $html = $render(['assetBase' => '/media/aw']);
+    $same('CSP: both scripts carry the nonce', 2, substr_count($html, ' nonce="test-nonce"'));
+}
 if ($platform === 'drupal') {
     foreach ([false, true] as $isAdminRoute) {
         \Drupal::$isAdminRoute = $isAdminRoute;
