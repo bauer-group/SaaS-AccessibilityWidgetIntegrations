@@ -1195,6 +1195,17 @@ const TARGETS = [
     content: () => emitPhpBuilder(namespace),
   })),
 
+  // The MIT licence asks for its text in every copy, and each package ships alone.
+  // Drupal is not listed: it has its own GPL text.
+  ...[
+    ...[...JS_PKGS, 'nextjs'].map((pkg) => `packages/js/${pkg}`),
+    WP_DIR,
+    TYPO3_DIR,
+    SHOPIFY_DIR,
+    SHOPWARE_DIR,
+    MAGENTO_DIR,
+  ].map((dir) => ({ file: `${dir}/LICENSE`, mode: 'full', content: () => read('LICENSE') })),
+
   // WordPress — generated config descriptor + gettext catalogs (DE+EN).
   { file: `${WP_DIR}/inc/config-schema.php`, mode: 'full', content: emitWpSchema },
   { file: `${WP_DIR}/languages/accessibility-widget.pot`, mode: 'full', content: emitWpPot },
