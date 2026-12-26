@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.1.0
+
+- Fixed: Shopware refused to install versions 2.0.0 to 3.0.0, because the names of the feature settings contained an underscore.
+
 ## 3.0.0
 
 - Loads widget 2.x, whose look is independent of the theme's CSS.

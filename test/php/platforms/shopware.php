@@ -13,7 +13,7 @@ namespace Shopware\Core\System\SystemConfig {
 
         public function get(string $path, ?string $salesChannelId): mixed
         {
-            return self::$stored[substr($path, strlen('AccessibilityWidget.config.'))] ?? null;
+            return self::$stored[$path] ?? null;
         }
 
         public function set(string $path, mixed $value, ?string $salesChannelId): void
@@ -97,8 +97,22 @@ namespace {
     require $dir . '/ConfigBuilder.php';
     require $dir . '/Subscriber/StorefrontConfigSubscriber.php';
 
-    $render = static function (array $stored): string {
-        SystemConfigService::$stored = $stored;
+    // Shopware refuses to install the plugin if a name breaks this rule of its config.xsd.
+    $names = array_map('strval', simplexml_load_file($dir . '/Resources/config/config.xml')->xpath('//input-field/name'));
+    if ($invalid = preg_grep('/^[a-zA-Z][a-zA-Z0-9]*$/D', $names, PREG_GREP_INVERT)) {
+        throw new LogicException('Setting names that Shopware rejects: ' . implode(', ', $invalid));
+    }
+    $paths = array_column((require $dir . '/Resources/config/config-schema.php')['fields'], 'path', 'key');
+    $settings = array_map(static fn (string $name): string => "AccessibilityWidget.config.$name", $names);
+    if (array_diff($paths, $settings) || array_diff($settings, $paths)) {
+        throw new LogicException('config.xml and config-schema.php name different settings');
+    }
+
+    $render = static function (array $stored) use ($paths): string {
+        SystemConfigService::$stored = [];
+        foreach ($stored as $key => $value) {
+            SystemConfigService::$stored[$paths[$key] ?? "AccessibilityWidget.config.$key"] = $value;
+        }
         $event = new StorefrontRenderEvent();
         (new StorefrontConfigSubscriber(new SystemConfigService()))->onRender($event);
         ['config' => $config, 'loader' => $loader] = $event->parameters['accessibilityWidget'];

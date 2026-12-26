@@ -264,7 +264,7 @@
     <title lang="de-DE">Funktionen</title>
 
     <input-field type="single-select">
-      <name>feature_fontSize</name>
+      <name>featureFontSize</name>
       <defaultValue>default</defaultValue>
       <label>Font size</label>
       <label lang="de-DE">Schriftgröße</label>
@@ -293,7 +293,7 @@
     </input-field>
 
     <input-field type="single-select">
-      <name>feature_lineHeight</name>
+      <name>featureLineHeight</name>
       <defaultValue>default</defaultValue>
       <label>Line height</label>
       <label lang="de-DE">Zeilenhöhe</label>
@@ -322,7 +322,7 @@
     </input-field>
 
     <input-field type="single-select">
-      <name>feature_letterSpacing</name>
+      <name>featureLetterSpacing</name>
       <defaultValue>default</defaultValue>
       <label>Letter spacing</label>
       <label lang="de-DE">Buchstabenabstand</label>
@@ -351,7 +351,7 @@
     </input-field>
 
     <input-field type="single-select">
-      <name>feature_textSpacing</name>
+      <name>featureTextSpacing</name>
       <defaultValue>default</defaultValue>
       <label>Text spacing</label>
       <label lang="de-DE">Textabstände</label>
@@ -380,7 +380,7 @@
     </input-field>
 
     <input-field type="single-select">
-      <name>feature_textAlign</name>
+      <name>featureTextAlign</name>
       <defaultValue>default</defaultValue>
       <label>Align text left</label>
       <label lang="de-DE">Text linksbündig</label>
@@ -409,7 +409,7 @@
     </input-field>
 
     <input-field type="single-select">
-      <name>feature_contrast</name>
+      <name>featureContrast</name>
       <defaultValue>default</defaultValue>
       <label>Contrast</label>
       <label lang="de-DE">Kontrast</label>
@@ -438,7 +438,7 @@
     </input-field>
 
     <input-field type="single-select">
-      <name>feature_grayscale</name>
+      <name>featureGrayscale</name>
       <defaultValue>default</defaultValue>
       <label>Grayscale</label>
       <label lang="de-DE">Graustufen</label>
@@ -467,7 +467,7 @@
     </input-field>
 
     <input-field type="single-select">
-      <name>feature_saturation</name>
+      <name>featureSaturation</name>
       <defaultValue>default</defaultValue>
       <label>Saturation</label>
       <label lang="de-DE">Sättigung</label>
@@ -496,7 +496,7 @@
     </input-field>
 
     <input-field type="single-select">
-      <name>feature_invertColors</name>
+      <name>featureInvertColors</name>
       <defaultValue>default</defaultValue>
       <label>Invert colors</label>
       <label lang="de-DE">Farben invertieren</label>
@@ -525,7 +525,7 @@
     </input-field>
 
     <input-field type="single-select">
-      <name>feature_dyslexiaFont</name>
+      <name>featureDyslexiaFont</name>
       <defaultValue>default</defaultValue>
       <label>Readable font</label>
       <label lang="de-DE">Lesefreundliche Schrift</label>
@@ -554,7 +554,7 @@
     </input-field>
 
     <input-field type="single-select">
-      <name>feature_highlightLinks</name>
+      <name>featureHighlightLinks</name>
       <defaultValue>default</defaultValue>
       <label>Highlight links</label>
       <label lang="de-DE">Links hervorheben</label>
@@ -583,7 +583,7 @@
     </input-field>
 
     <input-field type="single-select">
-      <name>feature_pauseAnimations</name>
+      <name>featurePauseAnimations</name>
       <defaultValue>default</defaultValue>
       <label>Pause animations</label>
       <label lang="de-DE">Animationen pausieren</label>
@@ -612,7 +612,7 @@
     </input-field>
 
     <input-field type="single-select">
-      <name>feature_hideImages</name>
+      <name>featureHideImages</name>
       <defaultValue>default</defaultValue>
       <label>Hide images</label>
       <label lang="de-DE">Bilder ausblenden</label>
@@ -641,7 +641,7 @@
     </input-field>
 
     <input-field type="single-select">
-      <name>feature_bigCursor</name>
+      <name>featureBigCursor</name>
       <defaultValue>default</defaultValue>
       <label>Big cursor</label>
       <label lang="de-DE">Großer Mauszeiger</label>
@@ -670,7 +670,7 @@
     </input-field>
 
     <input-field type="single-select">
-      <name>feature_focusOutline</name>
+      <name>featureFocusOutline</name>
       <defaultValue>default</defaultValue>
       <label>Focus outline</label>
       <label lang="de-DE">Fokus-Umrandung</label>
@@ -699,7 +699,7 @@
     </input-field>
 
     <input-field type="single-select">
-      <name>feature_readingMask</name>
+      <name>featureReadingMask</name>
       <defaultValue>default</defaultValue>
       <label>Reading mask</label>
       <label lang="de-DE">Lesemaske</label>
@@ -728,7 +728,7 @@
     </input-field>
 
     <input-field type="single-select">
-      <name>feature_readingGuide</name>
+      <name>featureReadingGuide</name>
       <defaultValue>default</defaultValue>
       <label>Reading guide</label>
       <label lang="de-DE">Leselineal</label>
@@ -757,7 +757,7 @@
     </input-field>
 
     <input-field type="single-select">
-      <name>feature_tts</name>
+      <name>featureTts</name>
       <defaultValue>default</defaultValue>
       <label>Text to speech</label>
       <label lang="de-DE">Vorlesefunktion</label>
@@ -786,7 +786,7 @@
     </input-field>
 
     <input-field type="single-select">
-      <name>feature_structureNav</name>
+      <name>featureStructureNav</name>
       <defaultValue>default</defaultValue>
       <label>Structure navigation</label>
       <label lang="de-DE">Struktur-Navigation</label>

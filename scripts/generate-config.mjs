@@ -653,7 +653,11 @@ const emitMagentoI18n = (translated) =>
 // ── Shopware emitters ───────────────────────────────────────────────────────
 const SHOPWARE_DIR = 'packages/shop/shopware/AccessibilityWidget';
 
-const shopwareFields = () => descriptorFields((f) => `AccessibilityWidget.config.${f.key}`);
+/** Shopware refuses to install a plugin with an underscore in a setting name: `featureFontSize`. */
+const shopwareName = (f) => f.key.replace(/_(.)/g, (_, first) => first.toUpperCase());
+
+const shopwareFields = () =>
+  descriptorFields((f) => `AccessibilityWidget.config.${shopwareName(f)}`);
 
 const shopwareFieldType = (f) => {
   if (f.type === 'enum' || f.type === 'feature_state') return 'single-select';
@@ -693,7 +697,7 @@ function emitShopwareConfigXml() {
         const def = shopwareDefault(f);
         const lines = [
           `    <input-field type="${shopwareFieldType(f)}">`,
-          `      <name>${f.key}</name>`,
+          `      <name>${shopwareName(f)}</name>`,
         ];
         if (def !== null) lines.push(`      <defaultValue>${xmlEscape(def)}</defaultValue>`);
         lines.push(`      <label>${xmlEscape(f.label.en)}</label>`);
@@ -1093,7 +1097,8 @@ function emitConfigDocs() {
     '',
     '- `offsetX` / `offsetY` → `offset: { x, y }`',
     '- per-feature tri-state `feature_<id>` (`default|on|off|disabled`) → `initialFeatures` + `disabledFeatures`',
-    '  (Shopify and TYPO3 use two compact comma-separated fields instead, within their platform limits)',
+    '  (Shopify and TYPO3 use two compact comma-separated fields instead, within their platform limits;',
+    '  Shopware allows no underscore in a setting name: `featureFontSize`)',
     '- `assetBase` derives `corePath` unless that is set explicitly (Advanced); with neither, the',
     '  loader finds the core on the CDN and checks its integrity itself',
     '',

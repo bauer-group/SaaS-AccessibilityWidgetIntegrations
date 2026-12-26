@@ -1,5 +1,9 @@
 # Änderungsverlauf
 
+## 3.1.0
+
+- Behoben: Shopware lehnte die Installation der Versionen 2.0.0 bis 3.0.0 ab, weil die Namen der Funktions-Einstellungen einen Unterstrich enthielten.
+
 ## 3.0.0
 
 - Lädt Widget 2.x, dessen Darstellung unabhängig vom CSS des Themes ist.

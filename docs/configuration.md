@@ -10,7 +10,8 @@ help are shipped in **English and German**; each admin UI renders in its own lan
 
 - `offsetX` / `offsetY` → `offset: { x, y }`
 - per-feature tri-state `feature_<id>` (`default|on|off|disabled`) → `initialFeatures` + `disabledFeatures`
-  (Shopify and TYPO3 use two compact comma-separated fields instead, within their platform limits)
+  (Shopify and TYPO3 use two compact comma-separated fields instead, within their platform limits;
+  Shopware allows no underscore in a setting name: `featureFontSize`)
 - `assetBase` derives `corePath` unless that is set explicitly (Advanced); with neither, the
   loader finds the core on the CDN and checks its integrity itself
 
