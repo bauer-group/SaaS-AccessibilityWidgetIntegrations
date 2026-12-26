@@ -13,23 +13,26 @@ zIndex = 2147483646
 # cat=appearance/a/50; type=string; label=LLL:EXT:accessibility_widget/Resources/Private/Language/locallang.xlf:option.primaryColor.label
 primaryColor = #0058a3
 
-# cat=appearance/a/60; type=options[Auto=auto,Deutsch=de,English=en,Français=fr,Español=es,Italiano=it,Polski=pl,Türkçe=tr,العربية=ar,中文=zh,हिन्दी=hi,Português=pt,বাংলা=bn,Русский=ru,日本語=ja,한국어=ko,Tiếng Việt=vi,فارسی=fa,اردو=ur,ไทย=th,Bahasa Indonesia=id,עברית=he,Nederlands=nl,Svenska=sv,Čeština=cs,Ελληνικά=el,Magyar=hu,Română=ro,Українська=uk,Latviešu=lv]; label=LLL:EXT:accessibility_widget/Resources/Private/Language/locallang.xlf:option.locale.label
+# cat=appearance/a/60; type=options[Auto=auto,Deutsch=de,English=en,Français=fr,Español=es,Italiano=it,Polski=pl,Türkçe=tr,العربية=ar,中文=zh,हिन्दी=hi,Português=pt,বাংলা=bn,Русский=ru,日本語=ja,한국어=ko,Tiếng Việt=vi,فارسی=fa,اردو=ur,ไทย=th,Bahasa Indonesia=id,עברית=he,Nederlands=nl,Svenska=sv,Čeština=cs,Ελληνικά=el,Magyar=hu,Română=ro,Українська=uk,Latviešu=lv,Български=bg,Hrvatski=hr,Dansk=da,Eesti=et,Suomi=fi,Gaeilge=ga,Lietuvių=lt,Malti=mt,Slovenčina=sk,Slovenščina=sl]; label=LLL:EXT:accessibility_widget/Resources/Private/Language/locallang.xlf:option.locale.label
 locale = auto
 
-# cat=appearance/a/70; type=string; label=LLL:EXT:accessibility_widget/Resources/Private/Language/locallang.xlf:option.buttonLabel.label
+# cat=appearance/a/70; type=options[Deutsch=de,English=en,Français=fr,Español=es,Italiano=it,Polski=pl,Türkçe=tr,العربية=ar,中文=zh,हिन्दी=hi,Português=pt,বাংলা=bn,Русский=ru,日本語=ja,한국어=ko,Tiếng Việt=vi,فارسی=fa,اردو=ur,ไทย=th,Bahasa Indonesia=id,עברית=he,Nederlands=nl,Svenska=sv,Čeština=cs,Ελληνικά=el,Magyar=hu,Română=ro,Українська=uk,Latviešu=lv,Български=bg,Hrvatski=hr,Dansk=da,Eesti=et,Suomi=fi,Gaeilge=ga,Lietuvių=lt,Malti=mt,Slovenčina=sk,Slovenščina=sl]; label=LLL:EXT:accessibility_widget/Resources/Private/Language/locallang.xlf:option.fallbackLocale.label
+fallbackLocale = en
+
+# cat=appearance/a/80; type=string; label=LLL:EXT:accessibility_widget/Resources/Private/Language/locallang.xlf:option.buttonLabel.label
 buttonLabel = 
 
 # cat=behavior/a/10; type=boolean; label=LLL:EXT:accessibility_widget/Resources/Private/Language/locallang.xlf:option.draggableFab.label
 draggableFab = 0
 
-# cat=behavior/a/20; type=boolean; label=LLL:EXT:accessibility_widget/Resources/Private/Language/locallang.xlf:option.respectReducedMotion.label
-respectReducedMotion = 1
+# cat=behavior/a/20; type=options[zoom=zoom,rem=rem]; label=LLL:EXT:accessibility_widget/Resources/Private/Language/locallang.xlf:option.textSizeMode.label
+textSizeMode = zoom
 
 # cat=behavior/a/30; type=boolean; label=LLL:EXT:accessibility_widget/Resources/Private/Language/locallang.xlf:option.hideOnPrint.label
 hideOnPrint = 1
 
 # cat=behavior/a/40; type=string; label=LLL:EXT:accessibility_widget/Resources/Private/Language/locallang.xlf:option.keyboardShortcut.label
-keyboardShortcut = ctrl+alt+a
+keyboardShortcut = alt+shift+k
 
 # cat=behavior/a/50; type=string; label=LLL:EXT:accessibility_widget/Resources/Private/Language/locallang.xlf:option.storageKey.label
 storageKey = accessibility-widget
@@ -58,11 +61,5 @@ assetBase =
 # cat=advanced/a/20; type=string; label=LLL:EXT:accessibility_widget/Resources/Private/Language/locallang.xlf:option.corePath.label
 corePath = 
 
-# cat=advanced/a/30; type=string; label=LLL:EXT:accessibility_widget/Resources/Private/Language/locallang.xlf:option.cssPath.label
-cssPath = 
-
-# cat=advanced/a/40; type=string; label=LLL:EXT:accessibility_widget/Resources/Private/Language/locallang.xlf:option.coreIntegrity.label
-coreIntegrity = 
-
-# cat=advanced/a/50; type=string; label=LLL:EXT:accessibility_widget/Resources/Private/Language/locallang.xlf:option.cssIntegrity.label
-cssIntegrity =
+# cat=advanced/a/30; type=string; label=LLL:EXT:accessibility_widget/Resources/Private/Language/locallang.xlf:option.coreIntegrity.label
+coreIntegrity =

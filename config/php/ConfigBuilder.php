@@ -30,7 +30,7 @@ final class ConfigBuilder
         $config = [];
         $initial = [];
         $disabled = [];
-        $assets = ['base' => '', 'core' => '', 'css' => '', 'coreIntegrity' => '', 'cssIntegrity' => ''];
+        $assets = ['base' => '', 'core' => '', 'coreIntegrity' => ''];
 
         foreach ($schema['fields'] as $field) {
             $raw = $read($field) ?? $field['default'] ?? '';
@@ -73,13 +73,14 @@ final class ConfigBuilder
 
         $files = $schema['assetFiles'];
         $base = rtrim($assets['base'] !== '' ? $assets['base'] : $schema['cdnBase'], '/');
-        $config['corePath'] = $assets['core'] !== '' ? $assets['core'] : $base . '/' . $files['core'];
-        $config['cssPath'] = $assets['css'] !== '' ? $assets['css'] : $base . '/' . $files['css'];
-        foreach (['coreIntegrity', 'cssIntegrity'] as $key) {
-            if ($assets[$key] !== '') {
-                $config[$key] = $assets[$key];
+        if ($assets['core'] !== '' || $base !== $schema['cdnBase']) {
+            $config['corePath'] = $assets['core'] !== '' ? $assets['core'] : $base . '/' . $files['core'];
+            if ($assets['coreIntegrity'] !== '') {
+                $config['coreIntegrity'] = $assets['coreIntegrity'];
             }
         }
+        // Without corePath the loader takes the matching core from the CDN and checks
+        // it itself. A stored hash would override that check and block the core.
 
         return ['config' => $config, 'loader' => $base . '/' . $files['loader']];
     }

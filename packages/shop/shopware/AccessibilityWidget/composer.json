@@ -26,8 +26,8 @@
       "de-DE": "BAUER GROUP Barrierefreiheits-Widget"
     },
     "description": {
-      "en-GB": "Lazy-loading accessibility widget, ~4 KB gzip loader, WCAG 2.2 AA.",
-      "de-DE": "Lazy-loading Barrierefreiheits-Widget, ~4 KB gzip Loader, WCAG 2.2 AA."
+      "en-GB": "Lazy-loading accessibility widget, ~8.5 KB gzip loader, WCAG 2.2 AA.",
+      "de-DE": "Lazy-loading Barrierefreiheits-Widget, ~8,5 KB gzip Loader, WCAG 2.2 AA."
     }
   }
 }

@@ -93,7 +93,7 @@ jobs:
           fail=0
           while IFS= read -r -d '' f; do
             php -l "$f" >/dev/null || fail=1
-          done < <(find packages config test -type f \( -name '*.php' -o -name '*.phtml' \) -print0)
+          done < <(find packages config test -type f \( -name '*.php' -o -name '*.phtml' -o -name '*.module' -o -name '*.install' \) -print0)
           exit $fail
 
       - name: 🧪 Smoke-test the plugin injectors

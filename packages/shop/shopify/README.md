@@ -6,7 +6,7 @@
 
 **🇬🇧 English** · [🇩🇪 Deutsch](#-deutsch)
 
-**No assets to host** — the widget loads from the BAUER GROUP CDN (floating `v1` tag) and stays current automatically.
+**No assets to host** — the widget loads from the BAUER GROUP CDN (floating `v2` path) and stays current automatically.
 
 ## Embedding as a section (Online Store 2.0)
 
@@ -35,6 +35,14 @@ In sections that accept theme blocks you can use **Add block** → **Accessibili
 
 In the theme editor the block exposes every option, grouped under **Appearance / Behavior / Content / Features / Advanced** headers and shown **bilingual (EN + DE)** in the admin language. To keep the list short, the accessibility features are two comma-separated fields (**Initially enabled** / **Hidden**); every other option is a dedicated control. Full option list: **[configuration reference](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
 
+## JavaScript optimizers
+
+If an app combines, inlines, renames or delays scripts, exclude `accessibility-widget-loader` and the inline script with `AccessibilityWidgetConfig` from it. The loader finds the rest of the widget through its own address; without it the button shows up, but the panel does not open.
+
+## Upgrading from 2.x
+
+Replace the block, section and snippet files in the theme and merge the labels from `locales-to-merge/` again. Then open the block in the theme editor: if **Keyboard shortcut** still says `ctrl+alt+a`, the old default, change it to `alt+shift+k`. Self-hosted widget files must be replaced, too. Details: [upgrade guide](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md).
+
 ## License
 
 MIT · © 2026 BAUER GROUP — the widget loaded at runtime is separately licensed (AGPL-3.0-only or commercial).
@@ -49,7 +57,7 @@ MIT · © 2026 BAUER GROUP — the widget loaded at runtime is separately licens
 
 [🇬🇧 English](#english) · **🇩🇪 Deutsch**
 
-**Keine Assets zu hosten** — das Widget lädt vom BAUER GROUP CDN (floating `v1`-Tag) und bleibt automatisch aktuell.
+**Keine Assets zu hosten** — das Widget lädt vom BAUER GROUP CDN (wandernder `v2`-Pfad) und bleibt automatisch aktuell.
 
 ### Einbindung als Sektion (Online Store 2.0)
 
@@ -77,6 +85,14 @@ In Sektionen, die Theme-Blöcke zulassen, geht stattdessen auch **Block hinzufü
 ### Konfiguration
 
 Im Theme-Editor bietet der Block jede Option, gruppiert unter **Darstellung / Verhalten / Inhalt / Funktionen / Erweitert** und **zweisprachig (EN + DE)** in der Admin-Sprache. Damit die Liste kurz bleibt, sind die Barrierefreiheits-Funktionen zwei kommagetrennte Felder (**Standardmäßig aktiviert** / **Ausgeblendet**); jede andere Option ist ein eigenes Steuerelement. Komplette Optionsliste: **[Konfigurations-Referenz](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
+
+### JavaScript-Optimierung
+
+Fasst eine App Skripte zusammen, bettet sie ein, benennt sie um oder verzögert sie, dann `accessibility-widget-loader` und das Inline-Skript mit `AccessibilityWidgetConfig` davon ausnehmen. Der Loader findet den Rest des Widgets über seine eigene Adresse; ohne sie erscheint zwar die Schaltfläche, aber das Panel öffnet sich nicht.
+
+### Umstieg von 2.x
+
+Die Block-, Sektions- und Snippet-Datei im Theme ersetzen und die Beschriftungen aus `locales-to-merge/` erneut zusammenführen. Danach den Block im Theme-Editor öffnen: Steht unter **Tastenkürzel** noch der alte Standard `ctrl+alt+a`, auf `alt+shift+k` ändern. Selbst gehostete Widget-Dateien müssen ebenfalls ersetzt werden. Details: [Upgrade-Anleitung](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md#-deutsch).
 
 ### Lizenz
 

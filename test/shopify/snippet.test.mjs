@@ -13,11 +13,12 @@ const source = readFileSync(
   'utf8',
 );
 const engine = new Liquid();
+const CDN = 'https://widgets.professional-hosting.com/accessibility-widget/v2';
 
 /** Render with the given parameters, exactly as `{% render %}` passes them. */
 function render(params = {}) {
   const html = engine.parseAndRenderSync(source, params);
-  const [, script] = html.match(/<script>([\s\S]*?)<\/script>/);
+  const [, script] = html.match(/<script>([\s\S]*?)<\/script>/i);
   const window = {};
   runInNewContext(script, { window });
   // Through JSON, because objects from another VM context have other prototypes.
@@ -27,7 +28,9 @@ function render(params = {}) {
 
 test('uses the defaults when the theme passes nothing', () => {
   const { config, loader } = render();
-  assert.match(loader, /\/accessibility-widget-loader\.min\.js$/);
+  assert.equal(loader, `${CDN}/accessibility-widget-loader.min.js`);
+  assert.equal('corePath' in config, false);
+  assert.equal(config.fallbackLocale, 'en');
   assert.equal(config.position, 'bottom-right');
   assert.deepEqual(config.offset, { x: 20, y: 20 });
   assert.equal(config.hideOnPrint, true);
@@ -49,6 +52,24 @@ test('passes settings through', () => {
   assert.equal(config.disclaimer, 'Größe "x"');
   assert.deepEqual(config.initialFeatures, { contrast: true, tts: true });
   assert.deepEqual(config.disabledFeatures, ['bigCursor']);
+});
+
+test('loads a self-hosted widget from one folder', () => {
+  for (const assetBase of ['https://shop.example/aw', 'https://shop.example/aw/']) {
+    const { config, loader } = render({ assetBase, coreIntegrity: 'sha384-abc' });
+    assert.equal(loader, 'https://shop.example/aw/accessibility-widget-loader.min.js');
+    assert.equal(config.corePath, 'https://shop.example/aw/accessibility-widget-core.min.js');
+    assert.equal(config.coreIntegrity, 'sha384-abc');
+  }
+});
+
+// The hash of a 1.x core, still stored in the theme, would block the core of 2.x.
+test('passes no stored core hash on while the widget comes from the CDN', () => {
+  for (const assetBase of [undefined, '', CDN, `${CDN}/`]) {
+    const { config } = render({ assetBase, coreIntegrity: 'sha384-old' });
+    assert.equal('coreIntegrity' in config, false);
+    assert.equal('corePath' in config, false);
+  }
 });
 
 test('keeps the default shortcut unless the setting was emptied', () => {

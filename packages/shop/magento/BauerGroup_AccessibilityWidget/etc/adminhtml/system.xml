@@ -43,7 +43,12 @@
           <comment>Widget UI language. &quot;Auto&quot; detects the browser/page language.</comment>
           <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\Locale</source_model>
         </field>
-        <field id="buttonLabel" translate="label comment" type="text" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+        <field id="fallbackLocale" translate="label comment" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+          <label>Fallback language</label>
+          <comment>Used with &quot;Auto&quot; when the widget supports neither the page language nor the browser language.</comment>
+          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FallbackLocale</source_model>
+        </field>
+        <field id="buttonLabel" translate="label comment" type="text" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Button label</label>
           <comment>Accessible label for the button. Empty uses the localized default.</comment>
         </field>
@@ -55,10 +60,10 @@
           <comment>Let visitors drag the button to reposition it.</comment>
           <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
         </field>
-        <field id="respectReducedMotion" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
-          <label>Respect reduced motion</label>
-          <comment>Honor the visitor's prefers-reduced-motion setting.</comment>
-          <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+        <field id="textSizeMode" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+          <label>Font size method</label>
+          <comment>&quot;zoom&quot; enlarges the whole page, &quot;rem&quot; only text sized in rem or em. Use &quot;rem&quot; if tooltips or menus appear in the wrong place.</comment>
+          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\TextSizeMode</source_model>
         </field>
         <field id="hideOnPrint" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Hide on print</label>
@@ -67,7 +72,7 @@
         </field>
         <field id="keyboardShortcut" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Keyboard shortcut</label>
-          <comment>Shortcut to open the widget (e.g. ctrl+alt+a). Empty disables it.</comment>
+          <comment>Shortcut to open the widget (e.g. alt+shift+k). Empty disables it.</comment>
         </field>
         <field id="storageKey" translate="label comment" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Storage key</label>
@@ -109,51 +114,67 @@
           <label>Letter spacing</label>
           <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
-        <field id="feature_contrast" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+        <field id="feature_textSpacing" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+          <label>Text spacing</label>
+          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
+        </field>
+        <field id="feature_textAlign" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+          <label>Align text left</label>
+          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
+        </field>
+        <field id="feature_contrast" translate="label" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Contrast</label>
           <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
-        <field id="feature_grayscale" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+        <field id="feature_grayscale" translate="label" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Grayscale</label>
           <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
-        <field id="feature_invertColors" translate="label" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+        <field id="feature_saturation" translate="label" type="select" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+          <label>Saturation</label>
+          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
+        </field>
+        <field id="feature_invertColors" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Invert colors</label>
           <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
-        <field id="feature_dyslexiaFont" translate="label" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
-          <label>Dyslexia font</label>
+        <field id="feature_dyslexiaFont" translate="label" type="select" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+          <label>Readable font</label>
           <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
-        <field id="feature_highlightLinks" translate="label" type="select" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+        <field id="feature_highlightLinks" translate="label" type="select" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Highlight links</label>
           <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
-        <field id="feature_pauseAnimations" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
+        <field id="feature_pauseAnimations" translate="label" type="select" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Pause animations</label>
           <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
-        <field id="feature_bigCursor" translate="label" type="select" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+        <field id="feature_hideImages" translate="label" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+          <label>Hide images</label>
+          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
+        </field>
+        <field id="feature_bigCursor" translate="label" type="select" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Big cursor</label>
           <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
-        <field id="feature_focusOutline" translate="label" type="select" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1">
+        <field id="feature_focusOutline" translate="label" type="select" sortOrder="150" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Focus outline</label>
           <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
-        <field id="feature_readingMask" translate="label" type="select" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1">
+        <field id="feature_readingMask" translate="label" type="select" sortOrder="160" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Reading mask</label>
           <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
-        <field id="feature_readingGuide" translate="label" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
+        <field id="feature_readingGuide" translate="label" type="select" sortOrder="170" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Reading guide</label>
           <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
-        <field id="feature_tts" translate="label" type="select" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="1">
+        <field id="feature_tts" translate="label" type="select" sortOrder="180" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Text to speech</label>
           <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
-        <field id="feature_structureNav" translate="label" type="select" sortOrder="150" showInDefault="1" showInWebsite="1" showInStore="1">
+        <field id="feature_structureNav" translate="label" type="select" sortOrder="190" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Structure navigation</label>
           <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
@@ -162,23 +183,15 @@
         <label>Advanced / self-hosting</label>
         <field id="assetBase" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Asset base URL</label>
-          <comment>Empty loads from the BAUER GROUP CDN (recommended, always current). Set only to self-host/mirror.</comment>
+          <comment>Empty loads from the BAUER GROUP CDN (recommended, always current). To self-host, enter the folder with the loader, the core and the i18n folder of one 2.x release.</comment>
         </field>
         <field id="corePath" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Core script URL</label>
-          <comment>Overrides the derived core bundle URL. Advanced self-hosting only.</comment>
+          <comment>Only if the core is not in the same folder as the loader. The i18n folder must be next to the core.</comment>
         </field>
-        <field id="cssPath" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
-          <label>Stylesheet URL</label>
-          <comment>Overrides the derived stylesheet URL. Advanced self-hosting only.</comment>
-        </field>
-        <field id="coreIntegrity" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+        <field id="coreIntegrity" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Core SRI hash</label>
-          <comment>Subresource Integrity hash for a pinned core URL. Only with a fixed self-hosted version.</comment>
-        </field>
-        <field id="cssIntegrity" translate="label comment" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
-          <label>Stylesheet SRI hash</label>
-          <comment>Subresource Integrity hash for a pinned stylesheet URL.</comment>
+          <comment>Subresource Integrity hash of a self-hosted core. Update it with every new core file, otherwise the browser blocks the widget. Has no effect while the asset base URL and the core URL are empty.</comment>
         </field>
       </group>
     </section>

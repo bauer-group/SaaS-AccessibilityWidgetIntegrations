@@ -12,7 +12,7 @@
 npm install @bauer-group/accessibility-widget-react
 ```
 
-**No assets to host:** by default the widget loads from the BAUER GROUP CDN (the floating `v1` tag) and **stays current automatically** — the integration may age, the widget never does.
+**No assets to host:** by default the widget loads from the BAUER GROUP CDN (the floating `v2` path) and **stays current automatically** — the integration may age, the widget never does.
 
 ## Usage
 
@@ -36,7 +36,7 @@ export function App() {
 
 ## Configuration
 
-The `config` prop is fully typed (`WidgetConfig`) and accepts **every** option of `window.AccessibilityWidgetConfig` — appearance (`position`, `offset`, `zIndex`, `primaryColor`, `locale`, `buttonLabel`), behaviour (`draggableFab`, `keyboardShortcut`, `respectReducedMotion`, …), content (`statementUrl`, `disclaimer`) and the 15 accessibility features via `initialFeatures` / `disabledFeatures`. Unknown keys pass straight through, so newer widget options work without a wrapper update.
+The `config` prop is fully typed (`WidgetConfig`) and accepts **every** option of `window.AccessibilityWidgetConfig` — appearance (`position`, `offset`, `zIndex`, `primaryColor`, `locale`, `fallbackLocale`, `buttonLabel`), behaviour (`draggableFab`, `keyboardShortcut`, `textSizeMode`, …), content (`statementUrl`, `disclaimer`) and the 19 accessibility features via `initialFeatures` / `disabledFeatures`. Unknown keys pass straight through, so newer widget options work without a wrapper update.
 
 ```tsx
 <AccessibilityWidget
@@ -56,7 +56,7 @@ Full option list (types, defaults, EN/DE descriptions): **[configuration referen
 
 ### Imperative API
 
-Drive the widget from code — every helper is a safe no-op until the core has loaded:
+Drive the widget from code — every helper is a safe no-op until the loader has run:
 
 ```ts
 import {
@@ -69,30 +69,37 @@ setAccessibilityWidgetFeature('contrast', true); // e.g. from your own "high con
 const state = getAccessibilityWidgetState();
 ```
 
-Also available: `closeAccessibilityWidget` and `resetAccessibilityWidget`. The full surface is the typed `WidgetApi`.
+Also available: `closeAccessibilityWidget` and `resetAccessibilityWidget`. For everything else, such as events or profiles, `getAccessibilityWidget()` returns the typed runtime API (`WidgetApi`):
+
+```ts
+const off = getAccessibilityWidget()?.on('open', () => console.log('panel opened'));
+```
+
+The widget stays on the page as long as at least one `<AccessibilityWidget />` is mounted. Keep it in the root layout if it should survive route changes.
 
 ### Self-hosting (optional escape hatch)
 
-Only if you must avoid the third-party CDN (strict CSP, air-gapped, …): host the three assets yourself and point the wrapper at them. No SRI is used on the floating `v1` path.
+Only if you must avoid the third-party CDN (strict CSP, air-gapped, …): copy the loader, the core and the `i18n/` folder of **one** widget release into one folder and point the wrapper at the loader. It finds the rest next to itself. There is no stylesheet ([details](https://github.com/bauer-group/SaaS-AccessibilityWidget/blob/main/docs/usage.md)).
 
 ```tsx
-<AccessibilityWidget
-  loaderSrc="/accessibility-widget/accessibility-widget-loader.min.js"
-  coreSrc="/accessibility-widget/accessibility-widget-core.min.js"
-  cssHref="/accessibility-widget/accessibility-widget.min.css"
-/>
+<AccessibilityWidget loaderSrc="/accessibility-widget/accessibility-widget-loader.min.js" />
 ```
+
+`coreSrc` is only needed if the core is in another folder than the loader.
+
+## Upgrading from 2.x
+
+See the [upgrade guide](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md).
 
 ## Development
 
 ```bash
-cd packages/js/react
 pnpm install
 pnpm build
-pnpm test
+pnpm test:root   # from the repository root
 ```
 
-Smoke tests (Vitest + happy-dom) in [`test/AccessibilityWidget.test.tsx`](./test/AccessibilityWidget.test.tsx) are the reference pattern for the other wrappers (Vue, Svelte, Angular, …) — the dedupe mechanism (`data-aw-loader`, `data-aw-css`) is identical.
+All JS wrappers pass the same contract test ([`test/js/wrapper-contract.ts`](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/test/js/wrapper-contract.ts)); [`test/wrapper.test.tsx`](./test/wrapper.test.tsx) connects it to React.
 
 ## License
 
@@ -114,7 +121,7 @@ MIT · © 2026 BAUER GROUP — the widget loaded at runtime is separately licens
 npm install @bauer-group/accessibility-widget-react
 ```
 
-**Keine Assets zu hosten:** Standardmäßig lädt das Widget vom BAUER GROUP CDN (floating `v1`-Tag) und **bleibt automatisch aktuell** — die Integration darf veralten, das Widget nie.
+**Keine Assets zu hosten:** Standardmäßig lädt das Widget vom BAUER GROUP CDN (wandernder `v2`-Pfad) und **bleibt automatisch aktuell** — die Integration darf veralten, das Widget nie.
 
 ### Nutzung
 
@@ -138,7 +145,7 @@ export function App() {
 
 ### Konfiguration
 
-Die `config`-Prop ist vollständig typisiert (`WidgetConfig`) und akzeptiert **jede** Option von `window.AccessibilityWidgetConfig` — Darstellung (`position`, `offset`, `zIndex`, `primaryColor`, `locale`, `buttonLabel`), Verhalten (`draggableFab`, `keyboardShortcut`, `respectReducedMotion`, …), Inhalt (`statementUrl`, `disclaimer`) und die 15 Barrierefreiheits-Funktionen über `initialFeatures` / `disabledFeatures`. Unbekannte Schlüssel werden durchgereicht — neue Widget-Optionen funktionieren also ohne Wrapper-Update.
+Die `config`-Prop ist vollständig typisiert (`WidgetConfig`) und akzeptiert **jede** Option von `window.AccessibilityWidgetConfig` — Darstellung (`position`, `offset`, `zIndex`, `primaryColor`, `locale`, `fallbackLocale`, `buttonLabel`), Verhalten (`draggableFab`, `keyboardShortcut`, `textSizeMode`, …), Inhalt (`statementUrl`, `disclaimer`) und die 19 Barrierefreiheits-Funktionen über `initialFeatures` / `disabledFeatures`. Unbekannte Schlüssel werden durchgereicht — neue Widget-Optionen funktionieren also ohne Wrapper-Update.
 
 ```tsx
 <AccessibilityWidget
@@ -158,7 +165,7 @@ Komplette Optionsliste (Typen, Defaults, EN/DE-Beschreibungen): **[Konfiguration
 
 ### Imperative API
 
-Das Widget per Code steuern — jeder Helfer ist ein sicherer No-op, bis der Core geladen ist:
+Das Widget per Code steuern — jeder Helfer ist ein sicherer No-op, bis der Loader gelaufen ist:
 
 ```ts
 import {
@@ -171,30 +178,37 @@ setAccessibilityWidgetFeature('contrast', true); // z. B. aus eigenem „Hoher K
 const state = getAccessibilityWidgetState();
 ```
 
-Ebenfalls verfügbar: `closeAccessibilityWidget` und `resetAccessibilityWidget`. Die komplette Fläche ist der typisierte `WidgetApi`.
+Ebenfalls verfügbar: `closeAccessibilityWidget` und `resetAccessibilityWidget`. Für alles andere, etwa Events oder Profile, liefert `getAccessibilityWidget()` die typisierte Laufzeit-API (`WidgetApi`):
+
+```ts
+const off = getAccessibilityWidget()?.on('open', () => console.log('Panel geöffnet'));
+```
+
+Das Widget bleibt auf der Seite, solange mindestens ein `<AccessibilityWidget />` eingehängt ist. Soll es Routenwechsel überdauern, gehört es ins Root-Layout.
 
 ### Self-Hosting (optionaler Notausgang)
 
-Nur falls das Drittanbieter-CDN vermieden werden muss (strikte CSP, Air-Gap usw.): die drei Assets selbst hosten und den Wrapper darauf zeigen lassen. Auf dem floating `v1`-Pfad wird kein SRI verwendet.
+Nur falls das Drittanbieter-CDN vermieden werden muss (strikte CSP, Air-Gap usw.): Loader, Core und den Ordner `i18n/` aus **einem** Widget-Release in einen Ordner kopieren und den Wrapper auf den Loader zeigen lassen. Den Rest findet er neben sich. Ein Stylesheet gibt es nicht ([Details](https://github.com/bauer-group/SaaS-AccessibilityWidget/blob/main/docs/usage.md)).
 
 ```tsx
-<AccessibilityWidget
-  loaderSrc="/accessibility-widget/accessibility-widget-loader.min.js"
-  coreSrc="/accessibility-widget/accessibility-widget-core.min.js"
-  cssHref="/accessibility-widget/accessibility-widget.min.css"
-/>
+<AccessibilityWidget loaderSrc="/accessibility-widget/accessibility-widget-loader.min.js" />
 ```
+
+`coreSrc` ist nur nötig, wenn der Core in einem anderen Ordner als der Loader liegt.
+
+### Umstieg von 2.x
+
+Siehe [Upgrade-Anleitung](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md#-deutsch).
 
 ### Entwicklung
 
 ```bash
-cd packages/js/react
 pnpm install
 pnpm build
-pnpm test
+pnpm test:root   # from the repository root
 ```
 
-Smoke-Tests (Vitest + happy-dom) in [`test/AccessibilityWidget.test.tsx`](./test/AccessibilityWidget.test.tsx) sind das Referenz-Pattern für die anderen Wrapper (Vue, Svelte, Angular, …) — das Dedupe-Muster (`data-aw-loader`, `data-aw-css`) ist identisch.
+Alle JS-Wrapper bestehen denselben Vertragstest ([`test/js/wrapper-contract.ts`](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/test/js/wrapper-contract.ts)); [`test/wrapper.test.tsx`](./test/wrapper.test.tsx) bindet React daran an.
 
 ### Lizenz
 

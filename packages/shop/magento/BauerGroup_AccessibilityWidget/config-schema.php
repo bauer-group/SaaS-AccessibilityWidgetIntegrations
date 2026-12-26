@@ -8,11 +8,10 @@
  */
 
 return [
-  'cdnBase' => 'https://widgets.professional-hosting.com/accessibility-widget/v1',
+  'cdnBase' => 'https://widgets.professional-hosting.com/accessibility-widget/v2',
   'assetFiles' => [
     'loader' => 'accessibility-widget-loader.min.js',
     'core' => 'accessibility-widget-core.min.js',
-    'css' => 'accessibility-widget.min.css',
   ],
   'fields' => [
     [
@@ -57,6 +56,12 @@ return [
       'default' => 'auto',
     ],
     [
+      'key' => 'fallbackLocale',
+      'path' => 'accessibility_widget/appearance/fallbackLocale',
+      'type' => 'enum',
+      'default' => 'en',
+    ],
+    [
       'key' => 'buttonLabel',
       'path' => 'accessibility_widget/appearance/buttonLabel',
       'type' => 'string',
@@ -68,10 +73,10 @@ return [
       'default' => false,
     ],
     [
-      'key' => 'respectReducedMotion',
-      'path' => 'accessibility_widget/behavior/respectReducedMotion',
-      'type' => 'bool',
-      'default' => true,
+      'key' => 'textSizeMode',
+      'path' => 'accessibility_widget/behavior/textSizeMode',
+      'type' => 'enum',
+      'default' => 'zoom',
     ],
     [
       'key' => 'hideOnPrint',
@@ -83,7 +88,7 @@ return [
       'key' => 'keyboardShortcut',
       'path' => 'accessibility_widget/behavior/keyboardShortcut',
       'type' => 'string',
-      'default' => 'ctrl+alt+a',
+      'default' => 'alt+shift+k',
       'special' => 'keyboardShortcut',
     ],
     [
@@ -137,6 +142,20 @@ return [
       'feature' => 'letterSpacing',
     ],
     [
+      'key' => 'feature_textSpacing',
+      'path' => 'accessibility_widget/features/feature_textSpacing',
+      'type' => 'feature_state',
+      'default' => 'default',
+      'feature' => 'textSpacing',
+    ],
+    [
+      'key' => 'feature_textAlign',
+      'path' => 'accessibility_widget/features/feature_textAlign',
+      'type' => 'feature_state',
+      'default' => 'default',
+      'feature' => 'textAlign',
+    ],
+    [
       'key' => 'feature_contrast',
       'path' => 'accessibility_widget/features/feature_contrast',
       'type' => 'feature_state',
@@ -149,6 +168,13 @@ return [
       'type' => 'feature_state',
       'default' => 'default',
       'feature' => 'grayscale',
+    ],
+    [
+      'key' => 'feature_saturation',
+      'path' => 'accessibility_widget/features/feature_saturation',
+      'type' => 'feature_state',
+      'default' => 'default',
+      'feature' => 'saturation',
     ],
     [
       'key' => 'feature_invertColors',
@@ -177,6 +203,13 @@ return [
       'type' => 'feature_state',
       'default' => 'default',
       'feature' => 'pauseAnimations',
+    ],
+    [
+      'key' => 'feature_hideImages',
+      'path' => 'accessibility_widget/features/feature_hideImages',
+      'type' => 'feature_state',
+      'default' => 'default',
+      'feature' => 'hideImages',
     ],
     [
       'key' => 'feature_bigCursor',
@@ -233,22 +266,10 @@ return [
       'asset' => 'core',
     ],
     [
-      'key' => 'cssPath',
-      'path' => 'accessibility_widget/advanced/cssPath',
-      'type' => 'url',
-      'asset' => 'css',
-    ],
-    [
       'key' => 'coreIntegrity',
       'path' => 'accessibility_widget/advanced/coreIntegrity',
       'type' => 'string',
       'asset' => 'coreIntegrity',
-    ],
-    [
-      'key' => 'cssIntegrity',
-      'path' => 'accessibility_widget/advanced/cssIntegrity',
-      'type' => 'string',
-      'asset' => 'cssIntegrity',
     ],
   ],
 ];

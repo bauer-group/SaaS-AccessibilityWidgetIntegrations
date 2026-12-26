@@ -12,7 +12,7 @@
 npm install @bauer-group/accessibility-widget-vue
 ```
 
-**No assets to host** — the widget loads from the BAUER GROUP CDN (floating `v1` tag) and stays current automatically.
+**No assets to host** — the widget loads from the BAUER GROUP CDN (floating `v2` path) and stays current automatically.
 
 ## Usage
 
@@ -30,7 +30,7 @@ import { AccessibilityWidget } from '@bauer-group/accessibility-widget-vue';
 
 ## Configuration
 
-The `config` prop is fully typed (`WidgetConfig`) and accepts **every** option of `window.AccessibilityWidgetConfig` — appearance, behaviour, content and the 15 accessibility features (`initialFeatures` / `disabledFeatures`). Full list (types, defaults, EN/DE): **[configuration reference](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
+The `config` prop is fully typed (`WidgetConfig`) and accepts **every** option of `window.AccessibilityWidgetConfig` — appearance, behaviour, content and the 19 accessibility features (`initialFeatures` / `disabledFeatures`). Full list (types, defaults, EN/DE): **[configuration reference](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
 
 ```vue
 <AccessibilityWidget
@@ -38,7 +38,9 @@ The `config` prop is fully typed (`WidgetConfig`) and accepts **every** option o
 />
 ```
 
-To self-host instead of the CDN, set the `loader-src`, `core-src` and `css-href` props to your own asset URLs.
+To self-host instead of the CDN, set the `loader-src` prop to your copy of the loader. The core file and the `i18n/` folder of the same release belong in the same folder; `core-src` is only needed if they are elsewhere. There is no stylesheet ([details](https://github.com/bauer-group/SaaS-AccessibilityWidget/blob/main/docs/usage.md)).
+
+Upgrading from 2.x: see the [upgrade guide](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md).
 
 ## License
 
@@ -60,7 +62,7 @@ MIT · © 2026 BAUER GROUP — the widget loaded at runtime is separately licens
 npm install @bauer-group/accessibility-widget-vue
 ```
 
-**Keine Assets zu hosten** — das Widget lädt vom BAUER GROUP CDN (floating `v1`-Tag) und bleibt automatisch aktuell.
+**Keine Assets zu hosten** — das Widget lädt vom BAUER GROUP CDN (wandernder `v2`-Pfad) und bleibt automatisch aktuell.
 
 ### Nutzung
 
@@ -78,7 +80,7 @@ import { AccessibilityWidget } from '@bauer-group/accessibility-widget-vue';
 
 ### Konfiguration
 
-Die `config`-Prop ist vollständig typisiert (`WidgetConfig`) und akzeptiert **jede** Option von `window.AccessibilityWidgetConfig` — Darstellung, Verhalten, Inhalt und die 15 Barrierefreiheits-Funktionen (`initialFeatures` / `disabledFeatures`). Komplette Liste (Typen, Defaults, EN/DE): **[Konfigurations-Referenz](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
+Die `config`-Prop ist vollständig typisiert (`WidgetConfig`) und akzeptiert **jede** Option von `window.AccessibilityWidgetConfig` — Darstellung, Verhalten, Inhalt und die 19 Barrierefreiheits-Funktionen (`initialFeatures` / `disabledFeatures`). Komplette Liste (Typen, Defaults, EN/DE): **[Konfigurations-Referenz](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
 
 ```vue
 <AccessibilityWidget
@@ -86,7 +88,9 @@ Die `config`-Prop ist vollständig typisiert (`WidgetConfig`) und akzeptiert **j
 />
 ```
 
-Zum Self-Hosting statt CDN die Props `loader-src`, `core-src` und `css-href` auf eigene Asset-URLs setzen.
+Zum Self-Hosting statt CDN die Prop `loader-src` auf die eigene Kopie des Loaders setzen. Die Core-Datei und der Ordner `i18n/` desselben Release gehören in denselben Ordner; `core-src` ist nur nötig, wenn sie woanders liegen. Ein Stylesheet gibt es nicht ([Details](https://github.com/bauer-group/SaaS-AccessibilityWidget/blob/main/docs/usage.md)).
+
+Umstieg von 2.x: siehe [Upgrade-Anleitung](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md#-deutsch).
 
 ### Lizenz
 

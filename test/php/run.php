@@ -34,8 +34,11 @@ set_error_handler(static function (int $level, string $message, string $file, in
 });
 
 $root = dirname(__DIR__, 2);
-/** @var callable(array<string, mixed>): string $render */
-$render = require __DIR__ . "/platforms/$platform.php";
+/**
+ * @var callable(array<string, mixed>): string $render Renders a page with these stored settings.
+ * @var callable(string): string $migrate Updates a store that has this shortcut and returns the new one.
+ */
+['render' => $render, 'migrate' => $migrate] = require __DIR__ . "/platforms/$platform.php";
 
 $checks = 0;
 $failures = [];
@@ -59,10 +62,13 @@ $run = static function (array $stored) use ($render): array {
     return [json_decode($config[1], true, 512, JSON_THROW_ON_ERROR), html_entity_decode($loader[1]), $html];
 };
 
-$cdn = 'https://widgets.professional-hosting.com/accessibility-widget/v1';
+$cdn = 'https://widgets.professional-hosting.com/accessibility-widget/v2';
 
 [$config, $loader] = $run([]);
 $same('default loader', "$cdn/accessibility-widget-loader.min.js", $loader);
+$same('CDN: the loader finds the core itself', false, isset($config['corePath']));
+$same('default fallback language', 'en', $config['fallbackLocale']);
+$same('default shortcut', 'alt+shift+k', $config['keyboardShortcut']);
 $same('default position', 'bottom-right', $config['position']);
 $same('default offset', ['x' => 20, 'y' => 20], $config['offset']);
 $same('no optional text', false, isset($config['buttonLabel']) || isset($config['disclaimer']));
@@ -102,6 +108,19 @@ $same('own origin: core', 'https://cdn.example/aw/accessibility-widget-core.min.
 $same('own core', '/aw/core.js', $config['corePath']);
 $same('core integrity', 'sha384-abc', $config['coreIntegrity']);
 
+// Settings stored for widget 1.x must not reach widget 2.x, least of all the old hash:
+// it would override the loader's own one and block the core.
+[$config] = $run([
+    'assetBase' => "$cdn/",
+    'coreIntegrity' => 'sha384-old',
+    'cssPath' => '/aw/widget.css',
+    'cssIntegrity' => 'sha384-old',
+    'respectReducedMotion' => true,
+]);
+foreach (['corePath', 'coreIntegrity', 'cssPath', 'cssIntegrity', 'respectReducedMotion'] as $key) {
+    $same("CDN: no $key", false, isset($config[$key]));
+}
+
 // The widget drops every other link target, so the plugins must not pass one on.
 foreach (['/accessibility', 'statement.html', '?page=1', '#top', 'https://example.com/a', 'mailto:a@example.com'] as $url) {
     [$config] = $run(['statementUrl' => $url]);
@@ -137,6 +156,11 @@ if ($platform === 'drupal') {
         $same("$page: cache tags", ['other', 'config:accessibility_widget.settings'], $attachments['#cache']['tags']);
         $same("$page: cache contexts", ['route'], $attachments['#cache']['contexts']);
     }
+}
+
+// The update changes the old default shortcut, but no choice of the admin.
+foreach (['ctrl+alt+a' => 'alt+shift+k', 'alt+w' => 'alt+w', '' => ''] as $before => $after) {
+    $same("update: shortcut '$before'", $after, $migrate($before));
 }
 
 foreach ($failures as $failure) {

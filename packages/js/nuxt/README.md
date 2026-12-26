@@ -12,7 +12,7 @@
 npm install @bauer-group/accessibility-widget-nuxt
 ```
 
-**No assets to host** — the widget loads from the BAUER GROUP CDN (floating `v1` tag) and stays current automatically.
+**No assets to host** — the widget loads from the BAUER GROUP CDN (floating `v2` path) and stays current automatically.
 
 1. Copy **both** plugin files into a folder of their own (Nuxt 3: `plugins/accessibility-widget/` without `app/`). Name the first one `index.ts`, otherwise Nuxt does not find it:
 
@@ -38,7 +38,9 @@ export default defineNuxtConfig({
 
 ## Configuration
 
-`config` is the typed `WidgetConfig` and accepts **every** option of `window.AccessibilityWidgetConfig` — appearance, behaviour, content and the 15 accessibility features (`initialFeatures` / `disabledFeatures`). Full list (types, defaults, EN/DE): **[configuration reference](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**. To self-host instead of the CDN, add `loaderSrc`, `coreSrc` and `cssHref` next to `config`.
+`config` is the typed `WidgetConfig` and accepts **every** option of `window.AccessibilityWidgetConfig` — appearance, behaviour, content and the 19 accessibility features (`initialFeatures` / `disabledFeatures`). Full list (types, defaults, EN/DE): **[configuration reference](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**. To self-host instead of the CDN, add `loaderSrc` with the URL of your copy of the loader next to `config`. The core file and the `i18n/` folder of the same release belong in the same folder; `coreSrc` is only needed if they are elsewhere. There is no stylesheet ([details](https://github.com/bauer-group/SaaS-AccessibilityWidget/blob/main/docs/usage.md)).
+
+**After every update** of this package, copy both files again; Nuxt runs your copies. Upgrading from 2.x: first delete the old copies `accessibility-widget.client.ts` and `widget-config.generated.ts` directly in the `plugins/` folder, otherwise Nuxt keeps loading widget 1.x. More in the [upgrade guide](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md).
 
 ## License
 
@@ -60,7 +62,7 @@ MIT · © 2026 BAUER GROUP — the widget loaded at runtime is separately licens
 npm install @bauer-group/accessibility-widget-nuxt
 ```
 
-**Keine Assets zu hosten** — das Widget lädt vom BAUER GROUP CDN (floating `v1`-Tag) und bleibt automatisch aktuell.
+**Keine Assets zu hosten** — das Widget lädt vom BAUER GROUP CDN (wandernder `v2`-Pfad) und bleibt automatisch aktuell.
 
 1. **Beide** Plugin-Dateien in einen eigenen Ordner kopieren (Nuxt 3: `plugins/accessibility-widget/` ohne `app/`). Die erste muss `index.ts` heißen, sonst findet Nuxt sie nicht:
 
@@ -86,7 +88,9 @@ export default defineNuxtConfig({
 
 ### Konfiguration
 
-`config` ist das typisierte `WidgetConfig` und akzeptiert **jede** Option von `window.AccessibilityWidgetConfig` — Darstellung, Verhalten, Inhalt und die 15 Barrierefreiheits-Funktionen (`initialFeatures` / `disabledFeatures`). Komplette Liste (Typen, Defaults, EN/DE): **[Konfigurations-Referenz](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**. Zum Self-Hosting statt CDN `loaderSrc`, `coreSrc` und `cssHref` neben `config` ergänzen.
+`config` ist das typisierte `WidgetConfig` und akzeptiert **jede** Option von `window.AccessibilityWidgetConfig` — Darstellung, Verhalten, Inhalt und die 19 Barrierefreiheits-Funktionen (`initialFeatures` / `disabledFeatures`). Komplette Liste (Typen, Defaults, EN/DE): **[Konfigurations-Referenz](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**. Zum Self-Hosting statt CDN `loaderSrc` mit der URL der eigenen Loader-Kopie neben `config` ergänzen. Die Core-Datei und der Ordner `i18n/` desselben Release gehören in denselben Ordner; `coreSrc` ist nur nötig, wenn sie woanders liegen. Ein Stylesheet gibt es nicht ([Details](https://github.com/bauer-group/SaaS-AccessibilityWidget/blob/main/docs/usage.md)).
+
+**Nach jedem Update** dieses Pakets beide Dateien erneut kopieren; Nuxt nutzt Ihre Kopien. Umstieg von 2.x: zuerst die alten Kopien `accessibility-widget.client.ts` und `widget-config.generated.ts` direkt im Ordner `plugins/` löschen, sonst lädt Nuxt weiter Widget 1.x. Mehr in der [Upgrade-Anleitung](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md#-deutsch).
 
 ### Lizenz
 

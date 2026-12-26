@@ -10,11 +10,10 @@
  */
 
 return [
-  'cdnBase' => 'https://widgets.professional-hosting.com/accessibility-widget/v1',
+  'cdnBase' => 'https://widgets.professional-hosting.com/accessibility-widget/v2',
   'assetFiles' => [
     'loader' => 'accessibility-widget-loader.min.js',
     'core' => 'accessibility-widget-core.min.js',
-    'css' => 'accessibility-widget.min.css',
   ],
   'groups' => [
     [
@@ -283,6 +282,219 @@ return [
           'value' => 'lv',
           'label' => 'Latviešu',
         ],
+        [
+          'value' => 'bg',
+          'label' => 'Български',
+        ],
+        [
+          'value' => 'hr',
+          'label' => 'Hrvatski',
+        ],
+        [
+          'value' => 'da',
+          'label' => 'Dansk',
+        ],
+        [
+          'value' => 'et',
+          'label' => 'Eesti',
+        ],
+        [
+          'value' => 'fi',
+          'label' => 'Suomi',
+        ],
+        [
+          'value' => 'ga',
+          'label' => 'Gaeilge',
+        ],
+        [
+          'value' => 'lt',
+          'label' => 'Lietuvių',
+        ],
+        [
+          'value' => 'mt',
+          'label' => 'Malti',
+        ],
+        [
+          'value' => 'sk',
+          'label' => 'Slovenčina',
+        ],
+        [
+          'value' => 'sl',
+          'label' => 'Slovenščina',
+        ],
+      ],
+    ],
+    [
+      'key' => 'fallbackLocale',
+      'group' => 'appearance',
+      'type' => 'enum',
+      'label' => [
+        'en' => 'Fallback language',
+        'de' => 'Ersatzsprache',
+      ],
+      'help' => [
+        'en' => 'Used with "Auto" when the widget supports neither the page language nor the browser language.',
+        'de' => 'Gilt bei „Auto“, wenn das Widget weder die Seiten- noch die Browsersprache unterstützt.',
+      ],
+      'default' => 'en',
+      'optionsTranslatable' => false,
+      'options' => [
+        [
+          'value' => 'de',
+          'label' => 'Deutsch',
+        ],
+        [
+          'value' => 'en',
+          'label' => 'English',
+        ],
+        [
+          'value' => 'fr',
+          'label' => 'Français',
+        ],
+        [
+          'value' => 'es',
+          'label' => 'Español',
+        ],
+        [
+          'value' => 'it',
+          'label' => 'Italiano',
+        ],
+        [
+          'value' => 'pl',
+          'label' => 'Polski',
+        ],
+        [
+          'value' => 'tr',
+          'label' => 'Türkçe',
+        ],
+        [
+          'value' => 'ar',
+          'label' => 'العربية',
+        ],
+        [
+          'value' => 'zh',
+          'label' => '中文',
+        ],
+        [
+          'value' => 'hi',
+          'label' => 'हिन्दी',
+        ],
+        [
+          'value' => 'pt',
+          'label' => 'Português',
+        ],
+        [
+          'value' => 'bn',
+          'label' => 'বাংলা',
+        ],
+        [
+          'value' => 'ru',
+          'label' => 'Русский',
+        ],
+        [
+          'value' => 'ja',
+          'label' => '日本語',
+        ],
+        [
+          'value' => 'ko',
+          'label' => '한국어',
+        ],
+        [
+          'value' => 'vi',
+          'label' => 'Tiếng Việt',
+        ],
+        [
+          'value' => 'fa',
+          'label' => 'فارسی',
+        ],
+        [
+          'value' => 'ur',
+          'label' => 'اردو',
+        ],
+        [
+          'value' => 'th',
+          'label' => 'ไทย',
+        ],
+        [
+          'value' => 'id',
+          'label' => 'Bahasa Indonesia',
+        ],
+        [
+          'value' => 'he',
+          'label' => 'עברית',
+        ],
+        [
+          'value' => 'nl',
+          'label' => 'Nederlands',
+        ],
+        [
+          'value' => 'sv',
+          'label' => 'Svenska',
+        ],
+        [
+          'value' => 'cs',
+          'label' => 'Čeština',
+        ],
+        [
+          'value' => 'el',
+          'label' => 'Ελληνικά',
+        ],
+        [
+          'value' => 'hu',
+          'label' => 'Magyar',
+        ],
+        [
+          'value' => 'ro',
+          'label' => 'Română',
+        ],
+        [
+          'value' => 'uk',
+          'label' => 'Українська',
+        ],
+        [
+          'value' => 'lv',
+          'label' => 'Latviešu',
+        ],
+        [
+          'value' => 'bg',
+          'label' => 'Български',
+        ],
+        [
+          'value' => 'hr',
+          'label' => 'Hrvatski',
+        ],
+        [
+          'value' => 'da',
+          'label' => 'Dansk',
+        ],
+        [
+          'value' => 'et',
+          'label' => 'Eesti',
+        ],
+        [
+          'value' => 'fi',
+          'label' => 'Suomi',
+        ],
+        [
+          'value' => 'ga',
+          'label' => 'Gaeilge',
+        ],
+        [
+          'value' => 'lt',
+          'label' => 'Lietuvių',
+        ],
+        [
+          'value' => 'mt',
+          'label' => 'Malti',
+        ],
+        [
+          'value' => 'sk',
+          'label' => 'Slovenčina',
+        ],
+        [
+          'value' => 'sl',
+          'label' => 'Slovenščina',
+        ],
       ],
     ],
     [
@@ -314,18 +526,29 @@ return [
       'default' => false,
     ],
     [
-      'key' => 'respectReducedMotion',
+      'key' => 'textSizeMode',
       'group' => 'behavior',
-      'type' => 'bool',
+      'type' => 'enum',
       'label' => [
-        'en' => 'Respect reduced motion',
-        'de' => '„Reduzierte Bewegung“ beachten',
+        'en' => 'Font size method',
+        'de' => 'Methode der Schriftvergrößerung',
       ],
       'help' => [
-        'en' => 'Honor the visitor\'s prefers-reduced-motion setting.',
-        'de' => 'Die Einstellung „prefers-reduced-motion“ des Besuchers berücksichtigen.',
+        'en' => '"zoom" enlarges the whole page, "rem" only text sized in rem or em. Use "rem" if tooltips or menus appear in the wrong place.',
+        'de' => '„zoom“ vergrößert die ganze Seite, „rem“ nur Text mit rem- oder em-Größen. „rem“ wählen, wenn Tooltips oder Menüs falsch platziert sind.',
       ],
-      'default' => true,
+      'default' => 'zoom',
+      'optionsTranslatable' => false,
+      'options' => [
+        [
+          'value' => 'zoom',
+          'label' => 'zoom',
+        ],
+        [
+          'value' => 'rem',
+          'label' => 'rem',
+        ],
+      ],
     ],
     [
       'key' => 'hideOnPrint',
@@ -350,10 +573,10 @@ return [
         'de' => 'Tastenkürzel',
       ],
       'help' => [
-        'en' => 'Shortcut to open the widget (e.g. ctrl+alt+a). Empty disables it.',
-        'de' => 'Tastenkürzel zum Öffnen (z. B. ctrl+alt+a). Leer = deaktiviert.',
+        'en' => 'Shortcut to open the widget (e.g. alt+shift+k). Empty disables it.',
+        'de' => 'Tastenkürzel zum Öffnen (z. B. alt+shift+k). Leer = deaktiviert.',
       ],
-      'default' => 'ctrl+alt+a',
+      'default' => 'alt+shift+k',
       'special' => 'keyboardShortcut',
     ],
     [
@@ -554,6 +777,90 @@ return [
       ],
     ],
     [
+      'key' => 'feature_textSpacing',
+      'group' => 'features',
+      'type' => 'feature_state',
+      'default' => 'default',
+      'feature' => 'textSpacing',
+      'label' => [
+        'en' => 'Text spacing',
+        'de' => 'Textabstände',
+      ],
+      'optionsTranslatable' => true,
+      'options' => [
+        [
+          'value' => 'default',
+          'label' => [
+            'en' => 'Default (widget decides)',
+            'de' => 'Standard (Widget entscheidet)',
+          ],
+        ],
+        [
+          'value' => 'on',
+          'label' => [
+            'en' => 'On by default',
+            'de' => 'Standardmäßig an',
+          ],
+        ],
+        [
+          'value' => 'off',
+          'label' => [
+            'en' => 'Off by default',
+            'de' => 'Standardmäßig aus',
+          ],
+        ],
+        [
+          'value' => 'disabled',
+          'label' => [
+            'en' => 'Hidden',
+            'de' => 'Ausgeblendet',
+          ],
+        ],
+      ],
+    ],
+    [
+      'key' => 'feature_textAlign',
+      'group' => 'features',
+      'type' => 'feature_state',
+      'default' => 'default',
+      'feature' => 'textAlign',
+      'label' => [
+        'en' => 'Align text left',
+        'de' => 'Text linksbündig',
+      ],
+      'optionsTranslatable' => true,
+      'options' => [
+        [
+          'value' => 'default',
+          'label' => [
+            'en' => 'Default (widget decides)',
+            'de' => 'Standard (Widget entscheidet)',
+          ],
+        ],
+        [
+          'value' => 'on',
+          'label' => [
+            'en' => 'On by default',
+            'de' => 'Standardmäßig an',
+          ],
+        ],
+        [
+          'value' => 'off',
+          'label' => [
+            'en' => 'Off by default',
+            'de' => 'Standardmäßig aus',
+          ],
+        ],
+        [
+          'value' => 'disabled',
+          'label' => [
+            'en' => 'Hidden',
+            'de' => 'Ausgeblendet',
+          ],
+        ],
+      ],
+    ],
+    [
       'key' => 'feature_contrast',
       'group' => 'features',
       'type' => 'feature_state',
@@ -638,6 +945,48 @@ return [
       ],
     ],
     [
+      'key' => 'feature_saturation',
+      'group' => 'features',
+      'type' => 'feature_state',
+      'default' => 'default',
+      'feature' => 'saturation',
+      'label' => [
+        'en' => 'Saturation',
+        'de' => 'Sättigung',
+      ],
+      'optionsTranslatable' => true,
+      'options' => [
+        [
+          'value' => 'default',
+          'label' => [
+            'en' => 'Default (widget decides)',
+            'de' => 'Standard (Widget entscheidet)',
+          ],
+        ],
+        [
+          'value' => 'on',
+          'label' => [
+            'en' => 'On by default',
+            'de' => 'Standardmäßig an',
+          ],
+        ],
+        [
+          'value' => 'off',
+          'label' => [
+            'en' => 'Off by default',
+            'de' => 'Standardmäßig aus',
+          ],
+        ],
+        [
+          'value' => 'disabled',
+          'label' => [
+            'en' => 'Hidden',
+            'de' => 'Ausgeblendet',
+          ],
+        ],
+      ],
+    ],
+    [
       'key' => 'feature_invertColors',
       'group' => 'features',
       'type' => 'feature_state',
@@ -686,8 +1035,8 @@ return [
       'default' => 'default',
       'feature' => 'dyslexiaFont',
       'label' => [
-        'en' => 'Dyslexia font',
-        'de' => 'Dyslexie-Schrift',
+        'en' => 'Readable font',
+        'de' => 'Lesefreundliche Schrift',
       ],
       'optionsTranslatable' => true,
       'options' => [
@@ -772,6 +1121,48 @@ return [
       'label' => [
         'en' => 'Pause animations',
         'de' => 'Animationen pausieren',
+      ],
+      'optionsTranslatable' => true,
+      'options' => [
+        [
+          'value' => 'default',
+          'label' => [
+            'en' => 'Default (widget decides)',
+            'de' => 'Standard (Widget entscheidet)',
+          ],
+        ],
+        [
+          'value' => 'on',
+          'label' => [
+            'en' => 'On by default',
+            'de' => 'Standardmäßig an',
+          ],
+        ],
+        [
+          'value' => 'off',
+          'label' => [
+            'en' => 'Off by default',
+            'de' => 'Standardmäßig aus',
+          ],
+        ],
+        [
+          'value' => 'disabled',
+          'label' => [
+            'en' => 'Hidden',
+            'de' => 'Ausgeblendet',
+          ],
+        ],
+      ],
+    ],
+    [
+      'key' => 'feature_hideImages',
+      'group' => 'features',
+      'type' => 'feature_state',
+      'default' => 'default',
+      'feature' => 'hideImages',
+      'label' => [
+        'en' => 'Hide images',
+        'de' => 'Bilder ausblenden',
       ],
       'optionsTranslatable' => true,
       'options' => [
@@ -1066,8 +1457,8 @@ return [
         'de' => 'Asset-Basis-URL',
       ],
       'help' => [
-        'en' => 'Empty loads from the BAUER GROUP CDN (recommended, always current). Set only to self-host/mirror.',
-        'de' => 'Leer = Laden vom BAUER GROUP CDN (empfohlen, immer aktuell). Nur zum Self-Hosting/Spiegeln setzen.',
+        'en' => 'Empty loads from the BAUER GROUP CDN (recommended, always current). To self-host, enter the folder with the loader, the core and the i18n folder of one 2.x release.',
+        'de' => 'Leer = Laden vom BAUER GROUP CDN (empfohlen, immer aktuell). Zum Self-Hosting den Ordner mit Loader, Core und i18n-Ordner eines 2.x-Release angeben.',
       ],
       'asset' => 'base',
       'nullable' => true,
@@ -1082,26 +1473,10 @@ return [
         'de' => 'Core-Skript-URL',
       ],
       'help' => [
-        'en' => 'Overrides the derived core bundle URL. Advanced self-hosting only.',
-        'de' => 'Überschreibt die abgeleitete Core-Bundle-URL. Nur für fortgeschrittenes Self-Hosting.',
+        'en' => 'Only if the core is not in the same folder as the loader. The i18n folder must be next to the core.',
+        'de' => 'Nur nötig, wenn der Core nicht im selben Ordner wie der Loader liegt. Der i18n-Ordner muss neben dem Core liegen.',
       ],
       'asset' => 'core',
-      'nullable' => true,
-      'emptyMeansDefault' => true,
-    ],
-    [
-      'key' => 'cssPath',
-      'group' => 'advanced',
-      'type' => 'url',
-      'label' => [
-        'en' => 'Stylesheet URL',
-        'de' => 'Stylesheet-URL',
-      ],
-      'help' => [
-        'en' => 'Overrides the derived stylesheet URL. Advanced self-hosting only.',
-        'de' => 'Überschreibt die abgeleitete Stylesheet-URL. Nur für fortgeschrittenes Self-Hosting.',
-      ],
-      'asset' => 'css',
       'nullable' => true,
       'emptyMeansDefault' => true,
     ],
@@ -1114,26 +1489,10 @@ return [
         'de' => 'Core-SRI-Hash',
       ],
       'help' => [
-        'en' => 'Subresource Integrity hash for a pinned core URL. Only with a fixed self-hosted version.',
-        'de' => 'Subresource-Integrity-Hash für eine gepinnte Core-URL. Nur mit fester, selbst gehosteter Version.',
+        'en' => 'Subresource Integrity hash of a self-hosted core. Update it with every new core file, otherwise the browser blocks the widget. Has no effect while the asset base URL and the core URL are empty.',
+        'de' => 'Subresource-Integrity-Hash eines selbst gehosteten Core. Bei jeder neuen Core-Datei anpassen, sonst blockiert der Browser das Widget. Ohne Wirkung, solange Asset-Basis-URL und Core-URL leer sind.',
       ],
       'asset' => 'coreIntegrity',
-      'nullable' => true,
-      'emptyMeansDefault' => true,
-    ],
-    [
-      'key' => 'cssIntegrity',
-      'group' => 'advanced',
-      'type' => 'string',
-      'label' => [
-        'en' => 'Stylesheet SRI hash',
-        'de' => 'Stylesheet-SRI-Hash',
-      ],
-      'help' => [
-        'en' => 'Subresource Integrity hash for a pinned stylesheet URL.',
-        'de' => 'Subresource-Integrity-Hash für eine gepinnte Stylesheet-URL.',
-      ],
-      'asset' => 'cssIntegrity',
       'nullable' => true,
       'emptyMeansDefault' => true,
     ],

@@ -69,6 +69,33 @@ namespace {
             };
         }
 
+        public static function configFactory(): object
+        {
+            return new class () {
+                public function getEditable(string $name): object
+                {
+                    return new class () {
+                        public function get(string $key): mixed
+                        {
+                            return \Drupal::$stored[$key] ?? null;
+                        }
+
+                        public function set(string $key, mixed $value): void
+                        {
+                            \Drupal::$stored[$key] = $value;
+                        }
+
+                        public function clear(string $key): void
+                        {
+                            unset(\Drupal::$stored[$key]);
+                        }
+
+                        public function save(bool $hasTrustedData): void {}
+                    };
+                }
+            };
+        }
+
         public static function config(string $name): object
         {
             return new class ($name, self::$stored) {
@@ -87,11 +114,17 @@ namespace {
         }
     }
 
+    function t(string $text): string
+    {
+        return $text;
+    }
+
     $dir = $root . '/packages/cms/drupal/accessibility_widget';
     require $dir . '/src/ConfigBuilder.php';
     require $dir . '/accessibility_widget.module';
+    require $dir . '/accessibility_widget.install';
 
-    return static function (array $stored): string {
+    $render = static function (array $stored): string {
         \Drupal::$stored = $stored;
         $attachments = [];
         accessibility_widget_page_attachments($attachments);
@@ -105,4 +138,22 @@ namespace {
 
         return $html;
     };
+
+    $migrate = static function (string $shortcut): string {
+        \Drupal::$stored = ['keyboardShortcut' => $shortcut, 'cssPath' => '/a.css', 'feature_textAlign' => 'on'];
+        accessibility_widget_update_10301();
+
+        // Afterwards the store holds exactly the keys of a new installation.
+        $keys = array_column(accessibility_widget_fields()['fields'], 'key');
+        if ($unknown = array_diff(array_keys(\Drupal::$stored), $keys)) {
+            throw new LogicException('Not in the config schema: ' . implode(', ', $unknown));
+        }
+        if (\Drupal::$stored['feature_textAlign'] !== 'on') {
+            throw new LogicException('The update must keep stored values.');
+        }
+
+        return \Drupal::$stored['keyboardShortcut'];
+    };
+
+    return ['render' => $render, 'migrate' => $migrate];
 }

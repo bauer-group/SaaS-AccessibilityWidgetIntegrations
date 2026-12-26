@@ -44,6 +44,16 @@ class Locale implements OptionSourceInterface
             ['value' => 'ro', 'label' => 'Română'],
             ['value' => 'uk', 'label' => 'Українська'],
             ['value' => 'lv', 'label' => 'Latviešu'],
+            ['value' => 'bg', 'label' => 'Български'],
+            ['value' => 'hr', 'label' => 'Hrvatski'],
+            ['value' => 'da', 'label' => 'Dansk'],
+            ['value' => 'et', 'label' => 'Eesti'],
+            ['value' => 'fi', 'label' => 'Suomi'],
+            ['value' => 'ga', 'label' => 'Gaeilge'],
+            ['value' => 'lt', 'label' => 'Lietuvių'],
+            ['value' => 'mt', 'label' => 'Malti'],
+            ['value' => 'sk', 'label' => 'Slovenčina'],
+            ['value' => 'sl', 'label' => 'Slovenščina'],
         ];
     }
 }

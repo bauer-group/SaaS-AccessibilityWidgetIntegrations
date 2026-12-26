@@ -2,14 +2,10 @@
 // Do not edit by hand — run `pnpm generate-config` to regenerate.
 
 /**
- * CDN defaults — the floating `v1` (major) tag, kept in sync from the shared
- * schema. These are the per-package defaults; override the wrapper's
- * `*Src`/`cssHref` inputs only to self-host or mirror the assets.
+ * The loader on the CDN: the floating `v2` (major) alias. It finds the core and
+ * the language files by itself. Set another loader only to self-host the widget.
  */
-export const CDN_BASE = 'https://widgets.professional-hosting.com/accessibility-widget/v1';
-export const DEFAULT_LOADER_SRC = 'https://widgets.professional-hosting.com/accessibility-widget/v1/accessibility-widget-loader.min.js';
-export const DEFAULT_CORE_SRC = 'https://widgets.professional-hosting.com/accessibility-widget/v1/accessibility-widget-core.min.js';
-export const DEFAULT_CSS_HREF = 'https://widgets.professional-hosting.com/accessibility-widget/v1/accessibility-widget.min.css';
+export const DEFAULT_LOADER_SRC = 'https://widgets.professional-hosting.com/accessibility-widget/v2/accessibility-widget-loader.min.js';
 
 export type WidgetPosition = 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left';
 
@@ -43,18 +39,32 @@ export type WidgetLocale =
   | 'hu'
   | 'ro'
   | 'uk'
-  | 'lv';
+  | 'lv'
+  | 'bg'
+  | 'hr'
+  | 'da'
+  | 'et'
+  | 'fi'
+  | 'ga'
+  | 'lt'
+  | 'mt'
+  | 'sk'
+  | 'sl';
 
 export type FeatureId =
   | 'fontSize'
   | 'lineHeight'
   | 'letterSpacing'
+  | 'textSpacing'
+  | 'textAlign'
   | 'contrast'
   | 'grayscale'
+  | 'saturation'
   | 'invertColors'
   | 'dyslexiaFont'
   | 'highlightLinks'
   | 'pauseAnimations'
+  | 'hideImages'
   | 'bigCursor'
   | 'focusOutline'
   | 'readingMask'
@@ -69,38 +79,24 @@ export type FeatureId =
  */
 export interface WidgetConfig {
   position?: WidgetPosition;
-  offset?: { x: number; y: number };
+  offset?: { x?: number; y?: number };
   zIndex?: number;
   primaryColor?: string;
   locale?: WidgetLocale;
+  fallbackLocale?: Exclude<WidgetLocale, 'auto'>;
   buttonLabel?: string | null;
   draggableFab?: boolean;
-  respectReducedMotion?: boolean;
+  textSizeMode?: 'zoom' | 'rem';
   hideOnPrint?: boolean;
   keyboardShortcut?: string | false;
   storageKey?: string;
   hidePoweredBy?: boolean;
   debug?: boolean;
-  statementUrl?: string | null;
-  disclaimer?: string | null;
+  statementUrl?: string;
+  disclaimer?: string;
   initialFeatures?: Partial<Record<FeatureId, boolean>>;
-  disabledFeatures?: FeatureId[];
+  disabledFeatures?: readonly FeatureId[];
   corePath?: string;
-  cssPath?: string;
   coreIntegrity?: string | null;
-  cssIntegrity?: string | null;
   [key: string]: unknown;
-}
-
-/**
- * Imperative API exposed at `window.AccessibilityWidget` once the core bundle
- * has loaded. Mirror this in each wrapper's `declare global` so the surface can
- * never drift between packages.
- */
-export interface WidgetApi {
-  open(): Promise<void>;
-  close(): void;
-  reset(): void;
-  set(id: string, value: unknown): Promise<void>;
-  getState(): unknown;
 }

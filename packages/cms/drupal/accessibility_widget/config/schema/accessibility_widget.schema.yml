@@ -20,15 +20,18 @@ accessibility_widget.settings:
     locale:
       type: string
       label: 'Language'
+    fallbackLocale:
+      type: string
+      label: 'Fallback language'
     buttonLabel:
       type: string
       label: 'Button label'
     draggableFab:
       type: boolean
       label: 'Draggable button'
-    respectReducedMotion:
-      type: boolean
-      label: 'Respect reduced motion'
+    textSizeMode:
+      type: string
+      label: 'Font size method'
     hideOnPrint:
       type: boolean
       label: 'Hide on print'
@@ -59,24 +62,36 @@ accessibility_widget.settings:
     feature_letterSpacing:
       type: string
       label: 'Letter spacing'
+    feature_textSpacing:
+      type: string
+      label: 'Text spacing'
+    feature_textAlign:
+      type: string
+      label: 'Align text left'
     feature_contrast:
       type: string
       label: 'Contrast'
     feature_grayscale:
       type: string
       label: 'Grayscale'
+    feature_saturation:
+      type: string
+      label: 'Saturation'
     feature_invertColors:
       type: string
       label: 'Invert colors'
     feature_dyslexiaFont:
       type: string
-      label: 'Dyslexia font'
+      label: 'Readable font'
     feature_highlightLinks:
       type: string
       label: 'Highlight links'
     feature_pauseAnimations:
       type: string
       label: 'Pause animations'
+    feature_hideImages:
+      type: string
+      label: 'Hide images'
     feature_bigCursor:
       type: string
       label: 'Big cursor'
@@ -101,12 +116,6 @@ accessibility_widget.settings:
     corePath:
       type: string
       label: 'Core script URL'
-    cssPath:
-      type: string
-      label: 'Stylesheet URL'
     coreIntegrity:
       type: string
       label: 'Core SRI hash'
-    cssIntegrity:
-      type: string
-      label: 'Stylesheet SRI hash'

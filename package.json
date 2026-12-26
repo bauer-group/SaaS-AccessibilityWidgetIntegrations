@@ -22,7 +22,7 @@
   "scripts": {
     "build": "pnpm -r run build",
     "test": "pnpm -r run test && pnpm run test:root",
-    "test:root": "node --test \"test/**/*.test.mjs\"",
+    "test:root": "node --test \"test/**/*.test.mjs\" && vitest run",
     "typecheck": "pnpm -r run typecheck",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -42,11 +42,13 @@
     "@types/node": "^24.0.0",
     "eslint": "^10.17.0",
     "globals": "^17.15.0",
+    "happy-dom": "^21.0.4",
     "liquidjs": "^10.31.1",
     "prettier": "^3.10.3",
     "rimraf": "^6.1.5",
     "typescript": "^5.8.0",
-    "typescript-eslint": "^8.76.0"
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
   },
   "prettier": {
     "printWidth": 100,

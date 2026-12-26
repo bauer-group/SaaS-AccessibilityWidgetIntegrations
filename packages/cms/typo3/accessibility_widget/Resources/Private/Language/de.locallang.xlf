@@ -26,6 +26,10 @@
         <source>Language</source>
         <target>Sprache</target>
       </trans-unit>
+      <trans-unit id="option.fallbackLocale.label" resname="option.fallbackLocale.label">
+        <source>Fallback language</source>
+        <target>Ersatzsprache</target>
+      </trans-unit>
       <trans-unit id="option.buttonLabel.label" resname="option.buttonLabel.label">
         <source>Button label</source>
         <target>Schaltflächen-Beschriftung</target>
@@ -34,9 +38,9 @@
         <source>Draggable button</source>
         <target>Verschiebbare Schaltfläche</target>
       </trans-unit>
-      <trans-unit id="option.respectReducedMotion.label" resname="option.respectReducedMotion.label">
-        <source>Respect reduced motion</source>
-        <target>„Reduzierte Bewegung“ beachten</target>
+      <trans-unit id="option.textSizeMode.label" resname="option.textSizeMode.label">
+        <source>Font size method</source>
+        <target>Methode der Schriftvergrößerung</target>
       </trans-unit>
       <trans-unit id="option.hideOnPrint.label" resname="option.hideOnPrint.label">
         <source>Hide on print</source>
@@ -74,17 +78,9 @@
         <source>Core script URL</source>
         <target>Core-Skript-URL</target>
       </trans-unit>
-      <trans-unit id="option.cssPath.label" resname="option.cssPath.label">
-        <source>Stylesheet URL</source>
-        <target>Stylesheet-URL</target>
-      </trans-unit>
       <trans-unit id="option.coreIntegrity.label" resname="option.coreIntegrity.label">
         <source>Core SRI hash</source>
         <target>Core-SRI-Hash</target>
-      </trans-unit>
-      <trans-unit id="option.cssIntegrity.label" resname="option.cssIntegrity.label">
-        <source>Stylesheet SRI hash</source>
-        <target>Stylesheet-SRI-Hash</target>
       </trans-unit>
       <trans-unit id="option.initiallyEnabled.label" resname="option.initiallyEnabled.label">
         <source>Initially enabled features (comma-separated IDs)</source>

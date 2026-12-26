@@ -10,11 +10,10 @@ declare(strict_types=1);
  */
 
 return [
-  'cdnBase' => 'https://widgets.professional-hosting.com/accessibility-widget/v1',
+  'cdnBase' => 'https://widgets.professional-hosting.com/accessibility-widget/v2',
   'assetFiles' => [
     'loader' => 'accessibility-widget-loader.min.js',
     'core' => 'accessibility-widget-core.min.js',
-    'css' => 'accessibility-widget.min.css',
   ],
   'fields' => [
     [
@@ -53,6 +52,11 @@ return [
       'default' => 'auto',
     ],
     [
+      'key' => 'fallbackLocale',
+      'type' => 'enum',
+      'default' => 'en',
+    ],
+    [
       'key' => 'buttonLabel',
       'type' => 'string',
     ],
@@ -62,9 +66,9 @@ return [
       'default' => false,
     ],
     [
-      'key' => 'respectReducedMotion',
-      'type' => 'bool',
-      'default' => true,
+      'key' => 'textSizeMode',
+      'type' => 'enum',
+      'default' => 'zoom',
     ],
     [
       'key' => 'hideOnPrint',
@@ -74,7 +78,7 @@ return [
     [
       'key' => 'keyboardShortcut',
       'type' => 'string',
-      'default' => 'ctrl+alt+a',
+      'default' => 'alt+shift+k',
       'special' => 'keyboardShortcut',
     ],
     [
@@ -112,19 +116,9 @@ return [
       'asset' => 'core',
     ],
     [
-      'key' => 'cssPath',
-      'type' => 'url',
-      'asset' => 'css',
-    ],
-    [
       'key' => 'coreIntegrity',
       'type' => 'string',
       'asset' => 'coreIntegrity',
-    ],
-    [
-      'key' => 'cssIntegrity',
-      'type' => 'string',
-      'asset' => 'cssIntegrity',
     ],
     [
       'key' => 'initiallyEnabled',

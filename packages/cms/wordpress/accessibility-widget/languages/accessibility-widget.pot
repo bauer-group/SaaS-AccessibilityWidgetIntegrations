@@ -54,6 +54,12 @@ msgstr ""
 msgid "Widget UI language. \"Auto\" detects the browser/page language."
 msgstr ""
 
+msgid "Fallback language"
+msgstr ""
+
+msgid "Used with \"Auto\" when the widget supports neither the page language nor the browser language."
+msgstr ""
+
 msgid "Button label"
 msgstr ""
 
@@ -66,10 +72,10 @@ msgstr ""
 msgid "Let visitors drag the button to reposition it."
 msgstr ""
 
-msgid "Respect reduced motion"
+msgid "Font size method"
 msgstr ""
 
-msgid "Honor the visitor's prefers-reduced-motion setting."
+msgid "\"zoom\" enlarges the whole page, \"rem\" only text sized in rem or em. Use \"rem\" if tooltips or menus appear in the wrong place."
 msgstr ""
 
 msgid "Hide on print"
@@ -81,7 +87,7 @@ msgstr ""
 msgid "Keyboard shortcut"
 msgstr ""
 
-msgid "Shortcut to open the widget (e.g. ctrl+alt+a). Empty disables it."
+msgid "Shortcut to open the widget (e.g. alt+shift+k). Empty disables it."
 msgstr ""
 
 msgid "Storage key"
@@ -117,31 +123,19 @@ msgstr ""
 msgid "Asset base URL"
 msgstr ""
 
-msgid "Empty loads from the BAUER GROUP CDN (recommended, always current). Set only to self-host/mirror."
+msgid "Empty loads from the BAUER GROUP CDN (recommended, always current). To self-host, enter the folder with the loader, the core and the i18n folder of one 2.x release."
 msgstr ""
 
 msgid "Core script URL"
 msgstr ""
 
-msgid "Overrides the derived core bundle URL. Advanced self-hosting only."
-msgstr ""
-
-msgid "Stylesheet URL"
-msgstr ""
-
-msgid "Overrides the derived stylesheet URL. Advanced self-hosting only."
+msgid "Only if the core is not in the same folder as the loader. The i18n folder must be next to the core."
 msgstr ""
 
 msgid "Core SRI hash"
 msgstr ""
 
-msgid "Subresource Integrity hash for a pinned core URL. Only with a fixed self-hosted version."
-msgstr ""
-
-msgid "Stylesheet SRI hash"
-msgstr ""
-
-msgid "Subresource Integrity hash for a pinned stylesheet URL."
+msgid "Subresource Integrity hash of a self-hosted core. Update it with every new core file, otherwise the browser blocks the widget. Has no effect while the asset base URL and the core URL are empty."
 msgstr ""
 
 msgid "Per-feature default state. \"Hidden\" removes the feature from the panel."
@@ -156,22 +150,34 @@ msgstr ""
 msgid "Letter spacing"
 msgstr ""
 
+msgid "Text spacing"
+msgstr ""
+
+msgid "Align text left"
+msgstr ""
+
 msgid "Contrast"
 msgstr ""
 
 msgid "Grayscale"
 msgstr ""
 
+msgid "Saturation"
+msgstr ""
+
 msgid "Invert colors"
 msgstr ""
 
-msgid "Dyslexia font"
+msgid "Readable font"
 msgstr ""
 
 msgid "Highlight links"
 msgstr ""
 
 msgid "Pause animations"
+msgstr ""
+
+msgid "Hide images"
 msgstr ""
 
 msgid "Big cursor"

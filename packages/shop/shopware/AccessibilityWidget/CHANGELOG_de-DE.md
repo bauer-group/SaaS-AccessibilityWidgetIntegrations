@@ -1,5 +1,23 @@
 # Änderungsverlauf
 
+## 3.0.0
+
+- Lädt Widget 2.x, dessen Darstellung unabhängig vom CSS des Themes ist.
+- Vier weitere Funktionen und zehn weitere Sprachen des Widgets sind im Plugin einstellbar.
+- Neue Optionen: Ersatzsprache (Standard Englisch, bisher Deutsch) und Methode der Schriftvergrößerung.
+- Das Standard-Tastenkürzel ist jetzt alt+shift+k. Ein gespeichertes ctrl+alt+a wird einmalig umgestellt; eigene Tastenkürzel bleiben.
+- Entfernt: Stylesheet-URL, Stylesheet-SRI-Hash und „Reduzierte Bewegung beachten“ (das tut das Widget immer).
+- Wer die Widget-Dateien selbst hostet, ersetzt sie durch ein 2.x-Release und passt den Core-SRI-Hash an oder leert ihn.
+
+## 2.2.0
+
+- Lettisch als Widget-Sprache ergänzt.
+- Links akzeptieren nur noch Ziele, die das Widget auch anzeigt: http, https, mailto und Pfade auf derselben Website.
+
+## 2.0.0
+
+- Alle Widget-Optionen sind in der Plugin-Konfiguration einstellbar, auf Deutsch und Englisch.
+
 ## 1.0.0
 
 - Erstveröffentlichung: lädt das BAUER GROUP Accessibility Widget vom CDN (v1-Tag), immer aktuell.

@@ -4,7 +4,7 @@
  * @file
  * BAUER GROUP Accessibility Widget — Drupal integration.
  *
- * The widget loads from the CDN (floating `v1` tag) and stays current
+ * The widget loads from the CDN (floating `v2` alias) and stays current
  * automatically; no assets are bundled. Set "assetBase" in the settings only to
  * self-host or mirror. Every option of window.AccessibilityWidgetConfig is
  * exposed in the settings form, generated from the shared schema

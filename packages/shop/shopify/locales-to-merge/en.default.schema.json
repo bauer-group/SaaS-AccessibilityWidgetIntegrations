@@ -31,6 +31,10 @@
       "label": "Language",
       "info": "Widget UI language. \"Auto\" detects the browser/page language."
     },
+    "fallbackLocale": {
+      "label": "Fallback language",
+      "info": "Used with \"Auto\" when the widget supports neither the page language nor the browser language."
+    },
     "buttonLabel": {
       "label": "Button label",
       "info": "Accessible label for the button. Empty uses the localized default."
@@ -39,9 +43,9 @@
       "label": "Draggable button",
       "info": "Let visitors drag the button to reposition it."
     },
-    "respectReducedMotion": {
-      "label": "Respect reduced motion",
-      "info": "Honor the visitor's prefers-reduced-motion setting."
+    "textSizeMode": {
+      "label": "Font size method",
+      "info": "\"zoom\" enlarges the whole page, \"rem\" only text sized in rem or em. Use \"rem\" if tooltips or menus appear in the wrong place."
     },
     "hideOnPrint": {
       "label": "Hide on print",
@@ -49,7 +53,7 @@
     },
     "keyboardShortcut": {
       "label": "Keyboard shortcut",
-      "info": "Shortcut to open the widget (e.g. ctrl+alt+a). Empty disables it."
+      "info": "Shortcut to open the widget (e.g. alt+shift+k). Empty disables it."
     },
     "storageKey": {
       "label": "Storage key",
@@ -73,31 +77,23 @@
     },
     "assetBase": {
       "label": "Asset base URL",
-      "info": "Empty loads from the BAUER GROUP CDN (recommended, always current). Set only to self-host/mirror."
+      "info": "Empty loads from the BAUER GROUP CDN (recommended, always current). To self-host, enter the folder with the loader, the core and the i18n folder of one 2.x release."
     },
     "corePath": {
       "label": "Core script URL",
-      "info": "Overrides the derived core bundle URL. Advanced self-hosting only."
-    },
-    "cssPath": {
-      "label": "Stylesheet URL",
-      "info": "Overrides the derived stylesheet URL. Advanced self-hosting only."
+      "info": "Only if the core is not in the same folder as the loader. The i18n folder must be next to the core."
     },
     "coreIntegrity": {
       "label": "Core SRI hash",
-      "info": "Subresource Integrity hash for a pinned core URL. Only with a fixed self-hosted version."
-    },
-    "cssIntegrity": {
-      "label": "Stylesheet SRI hash",
-      "info": "Subresource Integrity hash for a pinned stylesheet URL."
+      "info": "Subresource Integrity hash of a self-hosted core. Update it with every new core file, otherwise the browser blocks the widget. Has no effect while the asset base URL and the core URL are empty."
     },
     "initiallyEnabled": {
       "label": "Initially enabled features",
-      "info": "Comma-separated feature IDs to enable by default: fontSize, lineHeight, letterSpacing, contrast, grayscale, invertColors, dyslexiaFont, highlightLinks, pauseAnimations, bigCursor, focusOutline, readingMask, readingGuide, tts, structureNav"
+      "info": "Comma-separated feature IDs to enable by default: fontSize, lineHeight, letterSpacing, textSpacing, textAlign, contrast, grayscale, saturation, invertColors, dyslexiaFont, highlightLinks, pauseAnimations, hideImages, bigCursor, focusOutline, readingMask, readingGuide, tts, structureNav"
     },
     "disabledFeatures": {
       "label": "Hidden features",
-      "info": "Comma-separated feature IDs to hide: fontSize, lineHeight, letterSpacing, contrast, grayscale, invertColors, dyslexiaFont, highlightLinks, pauseAnimations, bigCursor, focusOutline, readingMask, readingGuide, tts, structureNav"
+      "info": "Comma-separated feature IDs to hide: fontSize, lineHeight, letterSpacing, textSpacing, textAlign, contrast, grayscale, saturation, invertColors, dyslexiaFont, highlightLinks, pauseAnimations, hideImages, bigCursor, focusOutline, readingMask, readingGuide, tts, structureNav"
     }
   }
 }

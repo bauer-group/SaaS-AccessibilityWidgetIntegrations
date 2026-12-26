@@ -12,7 +12,7 @@
 npm install @bauer-group/accessibility-widget-svelte
 ```
 
-**No assets to host** — the widget loads from the BAUER GROUP CDN (floating `v1` tag) and stays current automatically.
+**No assets to host** — the widget loads from the BAUER GROUP CDN (floating `v2` path) and stays current automatically.
 
 ## Usage
 
@@ -28,7 +28,7 @@ Zero-config — attach the action to any element once (e.g. in your root layout)
 
 ## Configuration
 
-Pass `config` in the action options — fully typed (`WidgetConfig`), accepting **every** option of `window.AccessibilityWidgetConfig` (appearance, behaviour, content and the 15 accessibility features via `initialFeatures` / `disabledFeatures`). Full list (types, defaults, EN/DE): **[configuration reference](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
+Pass `config` in the action options — fully typed (`WidgetConfig`), accepting **every** option of `window.AccessibilityWidgetConfig` (appearance, behaviour, content and the 19 accessibility features via `initialFeatures` / `disabledFeatures`). Full list (types, defaults, EN/DE): **[configuration reference](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
 
 ```svelte
 <div
@@ -38,7 +38,9 @@ Pass `config` in the action options — fully typed (`WidgetConfig`), accepting 
 ></div>
 ```
 
-To self-host instead of the CDN, add `loaderSrc`, `coreSrc` and `cssHref` to the action options.
+To self-host instead of the CDN, add `loaderSrc` with the URL of your copy of the loader to the action options. The core file and the `i18n/` folder of the same release belong in the same folder; `coreSrc` is only needed if they are elsewhere. There is no stylesheet ([details](https://github.com/bauer-group/SaaS-AccessibilityWidget/blob/main/docs/usage.md)).
+
+Upgrading from 2.x: see the [upgrade guide](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md).
 
 ## License
 
@@ -60,7 +62,7 @@ MIT · © 2026 BAUER GROUP — the widget loaded at runtime is separately licens
 npm install @bauer-group/accessibility-widget-svelte
 ```
 
-**Keine Assets zu hosten** — das Widget lädt vom BAUER GROUP CDN (floating `v1`-Tag) und bleibt automatisch aktuell.
+**Keine Assets zu hosten** — das Widget lädt vom BAUER GROUP CDN (wandernder `v2`-Pfad) und bleibt automatisch aktuell.
 
 ### Nutzung
 
@@ -76,7 +78,7 @@ Zero-Config — die Action einmal an ein beliebiges Element hängen (z. B. im Ro
 
 ### Konfiguration
 
-`config` in den Action-Optionen übergeben — vollständig typisiert (`WidgetConfig`), akzeptiert **jede** Option von `window.AccessibilityWidgetConfig` (Darstellung, Verhalten, Inhalt und die 15 Barrierefreiheits-Funktionen über `initialFeatures` / `disabledFeatures`). Komplette Liste (Typen, Defaults, EN/DE): **[Konfigurations-Referenz](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
+`config` in den Action-Optionen übergeben — vollständig typisiert (`WidgetConfig`), akzeptiert **jede** Option von `window.AccessibilityWidgetConfig` (Darstellung, Verhalten, Inhalt und die 19 Barrierefreiheits-Funktionen über `initialFeatures` / `disabledFeatures`). Komplette Liste (Typen, Defaults, EN/DE): **[Konfigurations-Referenz](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
 
 ```svelte
 <div
@@ -86,7 +88,9 @@ Zero-Config — die Action einmal an ein beliebiges Element hängen (z. B. im Ro
 ></div>
 ```
 
-Zum Self-Hosting statt CDN `loaderSrc`, `coreSrc` und `cssHref` zu den Action-Optionen hinzufügen.
+Zum Self-Hosting statt CDN `loaderSrc` mit der URL der eigenen Loader-Kopie zu den Action-Optionen hinzufügen. Die Core-Datei und der Ordner `i18n/` desselben Release gehören in denselben Ordner; `coreSrc` ist nur nötig, wenn sie woanders liegen. Ein Stylesheet gibt es nicht ([Details](https://github.com/bauer-group/SaaS-AccessibilityWidget/blob/main/docs/usage.md)).
+
+Umstieg von 2.x: siehe [Upgrade-Anleitung](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md#-deutsch).
 
 ### Lizenz
 

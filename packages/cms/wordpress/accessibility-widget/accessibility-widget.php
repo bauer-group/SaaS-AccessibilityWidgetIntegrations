@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Accessibility Widget
- * Description:       BAUER GROUP Accessibility Widget — BFSG / EN 301 549 / WCAG 2.2 AA. Loader ~4 KB gzip, Core ~24 KB gzip (28 Locales). Loaded from the CDN, always current.
+ * Description:       BAUER GROUP Accessibility Widget — BFSG / EN 301 549 / WCAG 2.2 AA. Loaded from the CDN, always current.
  * Version:           2.2.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
@@ -31,6 +31,9 @@ define('ACCESSIBILITY_WIDGET_SLUG', 'accessibility-widget');
 
 /** Settings option key. */
 const ACCESSIBILITY_WIDGET_OPTION = 'accessibility_widget_options';
+
+/** Raise this when accessibility_widget_upgrade() has something new to migrate. */
+const ACCESSIBILITY_WIDGET_SETTINGS_VERSION = 1;
 
 /** The generated config schema (groups + fields + defaults + asset metadata). */
 function accessibility_widget_schema(): array
@@ -68,6 +71,27 @@ function accessibility_widget_defaults(): array
     return $defaults;
 }
 
+/** Bring settings that an older plugin version stored up to date, once. */
+function accessibility_widget_upgrade(): void
+{
+    if ((int) get_option('accessibility_widget_settings_version', 0) >= ACCESSIBILITY_WIDGET_SETTINGS_VERSION) {
+        return;
+    }
+
+    $stored = get_option(ACCESSIBILITY_WIDGET_OPTION);
+    if (is_array($stored)) {
+        // Options that widget 2.0 no longer has.
+        unset($stored['respectReducedMotion'], $stored['cssPath'], $stored['cssIntegrity']);
+        // The old default is a VoiceOver command. Custom and empty (= off) shortcuts stay.
+        if (($stored['keyboardShortcut'] ?? null) === 'ctrl+alt+a') {
+            $stored['keyboardShortcut'] = 'alt+shift+k';
+        }
+        update_option(ACCESSIBILITY_WIDGET_OPTION, $stored);
+    }
+    update_option('accessibility_widget_settings_version', ACCESSIBILITY_WIDGET_SETTINGS_VERSION);
+}
+add_action('plugins_loaded', 'accessibility_widget_upgrade');
+
 /** Enqueue the inline config + the deferred loader on every front-end page. */
 function accessibility_widget_enqueue(): void
 {
@@ -83,7 +107,7 @@ function accessibility_widget_enqueue(): void
         'accessibility-widget-loader',
         esc_url($loader),
         [],
-        null, // CDN URL is version-pinned via the v1 path; no query string.
+        null, // The CDN URL carries the major version; no query string.
         ['strategy' => 'defer', 'in_footer' => true]
     );
 }

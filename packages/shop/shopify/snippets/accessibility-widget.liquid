@@ -1,7 +1,7 @@
 {%- comment -%}
   BAUER GROUP Accessibility Widget — Shopify snippet
   @version 2.2.0
-  Loads from the CDN (floating v1 tag) and stays current automatically. Builds
+  Loads from the CDN (floating v2 alias) and stays current automatically. Builds
   window.AccessibilityWidgetConfig from the passed settings, then injects the
   loader. Every widget option is supported — see the theme block or the README.
   Manual usage (pass only what you want to override; defaults apply otherwise):
@@ -9,15 +9,15 @@
 {%- endcomment -%}
 {%- comment -%} BEGIN GENERATED: accessibility-widget config (scripts/generate-config.mjs) {%- endcomment -%}
 {%- liquid
-  assign _cdn = 'https://widgets.professional-hosting.com/accessibility-widget/v1'
+  assign _cdn = 'https://widgets.professional-hosting.com/accessibility-widget/v2'
   assign _base = assetBase | default: _cdn
-  assign _core = corePath | default: ''
-  if _core == blank
-    assign _core = _base | append: '/accessibility-widget-core.min.js'
+  assign _last = _base | slice: -1
+  if _last == '/'
+    assign _base = _base | remove_last: '/'
   endif
-  assign _css = cssPath | default: ''
-  if _css == blank
-    assign _css = _base | append: '/accessibility-widget.min.css'
+  assign _core = corePath | default: ''
+  if _core == blank and _base != _cdn
+    assign _core = _base | append: '/accessibility-widget-core.min.js'
   endif
   assign _loader = _base | append: '/accessibility-widget-loader.min.js'
   assign _enabled = initiallyEnabled | default: '' | replace: ' ', '' | split: ','
@@ -40,15 +40,24 @@
 -%}
 <script>
   window.AccessibilityWidgetConfig = {
+    {%- comment %}
+      Only for a self-hosted core. On the CDN the loader takes the matching core
+      and checks it itself; a hash set here would override that check.
+    {%- endcomment %}
+    {%- if _core != blank %}
     corePath: {{ _core | json }},
-    cssPath: {{ _css | json }},
+    {%- if coreIntegrity != blank %}
+    coreIntegrity: {{ coreIntegrity | json }},
+    {%- endif %}
+    {%- endif %}
     position: {{ position | default: 'bottom-right' | json }},
     offset: { "x": {{ offsetX | default: 20 | json }}, "y": {{ offsetY | default: 20 | json }} },
     zIndex: {{ zIndex | default: 2147483646 | json }},
     primaryColor: {{ primaryColor | default: '#0058a3' | json }},
     locale: {{ locale | default: 'auto' | json }},
+    fallbackLocale: {{ fallbackLocale | default: 'en' | json }},
     draggableFab: {{ draggableFab | default: false, allow_false: true | json }},
-    respectReducedMotion: {{ respectReducedMotion | default: true, allow_false: true | json }},
+    textSizeMode: {{ textSizeMode | default: 'zoom' | json }},
     hideOnPrint: {{ hideOnPrint | default: true, allow_false: true | json }},
     {%- comment %} Not passed: the widget's default. Emptied in the theme editor: no shortcut. {%- endcomment %}
     {%- if keyboardShortcut != nil %}
@@ -65,12 +74,6 @@
     {%- endif %}
     {%- if disclaimer != blank %}
     disclaimer: {{ disclaimer | json }},
-    {%- endif %}
-    {%- if coreIntegrity != blank %}
-    coreIntegrity: {{ coreIntegrity | json }},
-    {%- endif %}
-    {%- if cssIntegrity != blank %}
-    cssIntegrity: {{ cssIntegrity | json }},
     {%- endif %}
     initialFeatures: { {%- for f in _enabled %}{%- if f != blank %}{{ f | json }}: true,{%- endif %}{%- endfor %} },
     disabledFeatures: [ {%- for f in _disabled %}{%- if f != blank %}{{ f | json }},{%- endif %}{%- endfor %} ]

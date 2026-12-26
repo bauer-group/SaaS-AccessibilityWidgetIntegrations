@@ -1,0 +1,46 @@
+<?php
+
+/**
+ * @file
+ * Update functions for the Accessibility Widget module.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Migrate the settings to widget 2.0.
+ */
+function accessibility_widget_update_10301(): string {
+  $config = \Drupal::configFactory()->getEditable('accessibility_widget.settings');
+
+  // Options that widget 2.0 no longer has.
+  foreach (['respectReducedMotion', 'cssPath', 'cssIntegrity'] as $key) {
+    $config->clear($key);
+  }
+
+  // Options that are new in this version; a value that is already there stays.
+  $new = [
+    'fallbackLocale' => 'en',
+    'textSizeMode' => 'zoom',
+    'feature_textSpacing' => 'default',
+    'feature_textAlign' => 'default',
+    'feature_saturation' => 'default',
+    'feature_hideImages' => 'default',
+  ];
+  foreach ($new as $key => $value) {
+    if ($config->get($key) === NULL) {
+      $config->set($key, $value);
+    }
+  }
+
+  // The old default is a VoiceOver command. Custom and empty (= off) shortcuts
+  // stay.
+  if ($config->get('keyboardShortcut') === 'ctrl+alt+a') {
+    $config->set('keyboardShortcut', 'alt+shift+k');
+  }
+
+  // Trusted data: the config schema may have changed again when this runs.
+  $config->save(TRUE);
+
+  return (string) t('Migrated the Accessibility Widget settings to widget 2.0. If the site exports its configuration, export it again.');
+}

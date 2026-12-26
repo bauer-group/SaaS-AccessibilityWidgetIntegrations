@@ -5,7 +5,7 @@ import {
 } from '@bauer-group/accessibility-widget-react';
 
 /**
- * Drop into app/layout.tsx — by default the widget loads from the CDN `v1` tag,
+ * Drop into app/layout.tsx — by default the widget loads from the CDN,
  * so no props are required:
  *
  *   import { AccessibilityWidgetClient } from '@bauer-group/accessibility-widget-nextjs';

@@ -8,13 +8,13 @@
  * catalogs and the typed TS surface at once. CI guards drift with
  * `pnpm generate-config:check`.
  *
- * The runtime contract is `window.AccessibilityWidgetConfig` (widget v1.x). The
+ * The runtime contract is `window.AccessibilityWidgetConfig` (widget 2.x). The
  * `key` of each option IS its runtime key and its native setting key on every
  * platform (Magento nests them under the `settings/` group). Structured runtime
  * values are flattened for the flat native stores and reassembled at injection:
  *   - `offset {x,y}`  -> `offsetX` / `offsetY` ints, runtimeKey `offset.x|y`
  *   - features        -> one tri-state select per feature (see FEATURES)
- *   - assets          -> `assetBase` derives `corePath`/`cssPath` unless overridden
+ *   - assets          -> `assetBase` derives `corePath` unless overridden
  *
  * Authoring rule: every `label`/`help` MUST carry both `en` and `de` — the
  * generator's --check fails otherwise, which is what keeps the admin UIs from
@@ -23,13 +23,12 @@
  * @typedef {import('./widget-config.schema').WidgetConfigSchema} _Schema
  */
 
-/** Default CDN origin — the floating `v1` (major) tag; stays current automatically. */
-export const CDN_BASE = 'https://widgets.professional-hosting.com/accessibility-widget/v1';
+/** Default CDN origin — the floating `v2` (major) alias; stays current automatically. */
+export const CDN_BASE = 'https://widgets.professional-hosting.com/accessibility-widget/v2';
 
 export const ASSET_FILES = {
   loader: 'accessibility-widget-loader.min.js',
   core: 'accessibility-widget-core.min.js',
-  css: 'accessibility-widget.min.css',
 };
 
 /** Setting groups, in display order. Each carries its own bilingual title. */
@@ -76,6 +75,16 @@ export const LOCALES = [
   'ro',
   'uk',
   'lv',
+  'bg',
+  'hr',
+  'da',
+  'et',
+  'fi',
+  'ga',
+  'lt',
+  'mt',
+  'sk',
+  'sl',
 ];
 
 /** Locale option labels — endonyms (language-neutral), so they read the same in any admin. */
@@ -110,19 +119,39 @@ export const LOCALE_LABELS = {
   ro: 'Română',
   uk: 'Українська',
   lv: 'Latviešu',
+  bg: 'Български',
+  hr: 'Hrvatski',
+  da: 'Dansk',
+  et: 'Eesti',
+  fi: 'Suomi',
+  ga: 'Gaeilge',
+  lt: 'Lietuvių',
+  mt: 'Malti',
+  sk: 'Slovenčina',
+  sl: 'Slovenščina',
 };
 
-/** The 15 widget features, in display order, with bilingual labels. */
+/** Locales a visitor can end up with: `auto` is a rule, not a language. */
+export const FALLBACK_LOCALES = LOCALES.filter((locale) => locale !== 'auto');
+
+/** How the font size feature scales the page (value === label; not localized). */
+export const TEXT_SIZE_MODES = ['zoom', 'rem'];
+
+/** The 19 widget features, in display order, with bilingual labels. */
 export const FEATURES = [
   { id: 'fontSize', label: { en: 'Font size', de: 'Schriftgröße' } },
   { id: 'lineHeight', label: { en: 'Line height', de: 'Zeilenhöhe' } },
   { id: 'letterSpacing', label: { en: 'Letter spacing', de: 'Buchstabenabstand' } },
+  { id: 'textSpacing', label: { en: 'Text spacing', de: 'Textabstände' } },
+  { id: 'textAlign', label: { en: 'Align text left', de: 'Text linksbündig' } },
   { id: 'contrast', label: { en: 'Contrast', de: 'Kontrast' } },
   { id: 'grayscale', label: { en: 'Grayscale', de: 'Graustufen' } },
+  { id: 'saturation', label: { en: 'Saturation', de: 'Sättigung' } },
   { id: 'invertColors', label: { en: 'Invert colors', de: 'Farben invertieren' } },
-  { id: 'dyslexiaFont', label: { en: 'Dyslexia font', de: 'Dyslexie-Schrift' } },
+  { id: 'dyslexiaFont', label: { en: 'Readable font', de: 'Lesefreundliche Schrift' } },
   { id: 'highlightLinks', label: { en: 'Highlight links', de: 'Links hervorheben' } },
   { id: 'pauseAnimations', label: { en: 'Pause animations', de: 'Animationen pausieren' } },
+  { id: 'hideImages', label: { en: 'Hide images', de: 'Bilder ausblenden' } },
   { id: 'bigCursor', label: { en: 'Big cursor', de: 'Großer Mauszeiger' } },
   { id: 'focusOutline', label: { en: 'Focus outline', de: 'Fokus-Umrandung' } },
   { id: 'readingMask', label: { en: 'Reading mask', de: 'Lesemaske' } },
@@ -144,7 +173,7 @@ export const FEATURE_STATES = [
 
 export const FEATURE_STATE_DEFAULT = 'default';
 
-/** Prefix for the 15 generated per-feature setting keys (e.g. `feature_fontSize`). */
+/** Prefix for the 19 generated per-feature setting keys (e.g. `feature_fontSize`). */
 export const FEATURE_KEY_PREFIX = 'feature_';
 
 /**
@@ -155,11 +184,12 @@ export const FEATURE_KEY_PREFIX = 'feature_';
  *   key          runtime key + native setting key (camelCase)
  *   group        one of GROUPS[].id
  *   type         'enum' | 'color' | 'int' | 'bool' | 'string' | 'url' | 'features'
- *   source       for enums: 'positions' | 'locales'
+ *   source       for enums: a key of ENUM_VALUES
  *   default      default value (matches the widget's own default)
  *   nullable     true ⇒ empty admin value is valid and omitted from the config
  *   emptyMeansDefault  empty ⇒ omit the key (asset overrides; resolved at inject)
  *   runtimeKey   dotted path override for nesting (e.g. 'offset.x')
+ *   runtimeNull  true ⇒ the widget accepts `null` for "not set" (typed so in the wrappers)
  *   special      'keyboardShortcut' ⇒ empty string maps to runtime `false`
  *   validate     'url-safe' ⇒ only http, https, mailto and same-site paths (the widget's rule)
  *   min/max      int bounds
@@ -241,10 +271,25 @@ export const OPTIONS = [
     },
   },
   {
+    key: 'fallbackLocale',
+    group: 'appearance',
+    type: 'enum',
+    source: 'fallbackLocales',
+    default: 'en',
+    i18n: {
+      label: { en: 'Fallback language', de: 'Ersatzsprache' },
+      help: {
+        en: 'Used with "Auto" when the widget supports neither the page language nor the browser language.',
+        de: 'Gilt bei „Auto“, wenn das Widget weder die Seiten- noch die Browsersprache unterstützt.',
+      },
+    },
+  },
+  {
     key: 'buttonLabel',
     group: 'appearance',
     type: 'string',
     nullable: true,
+    runtimeNull: true,
     i18n: {
       label: { en: 'Button label', de: 'Schaltflächen-Beschriftung' },
       help: {
@@ -269,15 +314,16 @@ export const OPTIONS = [
     },
   },
   {
-    key: 'respectReducedMotion',
+    key: 'textSizeMode',
     group: 'behavior',
-    type: 'bool',
-    default: true,
+    type: 'enum',
+    source: 'textSizeModes',
+    default: 'zoom',
     i18n: {
-      label: { en: 'Respect reduced motion', de: '„Reduzierte Bewegung“ beachten' },
+      label: { en: 'Font size method', de: 'Methode der Schriftvergrößerung' },
       help: {
-        en: "Honor the visitor's prefers-reduced-motion setting.",
-        de: 'Die Einstellung „prefers-reduced-motion“ des Besuchers berücksichtigen.',
+        en: '"zoom" enlarges the whole page, "rem" only text sized in rem or em. Use "rem" if tooltips or menus appear in the wrong place.',
+        de: '„zoom“ vergrößert die ganze Seite, „rem“ nur Text mit rem- oder em-Größen. „rem“ wählen, wenn Tooltips oder Menüs falsch platziert sind.',
       },
     },
   },
@@ -298,13 +344,13 @@ export const OPTIONS = [
     key: 'keyboardShortcut',
     group: 'behavior',
     type: 'string',
-    default: 'ctrl+alt+a',
+    default: 'alt+shift+k',
     special: 'keyboardShortcut',
     i18n: {
       label: { en: 'Keyboard shortcut', de: 'Tastenkürzel' },
       help: {
-        en: 'Shortcut to open the widget (e.g. ctrl+alt+a). Empty disables it.',
-        de: 'Tastenkürzel zum Öffnen (z. B. ctrl+alt+a). Leer = deaktiviert.',
+        en: 'Shortcut to open the widget (e.g. alt+shift+k). Empty disables it.',
+        de: 'Tastenkürzel zum Öffnen (z. B. alt+shift+k). Leer = deaktiviert.',
       },
     },
   },
@@ -399,8 +445,8 @@ export const OPTIONS = [
     i18n: {
       label: { en: 'Asset base URL', de: 'Asset-Basis-URL' },
       help: {
-        en: 'Empty loads from the BAUER GROUP CDN (recommended, always current). Set only to self-host/mirror.',
-        de: 'Leer = Laden vom BAUER GROUP CDN (empfohlen, immer aktuell). Nur zum Self-Hosting/Spiegeln setzen.',
+        en: 'Empty loads from the BAUER GROUP CDN (recommended, always current). To self-host, enter the folder with the loader, the core and the i18n folder of one 2.x release.',
+        de: 'Leer = Laden vom BAUER GROUP CDN (empfohlen, immer aktuell). Zum Self-Hosting den Ordner mit Loader, Core und i18n-Ordner eines 2.x-Release angeben.',
       },
     },
   },
@@ -414,23 +460,8 @@ export const OPTIONS = [
     i18n: {
       label: { en: 'Core script URL', de: 'Core-Skript-URL' },
       help: {
-        en: 'Overrides the derived core bundle URL. Advanced self-hosting only.',
-        de: 'Überschreibt die abgeleitete Core-Bundle-URL. Nur für fortgeschrittenes Self-Hosting.',
-      },
-    },
-  },
-  {
-    key: 'cssPath',
-    group: 'advanced',
-    type: 'url',
-    nullable: true,
-    emptyMeansDefault: true,
-    asset: 'css',
-    i18n: {
-      label: { en: 'Stylesheet URL', de: 'Stylesheet-URL' },
-      help: {
-        en: 'Overrides the derived stylesheet URL. Advanced self-hosting only.',
-        de: 'Überschreibt die abgeleitete Stylesheet-URL. Nur für fortgeschrittenes Self-Hosting.',
+        en: 'Only if the core is not in the same folder as the loader. The i18n folder must be next to the core.',
+        de: 'Nur nötig, wenn der Core nicht im selben Ordner wie der Loader liegt. Der i18n-Ordner muss neben dem Core liegen.',
       },
     },
   },
@@ -439,42 +470,33 @@ export const OPTIONS = [
     group: 'advanced',
     type: 'string',
     nullable: true,
+    runtimeNull: true,
     emptyMeansDefault: true,
     asset: 'coreIntegrity',
     i18n: {
       label: { en: 'Core SRI hash', de: 'Core-SRI-Hash' },
       help: {
-        en: 'Subresource Integrity hash for a pinned core URL. Only with a fixed self-hosted version.',
-        de: 'Subresource-Integrity-Hash für eine gepinnte Core-URL. Nur mit fester, selbst gehosteter Version.',
-      },
-    },
-  },
-  {
-    key: 'cssIntegrity',
-    group: 'advanced',
-    type: 'string',
-    nullable: true,
-    emptyMeansDefault: true,
-    asset: 'cssIntegrity',
-    i18n: {
-      label: { en: 'Stylesheet SRI hash', de: 'Stylesheet-SRI-Hash' },
-      help: {
-        en: 'Subresource Integrity hash for a pinned stylesheet URL.',
-        de: 'Subresource-Integrity-Hash für eine gepinnte Stylesheet-URL.',
+        en: 'Subresource Integrity hash of a self-hosted core. Update it with every new core file, otherwise the browser blocks the widget. Has no effect while the asset base URL and the core URL are empty.',
+        de: 'Subresource-Integrity-Hash eines selbst gehosteten Core. Bei jeder neuen Core-Datei anpassen, sonst blockiert der Browser das Widget. Ohne Wirkung, solange Asset-Basis-URL und Core-URL leer sind.',
       },
     },
   },
 ];
 
+const ENUM_VALUES = {
+  positions: POSITIONS,
+  locales: LOCALES,
+  fallbackLocales: FALLBACK_LOCALES,
+  textSizeModes: TEXT_SIZE_MODES,
+};
+
 /** Convenience: the enum value list for an option `source`. */
 export function enumValues(source) {
-  if (source === 'positions') return POSITIONS;
-  if (source === 'locales') return LOCALES;
-  throw new Error(`Unknown enum source: ${source}`);
+  if (!ENUM_VALUES[source]) throw new Error(`Unknown enum source: ${source}`);
+  return ENUM_VALUES[source];
 }
 
 /** Convenience: option label for an enum value (locale endonym, else the value itself). */
-export function enumLabel(source, value) {
-  if (source === 'locales') return LOCALE_LABELS[value] ?? value;
-  return value;
+export function enumLabel(value) {
+  return LOCALE_LABELS[value] ?? value;
 }

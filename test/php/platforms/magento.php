@@ -19,19 +19,32 @@ namespace Magento\Framework\View\Element\Block {
     interface ArgumentInterface {}
 }
 
+namespace Magento\Framework\Setup {
+    interface ModuleDataSetupInterface {}
+}
+
+namespace Magento\Framework\Setup\Patch {
+    interface DataPatchInterface {}
+}
+
 namespace {
+    use BauerGroup\AccessibilityWidget\Setup\Patch\Data\MigrateDefaultShortcut;
     use BauerGroup\AccessibilityWidget\ViewModel\Loader;
     use Magento\Framework\App\Config\ScopeConfigInterface;
+    use Magento\Framework\Setup\ModuleDataSetupInterface;
 
     final class StubScopeConfig implements ScopeConfigInterface
     {
-        public function __construct(private readonly array $stored) {}
+        public function __construct(private readonly array $stored, private readonly SimpleXMLElement $defaults) {}
 
+        /** Falls back to config.xml, and returns null for an emptied field, like Magento. */
         public function getValue(string $path, string $scope): ?string
         {
-            $value = $this->stored[substr($path, strrpos($path, '/') + 1)] ?? null;
+            $key = substr($path, strrpos($path, '/') + 1);
+            $value = $this->stored[$key] ?? $this->defaults->xpath("default/$path")[0] ?? '';
+            $value = is_bool($value) ? (string) (int) $value : (string) $value;
 
-            return $value === null ? null : (is_bool($value) ? ($value ? '1' : '0') : (string) $value);
+            return $value === '' ? null : $value;
         }
     }
 
@@ -65,9 +78,10 @@ namespace {
     $dir = $root . '/packages/shop/magento/BauerGroup_AccessibilityWidget';
     require $dir . '/Model/ConfigBuilder.php';
     require $dir . '/ViewModel/Loader.php';
+    require $dir . '/Setup/Patch/Data/MigrateDefaultShortcut.php';
 
-    return static function (array $stored) use ($dir): string {
-        $block = new StubBlock(new Loader(new StubScopeConfig($stored)));
+    $render = static function (array $stored) use ($dir): string {
+        $block = new StubBlock(new Loader(new StubScopeConfig($stored, simplexml_load_file($dir . '/etc/config.xml'))));
         $secureRenderer = new StubSecureRenderer();
         ob_start();
         (static function () use ($dir, $block, $secureRenderer): void {
@@ -76,4 +90,38 @@ namespace {
 
         return ob_get_clean();
     };
+
+    $migrate = static function (string $shortcut) use ($dir): string {
+        $setup = new class ($shortcut) implements ModuleDataSetupInterface {
+            public string $path = '';
+
+            public function __construct(public string $shortcut) {}
+
+            public function getConnection(): self
+            {
+                return $this;
+            }
+
+            public function getTable(string $name): string
+            {
+                return $name;
+            }
+
+            public function update(string $table, array $values, array $where): void
+            {
+                $this->path = $where['path = ?'];
+                if ($this->shortcut === $where['value = ?']) {
+                    $this->shortcut = $values['value'];
+                }
+            }
+        };
+        (new MigrateDefaultShortcut($setup))->apply();
+        if (!in_array($setup->path, array_column((require $dir . '/config-schema.php')['fields'], 'path'), true)) {
+            throw new LogicException("No such setting: $setup->path");
+        }
+
+        return $setup->shortcut;
+    };
+
+    return ['render' => $render, 'migrate' => $migrate];
 }

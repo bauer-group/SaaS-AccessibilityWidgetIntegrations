@@ -11,7 +11,8 @@ help are shipped in **English and German**; each admin UI renders in its own lan
 - `offsetX` / `offsetY` → `offset: { x, y }`
 - per-feature tri-state `feature_<id>` (`default|on|off|disabled`) → `initialFeatures` + `disabledFeatures`
   (Shopify and TYPO3 use two compact comma-separated fields instead, within their platform limits)
-- `assetBase` derives `corePath` / `cssPath` unless those are set explicitly (Advanced)
+- `assetBase` derives `corePath` unless that is set explicitly (Advanced); with neither, the
+  loader finds the core on the CDN and checks its integrity itself
 
 ## Appearance — Darstellung
 
@@ -23,6 +24,7 @@ help are shipped in **English and German**; each admin UI renders in its own lan
 | `zIndex` | int | `2147483646` | Stacking order of the widget. Increase if it sits behind other elements. | Stapelreihenfolge des Widgets. Erhöhen, falls es hinter anderen Elementen liegt. |
 | `primaryColor` | color | `#0058a3` | Color of the floating button. | Farbe der Schaltfläche. |
 | `locale` | enum | `auto` | Widget UI language. "Auto" detects the browser/page language. | Sprache der Widget-Oberfläche. „Auto“ erkennt die Browser-/Seitensprache. |
+| `fallbackLocale` | enum | `en` | Used with "Auto" when the widget supports neither the page language nor the browser language. | Gilt bei „Auto“, wenn das Widget weder die Seiten- noch die Browsersprache unterstützt. |
 | `buttonLabel` | string | — | Accessible label for the button. Empty uses the localized default. | Barrierefreie Beschriftung der Schaltfläche. Leer = lokalisierter Standard. |
 
 ## Behavior — Verhalten
@@ -30,9 +32,9 @@ help are shipped in **English and German**; each admin UI renders in its own lan
 | Key | Type | Default | Description (EN) | Beschreibung (DE) |
 | --- | --- | --- | --- | --- |
 | `draggableFab` | bool | `false` | Let visitors drag the button to reposition it. | Besucher können die Schaltfläche verschieben. |
-| `respectReducedMotion` | bool | `true` | Honor the visitor's prefers-reduced-motion setting. | Die Einstellung „prefers-reduced-motion“ des Besuchers berücksichtigen. |
+| `textSizeMode` | enum | `zoom` | "zoom" enlarges the whole page, "rem" only text sized in rem or em. Use "rem" if tooltips or menus appear in the wrong place. | „zoom“ vergrößert die ganze Seite, „rem“ nur Text mit rem- oder em-Größen. „rem“ wählen, wenn Tooltips oder Menüs falsch platziert sind. |
 | `hideOnPrint` | bool | `true` | Hide the widget on printed pages. | Widget in der Druckansicht ausblenden. |
-| `keyboardShortcut` | string | `ctrl+alt+a` | Shortcut to open the widget (e.g. ctrl+alt+a). Empty disables it. | Tastenkürzel zum Öffnen (z. B. ctrl+alt+a). Leer = deaktiviert. |
+| `keyboardShortcut` | string | `alt+shift+k` | Shortcut to open the widget (e.g. alt+shift+k). Empty disables it. | Tastenkürzel zum Öffnen (z. B. alt+shift+k). Leer = deaktiviert. |
 | `storageKey` | string | `accessibility-widget` | localStorage key for saved visitor preferences. Change only to avoid conflicts. | localStorage-Schlüssel für gespeicherte Einstellungen. Nur bei Konflikten ändern. |
 | `hidePoweredBy` | bool | `false` | Hide the provider credit in the widget panel. | Den Anbieter-Hinweis im Widget ausblenden. |
 | `debug` | bool | `false` | Log diagnostic messages to the browser console. | Diagnosemeldungen in der Browser-Konsole ausgeben. |
@@ -51,12 +53,16 @@ help are shipped in **English and German**; each admin UI renders in its own lan
 | `feature_fontSize` | tri-state | `default` | Font size | Schriftgröße |
 | `feature_lineHeight` | tri-state | `default` | Line height | Zeilenhöhe |
 | `feature_letterSpacing` | tri-state | `default` | Letter spacing | Buchstabenabstand |
+| `feature_textSpacing` | tri-state | `default` | Text spacing | Textabstände |
+| `feature_textAlign` | tri-state | `default` | Align text left | Text linksbündig |
 | `feature_contrast` | tri-state | `default` | Contrast | Kontrast |
 | `feature_grayscale` | tri-state | `default` | Grayscale | Graustufen |
+| `feature_saturation` | tri-state | `default` | Saturation | Sättigung |
 | `feature_invertColors` | tri-state | `default` | Invert colors | Farben invertieren |
-| `feature_dyslexiaFont` | tri-state | `default` | Dyslexia font | Dyslexie-Schrift |
+| `feature_dyslexiaFont` | tri-state | `default` | Readable font | Lesefreundliche Schrift |
 | `feature_highlightLinks` | tri-state | `default` | Highlight links | Links hervorheben |
 | `feature_pauseAnimations` | tri-state | `default` | Pause animations | Animationen pausieren |
+| `feature_hideImages` | tri-state | `default` | Hide images | Bilder ausblenden |
 | `feature_bigCursor` | tri-state | `default` | Big cursor | Großer Mauszeiger |
 | `feature_focusOutline` | tri-state | `default` | Focus outline | Fokus-Umrandung |
 | `feature_readingMask` | tri-state | `default` | Reading mask | Lesemaske |
@@ -68,8 +74,6 @@ help are shipped in **English and German**; each admin UI renders in its own lan
 
 | Key | Type | Default | Description (EN) | Beschreibung (DE) |
 | --- | --- | --- | --- | --- |
-| `assetBase` | url | — | Empty loads from the BAUER GROUP CDN (recommended, always current). Set only to self-host/mirror. | Leer = Laden vom BAUER GROUP CDN (empfohlen, immer aktuell). Nur zum Self-Hosting/Spiegeln setzen. |
-| `corePath` | url | — | Overrides the derived core bundle URL. Advanced self-hosting only. | Überschreibt die abgeleitete Core-Bundle-URL. Nur für fortgeschrittenes Self-Hosting. |
-| `cssPath` | url | — | Overrides the derived stylesheet URL. Advanced self-hosting only. | Überschreibt die abgeleitete Stylesheet-URL. Nur für fortgeschrittenes Self-Hosting. |
-| `coreIntegrity` | string | — | Subresource Integrity hash for a pinned core URL. Only with a fixed self-hosted version. | Subresource-Integrity-Hash für eine gepinnte Core-URL. Nur mit fester, selbst gehosteter Version. |
-| `cssIntegrity` | string | — | Subresource Integrity hash for a pinned stylesheet URL. | Subresource-Integrity-Hash für eine gepinnte Stylesheet-URL. |
+| `assetBase` | url | — | Empty loads from the BAUER GROUP CDN (recommended, always current). To self-host, enter the folder with the loader, the core and the i18n folder of one 2.x release. | Leer = Laden vom BAUER GROUP CDN (empfohlen, immer aktuell). Zum Self-Hosting den Ordner mit Loader, Core und i18n-Ordner eines 2.x-Release angeben. |
+| `corePath` | url | — | Only if the core is not in the same folder as the loader. The i18n folder must be next to the core. | Nur nötig, wenn der Core nicht im selben Ordner wie der Loader liegt. Der i18n-Ordner muss neben dem Core liegen. |
+| `coreIntegrity` | string | — | Subresource Integrity hash of a self-hosted core. Update it with every new core file, otherwise the browser blocks the widget. Has no effect while the asset base URL and the core URL are empty. | Subresource-Integrity-Hash eines selbst gehosteten Core. Bei jeder neuen Core-Datei anpassen, sonst blockiert der Browser das Widget. Ohne Wirkung, solange Asset-Basis-URL und Core-URL leer sind. |

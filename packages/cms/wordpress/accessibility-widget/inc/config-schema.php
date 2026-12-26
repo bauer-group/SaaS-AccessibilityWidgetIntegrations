@@ -12,11 +12,10 @@ if (!defined('ABSPATH')) {
 }
 
 return [
-  'cdnBase' => 'https://widgets.professional-hosting.com/accessibility-widget/v1',
+  'cdnBase' => 'https://widgets.professional-hosting.com/accessibility-widget/v2',
   'assetFiles' => [
     'loader' => 'accessibility-widget-loader.min.js',
     'core' => 'accessibility-widget-core.min.js',
-    'css' => 'accessibility-widget.min.css',
   ],
   'groups' => [
     [
@@ -234,6 +233,213 @@ return [
           'value' => 'lv',
           'label' => 'Latviešu',
         ],
+        [
+          'value' => 'bg',
+          'label' => 'Български',
+        ],
+        [
+          'value' => 'hr',
+          'label' => 'Hrvatski',
+        ],
+        [
+          'value' => 'da',
+          'label' => 'Dansk',
+        ],
+        [
+          'value' => 'et',
+          'label' => 'Eesti',
+        ],
+        [
+          'value' => 'fi',
+          'label' => 'Suomi',
+        ],
+        [
+          'value' => 'ga',
+          'label' => 'Gaeilge',
+        ],
+        [
+          'value' => 'lt',
+          'label' => 'Lietuvių',
+        ],
+        [
+          'value' => 'mt',
+          'label' => 'Malti',
+        ],
+        [
+          'value' => 'sk',
+          'label' => 'Slovenčina',
+        ],
+        [
+          'value' => 'sl',
+          'label' => 'Slovenščina',
+        ],
+      ],
+    ],
+    [
+      'key' => 'fallbackLocale',
+      'group' => 'appearance',
+      'type' => 'enum',
+      'label' => 'Fallback language',
+      'help' => 'Used with "Auto" when the widget supports neither the page language nor the browser language.',
+      'default' => 'en',
+      'optionsTranslatable' => false,
+      'options' => [
+        [
+          'value' => 'de',
+          'label' => 'Deutsch',
+        ],
+        [
+          'value' => 'en',
+          'label' => 'English',
+        ],
+        [
+          'value' => 'fr',
+          'label' => 'Français',
+        ],
+        [
+          'value' => 'es',
+          'label' => 'Español',
+        ],
+        [
+          'value' => 'it',
+          'label' => 'Italiano',
+        ],
+        [
+          'value' => 'pl',
+          'label' => 'Polski',
+        ],
+        [
+          'value' => 'tr',
+          'label' => 'Türkçe',
+        ],
+        [
+          'value' => 'ar',
+          'label' => 'العربية',
+        ],
+        [
+          'value' => 'zh',
+          'label' => '中文',
+        ],
+        [
+          'value' => 'hi',
+          'label' => 'हिन्दी',
+        ],
+        [
+          'value' => 'pt',
+          'label' => 'Português',
+        ],
+        [
+          'value' => 'bn',
+          'label' => 'বাংলা',
+        ],
+        [
+          'value' => 'ru',
+          'label' => 'Русский',
+        ],
+        [
+          'value' => 'ja',
+          'label' => '日本語',
+        ],
+        [
+          'value' => 'ko',
+          'label' => '한국어',
+        ],
+        [
+          'value' => 'vi',
+          'label' => 'Tiếng Việt',
+        ],
+        [
+          'value' => 'fa',
+          'label' => 'فارسی',
+        ],
+        [
+          'value' => 'ur',
+          'label' => 'اردو',
+        ],
+        [
+          'value' => 'th',
+          'label' => 'ไทย',
+        ],
+        [
+          'value' => 'id',
+          'label' => 'Bahasa Indonesia',
+        ],
+        [
+          'value' => 'he',
+          'label' => 'עברית',
+        ],
+        [
+          'value' => 'nl',
+          'label' => 'Nederlands',
+        ],
+        [
+          'value' => 'sv',
+          'label' => 'Svenska',
+        ],
+        [
+          'value' => 'cs',
+          'label' => 'Čeština',
+        ],
+        [
+          'value' => 'el',
+          'label' => 'Ελληνικά',
+        ],
+        [
+          'value' => 'hu',
+          'label' => 'Magyar',
+        ],
+        [
+          'value' => 'ro',
+          'label' => 'Română',
+        ],
+        [
+          'value' => 'uk',
+          'label' => 'Українська',
+        ],
+        [
+          'value' => 'lv',
+          'label' => 'Latviešu',
+        ],
+        [
+          'value' => 'bg',
+          'label' => 'Български',
+        ],
+        [
+          'value' => 'hr',
+          'label' => 'Hrvatski',
+        ],
+        [
+          'value' => 'da',
+          'label' => 'Dansk',
+        ],
+        [
+          'value' => 'et',
+          'label' => 'Eesti',
+        ],
+        [
+          'value' => 'fi',
+          'label' => 'Suomi',
+        ],
+        [
+          'value' => 'ga',
+          'label' => 'Gaeilge',
+        ],
+        [
+          'value' => 'lt',
+          'label' => 'Lietuvių',
+        ],
+        [
+          'value' => 'mt',
+          'label' => 'Malti',
+        ],
+        [
+          'value' => 'sk',
+          'label' => 'Slovenčina',
+        ],
+        [
+          'value' => 'sl',
+          'label' => 'Slovenščina',
+        ],
       ],
     ],
     [
@@ -253,12 +459,23 @@ return [
       'default' => false,
     ],
     [
-      'key' => 'respectReducedMotion',
+      'key' => 'textSizeMode',
       'group' => 'behavior',
-      'type' => 'bool',
-      'label' => 'Respect reduced motion',
-      'help' => 'Honor the visitor\'s prefers-reduced-motion setting.',
-      'default' => true,
+      'type' => 'enum',
+      'label' => 'Font size method',
+      'help' => '"zoom" enlarges the whole page, "rem" only text sized in rem or em. Use "rem" if tooltips or menus appear in the wrong place.',
+      'default' => 'zoom',
+      'optionsTranslatable' => false,
+      'options' => [
+        [
+          'value' => 'zoom',
+          'label' => 'zoom',
+        ],
+        [
+          'value' => 'rem',
+          'label' => 'rem',
+        ],
+      ],
     ],
     [
       'key' => 'hideOnPrint',
@@ -273,8 +490,8 @@ return [
       'group' => 'behavior',
       'type' => 'string',
       'label' => 'Keyboard shortcut',
-      'help' => 'Shortcut to open the widget (e.g. ctrl+alt+a). Empty disables it.',
-      'default' => 'ctrl+alt+a',
+      'help' => 'Shortcut to open the widget (e.g. alt+shift+k). Empty disables it.',
+      'default' => 'alt+shift+k',
       'special' => 'keyboardShortcut',
     ],
     [
@@ -400,6 +617,60 @@ return [
       ],
     ],
     [
+      'key' => 'feature_textSpacing',
+      'group' => 'features',
+      'type' => 'feature_state',
+      'label' => 'Text spacing',
+      'default' => 'default',
+      'feature' => 'textSpacing',
+      'optionsTranslatable' => true,
+      'options' => [
+        [
+          'value' => 'default',
+          'label' => 'Default (widget decides)',
+        ],
+        [
+          'value' => 'on',
+          'label' => 'On by default',
+        ],
+        [
+          'value' => 'off',
+          'label' => 'Off by default',
+        ],
+        [
+          'value' => 'disabled',
+          'label' => 'Hidden',
+        ],
+      ],
+    ],
+    [
+      'key' => 'feature_textAlign',
+      'group' => 'features',
+      'type' => 'feature_state',
+      'label' => 'Align text left',
+      'default' => 'default',
+      'feature' => 'textAlign',
+      'optionsTranslatable' => true,
+      'options' => [
+        [
+          'value' => 'default',
+          'label' => 'Default (widget decides)',
+        ],
+        [
+          'value' => 'on',
+          'label' => 'On by default',
+        ],
+        [
+          'value' => 'off',
+          'label' => 'Off by default',
+        ],
+        [
+          'value' => 'disabled',
+          'label' => 'Hidden',
+        ],
+      ],
+    ],
+    [
       'key' => 'feature_contrast',
       'group' => 'features',
       'type' => 'feature_state',
@@ -454,6 +725,33 @@ return [
       ],
     ],
     [
+      'key' => 'feature_saturation',
+      'group' => 'features',
+      'type' => 'feature_state',
+      'label' => 'Saturation',
+      'default' => 'default',
+      'feature' => 'saturation',
+      'optionsTranslatable' => true,
+      'options' => [
+        [
+          'value' => 'default',
+          'label' => 'Default (widget decides)',
+        ],
+        [
+          'value' => 'on',
+          'label' => 'On by default',
+        ],
+        [
+          'value' => 'off',
+          'label' => 'Off by default',
+        ],
+        [
+          'value' => 'disabled',
+          'label' => 'Hidden',
+        ],
+      ],
+    ],
+    [
       'key' => 'feature_invertColors',
       'group' => 'features',
       'type' => 'feature_state',
@@ -484,7 +782,7 @@ return [
       'key' => 'feature_dyslexiaFont',
       'group' => 'features',
       'type' => 'feature_state',
-      'label' => 'Dyslexia font',
+      'label' => 'Readable font',
       'default' => 'default',
       'feature' => 'dyslexiaFont',
       'optionsTranslatable' => true,
@@ -541,6 +839,33 @@ return [
       'label' => 'Pause animations',
       'default' => 'default',
       'feature' => 'pauseAnimations',
+      'optionsTranslatable' => true,
+      'options' => [
+        [
+          'value' => 'default',
+          'label' => 'Default (widget decides)',
+        ],
+        [
+          'value' => 'on',
+          'label' => 'On by default',
+        ],
+        [
+          'value' => 'off',
+          'label' => 'Off by default',
+        ],
+        [
+          'value' => 'disabled',
+          'label' => 'Hidden',
+        ],
+      ],
+    ],
+    [
+      'key' => 'feature_hideImages',
+      'group' => 'features',
+      'type' => 'feature_state',
+      'label' => 'Hide images',
+      'default' => 'default',
+      'feature' => 'hideImages',
       'optionsTranslatable' => true,
       'options' => [
         [
@@ -728,7 +1053,7 @@ return [
       'group' => 'advanced',
       'type' => 'url',
       'label' => 'Asset base URL',
-      'help' => 'Empty loads from the BAUER GROUP CDN (recommended, always current). Set only to self-host/mirror.',
+      'help' => 'Empty loads from the BAUER GROUP CDN (recommended, always current). To self-host, enter the folder with the loader, the core and the i18n folder of one 2.x release.',
       'asset' => 'base',
       'nullable' => true,
       'emptyMeansDefault' => true,
@@ -738,18 +1063,8 @@ return [
       'group' => 'advanced',
       'type' => 'url',
       'label' => 'Core script URL',
-      'help' => 'Overrides the derived core bundle URL. Advanced self-hosting only.',
+      'help' => 'Only if the core is not in the same folder as the loader. The i18n folder must be next to the core.',
       'asset' => 'core',
-      'nullable' => true,
-      'emptyMeansDefault' => true,
-    ],
-    [
-      'key' => 'cssPath',
-      'group' => 'advanced',
-      'type' => 'url',
-      'label' => 'Stylesheet URL',
-      'help' => 'Overrides the derived stylesheet URL. Advanced self-hosting only.',
-      'asset' => 'css',
       'nullable' => true,
       'emptyMeansDefault' => true,
     ],
@@ -758,18 +1073,8 @@ return [
       'group' => 'advanced',
       'type' => 'string',
       'label' => 'Core SRI hash',
-      'help' => 'Subresource Integrity hash for a pinned core URL. Only with a fixed self-hosted version.',
+      'help' => 'Subresource Integrity hash of a self-hosted core. Update it with every new core file, otherwise the browser blocks the widget. Has no effect while the asset base URL and the core URL are empty.',
       'asset' => 'coreIntegrity',
-      'nullable' => true,
-      'emptyMeansDefault' => true,
-    ],
-    [
-      'key' => 'cssIntegrity',
-      'group' => 'advanced',
-      'type' => 'string',
-      'label' => 'Stylesheet SRI hash',
-      'help' => 'Subresource Integrity hash for a pinned stylesheet URL.',
-      'asset' => 'cssIntegrity',
       'nullable' => true,
       'emptyMeansDefault' => true,
     ],

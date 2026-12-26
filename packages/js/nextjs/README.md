@@ -12,7 +12,7 @@
 npm install @bauer-group/accessibility-widget-nextjs
 ```
 
-**No assets to host** — the widget loads from the BAUER GROUP CDN (floating `v1` tag) and stays current automatically.
+**No assets to host** — the widget loads from the BAUER GROUP CDN (floating `v2` path) and stays current automatically.
 
 ## Usage
 
@@ -36,7 +36,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
 ## Configuration
 
-`AccessibilityWidgetClient` forwards the React wrapper's props; the `config` prop is fully typed (`WidgetConfig`) and accepts **every** option of `window.AccessibilityWidgetConfig` — appearance, behaviour, content and the 15 accessibility features (`initialFeatures` / `disabledFeatures`). Full list (types, defaults, EN/DE): **[configuration reference](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
+`AccessibilityWidgetClient` forwards the React wrapper's props; the `config` prop is fully typed (`WidgetConfig`) and accepts **every** option of `window.AccessibilityWidgetConfig` — appearance, behaviour, content and the 19 accessibility features (`initialFeatures` / `disabledFeatures`). Full list (types, defaults, EN/DE): **[configuration reference](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
 
 ```tsx
 <AccessibilityWidgetClient
@@ -44,7 +44,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 />
 ```
 
-To self-host instead of the CDN, set `loaderSrc`, `coreSrc` and `cssHref` to your own asset URLs (e.g. under `public/accessibility-widget/*`).
+To self-host instead of the CDN, set `loaderSrc` to your copy of the loader (e.g. under `public/accessibility-widget/`). The core file and the `i18n/` folder of the same release belong in the same folder; `coreSrc` is only needed if they are elsewhere. There is no stylesheet ([details](https://github.com/bauer-group/SaaS-AccessibilityWidget/blob/main/docs/usage.md)).
+
+Upgrading from 2.x: see the [upgrade guide](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md).
 
 ## License
 
@@ -66,7 +68,7 @@ MIT · © 2026 BAUER GROUP — the widget loaded at runtime is separately licens
 npm install @bauer-group/accessibility-widget-nextjs
 ```
 
-**Keine Assets zu hosten** — das Widget lädt vom BAUER GROUP CDN (floating `v1`-Tag) und bleibt automatisch aktuell.
+**Keine Assets zu hosten** — das Widget lädt vom BAUER GROUP CDN (wandernder `v2`-Pfad) und bleibt automatisch aktuell.
 
 ### Nutzung
 
@@ -90,7 +92,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
 ### Konfiguration
 
-`AccessibilityWidgetClient` reicht die Props des React-Wrappers durch; die `config`-Prop ist vollständig typisiert (`WidgetConfig`) und akzeptiert **jede** Option von `window.AccessibilityWidgetConfig` — Darstellung, Verhalten, Inhalt und die 15 Barrierefreiheits-Funktionen (`initialFeatures` / `disabledFeatures`). Komplette Liste (Typen, Defaults, EN/DE): **[Konfigurations-Referenz](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
+`AccessibilityWidgetClient` reicht die Props des React-Wrappers durch; die `config`-Prop ist vollständig typisiert (`WidgetConfig`) und akzeptiert **jede** Option von `window.AccessibilityWidgetConfig` — Darstellung, Verhalten, Inhalt und die 19 Barrierefreiheits-Funktionen (`initialFeatures` / `disabledFeatures`). Komplette Liste (Typen, Defaults, EN/DE): **[Konfigurations-Referenz](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
 
 ```tsx
 <AccessibilityWidgetClient
@@ -98,7 +100,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 />
 ```
 
-Zum Self-Hosting statt CDN `loaderSrc`, `coreSrc` und `cssHref` auf eigene Asset-URLs setzen (z. B. unter `public/accessibility-widget/*`).
+Zum Self-Hosting statt CDN `loaderSrc` auf die eigene Kopie des Loaders setzen (z. B. unter `public/accessibility-widget/`). Die Core-Datei und der Ordner `i18n/` desselben Release gehören in denselben Ordner; `coreSrc` ist nur nötig, wenn sie woanders liegen. Ein Stylesheet gibt es nicht ([Details](https://github.com/bauer-group/SaaS-AccessibilityWidget/blob/main/docs/usage.md)).
+
+Umstieg von 2.x: siehe [Upgrade-Anleitung](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md#-deutsch).
 
 ### Lizenz
 

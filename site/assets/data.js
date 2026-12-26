@@ -13,12 +13,12 @@ export const CORE_DOCS = `https://github.com/${CORE_REPO}/tree/main/docs`;
 // Live product demo (the core repo's own GitHub Pages site) — the non-developer
 // destination linked from the header.
 export const CORE_DEMO = 'https://accessibility.widget.professional-hosting.com';
-// Production CDN loader (floating v1 — auto-updates within the major). Embedded
+// Production CDN loader (floating v2 — auto-updates within the major). Embedded
 // on this page so the directory itself runs the widget it advertises.
 export const WIDGET_LOADER =
-  'https://widgets.professional-hosting.com/accessibility-widget/v1/accessibility-widget-loader.min.js';
+  'https://widgets.professional-hosting.com/accessibility-widget/v2/accessibility-widget-loader.min.js';
 export const CDN_SNIPPET =
-  '<script\n  src="https://widgets.professional-hosting.com/accessibility-widget/v1/accessibility-widget-loader.min.js"\n  defer\n></script>';
+  '<script\n  src="https://widgets.professional-hosting.com/accessibility-widget/v2/accessibility-widget-loader.min.js"\n  defer\n></script>';
 
 /**
  * delivery:
@@ -41,8 +41,8 @@ export const INTEGRATIONS = [
     npm: '@bauer-group/accessibility-widget-react',
     req: { en: 'React ≥ 18', de: 'React ≥ 18' },
     desc: {
-      en: 'React component + hook that injects the CDN-hosted widget loader.',
-      de: 'React-Komponente + Hook, die den CDN-gehosteten Widget-Loader einbindet.',
+      en: 'React component that adds the CDN-hosted widget loader.',
+      de: 'React-Komponente, die den CDN-gehosteten Widget-Loader einbindet.',
     },
     source: 'packages/js/react',
   },
@@ -73,8 +73,8 @@ export const INTEGRATIONS = [
     npm: '@bauer-group/accessibility-widget-angular',
     req: { en: 'Angular ≥ 19', de: 'Angular ≥ 19' },
     desc: {
-      en: 'Angular directive that loads the widget on init.',
-      de: 'Angular-Directive, die das Widget beim Init lädt.',
+      en: 'Standalone Angular component that loads the widget.',
+      de: 'Standalone-Komponente für Angular, die das Widget lädt.',
     },
     source: 'packages/js/angular',
   },
@@ -89,8 +89,8 @@ export const INTEGRATIONS = [
     npm: '@bauer-group/accessibility-widget-svelte',
     req: { en: 'Svelte ≥ 5', de: 'Svelte ≥ 5' },
     desc: {
-      en: 'Svelte 5 component + action for the widget.',
-      de: 'Svelte-5-Komponente + Action für das Widget.',
+      en: 'Svelte 5 action that loads the widget.',
+      de: 'Svelte-5-Action, die das Widget lädt.',
     },
     source: 'packages/js/svelte',
   },
@@ -205,8 +205,8 @@ export const INTEGRATIONS = [
     assetPrefix: 'shopify-accessibility-widget',
     req: { en: 'Shopify OS 2.0 · Liquid', de: 'Shopify OS 2.0 · Liquid' },
     desc: {
-      en: 'Theme app extension snippet. Add the snippet to your OS 2.0 theme.',
-      de: 'Theme-App-Extension-Snippet. Snippet in dein OS-2.0-Theme einbinden.',
+      en: 'Block, section and snippet for your OS 2.0 theme.',
+      de: 'Block, Sektion und Snippet für dein OS-2.0-Theme.',
     },
     source: 'packages/shop/shopify',
   },
@@ -268,7 +268,7 @@ export const I18N = {
     hero_cta_demo: 'Try the live demo',
     snippet_title: 'Or embed in one line (recommended)',
     snippet_note:
-      'The CDN one-liner auto-updates within the v1 major. No build step, works on any site.',
+      'The CDN one-liner auto-updates within the v2 major. No build step, works on any site.',
     copy: 'Copy',
     copied: 'Copied!',
     filter_all: 'All',
@@ -322,7 +322,7 @@ export const I18N = {
     hero_cta_demo: 'Zur Live-Demo',
     snippet_title: 'Oder in einer Zeile einbinden (empfohlen)',
     snippet_note:
-      'Der CDN-Einzeiler aktualisiert sich automatisch innerhalb von v1. Kein Build-Schritt, funktioniert auf jeder Seite.',
+      'Der CDN-Einzeiler aktualisiert sich automatisch innerhalb von v2. Kein Build-Schritt, funktioniert auf jeder Seite.',
     copy: 'Kopieren',
     copied: 'Kopiert!',
     filter_all: 'Alle',

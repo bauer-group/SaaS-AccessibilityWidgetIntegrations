@@ -10,7 +10,11 @@ $GLOBALS['wp'] = ['option' => [], 'html' => ''];
 function add_action(string $hook, callable|string $callback): void {}
 function get_option(string $name, mixed $default = false): mixed
 {
-    return $GLOBALS['wp']['option'];
+    return $name === 'accessibility_widget_options' ? $GLOBALS['wp']['option'] : $GLOBALS['wp'][$name] ?? $default;
+}
+function update_option(string $name, mixed $value): void
+{
+    $GLOBALS['wp'][$name === 'accessibility_widget_options' ? 'option' : $name] = $value;
 }
 function wp_parse_args(array $args, array $defaults): array
 {
@@ -52,7 +56,7 @@ function wp_add_inline_script(string $handle, string $code): void
 
 require $root . '/packages/cms/wordpress/accessibility-widget/accessibility-widget.php';
 
-return static function (array $stored): string {
+$render = static function (array $stored): string {
     // The settings page stores every value as a string.
     $GLOBALS['wp'] = [
         'option' => array_map(static fn ($v) => is_bool($v) ? ($v ? '1' : '') : (string) $v, $stored),
@@ -62,3 +66,23 @@ return static function (array $stored): string {
 
     return $GLOBALS['wp']['html'];
 };
+
+$migrate = static function (string $shortcut): string {
+    $GLOBALS['wp'] = ['option' => ['keyboardShortcut' => $shortcut, 'cssPath' => '/a.css'], 'html' => ''];
+    accessibility_widget_upgrade();
+    $migrated = $GLOBALS['wp']['option'];
+    if (isset($migrated['cssPath'])) {
+        throw new LogicException('The update must remove options that are gone.');
+    }
+
+    // Only once: an admin may choose the old shortcut again.
+    $GLOBALS['wp']['option']['keyboardShortcut'] = 'ctrl+alt+a';
+    accessibility_widget_upgrade();
+    if ($GLOBALS['wp']['option']['keyboardShortcut'] !== 'ctrl+alt+a') {
+        throw new LogicException('The update must not run twice.');
+    }
+
+    return $migrated['keyboardShortcut'];
+};
+
+return ['render' => $render, 'migrate' => $migrate];

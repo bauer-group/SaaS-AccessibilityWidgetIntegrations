@@ -94,6 +94,66 @@
         <option><id>ro</id><name>Română</name></option>
         <option><id>uk</id><name>Українська</name></option>
         <option><id>lv</id><name>Latviešu</name></option>
+        <option><id>bg</id><name>Български</name></option>
+        <option><id>hr</id><name>Hrvatski</name></option>
+        <option><id>da</id><name>Dansk</name></option>
+        <option><id>et</id><name>Eesti</name></option>
+        <option><id>fi</id><name>Suomi</name></option>
+        <option><id>ga</id><name>Gaeilge</name></option>
+        <option><id>lt</id><name>Lietuvių</name></option>
+        <option><id>mt</id><name>Malti</name></option>
+        <option><id>sk</id><name>Slovenčina</name></option>
+        <option><id>sl</id><name>Slovenščina</name></option>
+      </options>
+    </input-field>
+
+    <input-field type="single-select">
+      <name>fallbackLocale</name>
+      <defaultValue>en</defaultValue>
+      <label>Fallback language</label>
+      <label lang="de-DE">Ersatzsprache</label>
+      <helpText>Used with &quot;Auto&quot; when the widget supports neither the page language nor the browser language.</helpText>
+      <helpText lang="de-DE">Gilt bei „Auto“, wenn das Widget weder die Seiten- noch die Browsersprache unterstützt.</helpText>
+      <options>
+        <option><id>de</id><name>Deutsch</name></option>
+        <option><id>en</id><name>English</name></option>
+        <option><id>fr</id><name>Français</name></option>
+        <option><id>es</id><name>Español</name></option>
+        <option><id>it</id><name>Italiano</name></option>
+        <option><id>pl</id><name>Polski</name></option>
+        <option><id>tr</id><name>Türkçe</name></option>
+        <option><id>ar</id><name>العربية</name></option>
+        <option><id>zh</id><name>中文</name></option>
+        <option><id>hi</id><name>हिन्दी</name></option>
+        <option><id>pt</id><name>Português</name></option>
+        <option><id>bn</id><name>বাংলা</name></option>
+        <option><id>ru</id><name>Русский</name></option>
+        <option><id>ja</id><name>日本語</name></option>
+        <option><id>ko</id><name>한국어</name></option>
+        <option><id>vi</id><name>Tiếng Việt</name></option>
+        <option><id>fa</id><name>فارسی</name></option>
+        <option><id>ur</id><name>اردو</name></option>
+        <option><id>th</id><name>ไทย</name></option>
+        <option><id>id</id><name>Bahasa Indonesia</name></option>
+        <option><id>he</id><name>עברית</name></option>
+        <option><id>nl</id><name>Nederlands</name></option>
+        <option><id>sv</id><name>Svenska</name></option>
+        <option><id>cs</id><name>Čeština</name></option>
+        <option><id>el</id><name>Ελληνικά</name></option>
+        <option><id>hu</id><name>Magyar</name></option>
+        <option><id>ro</id><name>Română</name></option>
+        <option><id>uk</id><name>Українська</name></option>
+        <option><id>lv</id><name>Latviešu</name></option>
+        <option><id>bg</id><name>Български</name></option>
+        <option><id>hr</id><name>Hrvatski</name></option>
+        <option><id>da</id><name>Dansk</name></option>
+        <option><id>et</id><name>Eesti</name></option>
+        <option><id>fi</id><name>Suomi</name></option>
+        <option><id>ga</id><name>Gaeilge</name></option>
+        <option><id>lt</id><name>Lietuvių</name></option>
+        <option><id>mt</id><name>Malti</name></option>
+        <option><id>sk</id><name>Slovenčina</name></option>
+        <option><id>sl</id><name>Slovenščina</name></option>
       </options>
     </input-field>
 
@@ -119,13 +179,17 @@
       <helpText lang="de-DE">Besucher können die Schaltfläche verschieben.</helpText>
     </input-field>
 
-    <input-field type="bool">
-      <name>respectReducedMotion</name>
-      <defaultValue>true</defaultValue>
-      <label>Respect reduced motion</label>
-      <label lang="de-DE">„Reduzierte Bewegung“ beachten</label>
-      <helpText>Honor the visitor's prefers-reduced-motion setting.</helpText>
-      <helpText lang="de-DE">Die Einstellung „prefers-reduced-motion“ des Besuchers berücksichtigen.</helpText>
+    <input-field type="single-select">
+      <name>textSizeMode</name>
+      <defaultValue>zoom</defaultValue>
+      <label>Font size method</label>
+      <label lang="de-DE">Methode der Schriftvergrößerung</label>
+      <helpText>&quot;zoom&quot; enlarges the whole page, &quot;rem&quot; only text sized in rem or em. Use &quot;rem&quot; if tooltips or menus appear in the wrong place.</helpText>
+      <helpText lang="de-DE">„zoom“ vergrößert die ganze Seite, „rem“ nur Text mit rem- oder em-Größen. „rem“ wählen, wenn Tooltips oder Menüs falsch platziert sind.</helpText>
+      <options>
+        <option><id>zoom</id><name>zoom</name></option>
+        <option><id>rem</id><name>rem</name></option>
+      </options>
     </input-field>
 
     <input-field type="bool">
@@ -139,11 +203,11 @@
 
     <input-field type="text">
       <name>keyboardShortcut</name>
-      <defaultValue>ctrl+alt+a</defaultValue>
+      <defaultValue>alt+shift+k</defaultValue>
       <label>Keyboard shortcut</label>
       <label lang="de-DE">Tastenkürzel</label>
-      <helpText>Shortcut to open the widget (e.g. ctrl+alt+a). Empty disables it.</helpText>
-      <helpText lang="de-DE">Tastenkürzel zum Öffnen (z. B. ctrl+alt+a). Leer = deaktiviert.</helpText>
+      <helpText>Shortcut to open the widget (e.g. alt+shift+k). Empty disables it.</helpText>
+      <helpText lang="de-DE">Tastenkürzel zum Öffnen (z. B. alt+shift+k). Leer = deaktiviert.</helpText>
     </input-field>
 
     <input-field type="text">
@@ -287,6 +351,64 @@
     </input-field>
 
     <input-field type="single-select">
+      <name>feature_textSpacing</name>
+      <defaultValue>default</defaultValue>
+      <label>Text spacing</label>
+      <label lang="de-DE">Textabstände</label>
+      <options>
+        <option>
+          <id>default</id>
+          <name>Default (widget decides)</name>
+          <name lang="de-DE">Standard (Widget entscheidet)</name>
+        </option>
+        <option>
+          <id>on</id>
+          <name>On by default</name>
+          <name lang="de-DE">Standardmäßig an</name>
+        </option>
+        <option>
+          <id>off</id>
+          <name>Off by default</name>
+          <name lang="de-DE">Standardmäßig aus</name>
+        </option>
+        <option>
+          <id>disabled</id>
+          <name>Hidden</name>
+          <name lang="de-DE">Ausgeblendet</name>
+        </option>
+      </options>
+    </input-field>
+
+    <input-field type="single-select">
+      <name>feature_textAlign</name>
+      <defaultValue>default</defaultValue>
+      <label>Align text left</label>
+      <label lang="de-DE">Text linksbündig</label>
+      <options>
+        <option>
+          <id>default</id>
+          <name>Default (widget decides)</name>
+          <name lang="de-DE">Standard (Widget entscheidet)</name>
+        </option>
+        <option>
+          <id>on</id>
+          <name>On by default</name>
+          <name lang="de-DE">Standardmäßig an</name>
+        </option>
+        <option>
+          <id>off</id>
+          <name>Off by default</name>
+          <name lang="de-DE">Standardmäßig aus</name>
+        </option>
+        <option>
+          <id>disabled</id>
+          <name>Hidden</name>
+          <name lang="de-DE">Ausgeblendet</name>
+        </option>
+      </options>
+    </input-field>
+
+    <input-field type="single-select">
       <name>feature_contrast</name>
       <defaultValue>default</defaultValue>
       <label>Contrast</label>
@@ -345,6 +467,35 @@
     </input-field>
 
     <input-field type="single-select">
+      <name>feature_saturation</name>
+      <defaultValue>default</defaultValue>
+      <label>Saturation</label>
+      <label lang="de-DE">Sättigung</label>
+      <options>
+        <option>
+          <id>default</id>
+          <name>Default (widget decides)</name>
+          <name lang="de-DE">Standard (Widget entscheidet)</name>
+        </option>
+        <option>
+          <id>on</id>
+          <name>On by default</name>
+          <name lang="de-DE">Standardmäßig an</name>
+        </option>
+        <option>
+          <id>off</id>
+          <name>Off by default</name>
+          <name lang="de-DE">Standardmäßig aus</name>
+        </option>
+        <option>
+          <id>disabled</id>
+          <name>Hidden</name>
+          <name lang="de-DE">Ausgeblendet</name>
+        </option>
+      </options>
+    </input-field>
+
+    <input-field type="single-select">
       <name>feature_invertColors</name>
       <defaultValue>default</defaultValue>
       <label>Invert colors</label>
@@ -376,8 +527,8 @@
     <input-field type="single-select">
       <name>feature_dyslexiaFont</name>
       <defaultValue>default</defaultValue>
-      <label>Dyslexia font</label>
-      <label lang="de-DE">Dyslexie-Schrift</label>
+      <label>Readable font</label>
+      <label lang="de-DE">Lesefreundliche Schrift</label>
       <options>
         <option>
           <id>default</id>
@@ -436,6 +587,35 @@
       <defaultValue>default</defaultValue>
       <label>Pause animations</label>
       <label lang="de-DE">Animationen pausieren</label>
+      <options>
+        <option>
+          <id>default</id>
+          <name>Default (widget decides)</name>
+          <name lang="de-DE">Standard (Widget entscheidet)</name>
+        </option>
+        <option>
+          <id>on</id>
+          <name>On by default</name>
+          <name lang="de-DE">Standardmäßig an</name>
+        </option>
+        <option>
+          <id>off</id>
+          <name>Off by default</name>
+          <name lang="de-DE">Standardmäßig aus</name>
+        </option>
+        <option>
+          <id>disabled</id>
+          <name>Hidden</name>
+          <name lang="de-DE">Ausgeblendet</name>
+        </option>
+      </options>
+    </input-field>
+
+    <input-field type="single-select">
+      <name>feature_hideImages</name>
+      <defaultValue>default</defaultValue>
+      <label>Hide images</label>
+      <label lang="de-DE">Bilder ausblenden</label>
       <options>
         <option>
           <id>default</id>
@@ -643,40 +823,24 @@
       <name>assetBase</name>
       <label>Asset base URL</label>
       <label lang="de-DE">Asset-Basis-URL</label>
-      <helpText>Empty loads from the BAUER GROUP CDN (recommended, always current). Set only to self-host/mirror.</helpText>
-      <helpText lang="de-DE">Leer = Laden vom BAUER GROUP CDN (empfohlen, immer aktuell). Nur zum Self-Hosting/Spiegeln setzen.</helpText>
+      <helpText>Empty loads from the BAUER GROUP CDN (recommended, always current). To self-host, enter the folder with the loader, the core and the i18n folder of one 2.x release.</helpText>
+      <helpText lang="de-DE">Leer = Laden vom BAUER GROUP CDN (empfohlen, immer aktuell). Zum Self-Hosting den Ordner mit Loader, Core und i18n-Ordner eines 2.x-Release angeben.</helpText>
     </input-field>
 
     <input-field type="text">
       <name>corePath</name>
       <label>Core script URL</label>
       <label lang="de-DE">Core-Skript-URL</label>
-      <helpText>Overrides the derived core bundle URL. Advanced self-hosting only.</helpText>
-      <helpText lang="de-DE">Überschreibt die abgeleitete Core-Bundle-URL. Nur für fortgeschrittenes Self-Hosting.</helpText>
-    </input-field>
-
-    <input-field type="text">
-      <name>cssPath</name>
-      <label>Stylesheet URL</label>
-      <label lang="de-DE">Stylesheet-URL</label>
-      <helpText>Overrides the derived stylesheet URL. Advanced self-hosting only.</helpText>
-      <helpText lang="de-DE">Überschreibt die abgeleitete Stylesheet-URL. Nur für fortgeschrittenes Self-Hosting.</helpText>
+      <helpText>Only if the core is not in the same folder as the loader. The i18n folder must be next to the core.</helpText>
+      <helpText lang="de-DE">Nur nötig, wenn der Core nicht im selben Ordner wie der Loader liegt. Der i18n-Ordner muss neben dem Core liegen.</helpText>
     </input-field>
 
     <input-field type="text">
       <name>coreIntegrity</name>
       <label>Core SRI hash</label>
       <label lang="de-DE">Core-SRI-Hash</label>
-      <helpText>Subresource Integrity hash for a pinned core URL. Only with a fixed self-hosted version.</helpText>
-      <helpText lang="de-DE">Subresource-Integrity-Hash für eine gepinnte Core-URL. Nur mit fester, selbst gehosteter Version.</helpText>
-    </input-field>
-
-    <input-field type="text">
-      <name>cssIntegrity</name>
-      <label>Stylesheet SRI hash</label>
-      <label lang="de-DE">Stylesheet-SRI-Hash</label>
-      <helpText>Subresource Integrity hash for a pinned stylesheet URL.</helpText>
-      <helpText lang="de-DE">Subresource-Integrity-Hash für eine gepinnte Stylesheet-URL.</helpText>
+      <helpText>Subresource Integrity hash of a self-hosted core. Update it with every new core file, otherwise the browser blocks the widget. Has no effect while the asset base URL and the core URL are empty.</helpText>
+      <helpText lang="de-DE">Subresource-Integrity-Hash eines selbst gehosteten Core. Bei jeder neuen Core-Datei anpassen, sonst blockiert der Browser das Widget. Ohne Wirkung, solange Asset-Basis-URL und Core-URL leer sind.</helpText>
     </input-field>
   </card>
 </config>

@@ -49,21 +49,19 @@
     <link rel="stylesheet" href="./assets/styles.css" />
 
     <!-- Eat our own dog food: the directory runs the very widget it advertises,
-         loaded from the production CDN (floating v1). -->
+         loaded from the production CDN (floating v2). -->
     <script>
       window.AccessibilityWidgetConfig = {
-        corePath: 'https://widgets.professional-hosting.com/accessibility-widget/v1/accessibility-widget-core.min.js',
-        cssPath: 'https://widgets.professional-hosting.com/accessibility-widget/v1/accessibility-widget.min.css',
         locale: 'auto',
+        fallbackLocale: 'de',
         position: 'bottom-right',
         primaryColor: '#0058a3',
         statementUrl: '/barrierefreiheit.html',
-        respectReducedMotion: true,
         hideOnPrint: true,
       };
     </script>
     <script
-      src="https://widgets.professional-hosting.com/accessibility-widget/v1/accessibility-widget-loader.min.js"
+      src="https://widgets.professional-hosting.com/accessibility-widget/v2/accessibility-widget-loader.min.js"
       defer
     ></script>
   </head>

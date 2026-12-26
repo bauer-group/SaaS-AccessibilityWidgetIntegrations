@@ -43,6 +43,18 @@ export default function Page() {
 `,
 );
 
+// The React package in a server component, without the wrapper around it.
+mkdirSync(join(app, 'app', 'react'));
+writeFileSync(
+  join(app, 'app', 'react', 'page.jsx'),
+  `import { AccessibilityWidget } from '@bauer-group/accessibility-widget-react';
+
+export default function Page() {
+  return <AccessibilityWidget />;
+}
+`,
+);
+
 const next = createRequire(import.meta.url).resolve('next/dist/bin/next');
 execFileSync(process.execPath, [next, 'build', '--webpack', app], {
   env: { ...process.env, NEXT_TELEMETRY_DISABLED: '1' },

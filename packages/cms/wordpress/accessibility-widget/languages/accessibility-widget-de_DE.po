@@ -54,6 +54,12 @@ msgstr "Sprache"
 msgid "Widget UI language. \"Auto\" detects the browser/page language."
 msgstr "Sprache der Widget-Oberfläche. „Auto“ erkennt die Browser-/Seitensprache."
 
+msgid "Fallback language"
+msgstr "Ersatzsprache"
+
+msgid "Used with \"Auto\" when the widget supports neither the page language nor the browser language."
+msgstr "Gilt bei „Auto“, wenn das Widget weder die Seiten- noch die Browsersprache unterstützt."
+
 msgid "Button label"
 msgstr "Schaltflächen-Beschriftung"
 
@@ -66,11 +72,11 @@ msgstr "Verschiebbare Schaltfläche"
 msgid "Let visitors drag the button to reposition it."
 msgstr "Besucher können die Schaltfläche verschieben."
 
-msgid "Respect reduced motion"
-msgstr "„Reduzierte Bewegung“ beachten"
+msgid "Font size method"
+msgstr "Methode der Schriftvergrößerung"
 
-msgid "Honor the visitor's prefers-reduced-motion setting."
-msgstr "Die Einstellung „prefers-reduced-motion“ des Besuchers berücksichtigen."
+msgid "\"zoom\" enlarges the whole page, \"rem\" only text sized in rem or em. Use \"rem\" if tooltips or menus appear in the wrong place."
+msgstr "„zoom“ vergrößert die ganze Seite, „rem“ nur Text mit rem- oder em-Größen. „rem“ wählen, wenn Tooltips oder Menüs falsch platziert sind."
 
 msgid "Hide on print"
 msgstr "Beim Drucken ausblenden"
@@ -81,8 +87,8 @@ msgstr "Widget in der Druckansicht ausblenden."
 msgid "Keyboard shortcut"
 msgstr "Tastenkürzel"
 
-msgid "Shortcut to open the widget (e.g. ctrl+alt+a). Empty disables it."
-msgstr "Tastenkürzel zum Öffnen (z. B. ctrl+alt+a). Leer = deaktiviert."
+msgid "Shortcut to open the widget (e.g. alt+shift+k). Empty disables it."
+msgstr "Tastenkürzel zum Öffnen (z. B. alt+shift+k). Leer = deaktiviert."
 
 msgid "Storage key"
 msgstr "Speicher-Schlüssel"
@@ -117,32 +123,20 @@ msgstr "Kurzer Hinweis im Widget-Panel."
 msgid "Asset base URL"
 msgstr "Asset-Basis-URL"
 
-msgid "Empty loads from the BAUER GROUP CDN (recommended, always current). Set only to self-host/mirror."
-msgstr "Leer = Laden vom BAUER GROUP CDN (empfohlen, immer aktuell). Nur zum Self-Hosting/Spiegeln setzen."
+msgid "Empty loads from the BAUER GROUP CDN (recommended, always current). To self-host, enter the folder with the loader, the core and the i18n folder of one 2.x release."
+msgstr "Leer = Laden vom BAUER GROUP CDN (empfohlen, immer aktuell). Zum Self-Hosting den Ordner mit Loader, Core und i18n-Ordner eines 2.x-Release angeben."
 
 msgid "Core script URL"
 msgstr "Core-Skript-URL"
 
-msgid "Overrides the derived core bundle URL. Advanced self-hosting only."
-msgstr "Überschreibt die abgeleitete Core-Bundle-URL. Nur für fortgeschrittenes Self-Hosting."
-
-msgid "Stylesheet URL"
-msgstr "Stylesheet-URL"
-
-msgid "Overrides the derived stylesheet URL. Advanced self-hosting only."
-msgstr "Überschreibt die abgeleitete Stylesheet-URL. Nur für fortgeschrittenes Self-Hosting."
+msgid "Only if the core is not in the same folder as the loader. The i18n folder must be next to the core."
+msgstr "Nur nötig, wenn der Core nicht im selben Ordner wie der Loader liegt. Der i18n-Ordner muss neben dem Core liegen."
 
 msgid "Core SRI hash"
 msgstr "Core-SRI-Hash"
 
-msgid "Subresource Integrity hash for a pinned core URL. Only with a fixed self-hosted version."
-msgstr "Subresource-Integrity-Hash für eine gepinnte Core-URL. Nur mit fester, selbst gehosteter Version."
-
-msgid "Stylesheet SRI hash"
-msgstr "Stylesheet-SRI-Hash"
-
-msgid "Subresource Integrity hash for a pinned stylesheet URL."
-msgstr "Subresource-Integrity-Hash für eine gepinnte Stylesheet-URL."
+msgid "Subresource Integrity hash of a self-hosted core. Update it with every new core file, otherwise the browser blocks the widget. Has no effect while the asset base URL and the core URL are empty."
+msgstr "Subresource-Integrity-Hash eines selbst gehosteten Core. Bei jeder neuen Core-Datei anpassen, sonst blockiert der Browser das Widget. Ohne Wirkung, solange Asset-Basis-URL und Core-URL leer sind."
 
 msgid "Per-feature default state. \"Hidden\" removes the feature from the panel."
 msgstr "Standardzustand je Funktion. „Ausgeblendet“ entfernt die Funktion aus dem Panel."
@@ -156,23 +150,35 @@ msgstr "Zeilenhöhe"
 msgid "Letter spacing"
 msgstr "Buchstabenabstand"
 
+msgid "Text spacing"
+msgstr "Textabstände"
+
+msgid "Align text left"
+msgstr "Text linksbündig"
+
 msgid "Contrast"
 msgstr "Kontrast"
 
 msgid "Grayscale"
 msgstr "Graustufen"
 
+msgid "Saturation"
+msgstr "Sättigung"
+
 msgid "Invert colors"
 msgstr "Farben invertieren"
 
-msgid "Dyslexia font"
-msgstr "Dyslexie-Schrift"
+msgid "Readable font"
+msgstr "Lesefreundliche Schrift"
 
 msgid "Highlight links"
 msgstr "Links hervorheben"
 
 msgid "Pause animations"
 msgstr "Animationen pausieren"
+
+msgid "Hide images"
+msgstr "Bilder ausblenden"
 
 msgid "Big cursor"
 msgstr "Großer Mauszeiger"

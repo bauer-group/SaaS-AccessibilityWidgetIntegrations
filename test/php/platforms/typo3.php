@@ -33,6 +33,11 @@ namespace TYPO3\CMS\Core\Configuration {
         {
             return self::$stored;
         }
+
+        public function set(string $extension, array $configuration): void
+        {
+            self::$stored = $configuration;
+        }
     }
 }
 
@@ -65,8 +70,21 @@ namespace TYPO3\CMS\Core\Security\ContentSecurityPolicy {
     }
 }
 
+namespace TYPO3\CMS\Install\Attribute {
+    #[\Attribute]
+    final class UpgradeWizard
+    {
+        public function __construct(string $identifier) {}
+    }
+}
+
+namespace TYPO3\CMS\Install\Updates {
+    interface UpgradeWizardInterface {}
+}
+
 namespace {
     use BauerGroup\AccessibilityWidget\Middleware\WidgetConfigMiddleware;
+    use BauerGroup\AccessibilityWidget\Updates\DefaultShortcutUpgradeWizard;
     use Psr\Http\Message\ResponseInterface;
     use Psr\Http\Message\ServerRequestInterface;
     use Psr\Http\Server\RequestHandlerInterface;
@@ -96,8 +114,9 @@ namespace {
     $dir = $root . '/packages/cms/typo3/accessibility_widget/Classes';
     require $dir . '/ConfigBuilder.php';
     require $dir . '/Middleware/WidgetConfigMiddleware.php';
+    require $dir . '/Updates/DefaultShortcutUpgradeWizard.php';
 
-    return static function (array $stored, ?ConsumableNonce $nonce = null): string {
+    $render = static function (array $stored, ?ConsumableNonce $nonce = null): string {
         // Extension Configuration stores every value as a string.
         ExtensionConfiguration::$stored = array_map(
             static fn ($v) => is_bool($v) ? ($v ? '1' : '0') : (string) $v,
@@ -125,4 +144,19 @@ namespace {
 
         return (new WidgetConfigMiddleware())->process($request, $handler)->getBody();
     };
+
+    $migrate = static function (string $shortcut): string {
+        ExtensionConfiguration::$stored = ['keyboardShortcut' => $shortcut, 'locale' => 'de'];
+        $wizard = new DefaultShortcutUpgradeWizard(new ExtensionConfiguration());
+        if ($wizard->updateNecessary()) {
+            $wizard->executeUpdate();
+        }
+        if ($wizard->updateNecessary() || ExtensionConfiguration::$stored['locale'] !== 'de') {
+            throw new LogicException('The wizard must finish and keep the other settings.');
+        }
+
+        return ExtensionConfiguration::$stored['keyboardShortcut'];
+    };
+
+    return ['render' => $render, 'migrate' => $migrate];
 }

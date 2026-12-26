@@ -32,10 +32,12 @@ export interface Option {
   group: Group['id'];
   type: OptionType;
   /** For `type: 'enum'`: which canonical value list to use. */
-  source?: 'positions' | 'locales';
+  source?: 'positions' | 'locales' | 'fallbackLocales' | 'textSizeModes';
   default?: string | number | boolean;
   /** Empty admin value is valid and simply omitted from the runtime config. */
   nullable?: boolean;
+  /** The widget accepts `null` for "not set", so the wrapper types allow it. */
+  runtimeNull?: boolean;
   /** Empty ⇒ omit the key entirely (asset overrides; resolved at inject time). */
   emptyMeansDefault?: boolean;
   /** Dotted runtime path for nesting, e.g. `offset.x`. Defaults to `key`. */
@@ -45,7 +47,7 @@ export interface Option {
   /** `url-safe`: reject `javascript:` / `data:` schemes. */
   validate?: 'url-safe';
   /** Asset-resolution role (Advanced group). Drives TS runtime type + inject builders. */
-  asset?: 'base' | 'core' | 'css' | 'coreIntegrity' | 'cssIntegrity';
+  asset?: 'base' | 'core' | 'coreIntegrity';
   min?: number;
   max?: number;
   i18n: {
@@ -56,11 +58,13 @@ export interface Option {
 
 export interface WidgetConfigSchema {
   CDN_BASE: string;
-  ASSET_FILES: { loader: string; core: string; css: string };
+  ASSET_FILES: { loader: string; core: string };
   GROUPS: Group[];
   POSITIONS: string[];
   LOCALES: string[];
   LOCALE_LABELS: Record<string, string>;
+  FALLBACK_LOCALES: string[];
+  TEXT_SIZE_MODES: string[];
   FEATURES: Feature[];
   FEATURE_STATES: FeatureState[];
   FEATURE_STATE_DEFAULT: string;
