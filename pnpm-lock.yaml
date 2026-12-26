@@ -42,10 +42,10 @@ importers:
     devDependencies:
       '@angular/common':
         specifier: ^20.3.34
-        version: 20.3.34(@angular/core@20.3.33(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)
+        version: 20.3.34(@angular/core@22.3.3(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)
       '@angular/core':
-        specifier: ^20.3.28
-        version: 20.3.33(rxjs@7.8.2)(zone.js@0.16.4)
+        specifier: ^22.3.3
+        version: 22.3.3(rxjs@7.8.2)(zone.js@0.16.4)
       rimraf:
         specifier: ^6.1.5
         version: 6.1.5
@@ -159,13 +159,13 @@ packages:
       '@angular/core': 20.3.34
       rxjs: ^6.5.3 || ^7.4.0
 
-  '@angular/core@20.3.33':
-    resolution: {integrity: sha512-Ld/AhODjPf8c14xUOWUnJygaZb2TsRy99ZhwFkEsRJOzqauzEFovb8Hb2MEaB1e4RolADN+HWxPvE4n+u3HFmA==}
-    engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
+  '@angular/core@22.3.3':
+    resolution: {integrity: sha512-ZjYy8TiFYBS+yXAut9zFMYUj4s5G6Mv3RoWztG+D9Ls8eD/a8wQML+cNLghiHWXOfWRr4nBe/c+U4xRdttTFEw==}
+    engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0}
     peerDependencies:
-      '@angular/compiler': 20.3.33
+      '@angular/compiler': 22.3.3
       rxjs: ^6.5.3 || ^7.4.0
-      zone.js: ~0.15.0
+      zone.js: ~0.15.0 || ~0.16.0
     peerDependenciesMeta:
       '@angular/compiler':
         optional: true
@@ -5076,16 +5076,16 @@ packages:
 
 snapshots:
 
-  '@angular/common@20.3.34(@angular/core@20.3.33(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)':
+  '@angular/common@20.3.34(@angular/core@22.3.3(rxjs@7.8.2)(zone.js@0.16.4))(rxjs@7.8.2)':
     dependencies:
-      '@angular/core': 20.3.33(rxjs@7.8.2)(zone.js@0.16.4)
+      '@angular/core': 22.3.3(rxjs@7.8.2)(zone.js@0.16.4)
       rxjs: 7.8.2
       tslib: 2.8.1
 
-  '@angular/core@20.3.33(rxjs@7.8.2)(zone.js@0.16.4)':
+  '@angular/core@22.3.3(rxjs@7.8.2)(zone.js@0.16.4)':
     dependencies:
       rxjs: 7.8.2
-      tslib: 2.8.1
+      tslib: 2.9.1
     optionalDependencies:
       zone.js: 0.16.4
 
