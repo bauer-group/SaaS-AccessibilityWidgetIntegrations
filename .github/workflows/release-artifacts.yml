@@ -111,7 +111,7 @@ jobs:
   deploy-wordpress-org:
     name: 🌐 Deploy to WordPress.org
     needs: [resolve, package-zips]
-    # Enable once the plugin is approved on WordPress.org and the SVN secrets exist.
+    # Do not enable with this SLUG: it belongs to another vendor, see docs/distribution.md.
     if: ${{ vars.PUBLISH_WORDPRESS_ORG == 'true' }}
     continue-on-error: true
     runs-on: ubuntu-latest

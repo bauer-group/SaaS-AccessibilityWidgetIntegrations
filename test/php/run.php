@@ -112,6 +112,13 @@ foreach (['tel:+49123', '//example.com', '\\\\example.com', '/\\example.com', 'j
     $same("link target $url is dropped", false, isset($config['statementUrl']));
 }
 
+if ($platform === 'wordpress') {
+    // Another vendor owns the slug on WordPress.org; see the note in the plugin header.
+    $plugin = file_get_contents("$root/packages/cms/wordpress/accessibility-widget/accessibility-widget.php");
+    preg_match('~^ \* Update URI:\s+https://([^/\s]+)~m', $plugin, $match);
+    $same('updates never come from WordPress.org', 'github.com', $match[1] ?? null);
+}
+
 foreach ($failures as $failure) {
     fwrite(STDERR, "  ✕ $platform: $failure\n");
 }

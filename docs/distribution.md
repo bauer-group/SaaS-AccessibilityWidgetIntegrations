@@ -107,6 +107,12 @@ it per tag (`composer validate` runs with `--no-check-publish`, so version-less 
 
 ## WordPress.org
 
+> **Not ready:** the slug `accessibility-widget` belongs to another vendor there. The
+> plugin first needs its own slug, which means renaming the folder, the main file, the
+> text domain and `SLUG` in `release-artifacts.yml`. Until then the `Update URI` header
+> must stay: without it, WordPress offers the other vendor's plugin as an update of this
+> one and replaces it. Remove the header only from the build for WordPress.org.
+
 1. Submit the plugin once at https://wordpress.org/plugins/developers/add/ (review).
 2. After approval, add secrets `WPORG_SVN_USERNAME` / `WPORG_SVN_PASSWORD` and set
    the repo variable `PUBLISH_WORDPRESS_ORG=true`.

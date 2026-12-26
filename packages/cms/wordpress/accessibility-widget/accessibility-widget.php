@@ -11,8 +11,12 @@
  * License URI:       https://opensource.org/licenses/MIT
  * Text Domain:       accessibility-widget
  * Domain Path:       /languages
- * Update URI:        https://github.com/bauer-group/SaaS-AccessibilityWidget
+ * Update URI:        https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations
  */
+
+// Keep the Update URI header: the slug accessibility-widget belongs to another
+// vendor on WordPress.org. Without the header WordPress would offer that plugin
+// as an update of this one and replace it.
 
 use BauerGroup\AccessibilityWidget\ConfigBuilder;
 
