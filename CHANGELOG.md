@@ -4,6 +4,50 @@ All notable changes to this project are documented here. This file is maintained
 automatically by [semantic-release](https://github.com/semantic-release/semantic-release)
 on every release to `main`.
 
+## [2.2.0](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/compare/v2.1.2...v2.2.0) (2026-12-26)
+
+### 🚀 Features
+
+* **config:** added Latvian as a widget language ([8579de2](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/8579de24cb133db84066da6da76043e36afad43b))
+* **magento:** added a switch to disable the widget ([ecaa19f](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/ecaa19fe9a4077198c08d2d01a16ce651015b7b7))
+
+### 🐛 Bug Fixes
+
+* **angular:** fixed the component for ahead-of-time compiled apps ([ac22a45](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/ac22a45ff502116acef3789c983fee1e284196f0))
+* **config:** aligned the link check with the widget ([25147a7](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/25147a7ab7c67c3da0fd5a69b7608bd2b81a3ce9))
+* **drupal:** fixed stale settings and kept admin pages clean ([7fc4df6](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/7fc4df6d8614b1425edce1ee8abce52b1a3a02e8))
+* **license:** shipped the license text with every package ([cd42b81](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/cd42b818c2290d8fe07b06fced4d677d303336d8))
+* **magento:** made the widget work in the checkout ([e273894](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/e273894c7083c740b7a2ed54c6e6f2dd3086f78b))
+* **nuxt:** corrected the install path of the plugin files ([9e1c182](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/9e1c182d03c484797334b8ccf6c28f56433872bd))
+* **react:** supported server components as importers ([a821f68](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/a821f688f3c9c4f20ada11cfc52870875751e45b))
+* **shopify:** kept the keyboard shortcut in the classic snippet ([b824a34](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/b824a343112ffe7f3a52a08fa25e5e5b68ae042a))
+* **shopify:** made the block installable in a theme ([56385c8](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/56385c83f6eb5f429cc3adf87fc3c22159111873))
+* **svelte:** fixed the package entry for JavaScript consumers ([73b94de](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/73b94de00665d6c2cb1bea20fe6e269c41d96824))
+* **typo3:** supported the frontend content security policy ([f0ab1a6](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/f0ab1a69b6eaa199a1b6490505fbb686ea730e45))
+* **wordpress:** corrected the update source and documented its purpose ([3a1ae3b](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/3a1ae3b9dbf95d421f8e91580c984027685e2eab))
+
+### ♻️ Code Refactoring
+
+* **config:** moved the PHP config assembly into one class ([2d90322](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/2d903220b3b7c69077374bc342bd19f5c02b6748))
+
+### 🔧 Maintenance
+
+* **ci:** bump actions/setup-node from 6 to 7 ([#3](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/issues/3)) ([00f7b63](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/00f7b63b89089d1558a83d204c55fe65c477372b))
+* **ci:** ignored major updates of @types/node ([d908b2f](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/d908b2f19a20b83b5eba2aae9a236b216d0ce9e1))
+* **deps:** added glob and minimatch overrides for advisories ([83f902b](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/83f902ba9e2b1cc6d1f91e4427d5ea561c25342d))
+* **deps:** bump @angular/common from 20.3.34 to 22.3.4 ([#21](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/issues/21)) ([51516d8](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/51516d8dfa5b527988da76b1d6a19edee7ac803e))
+* **deps:** bump @angular/core from 20.3.33 to 22.3.3 ([#23](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/issues/23)) ([9d88bee](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/9d88bee247d8e72abc26d989f5933a7ed9a26c42))
+* **deps:** bump @eslint/js from 9.39.4 to 9.39.5 ([#18](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/issues/18)) ([49ed8fd](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/49ed8fdea143abe6ae9d7eb77145f76a81c74f58))
+* **deps:** bump eslint from 9.39.4 to 10.17.0 ([#25](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/issues/25)) ([0f4bcd8](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/0f4bcd8919b4293398c0e418484ca7b171e86b94))
+* **deps:** bump globals from 15.15.0 to 17.15.0 ([#24](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/issues/24)) ([1e80013](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/1e800131c94e0888939590859e720b45fb9e8bd7))
+* **deps:** bump next from 15.5.29 to 16.5.3 ([#27](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/issues/27)) ([4a0ab6b](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/4a0ab6ba2cd50e8fa23aea122379fe32c31a061d))
+* **deps:** bump the npm-minor-and-patch group with 13 updates ([#17](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/issues/17)) ([4d4f95b](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/4d4f95b7d2e8a37e2aed046440ecd0c35fc65d4f))
+* **deps:** bump the npm-minor-and-patch group with 4 updates ([#26](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/issues/26)) ([dd5a05e](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/dd5a05edaa7ddca774449ca2caf4015cc5c45ea1))
+* **deps:** bump vitest from 4.1.11 to 5.1.2 ([#19](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/issues/19)) ([079ed26](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/079ed26b8ee7cb431bc88cc1de30b9c1bae260a8))
+* **deps:** updated cross-spawn to 7.1.2 ([3c9f67f](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/3c9f67f7420e79ae41c8f799bd919296e4cfc4fe))
+* **deps:** updated happy-dom and lifted vulnerable transitive packages ([bc02462](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/bc024622fc9a8aab00e280be03525e05325a798c))
+* **deps:** updated tar to 7.5.24 ([84f6917](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/84f6917f20ee5f70521c7037d17692443470bc63))
+
 ## [2.1.2](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/compare/v2.1.1...v2.1.2) (2026-10-11)
 
 ### 🐛 Bug Fixes
