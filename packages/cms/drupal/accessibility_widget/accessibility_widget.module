@@ -13,12 +13,8 @@
 
 declare(strict_types=1);
 
+use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\accessibility_widget\ConfigBuilder;
-
-/**
- * Default CDN origin — the floating `v1` (major) tag.
- */
-const ACCESSIBILITY_WIDGET_CDN = 'https://widgets.professional-hosting.com/accessibility-widget/v1';
 
 /**
  * The generated bilingual field descriptors (groups + fields + asset metadata).
@@ -46,6 +42,18 @@ function accessibility_widget_lang(): string {
  */
 function accessibility_widget_page_attachments(array &$attachments): void {
   $config = \Drupal::config('accessibility_widget.settings');
+
+  // Cached pages must change with the settings and must not be shared between
+  // admin and public routes.
+  CacheableMetadata::createFromRenderArray($attachments)
+    ->addCacheableDependency($config)
+    ->addCacheContexts(['route'])
+    ->applyTo($attachments);
+
+  if (\Drupal::service('router.admin_context')->isAdminRoute()) {
+    return;
+  }
+
   ['config' => $values, 'loader' => $loader] = ConfigBuilder::build(
     accessibility_widget_fields(),
     static fn (array $field) => $config->get($field['key'])

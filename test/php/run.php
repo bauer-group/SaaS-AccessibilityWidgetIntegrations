@@ -118,6 +118,17 @@ if ($platform === 'wordpress') {
     preg_match('~^ \* Update URI:\s+https://([^/\s]+)~m', $plugin, $match);
     $same('updates never come from WordPress.org', 'github.com', $match[1] ?? null);
 }
+if ($platform === 'drupal') {
+    foreach ([false, true] as $isAdminRoute) {
+        \Drupal::$isAdminRoute = $isAdminRoute;
+        $attachments = ['#cache' => ['tags' => ['other']]];
+        accessibility_widget_page_attachments($attachments);
+        $page = $isAdminRoute ? 'admin page' : 'public page';
+        $same("$page: loads the widget", !$isAdminRoute, isset($attachments['#attached']));
+        $same("$page: cache tags", ['other', 'config:accessibility_widget.settings'], $attachments['#cache']['tags']);
+        $same("$page: cache contexts", ['route'], $attachments['#cache']['contexts']);
+    }
+}
 
 foreach ($failures as $failure) {
     fwrite(STDERR, "  ✕ $platform: $failure\n");

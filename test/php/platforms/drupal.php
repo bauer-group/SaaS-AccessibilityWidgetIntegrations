@@ -14,15 +14,70 @@ namespace Drupal\Core\Render {
     }
 }
 
+namespace Drupal\Core\Cache {
+    final class CacheableMetadata
+    {
+        private array $cache = ['tags' => [], 'contexts' => []];
+
+        public static function createFromRenderArray(array $build): self
+        {
+            $self = new self();
+            $self->cache = array_merge($self->cache, $build['#cache'] ?? []);
+
+            return $self;
+        }
+
+        public function addCacheableDependency(object $dependency): self
+        {
+            array_push($this->cache['tags'], ...$dependency->getCacheTags());
+
+            return $this;
+        }
+
+        public function addCacheContexts(array $contexts): self
+        {
+            array_push($this->cache['contexts'], ...$contexts);
+
+            return $this;
+        }
+
+        public function applyTo(array &$build): void
+        {
+            $build['#cache'] = $this->cache;
+        }
+    }
+}
+
 namespace {
     final class Drupal
     {
         public static array $stored = [];
+        public static bool $isAdminRoute = false;
+
+        public static function service(string $id): object
+        {
+            return new class ($id) {
+                public function __construct(string $id)
+                {
+                    assert($id === 'router.admin_context');
+                }
+
+                public function isAdminRoute(): bool
+                {
+                    return \Drupal::$isAdminRoute;
+                }
+            };
+        }
 
         public static function config(string $name): object
         {
-            return new class (self::$stored) {
-                public function __construct(private readonly array $stored) {}
+            return new class ($name, self::$stored) {
+                public function __construct(private readonly string $name, private readonly array $stored) {}
+
+                public function getCacheTags(): array
+                {
+                    return ['config:' . $this->name];
+                }
 
                 public function get(string $key): mixed
                 {
