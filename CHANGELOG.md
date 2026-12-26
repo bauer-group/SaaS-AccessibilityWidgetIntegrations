@@ -4,6 +4,35 @@ All notable changes to this project are documented here. This file is maintained
 automatically by [semantic-release](https://github.com/semantic-release/semantic-release)
 on every release to `main`.
 
+## [3.0.0](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/compare/v2.2.0...v3.0.0) (2026-12-26)
+
+### ⚠ BREAKING CHANGES
+
+* **config:** All integrations load widget 2.x from /v2/.
+
+  * If the widget supports neither the page language nor the browser
+    language, it now shows English instead of German. Set fallbackLocale
+    to "de" to keep German.
+  * cssPath, cssIntegrity, respectReducedMotion and the cssHref prop,
+    input or option are gone. CSS that styled the inside of the widget
+    has no effect any more.
+  * Self-hosted files must be replaced by those of one 2.x release, and a
+    coreIntegrity must be updated or removed.
+  * Sites that combine, inline or rename scripts must exclude the loader.
+  * npm: the widget leaves the page with its component, the packages no
+    longer declare window.AccessibilityWidget, and
+    resetAccessibilityWidget() returns a promise and no longer reloads.
+  * Nuxt: delete the old plugin copies and copy both files again.
+  * Drupal, TYPO3, Shopware and Magento need their update command.
+
+### 🚀 Features
+
+* **config:** switched all integrations to widget 2.x ([9ff5f52](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/9ff5f521d0c4456404eb38e9971ea5e93ad6fcda))
+
+### 🐛 Bug Fixes
+
+* **shopware:** added the version to the plugin ZIP ([b7db2e6](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/b7db2e67999795af710b2518d285f4e90a3e06fa))
+
 ## [2.2.0](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/compare/v2.1.2...v2.2.0) (2026-12-26)
 
 ### 🚀 Features
