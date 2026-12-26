@@ -12,6 +12,8 @@ locked version** to every channel.
   packages + WordPress, TYPO3, Drupal, Magento, Shopify). Composer manifests stay
   version-less on purpose — `build-composer-repo.mjs` injects the version per git tag.
 - All of those files are committed in the release commit and the `vX.Y.Z` tag.
+- `release-artifacts.yml` builds the ZIPs only when the Release run published a new
+  release; `workflow_dispatch` with a tag rebuilds them for an existing one.
 - CI guards consistency with `pnpm sync-version:check` (fails on drift).
 
 ## Channels at a glance
@@ -61,8 +63,11 @@ a Trusted Publisher can be configured, so there is a one-time bootstrap:
 `nextjs` depends on `accessibility-widget-react` via `workspace:^`; the publish job
 pins it to the released version (`npm pkg set`) before publishing.
 
-> Provenance (`--provenance`) is omitted because it requires a public source repo.
-> Re-add it in `release.yml` if this repository is made public.
+Each package is published with a provenance statement (`--provenance`), which npm
+accepts because this repository is public. A failed publish does not fail the release
+run (the plugin ZIPs and the Composer repository still go out); the job **Report
+publish results** lists both registries in the run summary and raises an error
+annotation.
 
 ## Composer (static repository — no Packagist, no monorepo split)
 

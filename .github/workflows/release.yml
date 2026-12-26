@@ -11,7 +11,8 @@
 # pointing at this repo + release.yml). publish-github mirrors to GitHub Packages.
 #
 # CMS/shop plugins are distributed separately (see release-artifacts.yml):
-# Packagist auto-updates on the tag; versioned ZIPs are attached to the release.
+# versioned ZIPs are attached to the release, and pages.yml rebuilds the static
+# Composer repository (TYPO3, Shopware, Magento) that points at them.
 # =============================================================================
 
 name: 🚀 Release & NPM Publish
@@ -44,6 +45,9 @@ jobs:
     name: 🧪 Build & Test
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Runs third-party build tooling: no write scopes and no id-token here.
+    permissions:
+      contents: read
     steps:
       - name: 📥 Checkout
         uses: actions/checkout@v7
@@ -68,6 +72,9 @@ jobs:
 
       - name: 🔖 Version sync drift check
         run: pnpm sync-version:check
+
+      - name: 🧬 Config sync drift check
+        run: pnpm generate-config:check
 
       - name: 🏗️ Build
         run: pnpm build
@@ -102,6 +109,9 @@ jobs:
     permissions:
       contents: read
       id-token: write # OIDC trusted publishing
+    # Read by publish-report: continue-on-error hides the job's own result.
+    outputs:
+      outcome: ${{ steps.publish.outcome }}
     steps:
       - name: 📥 Checkout
         uses: actions/checkout@v7
@@ -132,13 +142,14 @@ jobs:
         working-directory: packages/js/nextjs
 
       - name: 📤 Publish all 7 wrappers
+        id: publish
         # OIDC (id-token: write) authenticates — no NODE_AUTH_TOKEN. Each package
         # needs a Trusted Publisher on npmjs (repo + this workflow file).
         run: |
           fail=0
           for d in react vue angular svelte nextjs nuxt astro; do
             echo "::group::publish @bauer-group/accessibility-widget-$d"
-            (cd "packages/js/$d" && npm publish --access public) || fail=1
+            (cd "packages/js/$d" && npm publish --access public --provenance) || fail=1
             echo "::endgroup::"
           done
           exit $fail
@@ -153,6 +164,8 @@ jobs:
     permissions:
       contents: read
       packages: write
+    outputs:
+      outcome: ${{ steps.publish.outcome }}
     steps:
       - name: 📥 Checkout
         uses: actions/checkout@v7
@@ -183,6 +196,7 @@ jobs:
         working-directory: packages/js/nextjs
 
       - name: 📤 Mirror all 7 wrappers to GitHub Packages
+        id: publish
         run: |
           fail=0
           for d in react vue angular svelte nextjs nuxt astro; do
@@ -193,3 +207,37 @@ jobs:
           exit $fail
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  publish-report:
+    name: 📋 Report publish results
+    needs: [release, publish-npm, publish-github]
+    if: always() && needs.release.outputs.release-created == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      # Makes a failed publish visible without failing the run: release-artifacts.yml
+      # and pages.yml only start after a successful one, and a registry hiccup must
+      # not hold back the plugin ZIPs or the Composer repository.
+      - name: 📋 Summarize both registries
+        env:
+          VERSION: ${{ needs.release.outputs.version }}
+          NPM_OUTCOME: ${{ needs.publish-npm.outputs.outcome }}
+          GITHUB_OUTCOME: ${{ needs.publish-github.outputs.outcome }}
+        run: |
+          {
+            echo "### 📤 Published ${VERSION}"
+            echo ""
+            echo "| Registry | Result |"
+            echo "| --- | --- |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          report() {
+            # Empty: the job stopped before its publish step.
+            local result="${2:-not reached}"
+            echo "| $1 | ${result} |" >> "$GITHUB_STEP_SUMMARY"
+            if [ "$result" != "success" ]; then
+              echo "::error title=Publish to $1 failed::${VERSION} is incomplete on $1 (${result}). Re-run the failed job."
+            fi
+          }
+          report "npm" "$NPM_OUTCOME"
+          report "GitHub Packages" "$GITHUB_OUTCOME"

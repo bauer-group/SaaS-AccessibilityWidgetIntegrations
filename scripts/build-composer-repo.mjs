@@ -75,7 +75,7 @@ function build() {
 
   const packages = {};
   for (const { dir, zipStem } of PACKAGES) {
-    // Version-less by design (Packagist convention); we inject version + dist.
+    // Version-less by design; we inject version + dist per tag.
     const manifest = readJson(`${dir}/composer.json`);
     const byVersion = {};
     for (const version of tags) {

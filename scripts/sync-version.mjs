@@ -13,8 +13,8 @@
  * `node scripts/sync-version.mjs --check` verifies that every target already agrees
  * with the root package.json version (CI drift guard); exits 1 on any mismatch.
  *
- * Composer manifests intentionally carry NO version field (Packagist derives it
- * from the git tag), so they are not touched here.
+ * Composer manifests intentionally carry NO version field (build-composer-repo.mjs
+ * injects it per git tag), so they are not touched here.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

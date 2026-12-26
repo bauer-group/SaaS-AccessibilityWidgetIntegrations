@@ -13,7 +13,7 @@
  *
  * These artifacts are attached to the GitHub Release for the review-gated stores
  * (Shopify, Shopware Store, Magento Marketplace, TYPO3 TER) whose final
- * submission is manual. npm and Packagist are automated elsewhere.
+ * submission is manual, and serve as `dist` of the static Composer repository.
  */
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync } from 'node:fs';
