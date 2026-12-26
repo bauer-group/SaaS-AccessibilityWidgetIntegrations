@@ -494,6 +494,33 @@ function descriptorFields(pathFn) {
 
 const magentoFields = () => descriptorFields((f) => `accessibility_widget/${f.group}/${f.key}`);
 
+/**
+ * Magento-only group ahead of the schema groups. `enabled` is no widget option:
+ * the block in view/frontend/layout/default.xml reads its path through `ifconfig`.
+ */
+const MAGENTO_GENERAL = {
+  label: { en: 'General', de: 'Allgemein' },
+  enabled: {
+    label: { en: 'Enabled', de: 'Aktiviert' },
+    help: {
+      en: 'Set to No to stop injecting the widget into the storefront.',
+      de: 'Auf „Nein“ setzen, um das Widget nicht mehr in den Shop einzubinden.',
+    },
+  },
+};
+
+function emitMagentoGeneralGroup() {
+  const { label, enabled } = MAGENTO_GENERAL;
+  return `      <group id="general" translate="label" type="text" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
+        <label>${xmlEscape(label.en)}</label>
+        <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+          <label>${xmlEscape(enabled.label.en)}</label>
+          <comment>${xmlEscape(enabled.help.en)}</comment>
+          <source_model>Magento\\Config\\Model\\Config\\Source\\Yesno</source_model>
+        </field>
+      </group>`;
+}
+
 function emitMagentoSystemXml() {
   const groupsXml = S.GROUPS.map((g, gi) => {
     let sort = 0;
@@ -528,6 +555,7 @@ ${fieldsXml}
       <label>Accessibility Widget</label>
       <tab>general</tab>
       <resource>BauerGroup_AccessibilityWidget::config</resource>
+${emitMagentoGeneralGroup()}
 ${groupsXml}
     </section>
   </system>
@@ -552,6 +580,9 @@ function emitMagentoConfigXml() {
         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
   <default>
     <accessibility_widget>
+      <general>
+        <enabled>1</enabled>
+      </general>
 ${groupsXml}
     </accessibility_widget>
   </default>
@@ -622,7 +653,12 @@ const emitMagentoSourceFeatureState = () =>
 
 const csvRow = (a, b) => `"${a.replace(/"/g, '""')}","${b.replace(/"/g, '""')}"`;
 const emitMagentoI18n = (translated) =>
-  `${dedupeByEn(i18nEntries())
+  `${dedupeByEn([
+    MAGENTO_GENERAL.label,
+    MAGENTO_GENERAL.enabled.label,
+    MAGENTO_GENERAL.enabled.help,
+    ...i18nEntries(),
+  ])
     .map((p) => csvRow(p.en, translated ? p.de : p.en))
     .join('\n')}\n`;
 

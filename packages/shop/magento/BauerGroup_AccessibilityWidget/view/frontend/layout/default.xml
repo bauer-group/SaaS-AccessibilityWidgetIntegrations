@@ -6,6 +6,7 @@
       <block class="Magento\Framework\View\Element\Template"
              name="accessibility.widget.loader"
              template="BauerGroup_AccessibilityWidget::loader.phtml"
+             ifconfig="accessibility_widget/general/enabled"
              after="-"/>
     </referenceBlock>
   </body>
