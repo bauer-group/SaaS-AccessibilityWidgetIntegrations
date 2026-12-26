@@ -877,7 +877,10 @@ function emitShopifySnippetRegion() {
     draggableFab: {{ draggableFab | default: false, allow_false: true | json }},
     respectReducedMotion: {{ respectReducedMotion | default: true, allow_false: true | json }},
     hideOnPrint: {{ hideOnPrint | default: true, allow_false: true | json }},
+    {%- comment %} Not passed: the widget's default. Emptied in the theme editor: no shortcut. {%- endcomment %}
+    {%- if keyboardShortcut != nil %}
     keyboardShortcut: {% if keyboardShortcut == blank %}false{% else %}{{ keyboardShortcut | json }}{% endif %},
+    {%- endif %}
     storageKey: {{ storageKey | default: 'accessibility-widget' | json }},
     hidePoweredBy: {{ hidePoweredBy | default: false, allow_false: true | json }},
     debug: {{ debug | default: false, allow_false: true | json }},

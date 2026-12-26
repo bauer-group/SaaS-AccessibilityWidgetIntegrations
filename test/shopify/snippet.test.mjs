@@ -51,6 +51,12 @@ test('passes settings through', () => {
   assert.deepEqual(config.disabledFeatures, ['bigCursor']);
 });
 
+test('keeps the default shortcut unless the setting was emptied', () => {
+  assert.equal('keyboardShortcut' in render().config, false);
+  assert.equal(render({ keyboardShortcut: '' }).config.keyboardShortcut, false);
+  assert.equal(render({ keyboardShortcut: 'alt+w' }).config.keyboardShortcut, 'alt+w');
+});
+
 // The widget drops every other link target, so the snippet must not pass one on.
 for (const url of [
   '/pages/accessibility',
