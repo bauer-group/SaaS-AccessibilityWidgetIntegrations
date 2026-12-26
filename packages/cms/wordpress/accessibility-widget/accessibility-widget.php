@@ -14,9 +14,13 @@
  * Update URI:        https://github.com/bauer-group/SaaS-AccessibilityWidget
  */
 
+use BauerGroup\AccessibilityWidget\ConfigBuilder;
+
 if (!defined('ABSPATH')) {
     exit;
 }
+
+require_once __DIR__ . '/inc/ConfigBuilder.php';
 
 define('ACCESSIBILITY_WIDGET_VERSION', '2.1.2');
 define('ACCESSIBILITY_WIDGET_SLUG', 'accessibility-widget');
@@ -60,132 +64,20 @@ function accessibility_widget_defaults(): array
     return $defaults;
 }
 
-/** True for http/https/mailto/tel or relative URLs; rejects javascript:/data:. */
-function accessibility_widget_is_safe_url(string $url): bool
-{
-    $scheme = strtolower((string) wp_parse_url($url, PHP_URL_SCHEME));
-    return $scheme === '' || in_array($scheme, ['http', 'https', 'mailto', 'tel'], true);
-}
-
-/** Coerce a stored value into its runtime type, or null when it should be omitted. */
-function accessibility_widget_coerce(array $field, $raw)
-{
-    switch ($field['type']) {
-        case 'bool':
-            return !empty($raw);
-        case 'int':
-            $number = (int) $raw;
-            if (isset($field['min']) && $number < $field['min']) {
-                $number = (int) $field['min'];
-            }
-            return $number;
-        case 'enum':
-        case 'feature_state':
-            $values = array_column($field['options'], 'value');
-            return in_array($raw, $values, true) ? $raw : ($field['default'] ?? reset($values));
-        case 'color':
-            return sanitize_hex_color((string) $raw) ?: ($field['default'] ?? '#0058a3');
-        case 'url':
-            $value = trim((string) $raw);
-            if ($value === '') {
-                return null;
-            }
-            if (($field['validate'] ?? '') === 'url-safe' && !accessibility_widget_is_safe_url($value)) {
-                return null;
-            }
-            return esc_url_raw($value);
-        default: // string
-            $value = sanitize_text_field((string) $raw);
-            if (($field['special'] ?? '') === 'keyboardShortcut') {
-                return $value === '' ? false : $value;
-            }
-            return $value === '' ? null : $value;
-    }
-}
-
-/** Assemble window.AccessibilityWidgetConfig from the stored options. */
-function accessibility_widget_build_config(array $opts): array
-{
-    $schema = accessibility_widget_schema();
-    $config = [];
-    $offset = [];
-    $initial_features = [];
-    $disabled_features = [];
-    $assets = ['base' => '', 'core' => '', 'css' => '', 'coreIntegrity' => '', 'cssIntegrity' => ''];
-
-    foreach ($schema['fields'] as $field) {
-        $key = $field['key'];
-        $raw = $opts[$key] ?? ($field['default'] ?? '');
-
-        if (!empty($field['asset'])) {
-            $assets[$field['asset']] = trim((string) $raw);
-            continue;
-        }
-        if ($field['type'] === 'feature_state') {
-            if ($raw === 'on') {
-                $initial_features[$field['feature']] = true;
-            } elseif ($raw === 'off') {
-                $initial_features[$field['feature']] = false;
-            } elseif ($raw === 'disabled') {
-                $disabled_features[] = $field['feature'];
-            }
-            continue;
-        }
-
-        $value = accessibility_widget_coerce($field, $raw);
-        if ($value === null) {
-            continue;
-        }
-        if (isset($field['runtimeKey']) && strpos($field['runtimeKey'], 'offset.') === 0) {
-            $offset[substr($field['runtimeKey'], 7)] = $value;
-        } else {
-            $config[$key] = $value;
-        }
-    }
-
-    if ($offset) {
-        $config['offset'] = ['x' => $offset['x'] ?? 20, 'y' => $offset['y'] ?? 20];
-    }
-    if ($initial_features) {
-        $config['initialFeatures'] = $initial_features;
-    }
-    if ($disabled_features) {
-        $config['disabledFeatures'] = $disabled_features;
-    }
-
-    $base = $assets['base'] !== '' ? rtrim($assets['base'], '/') : rtrim($schema['cdnBase'], '/');
-    $config['corePath'] = $assets['core'] !== '' ? $assets['core'] : $base . '/' . $schema['assetFiles']['core'];
-    $config['cssPath'] = $assets['css'] !== '' ? $assets['css'] : $base . '/' . $schema['assetFiles']['css'];
-    if ($assets['coreIntegrity'] !== '') {
-        $config['coreIntegrity'] = $assets['coreIntegrity'];
-    }
-    if ($assets['cssIntegrity'] !== '') {
-        $config['cssIntegrity'] = $assets['cssIntegrity'];
-    }
-
-    return $config;
-}
-
 /** Enqueue the inline config + the deferred loader on every front-end page. */
 function accessibility_widget_enqueue(): void
 {
     $schema = accessibility_widget_schema();
     $opts = wp_parse_args(get_option(ACCESSIBILITY_WIDGET_OPTION, []), accessibility_widget_defaults());
-    $config = accessibility_widget_build_config($opts);
-
-    $base = !empty($opts['assetBase']) ? rtrim((string) $opts['assetBase'], '/') : rtrim($schema['cdnBase'], '/');
-    $loader = esc_url($base . '/' . $schema['assetFiles']['loader']);
-
-    // JSON_HEX_TAG guarantees no value can break out of the <script> context.
-    $json = wp_json_encode($config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    ['config' => $config, 'loader' => $loader] = ConfigBuilder::build($schema, static fn (array $field) => $opts[$field['key']] ?? null);
 
     wp_register_script('accessibility-widget-inline-config', '', [], ACCESSIBILITY_WIDGET_VERSION, true);
     wp_enqueue_script('accessibility-widget-inline-config');
-    wp_add_inline_script('accessibility-widget-inline-config', 'window.AccessibilityWidgetConfig = ' . $json . ';', 'before');
+    wp_add_inline_script('accessibility-widget-inline-config', 'window.AccessibilityWidgetConfig = ' . ConfigBuilder::toJson($config) . ';', 'before');
 
     wp_enqueue_script(
         'accessibility-widget-loader',
-        $loader,
+        esc_url($loader),
         [],
         null, // CDN URL is version-pinned via the v1 path; no query string.
         ['strategy' => 'defer', 'in_footer' => true]
@@ -233,7 +125,7 @@ function accessibility_widget_sanitize($input): array
                 break;
             case 'url':
                 $value = trim((string) $raw);
-                if ($value !== '' && (($field['validate'] ?? '') !== 'url-safe' || accessibility_widget_is_safe_url($value))) {
+                if ($value !== '' && (($field['validate'] ?? '') !== 'url-safe' || ConfigBuilder::isSafeUrl($value))) {
                     $value = esc_url_raw($value);
                 } else {
                     $value = '';

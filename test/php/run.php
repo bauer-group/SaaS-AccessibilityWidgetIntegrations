@@ -1,0 +1,109 @@
+<?php
+
+/**
+ * Smoke test of the PHP plugins: runs each plugin's real injector against stubs
+ * of its platform and checks the HTML that a visitor would get.
+ *
+ *   php test/php/run.php              # all platforms, one process each
+ *   php test/php/run.php wordpress    # a single platform
+ *
+ * One process per platform, because the plugins declare the same class names.
+ */
+
+declare(strict_types=1);
+
+const PLATFORMS = ['wordpress', 'drupal', 'typo3', 'shopware', 'magento'];
+
+$platform = $argv[1] ?? null;
+if ($platform === null) {
+    $failed = false;
+    foreach (PLATFORMS as $name) {
+        passthru(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__FILE__) . ' ' . $name, $code);
+        $failed = $failed || $code !== 0;
+    }
+    exit($failed ? 1 : 0);
+}
+if (!in_array($platform, PLATFORMS, true)) {
+    fwrite(STDERR, "Unknown platform: $platform\n");
+    exit(2);
+}
+
+// A notice or deprecation in a plugin is a defect, too.
+set_error_handler(static function (int $level, string $message, string $file, int $line): never {
+    throw new ErrorException($message, 0, $level, $file, $line);
+});
+
+$root = dirname(__DIR__, 2);
+/** @var callable(array<string, mixed>): string $render */
+$render = require __DIR__ . "/platforms/$platform.php";
+
+$checks = 0;
+$failures = [];
+$same = static function (string $what, mixed $expected, mixed $actual) use (&$checks, &$failures): void {
+    $checks++;
+    if ($expected !== $actual) {
+        $failures[] = $what . ': expected ' . json_encode($expected) . ', got ' . json_encode($actual);
+    }
+};
+
+/** Renders the page part and returns the runtime config, the loader URL and the HTML. */
+$run = static function (array $stored) use ($render): array {
+    $html = $render($stored);
+    if (!preg_match('~window\.AccessibilityWidgetConfig = (.*?);\s*</script>~s', $html, $config)) {
+        throw new RuntimeException("No config in: $html");
+    }
+    if (!preg_match('~<script src="([^"]*)" defer~', $html, $loader)) {
+        throw new RuntimeException("No loader in: $html");
+    }
+
+    return [json_decode($config[1], true, 512, JSON_THROW_ON_ERROR), html_entity_decode($loader[1]), $html];
+};
+
+$cdn = 'https://widgets.professional-hosting.com/accessibility-widget/v1';
+
+[$config, $loader] = $run([]);
+$same('default loader', "$cdn/accessibility-widget-loader.min.js", $loader);
+$same('default position', 'bottom-right', $config['position']);
+$same('default offset', ['x' => 20, 'y' => 20], $config['offset']);
+$same('no optional text', false, isset($config['buttonLabel']) || isset($config['disclaimer']));
+$same('no feature lists', false, isset($config['initialFeatures']) || isset($config['disabledFeatures']));
+
+[$config] = $run([
+    'position' => 'top-left',
+    'offsetX' => 0,
+    'offsetY' => -5,
+    'draggableFab' => true,
+    'hideOnPrint' => false,
+    'keyboardShortcut' => '',
+    'buttonLabel' => 'Größe & Kontrast',
+]);
+$same('position', 'top-left', $config['position']);
+$same('offset keeps 0 and lifts negative values', ['x' => 0, 'y' => 0], $config['offset']);
+$same('bool on', true, $config['draggableFab']);
+$same('bool off', false, $config['hideOnPrint']);
+$same('empty shortcut turns it off', false, $config['keyboardShortcut']);
+$same('text', 'Größe & Kontrast', $config['buttonLabel']);
+
+// TYPO3 stores two comma-separated lists, which cannot express "start off".
+[$config] = $run($platform === 'typo3'
+    ? ['initiallyEnabled' => 'contrast, tts', 'disabledFeatures' => 'bigCursor']
+    : ['feature_contrast' => 'on', 'feature_tts' => 'off', 'feature_bigCursor' => 'disabled']);
+$same('initial features', ['contrast' => true, 'tts' => $platform === 'typo3'], $config['initialFeatures']);
+$same('disabled features', ['bigCursor'], $config['disabledFeatures']);
+
+[, , $html] = $run(['disclaimer' => '</script><script>alert(1)</script>']);
+$same('stored text cannot end the script element', false, str_contains($html, '<script>alert(1)'));
+
+[$config, $loader] = $run(['assetBase' => 'https://cdn.example/aw/']);
+$same('own origin: loader', 'https://cdn.example/aw/accessibility-widget-loader.min.js', $loader);
+$same('own origin: core', 'https://cdn.example/aw/accessibility-widget-core.min.js', $config['corePath']);
+
+[$config] = $run(['corePath' => '/aw/core.js', 'coreIntegrity' => 'sha384-abc']);
+$same('own core', '/aw/core.js', $config['corePath']);
+$same('core integrity', 'sha384-abc', $config['coreIntegrity']);
+
+foreach ($failures as $failure) {
+    fwrite(STDERR, "  ✕ $platform: $failure\n");
+}
+printf("%s %s: %d checks, %d failed\n", $failures ? '✕' : '✓', $platform, $checks, count($failures));
+exit($failures ? 1 : 0);

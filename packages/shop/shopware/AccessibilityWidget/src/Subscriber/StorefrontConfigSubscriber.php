@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace BauerGroup\AccessibilityWidget\Subscriber;
 
+use BauerGroup\AccessibilityWidget\ConfigBuilder;
 use Shopware\Core\System\SystemConfig\SystemConfigService;
 use Shopware\Storefront\Event\StorefrontRenderEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
@@ -31,96 +32,14 @@ final class StorefrontConfigSubscriber implements EventSubscriberInterface
         $schema = require __DIR__ . '/../Resources/config/config-schema.php';
         $salesChannelId = $event->getSalesChannelContext()->getSalesChannelId();
 
-        $config = [];
-        $offset = [];
-        $initialFeatures = [];
-        $disabledFeatures = [];
-        $assets = ['base' => '', 'core' => '', 'css' => '', 'coreIntegrity' => '', 'cssIntegrity' => ''];
-
-        foreach ($schema['fields'] as $field) {
-            $raw = $this->systemConfig->get($field['path'], $salesChannelId);
-            if ($raw === null) {
-                $raw = $field['default'] ?? '';
-            }
-
-            if (!empty($field['asset'])) {
-                $assets[$field['asset']] = is_string($raw) ? trim($raw) : '';
-                continue;
-            }
-            if ($field['type'] === 'feature_state') {
-                if ($raw === 'on') {
-                    $initialFeatures[$field['feature']] = true;
-                } elseif ($raw === 'off') {
-                    $initialFeatures[$field['feature']] = false;
-                } elseif ($raw === 'disabled') {
-                    $disabledFeatures[] = $field['feature'];
-                }
-                continue;
-            }
-
-            switch ($field['type']) {
-                case 'bool':
-                    $value = (bool) $raw;
-                    break;
-                case 'int':
-                    $value = (int) $raw;
-                    if (isset($field['min']) && $value < $field['min']) {
-                        $value = (int) $field['min'];
-                    }
-                    break;
-                default:
-                    $value = (string) $raw;
-                    if (($field['special'] ?? '') === 'keyboardShortcut') {
-                        $value = $value === '' ? false : $value;
-                    } elseif ($value === '') {
-                        continue 2;
-                    } elseif (($field['validate'] ?? '') === 'url-safe' && !$this->isSafeUrl($value)) {
-                        continue 2;
-                    }
-            }
-
-            if (isset($field['runtimeKey']) && str_starts_with((string) $field['runtimeKey'], 'offset.')) {
-                $offset[substr((string) $field['runtimeKey'], 7)] = $value;
-            } else {
-                $config[$field['key']] = $value;
-            }
-        }
-
-        if ($offset) {
-            $config['offset'] = ['x' => $offset['x'] ?? 20, 'y' => $offset['y'] ?? 20];
-        }
-        if ($initialFeatures) {
-            $config['initialFeatures'] = $initialFeatures;
-        }
-        if ($disabledFeatures) {
-            $config['disabledFeatures'] = $disabledFeatures;
-        }
-
-        $base = $assets['base'] !== '' ? rtrim($assets['base'], '/') : rtrim($schema['cdnBase'], '/');
-        $config['corePath'] = $assets['core'] !== '' ? $assets['core'] : $base . '/' . $schema['assetFiles']['core'];
-        $config['cssPath'] = $assets['css'] !== '' ? $assets['css'] : $base . '/' . $schema['assetFiles']['css'];
-        if ($assets['coreIntegrity'] !== '') {
-            $config['coreIntegrity'] = $assets['coreIntegrity'];
-        }
-        if ($assets['cssIntegrity'] !== '') {
-            $config['cssIntegrity'] = $assets['cssIntegrity'];
-        }
-
-        // JSON_HEX_* escapes <, >, &, ' and " so the value cannot break out of <script>.
-        $json = json_encode(
-            $config,
-            JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES
-        ) ?: '{}';
+        ['config' => $config, 'loader' => $loader] = ConfigBuilder::build(
+            $schema,
+            fn (array $field): mixed => $this->systemConfig->get($field['path'], $salesChannelId)
+        );
 
         $event->setParameter('accessibilityWidget', [
-            'config' => $json,
-            'loader' => $base . '/' . $schema['assetFiles']['loader'],
+            'config' => ConfigBuilder::toJson($config),
+            'loader' => $loader,
         ]);
-    }
-
-    private function isSafeUrl(string $url): bool
-    {
-        $scheme = strtolower((string) parse_url($url, PHP_URL_SCHEME));
-        return $scheme === '' || in_array($scheme, ['http', 'https', 'mailto', 'tel'], true);
     }
 }

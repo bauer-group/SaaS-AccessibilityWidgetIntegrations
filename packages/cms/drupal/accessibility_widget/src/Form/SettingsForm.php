@@ -6,6 +6,7 @@ namespace Drupal\accessibility_widget\Form;
 
 use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\accessibility_widget\ConfigBuilder;
 
 /**
  * Configure Accessibility Widget settings.
@@ -124,7 +125,7 @@ final class SettingsForm extends ConfigFormBase {
           $de ? 'Bitte eine gültige Hex-Farbe eingeben, z. B. #0058a3.' : 'Enter a valid hex color, for example #0058a3.'
         );
       }
-      if (($field['validate'] ?? '') === 'url-safe' && !accessibility_widget_is_safe_url($value)) {
+      if (($field['validate'] ?? '') === 'url-safe' && !ConfigBuilder::isSafeUrl($value)) {
         $form_state->setErrorByName(
           $field['key'],
           $de ? 'Bitte eine gültige http(s)-URL eingeben.' : 'Enter a valid http(s) URL.'

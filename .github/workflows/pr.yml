@@ -2,7 +2,8 @@
 # Pull Request validation
 # =============================================================================
 # Validates both ecosystems: the JS wrappers (lint/format/typecheck/build/test +
-# version-drift guard) and the PHP plugins (syntax lint + composer validate).
+# version-drift guard) and the PHP plugins (syntax lint, injector smoke test and
+# composer validate).
 # =============================================================================
 
 name: ✅ PR
@@ -80,8 +81,11 @@ jobs:
           fail=0
           while IFS= read -r -d '' f; do
             php -l "$f" >/dev/null || fail=1
-          done < <(find packages -type f \( -name '*.php' -o -name '*.phtml' \) -print0)
+          done < <(find packages config test -type f \( -name '*.php' -o -name '*.phtml' \) -print0)
           exit $fail
+
+      - name: 🧪 Smoke-test the plugin injectors
+        run: php test/php/run.php
 
       - name: ✅ Validate composer manifests
         run: |
