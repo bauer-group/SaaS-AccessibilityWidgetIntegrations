@@ -36,6 +36,15 @@ wrote the contribution or have the right to submit it under the license above.
 Signed-off-by: Your Name <you@example.com>
 ```
 
+A check on every pull request from a fork looks for this line in each commit. To add it
+later:
+
+```bash
+git fetch https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations main
+git rebase --signoff FETCH_HEAD
+git push --force-with-lease
+```
+
 ---
 
 <a id="-deutsch"></a>
@@ -76,4 +85,13 @@ unter der obigen Lizenz einzureichen.
 
 ```text
 Signed-off-by: Dein Name <du@example.com>
+```
+
+Bei jedem Pull Request aus einem Fork prüft die CI, ob jeder Commit diese Zeile hat.
+Nachträglich ergänzen:
+
+```bash
+git fetch https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations main
+git rebase --signoff FETCH_HEAD
+git push --force-with-lease
 ```

@@ -3,7 +3,7 @@
 # =============================================================================
 # Validates both ecosystems: the JS wrappers (lint/format/typecheck/build/test +
 # version-drift guard) and the PHP plugins (syntax lint, injector smoke test and
-# composer validate).
+# composer validate). Contributions from outside also need a sign-off (DCO).
 # =============================================================================
 
 name: ✅ PR
@@ -75,6 +75,43 @@ jobs:
 
       - name: 🧪 Test
         run: pnpm test
+
+  dco:
+    name: ✍️ Sign-off (DCO)
+    # Only for contributions from outside; those always come from a fork.
+    if: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: ✍️ Check the sign-off of every commit
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          # Merge commits add nothing of their own.
+          commits=$(git rev-list --no-merges "$BASE..$HEAD")
+          missing=0
+          for sha in $commits; do
+            signed=$(git show -s --format='%(trailers:key=Signed-off-by,valueonly)' "$sha")
+            author=$(git show -s --format='%ae' "$sha")
+            committer=$(git show -s --format='%ce' "$sha")
+            if [[ "${signed,,}" != *"<${author,,}>"* && "${signed,,}" != *"<${committer,,}>"* ]]; then
+              echo "::error::Commit ${sha:0:9} has no Signed-off-by line of its author or committer."
+              missing=1
+            fi
+          done
+          if [ "$missing" = 1 ]; then
+            echo "See CLA.md. To sign off all commits of this pull request:"
+            echo "  git fetch https://github.com/$GITHUB_REPOSITORY $GITHUB_BASE_REF"
+            echo "  git rebase --signoff FETCH_HEAD && git push --force-with-lease"
+          fi
+          exit "$missing"
 
   php:
     name: 🐘 PHP plugins
