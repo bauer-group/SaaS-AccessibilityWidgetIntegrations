@@ -4,6 +4,13 @@ All notable changes to this project are documented here. This file is maintained
 automatically by [semantic-release](https://github.com/semantic-release/semantic-release)
 on every release to `main`.
 
+## [3.2.0](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/compare/v3.1.0...v3.2.0) (2026-12-26)
+
+### 🚀 Features
+
+* **shopify:** made the setup possible without copying files ([261f2e8](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/261f2e814d93db500329d09a1985c14ac94ccc62))
+* **wordpress:** renamed the plugin to publish it on WordPress.org ([0709c87](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/0709c8709fe3c7f98568166a8f7fe762a223c02b))
+
 ## [3.1.0](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/compare/v3.0.0...v3.1.0) (2026-12-26)
 
 ### 🚀 Features

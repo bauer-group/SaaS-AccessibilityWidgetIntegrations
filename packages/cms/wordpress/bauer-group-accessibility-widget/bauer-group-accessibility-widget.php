@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       BAUER GROUP Accessibility Widget
  * Description:       Accessibility panel for your visitors — BFSG / EN 301 549 / WCAG 2.2 AA. Loaded from the CDN, always current.
- * Version:           3.1.0
+ * Version:           3.2.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            BAUER GROUP
@@ -25,7 +25,7 @@ if (!defined('ABSPATH')) {
 
 require_once __DIR__ . '/inc/ConfigBuilder.php';
 
-define('BGAW_VERSION', '3.1.0');
+define('BGAW_VERSION', '3.2.0');
 define('BGAW_SLUG', 'bauer-group-accessibility-widget');
 
 /** Settings option key. */

@@ -1,6 +1,6 @@
 {
   "name": "@bauer-group/accessibility-widget-react",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "React Wrapper für das BAUER GROUP Accessibility Widget.",
   "license": "MIT",
   "author": "BAUER GROUP <info@ge.bauer-group.com>",
