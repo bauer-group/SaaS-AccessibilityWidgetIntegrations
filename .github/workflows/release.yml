@@ -85,6 +85,10 @@ jobs:
       - name: 🧪 Test
         run: pnpm test
 
+      # pr.yml only covers pull requests, and commits also land on main directly.
+      - name: 🐘 Smoke-test the PHP plugin injectors
+        run: php test/php/run.php
+
   release:
     name: 📦 Create Semantic Release
     needs: [test-and-build]
