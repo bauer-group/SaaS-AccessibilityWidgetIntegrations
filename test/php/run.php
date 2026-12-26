@@ -118,6 +118,11 @@ if ($platform === 'wordpress') {
     preg_match('~^ \* Update URI:\s+https://([^/\s]+)~m', $plugin, $match);
     $same('updates never come from WordPress.org', 'github.com', $match[1] ?? null);
 }
+if ($platform === 'typo3') {
+    $html = $render([], new \TYPO3\CMS\Core\Security\ContentSecurityPolicy\ConsumableNonce());
+    $same('CSP: both scripts carry the nonce', 2, substr_count($html, ' nonce="test-nonce"'));
+    $same('no CSP: no nonce', false, str_contains($render([]), 'nonce'));
+}
 if ($platform === 'magento') {
     $html = $render(['assetBase' => '/media/aw']);
     $same('CSP: both scripts carry the nonce', 2, substr_count($html, ' nonce="test-nonce"'));

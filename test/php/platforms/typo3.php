@@ -46,12 +46,32 @@ namespace TYPO3\CMS\Core\Http {
     }
 }
 
+namespace TYPO3\CMS\Core\Security\ContentSecurityPolicy {
+    enum Directive
+    {
+        case ScriptSrcElem;
+    }
+
+    final class ConsumableNonce
+    {
+        public bool $consumed = false;
+
+        public function consumeInline(Directive $directive): string
+        {
+            $this->consumed = true;
+
+            return 'test-nonce';
+        }
+    }
+}
+
 namespace {
     use BauerGroup\AccessibilityWidget\Middleware\WidgetConfigMiddleware;
     use Psr\Http\Message\ResponseInterface;
     use Psr\Http\Message\ServerRequestInterface;
     use Psr\Http\Server\RequestHandlerInterface;
     use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
+    use TYPO3\CMS\Core\Security\ContentSecurityPolicy\ConsumableNonce;
 
     final class StubResponse implements ResponseInterface
     {
@@ -74,21 +94,31 @@ namespace {
     }
 
     $dir = $root . '/packages/cms/typo3/accessibility_widget/Classes';
-    if (is_file($dir . '/ConfigBuilder.php')) {
-        require $dir . '/ConfigBuilder.php';
-    }
+    require $dir . '/ConfigBuilder.php';
     require $dir . '/Middleware/WidgetConfigMiddleware.php';
 
-    return static function (array $stored): string {
+    return static function (array $stored, ?ConsumableNonce $nonce = null): string {
         // Extension Configuration stores every value as a string.
         ExtensionConfiguration::$stored = array_map(
             static fn ($v) => is_bool($v) ? ($v ? '1' : '0') : (string) $v,
             $stored
         );
-        $request = new class () implements ServerRequestInterface {};
+        $request = new class ($nonce) implements ServerRequestInterface {
+            public function __construct(public readonly ?ConsumableNonce $nonce) {}
+
+            public function getAttribute(string $name): ?ConsumableNonce
+            {
+                return $name === 'nonce' ? $this->nonce : null;
+            }
+        };
         $handler = new class () implements RequestHandlerInterface {
             public function handle(ServerRequestInterface $request): ResponseInterface
             {
+                // TYPO3 drops a nonce that nobody has used by the time the page is rendered.
+                if ($request->nonce?->consumed === false) {
+                    throw new LogicException('The nonce must be consumed before the page is rendered.');
+                }
+
                 return new StubResponse('<html><head></head><body></body></html>');
             }
         };

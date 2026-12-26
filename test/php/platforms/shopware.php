@@ -48,9 +48,7 @@ namespace {
     use Shopware\Storefront\Event\StorefrontRenderEvent;
 
     $dir = $root . '/packages/shop/shopware/AccessibilityWidget/src';
-    if (is_file($dir . '/ConfigBuilder.php')) {
-        require $dir . '/ConfigBuilder.php';
-    }
+    require $dir . '/ConfigBuilder.php';
     require $dir . '/Subscriber/StorefrontConfigSubscriber.php';
 
     return static function (array $stored): string {

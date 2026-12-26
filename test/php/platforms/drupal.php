@@ -88,9 +88,7 @@ namespace {
     }
 
     $dir = $root . '/packages/cms/drupal/accessibility_widget';
-    if (is_file($dir . '/src/ConfigBuilder.php')) {
-        require $dir . '/src/ConfigBuilder.php';
-    }
+    require $dir . '/src/ConfigBuilder.php';
     require $dir . '/accessibility_widget.module';
 
     return static function (array $stored): string {
