@@ -50,6 +50,15 @@ accessibility_widget.settings:
     statementUrl:
       type: string
       label: 'Accessibility statement URL'
+    feedbackUrl:
+      type: string
+      label: 'Feedback page URL'
+    easyLanguageUrl:
+      type: string
+      label: 'Easy read page URL'
+    signLanguageUrl:
+      type: string
+      label: 'Sign language page URL'
     disclaimer:
       type: string
       label: 'Disclaimer text'

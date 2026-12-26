@@ -32,6 +32,10 @@ Features:
 
 == Changelog ==
 
+= 3.1.0 =
+* Drei neue optionale Links im Panel des Widgets: Barriere melden, Leichte Sprache und Gebärdensprache. Sie führen zu Ihren eigenen Seiten.
+* Wer die Widget-Dateien selbst hostet, braucht für die Links Widget 2.1 oder neuer.
+
 = 3.0.0 =
 * Lädt Widget 2.x, dessen Darstellung unabhängig vom CSS des Themes ist.
 * Vier weitere Funktionen und zehn weitere Sprachen des Widgets sind im Plugin einstellbar.

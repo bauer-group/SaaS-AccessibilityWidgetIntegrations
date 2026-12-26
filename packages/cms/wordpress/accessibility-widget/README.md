@@ -17,7 +17,7 @@ That's it — the widget appears on the front end immediately.
 
 ## Configuration
 
-**Settings → Accessibility Widget.** Every option is exposed, grouped into **Appearance / Behavior / Content / Features / Advanced** and shown **bilingual (EN + DE)** in your admin language — position, offset, colour, locale, the 19 accessibility features, behaviour, the accessibility-statement URL and advanced self-hosting. Full option list: **[configuration reference](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
+**Settings → Accessibility Widget.** Every option is exposed, grouped into **Appearance / Behavior / Content / Features / Advanced** and shown **bilingual (EN + DE)** in your admin language — position, offset, colour, locale, the 19 accessibility features, behaviour, the panel links (accessibility statement, feedback, easy read, sign language) and advanced self-hosting. Full option list: **[configuration reference](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
 
 ## JavaScript optimizers
 
@@ -52,7 +52,7 @@ Fertig — das Widget erscheint sofort im Frontend.
 
 ### Konfiguration
 
-**Einstellungen → Accessibility Widget.** Jede Option ist verfügbar, gruppiert in **Darstellung / Verhalten / Inhalt / Funktionen / Erweitert** und **zweisprachig (EN + DE)** in der Admin-Sprache — Position, Abstand, Farbe, Sprache, die 19 Barrierefreiheits-Funktionen, Verhalten, URL der Barrierefreiheitserklärung und erweitertes Self-Hosting. Komplette Optionsliste: **[Konfigurations-Referenz](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
+**Einstellungen → Accessibility Widget.** Jede Option ist verfügbar, gruppiert in **Darstellung / Verhalten / Inhalt / Funktionen / Erweitert** und **zweisprachig (EN + DE)** in der Admin-Sprache — Position, Abstand, Farbe, Sprache, die 19 Barrierefreiheits-Funktionen, Verhalten, die Links im Panel (Barrierefreiheitserklärung, Feedback, Leichte Sprache, Gebärdensprache) und erweitertes Self-Hosting. Komplette Optionsliste: **[Konfigurations-Referenz](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
 
 ### JavaScript-Optimierung
 

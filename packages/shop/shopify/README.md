@@ -39,6 +39,10 @@ In the theme editor the block exposes every option, grouped under **Appearance /
 
 If an app combines, inlines, renames or delays scripts, exclude `accessibility-widget-loader` and the inline script with `AccessibilityWidgetConfig` from it. The loader finds the rest of the widget through its own address; without it the button shows up, but the panel does not open.
 
+## Updating
+
+After every update, replace the block, section and snippet files in the theme and merge the labels from `locales-to-merge/` again. Otherwise new settings, such as the panel links of 3.1, have no names in the theme editor or no effect.
+
 ## Upgrading from 2.x
 
 Replace the block, section and snippet files in the theme and merge the labels from `locales-to-merge/` again. Then open the block in the theme editor: if **Keyboard shortcut** still says `ctrl+alt+a`, the old default, change it to `alt+shift+k`. Self-hosted widget files must be replaced, too. Details: [upgrade guide](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md).
@@ -89,6 +93,10 @@ Im Theme-Editor bietet der Block jede Option, gruppiert unter **Darstellung / Ve
 ### JavaScript-Optimierung
 
 Fasst eine App Skripte zusammen, bettet sie ein, benennt sie um oder verzögert sie, dann `accessibility-widget-loader` und das Inline-Skript mit `AccessibilityWidgetConfig` davon ausnehmen. Der Loader findet den Rest des Widgets über seine eigene Adresse; ohne sie erscheint zwar die Schaltfläche, aber das Panel öffnet sich nicht.
+
+### Aktualisieren
+
+Nach jedem Update die Block-, Sektions- und Snippet-Datei im Theme ersetzen und die Beschriftungen aus `locales-to-merge/` erneut zusammenführen. Sonst haben neue Einstellungen, etwa die Panel-Links aus 3.1, im Theme-Editor keine Namen oder keine Wirkung.
 
 ### Umstieg von 2.x
 

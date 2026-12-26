@@ -118,6 +118,24 @@ return [
       'validate' => 'url-safe',
     ],
     [
+      'key' => 'feedbackUrl',
+      'path' => 'AccessibilityWidget.config.feedbackUrl',
+      'type' => 'url',
+      'validate' => 'url-safe',
+    ],
+    [
+      'key' => 'easyLanguageUrl',
+      'path' => 'AccessibilityWidget.config.easyLanguageUrl',
+      'type' => 'url',
+      'validate' => 'url-safe',
+    ],
+    [
+      'key' => 'signLanguageUrl',
+      'path' => 'AccessibilityWidget.config.signLanguageUrl',
+      'type' => 'url',
+      'validate' => 'url-safe',
+    ],
+    [
       'key' => 'disclaimer',
       'path' => 'AccessibilityWidget.config.disclaimer',
       'type' => 'string',

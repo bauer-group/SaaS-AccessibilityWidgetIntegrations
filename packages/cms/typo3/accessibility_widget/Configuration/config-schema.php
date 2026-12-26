@@ -102,6 +102,21 @@ return [
       'validate' => 'url-safe',
     ],
     [
+      'key' => 'feedbackUrl',
+      'type' => 'url',
+      'validate' => 'url-safe',
+    ],
+    [
+      'key' => 'easyLanguageUrl',
+      'type' => 'url',
+      'validate' => 'url-safe',
+    ],
+    [
+      'key' => 'signLanguageUrl',
+      'type' => 'url',
+      'validate' => 'url-safe',
+    ],
+    [
       'key' => 'disclaimer',
       'type' => 'string',
     ],

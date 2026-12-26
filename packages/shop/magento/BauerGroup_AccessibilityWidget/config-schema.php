@@ -116,6 +116,24 @@ return [
       'validate' => 'url-safe',
     ],
     [
+      'key' => 'feedbackUrl',
+      'path' => 'accessibility_widget/content/feedbackUrl',
+      'type' => 'url',
+      'validate' => 'url-safe',
+    ],
+    [
+      'key' => 'easyLanguageUrl',
+      'path' => 'accessibility_widget/content/easyLanguageUrl',
+      'type' => 'url',
+      'validate' => 'url-safe',
+    ],
+    [
+      'key' => 'signLanguageUrl',
+      'path' => 'accessibility_widget/content/signLanguageUrl',
+      'type' => 'url',
+      'validate' => 'url-safe',
+    ],
+    [
       'key' => 'disclaimer',
       'path' => 'accessibility_widget/content/disclaimer',
       'type' => 'string',

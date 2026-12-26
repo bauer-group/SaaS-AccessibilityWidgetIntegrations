@@ -95,7 +95,19 @@
           <label>Accessibility statement URL</label>
           <comment>Link to your accessibility statement: an http(s) or mailto URL, or a path such as /accessibility.</comment>
         </field>
-        <field id="disclaimer" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+        <field id="feedbackUrl" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+          <label>Feedback page URL</label>
+          <comment>Page or e-mail address where visitors report a barrier, such as /contact or mailto:access@example.com.</comment>
+        </field>
+        <field id="easyLanguageUrl" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+          <label>Easy read page URL</label>
+          <comment>Link to your own page in easy read. The widget does not simplify any text.</comment>
+        </field>
+        <field id="signLanguageUrl" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+          <label>Sign language page URL</label>
+          <comment>Link to your own page or video in sign language. The widget does not translate anything.</comment>
+        </field>
+        <field id="disclaimer" translate="label comment" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Disclaimer text</label>
           <comment>Short note shown in the widget panel.</comment>
         </field>
@@ -183,7 +195,7 @@
         <label>Advanced / self-hosting</label>
         <field id="assetBase" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Asset base URL</label>
-          <comment>Empty loads from the BAUER GROUP CDN (recommended, always current). To self-host, enter the folder with the loader, the core and the i18n folder of one 2.x release.</comment>
+          <comment>Empty loads from the BAUER GROUP CDN (recommended, always current). To self-host, enter the folder with the loader, the core and the i18n folder of one 2.x release; the feedback, easy read and sign language links need 2.1 or later.</comment>
         </field>
         <field id="corePath" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Core script URL</label>

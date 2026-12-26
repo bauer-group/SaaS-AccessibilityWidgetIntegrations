@@ -36,7 +36,7 @@ export function App() {
 
 ## Configuration
 
-The `config` prop is fully typed (`WidgetConfig`) and accepts **every** option of `window.AccessibilityWidgetConfig` — appearance (`position`, `offset`, `zIndex`, `primaryColor`, `locale`, `fallbackLocale`, `buttonLabel`), behaviour (`draggableFab`, `keyboardShortcut`, `textSizeMode`, …), content (`statementUrl`, `disclaimer`) and the 19 accessibility features via `initialFeatures` / `disabledFeatures`. Unknown keys pass straight through, so newer widget options work without a wrapper update.
+The `config` prop is fully typed (`WidgetConfig`) and accepts **every** option of `window.AccessibilityWidgetConfig` — appearance (`position`, `offset`, `zIndex`, `primaryColor`, `locale`, `fallbackLocale`, `buttonLabel`), behaviour (`draggableFab`, `keyboardShortcut`, `textSizeMode`, …), content (`statementUrl`, `feedbackUrl`, `easyLanguageUrl`, `signLanguageUrl`, `disclaimer`) and the 19 accessibility features via `initialFeatures` / `disabledFeatures`. Unknown keys pass straight through, so newer widget options work without a wrapper update.
 
 ```tsx
 <AccessibilityWidget
@@ -145,7 +145,7 @@ export function App() {
 
 ### Konfiguration
 
-Die `config`-Prop ist vollständig typisiert (`WidgetConfig`) und akzeptiert **jede** Option von `window.AccessibilityWidgetConfig` — Darstellung (`position`, `offset`, `zIndex`, `primaryColor`, `locale`, `fallbackLocale`, `buttonLabel`), Verhalten (`draggableFab`, `keyboardShortcut`, `textSizeMode`, …), Inhalt (`statementUrl`, `disclaimer`) und die 19 Barrierefreiheits-Funktionen über `initialFeatures` / `disabledFeatures`. Unbekannte Schlüssel werden durchgereicht — neue Widget-Optionen funktionieren also ohne Wrapper-Update.
+Die `config`-Prop ist vollständig typisiert (`WidgetConfig`) und akzeptiert **jede** Option von `window.AccessibilityWidgetConfig` — Darstellung (`position`, `offset`, `zIndex`, `primaryColor`, `locale`, `fallbackLocale`, `buttonLabel`), Verhalten (`draggableFab`, `keyboardShortcut`, `textSizeMode`, …), Inhalt (`statementUrl`, `feedbackUrl`, `easyLanguageUrl`, `signLanguageUrl`, `disclaimer`) und die 19 Barrierefreiheits-Funktionen über `initialFeatures` / `disabledFeatures`. Unbekannte Schlüssel werden durchgereicht — neue Widget-Optionen funktionieren also ohne Wrapper-Update.
 
 ```tsx
 <AccessibilityWidget

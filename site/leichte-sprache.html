@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Leichte Sprache / Easy read — Accessibility Widget Integrations</title>
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+
+    <script>
+      try {
+        const s = localStorage.getItem('theme');
+        if (s === 'light' || s === 'dark') document.documentElement.dataset.theme = s;
+        else if (matchMedia('(prefers-color-scheme: light)').matches)
+          document.documentElement.dataset.theme = 'light';
+      } catch {
+        /* ignore */
+      }
+    </script>
+    <link rel="stylesheet" href="./assets/styles.css" />
+
+    <script>
+      window.AccessibilityWidgetConfig = {
+        locale: 'auto',
+        fallbackLocale: 'de',
+        position: 'bottom-right',
+        primaryColor: '#0058a3',
+        statementUrl: '/barrierefreiheit.html',
+        feedbackUrl: '/barrierefreiheit.html#feedback',
+        easyLanguageUrl: '/leichte-sprache.html',
+        signLanguageUrl: '/gebaerdensprache.html',
+        hideOnPrint: true,
+      };
+    </script>
+    <script
+      src="https://widgets.professional-hosting.com/accessibility-widget/v2/accessibility-widget-loader.min.js"
+      defer
+    ></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Zum Inhalt springen / Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="./" aria-label="Accessibility Widget Integrations — Startseite">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="-4 -4 32 32" width="28" height="28">
+              <rect x="-4" y="-4" width="32" height="32" rx="7" fill="var(--accent)" />
+              <g
+                fill="none"
+                stroke="#fff"
+                stroke-width="2.25"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="16" cy="4" r="1" />
+                <path d="m18 19 1-7-6 1" />
+                <path d="m5 8 3-3 5.5 3-2.36 3.5" />
+                <path d="M4.24 14.5a5 5 0 0 0 6.88 6" />
+                <path d="M13.76 17.5a5 5 0 0 0-6.88-6" />
+              </g>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>Accessibility Widget</strong>
+            <small>Integrations</small>
+          </span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main" class="legal">
+      <div class="wrap">
+        <a class="back" href="./">← Zurück zur Übersicht / Back to overview</a>
+        <article class="legal-doc">
+          <div class="lang-block">
+            <span class="lang-tag">Deutsch</span>
+            <h1>Diese Website in Leichter Sprache</h1>
+            <p>
+              Diese Website ist für Menschen, die Websites machen.<br />Es geht um ein kleines
+              Programm.<br />Das Programm heißt: <strong>Accessibility Widget</strong>.<br />Der
+              Name ist Englisch.<br />Ein Widget ist ein kleiner Helfer auf einer Website.
+            </p>
+            <h2>Was gibt es auf dieser Website?</h2>
+            <p>
+              Es gibt viele Programme, mit denen man Websites macht.<br />Für 13 von diesen
+              Programmen gibt es hier eine Erweiterung.<br />Eine Erweiterung ist ein Zusatz für ein
+              Programm.<br />Mit der Erweiterung kommt das Widget auf die eigene Website.
+            </p>
+            <h2>Wie finde ich die richtige Erweiterung?</h2>
+            <p>
+              Auf der <a href="./">Start-Seite</a> ist ein Feld zum Suchen.<br />Schreiben Sie dort
+              den Namen von Ihrem Programm.<br />Zum Beispiel: WordPress.<br />Dann sehen Sie die
+              passende Erweiterung.
+            </p>
+            <h2>Was macht das Widget?</h2>
+            <p>
+              Manche Menschen können Websites schlecht lesen.<br />Das Widget kann das Aussehen von
+              einer Website ändern.<br />Zum Beispiel:
+            </p>
+            <ul>
+              <li>Sie können die Schrift größer machen.</li>
+              <li>Sie können stärkere Farben wählen.</li>
+              <li>Sie können Bewegungen anhalten.</li>
+              <li>Das Widget kann Ihnen den Text vorlesen.</li>
+            </ul>
+            <h2>Wie öffne ich das Widget?</h2>
+            <p>
+              Unten auf der Website ist ein runder Knopf.<br />Drücken Sie auf den Knopf.<br />Dann
+              geht ein Fenster auf.<br />In dem Fenster wählen Sie aus, was Sie brauchen.
+            </p>
+            <h2>Wie mache ich alles wieder normal?</h2>
+            <p>
+              In dem Fenster ist ein Knopf:
+              <strong>Alle Einstellungen zurücksetzen</strong>.<br />Drücken Sie auf den Knopf.<br />Dann
+              sieht die Website wieder so aus wie vorher.
+            </p>
+            <h2>Haben Sie ein Problem mit der Website?</h2>
+            <p>
+              Bitte sagen Sie uns das.<br />Schreiben Sie eine E-Mail an:
+              <a href="mailto:info@ge.bauer-group.com">info@ge.bauer-group.com</a><br />Oder rufen
+              Sie an: <a href="tel:+995322501220">+995 32 250 12 20</a>
+            </p>
+            <h2>Mehr Informationen</h2>
+            <p>
+              Es gibt auch eine
+              <a href="./barrierefreiheit.html">Erklärung zur Barriere-Freiheit</a
+              >.<br />Barriere-Freiheit heißt: Alle Menschen können die Website gut benutzen.<br />In
+              der Erklärung steht, wie gut das bei dieser Website geht.<br />Der Text dort ist
+              schwerer zu lesen.
+            </p>
+            <h2>Hinweis für Website-Betreiber</h2>
+            <p>
+              Diese Seite ist hier das Ziel von <code>easyLanguageUrl</code>. Der Text orientiert
+              sich an den Regeln für Leichte Sprache. Menschen aus der Zielgruppe haben ihn nicht
+              geprüft, und es fehlen erklärende Bilder. Für Ihre eigene Seite sollten Sie beides
+              einplanen.
+            </p>
+          </div>
+
+          <div class="lang-block" lang="en">
+            <span class="lang-tag">English</span>
+            <h1>This website in easy read</h1>
+            <p>
+              This website is for people who make websites.<br />It is about a small program.<br />The
+              program is called <strong>Accessibility Widget</strong>.<br />A widget is a small
+              helper on a website.
+            </p>
+            <h2>What is on this website?</h2>
+            <p>
+              There are many programs for making websites.<br />For 13 of these programs, we have an
+              add-on here.<br />An add-on is an extra part for a program.<br />The add-on puts the
+              widget on your own website.
+            </p>
+            <h2>How do I find the right add-on?</h2>
+            <p>
+              There is a search box on the <a href="./">home page</a>.<br />Write the name of your
+              program there.<br />For example: WordPress.<br />Then you see the add-on for it.
+            </p>
+            <h2>What does the widget do?</h2>
+            <p>
+              Some people find websites hard to read.<br />The widget can change how a website
+              looks.<br />For example:
+            </p>
+            <ul>
+              <li>You can make the text bigger.</li>
+              <li>You can choose stronger colours.</li>
+              <li>You can stop things that move.</li>
+              <li>The widget can read the text to you.</li>
+            </ul>
+            <h2>How do I open the widget?</h2>
+            <p>
+              There is a round button at the bottom of the website.<br />Press the button.<br />Then
+              a window opens.<br />In the window you choose what you need.
+            </p>
+            <h2>How do I go back?</h2>
+            <p>
+              There is a button in the window: <strong>Reset all settings</strong>.<br />In German
+              the button is called:
+              <strong lang="de">Alle Einstellungen zurücksetzen</strong>.<br />Press the button.<br />Then
+              the website looks the same as before.
+            </p>
+            <h2>Is something hard to use?</h2>
+            <p>
+              Please tell us.<br />Write an e-mail to:
+              <a href="mailto:info@ge.bauer-group.com">info@ge.bauer-group.com</a><br />Or call us:
+              <a href="tel:+995322501220">+995 32 250 12 20</a>
+            </p>
+            <h2>More information</h2>
+            <p>
+              We also have an
+              <a href="./barrierefreiheit.html">accessibility statement</a>.<br />Accessibility
+              means: everyone can use the website well.<br />The statement says how well that works
+              on this website.<br />The text there is harder to read.
+            </p>
+            <h2>Note for website owners</h2>
+            <p>
+              This page is the target of <code>easyLanguageUrl</code> on this website. Its text is
+              based on the usual rules for easy read. It has not been checked by people from the
+              target group and has no pictures to support the text. Plan both for your own page.
+            </p>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <strong>BAUER GROUP</strong>
+          <span>Today, Tomorrow, Together</span>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-h">Rechtliches / Legal</h2>
+          <nav class="footer-links" aria-label="Legal">
+            <a href="./impressum.html">Impressum / Legal notice</a>
+            <a href="./barrierefreiheit.html"
+              >Barrierefreiheitserklärung / Accessibility statement</a
+            >
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

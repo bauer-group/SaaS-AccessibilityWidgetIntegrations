@@ -71,13 +71,25 @@
       "label": "Accessibility statement URL",
       "info": "Link to your accessibility statement: an http(s) or mailto URL, or a path such as /accessibility."
     },
+    "feedbackUrl": {
+      "label": "Feedback page URL",
+      "info": "Page or e-mail address where visitors report a barrier, such as /contact or mailto:access@example.com."
+    },
+    "easyLanguageUrl": {
+      "label": "Easy read page URL",
+      "info": "Link to your own page in easy read. The widget does not simplify any text."
+    },
+    "signLanguageUrl": {
+      "label": "Sign language page URL",
+      "info": "Link to your own page or video in sign language. The widget does not translate anything."
+    },
     "disclaimer": {
       "label": "Disclaimer text",
       "info": "Short note shown in the widget panel."
     },
     "assetBase": {
       "label": "Asset base URL",
-      "info": "Empty loads from the BAUER GROUP CDN (recommended, always current). To self-host, enter the folder with the loader, the core and the i18n folder of one 2.x release."
+      "info": "Empty loads from the BAUER GROUP CDN (recommended, always current). To self-host, enter the folder with the loader, the core and the i18n folder of one 2.x release; the feedback, easy read and sign language links need 2.1 or later."
     },
     "corePath": {
       "label": "Core script URL",

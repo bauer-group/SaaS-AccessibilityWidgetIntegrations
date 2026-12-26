@@ -19,7 +19,7 @@ drush en accessibility_widget
 
 ## Configuration
 
-**Configuration → User interface → Accessibility Widget** (`/admin/config/user-interface/accessibility-widget`). Every option is exposed, grouped into collapsible sections (**Appearance / Behavior / Content / Features / Advanced**) and rendered in the **active interface language (EN + DE)** — position, offset, colour, locale, the 19 accessibility features, behaviour, the accessibility-statement URL and advanced self-hosting. Full option list: **[configuration reference](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
+**Configuration → User interface → Accessibility Widget** (`/admin/config/user-interface/accessibility-widget`). Every option is exposed, grouped into collapsible sections (**Appearance / Behavior / Content / Features / Advanced**) and rendered in the **active interface language (EN + DE)** — position, offset, colour, locale, the 19 accessibility features, behaviour, the panel links (accessibility statement, feedback, easy read, sign language) and advanced self-hosting. Full option list: **[configuration reference](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
 
 ## JavaScript optimizers
 
@@ -56,7 +56,7 @@ drush en accessibility_widget
 
 ### Konfiguration
 
-**Konfiguration → Benutzeroberfläche → Accessibility Widget** (`/admin/config/user-interface/accessibility-widget`). Jede Option ist verfügbar, gruppiert in einklappbare Bereiche (**Darstellung / Verhalten / Inhalt / Funktionen / Erweitert**) und in der **aktiven Oberflächensprache (EN + DE)** dargestellt — Position, Abstand, Farbe, Sprache, die 19 Barrierefreiheits-Funktionen, Verhalten, URL der Barrierefreiheitserklärung und erweitertes Self-Hosting. Komplette Optionsliste: **[Konfigurations-Referenz](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
+**Konfiguration → Benutzeroberfläche → Accessibility Widget** (`/admin/config/user-interface/accessibility-widget`). Jede Option ist verfügbar, gruppiert in einklappbare Bereiche (**Darstellung / Verhalten / Inhalt / Funktionen / Erweitert**) und in der **aktiven Oberflächensprache (EN + DE)** dargestellt — Position, Abstand, Farbe, Sprache, die 19 Barrierefreiheits-Funktionen, Verhalten, die Links im Panel (Barrierefreiheitserklärung, Feedback, Leichte Sprache, Gebärdensprache) und erweitertes Self-Hosting. Komplette Optionsliste: **[Konfigurations-Referenz](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
 
 ### JavaScript-Optimierung
 

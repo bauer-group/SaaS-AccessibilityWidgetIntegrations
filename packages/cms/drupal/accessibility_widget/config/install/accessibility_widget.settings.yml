@@ -14,6 +14,9 @@ storageKey: 'accessibility-widget'
 hidePoweredBy: false
 debug: false
 statementUrl: ''
+feedbackUrl: ''
+easyLanguageUrl: ''
+signLanguageUrl: ''
 disclaimer: ''
 feature_fontSize: 'default'
 feature_lineHeight: 'default'

@@ -93,6 +93,9 @@ export interface WidgetConfig {
   hidePoweredBy?: boolean;
   debug?: boolean;
   statementUrl?: string;
+  feedbackUrl?: string;
+  easyLanguageUrl?: string;
+  signLanguageUrl?: string;
   disclaimer?: string;
   initialFeatures?: Partial<Record<FeatureId, boolean>>;
   disabledFeatures?: readonly FeatureId[];

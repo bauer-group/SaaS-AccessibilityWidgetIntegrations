@@ -28,7 +28,7 @@ In production mode also run `bin/magento setup:static-content:deploy`. **No asse
 
 ## Configuration
 
-**Stores → Configuration → General → Accessibility Widget.** Every option is exposed, grouped into sections (**Appearance / Behavior / Content / Features / Advanced**) with typed dropdowns and **bilingual (EN + DE)** labels following the admin locale — position, offset, colour, locale, the 19 accessibility features, behaviour, the accessibility-statement URL and advanced self-hosting. Settings are scope-aware (default / website / store). To switch the widget off for a scope without uninstalling the module, set **General → Enabled** to **No**. Full option list: **[configuration reference](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
+**Stores → Configuration → General → Accessibility Widget.** Every option is exposed, grouped into sections (**Appearance / Behavior / Content / Features / Advanced**) with typed dropdowns and **bilingual (EN + DE)** labels following the admin locale — position, offset, colour, locale, the 19 accessibility features, behaviour, the panel links (accessibility statement, feedback, easy read, sign language) and advanced self-hosting. Settings are scope-aware (default / website / store). To switch the widget off for a scope without uninstalling the module, set **General → Enabled** to **No**. Full option list: **[configuration reference](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
 
 ## JavaScript optimizers
 
@@ -74,7 +74,7 @@ Im Produktionsmodus zusätzlich `bin/magento setup:static-content:deploy` ausfü
 
 ### Konfiguration
 
-**Stores → Configuration → General → Accessibility Widget.** Jede Option ist verfügbar, gruppiert in Bereiche (**Darstellung / Verhalten / Inhalt / Funktionen / Erweitert**) mit typisierten Dropdowns und **zweisprachigen (EN + DE)** Labels gemäß Admin-Sprache — Position, Abstand, Farbe, Sprache, die 19 Barrierefreiheits-Funktionen, Verhalten, URL der Barrierefreiheitserklärung und erweitertes Self-Hosting. Einstellungen sind scope-fähig (Default / Website / Store). Um das Widget für einen Scope abzuschalten, ohne das Modul zu deinstallieren, **Allgemein → Aktiviert** auf **Nein** setzen. Komplette Optionsliste: **[Konfigurations-Referenz](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
+**Stores → Configuration → General → Accessibility Widget.** Jede Option ist verfügbar, gruppiert in Bereiche (**Darstellung / Verhalten / Inhalt / Funktionen / Erweitert**) mit typisierten Dropdowns und **zweisprachigen (EN + DE)** Labels gemäß Admin-Sprache — Position, Abstand, Farbe, Sprache, die 19 Barrierefreiheits-Funktionen, Verhalten, die Links im Panel (Barrierefreiheitserklärung, Feedback, Leichte Sprache, Gebärdensprache) und erweitertes Self-Hosting. Einstellungen sind scope-fähig (Default / Website / Store). Um das Widget für einen Scope abzuschalten, ohne das Modul zu deinstallieren, **Allgemein → Aktiviert** auf **Nein** setzen. Komplette Optionsliste: **[Konfigurations-Referenz](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
 
 ### JavaScript-Optimierung
 

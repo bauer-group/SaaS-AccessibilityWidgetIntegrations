@@ -114,6 +114,24 @@ msgstr "URL der Barrierefreiheitserklärung"
 msgid "Link to your accessibility statement: an http(s) or mailto URL, or a path such as /accessibility."
 msgstr "Link zu Ihrer Barrierefreiheitserklärung: http(s)- oder mailto-URL oder ein Pfad wie /barrierefreiheit."
 
+msgid "Feedback page URL"
+msgstr "URL der Feedback-Seite"
+
+msgid "Page or e-mail address where visitors report a barrier, such as /contact or mailto:access@example.com."
+msgstr "Seite oder E-Mail-Adresse, um Barrieren zu melden, z. B. /kontakt oder mailto:barrierefreiheit@example.com."
+
+msgid "Easy read page URL"
+msgstr "URL der Seite in Leichter Sprache"
+
+msgid "Link to your own page in easy read. The widget does not simplify any text."
+msgstr "Link zu Ihrer eigenen Seite in Leichter Sprache. Das Widget vereinfacht selbst keinen Text."
+
+msgid "Sign language page URL"
+msgstr "URL der Seite in Gebärdensprache"
+
+msgid "Link to your own page or video in sign language. The widget does not translate anything."
+msgstr "Link zu Ihrer eigenen Seite oder Ihrem Video in Gebärdensprache. Das Widget übersetzt selbst nichts."
+
 msgid "Disclaimer text"
 msgstr "Haftungsausschluss-Text"
 
@@ -123,8 +141,8 @@ msgstr "Kurzer Hinweis im Widget-Panel."
 msgid "Asset base URL"
 msgstr "Asset-Basis-URL"
 
-msgid "Empty loads from the BAUER GROUP CDN (recommended, always current). To self-host, enter the folder with the loader, the core and the i18n folder of one 2.x release."
-msgstr "Leer = Laden vom BAUER GROUP CDN (empfohlen, immer aktuell). Zum Self-Hosting den Ordner mit Loader, Core und i18n-Ordner eines 2.x-Release angeben."
+msgid "Empty loads from the BAUER GROUP CDN (recommended, always current). To self-host, enter the folder with the loader, the core and the i18n folder of one 2.x release; the feedback, easy read and sign language links need 2.1 or later."
+msgstr "Leer = Laden vom BAUER GROUP CDN (empfohlen, immer aktuell). Zum Self-Hosting den Ordner mit Loader, Core und i18n-Ordner eines 2.x-Release angeben; die Links für Feedback, Leichte Sprache und Gebärdensprache brauchen 2.1 oder neuer."
 
 msgid "Core script URL"
 msgstr "Core-Skript-URL"

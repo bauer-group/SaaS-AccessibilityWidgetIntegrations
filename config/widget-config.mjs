@@ -410,6 +410,48 @@ export const OPTIONS = [
     },
   },
   {
+    key: 'feedbackUrl',
+    group: 'content',
+    type: 'url',
+    nullable: true,
+    validate: 'url-safe',
+    i18n: {
+      label: { en: 'Feedback page URL', de: 'URL der Feedback-Seite' },
+      help: {
+        en: 'Page or e-mail address where visitors report a barrier, such as /contact or mailto:access@example.com.',
+        de: 'Seite oder E-Mail-Adresse, um Barrieren zu melden, z. B. /kontakt oder mailto:barrierefreiheit@example.com.',
+      },
+    },
+  },
+  {
+    key: 'easyLanguageUrl',
+    group: 'content',
+    type: 'url',
+    nullable: true,
+    validate: 'url-safe',
+    i18n: {
+      label: { en: 'Easy read page URL', de: 'URL der Seite in Leichter Sprache' },
+      help: {
+        en: 'Link to your own page in easy read. The widget does not simplify any text.',
+        de: 'Link zu Ihrer eigenen Seite in Leichter Sprache. Das Widget vereinfacht selbst keinen Text.',
+      },
+    },
+  },
+  {
+    key: 'signLanguageUrl',
+    group: 'content',
+    type: 'url',
+    nullable: true,
+    validate: 'url-safe',
+    i18n: {
+      label: { en: 'Sign language page URL', de: 'URL der Seite in Gebärdensprache' },
+      help: {
+        en: 'Link to your own page or video in sign language. The widget does not translate anything.',
+        de: 'Link zu Ihrer eigenen Seite oder Ihrem Video in Gebärdensprache. Das Widget übersetzt selbst nichts.',
+      },
+    },
+  },
+  {
     key: 'disclaimer',
     group: 'content',
     type: 'string',
@@ -445,8 +487,8 @@ export const OPTIONS = [
     i18n: {
       label: { en: 'Asset base URL', de: 'Asset-Basis-URL' },
       help: {
-        en: 'Empty loads from the BAUER GROUP CDN (recommended, always current). To self-host, enter the folder with the loader, the core and the i18n folder of one 2.x release.',
-        de: 'Leer = Laden vom BAUER GROUP CDN (empfohlen, immer aktuell). Zum Self-Hosting den Ordner mit Loader, Core und i18n-Ordner eines 2.x-Release angeben.',
+        en: 'Empty loads from the BAUER GROUP CDN (recommended, always current). To self-host, enter the folder with the loader, the core and the i18n folder of one 2.x release; the feedback, easy read and sign language links need 2.1 or later.',
+        de: 'Leer = Laden vom BAUER GROUP CDN (empfohlen, immer aktuell). Zum Self-Hosting den Ordner mit Loader, Core und i18n-Ordner eines 2.x-Release angeben; die Links für Feedback, Leichte Sprache und Gebärdensprache brauchen 2.1 oder neuer.',
       },
     },
   },

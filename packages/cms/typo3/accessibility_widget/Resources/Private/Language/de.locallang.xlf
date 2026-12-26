@@ -66,6 +66,18 @@
         <source>Accessibility statement URL</source>
         <target>URL der Barrierefreiheitserklärung</target>
       </trans-unit>
+      <trans-unit id="option.feedbackUrl.label" resname="option.feedbackUrl.label">
+        <source>Feedback page URL</source>
+        <target>URL der Feedback-Seite</target>
+      </trans-unit>
+      <trans-unit id="option.easyLanguageUrl.label" resname="option.easyLanguageUrl.label">
+        <source>Easy read page URL</source>
+        <target>URL der Seite in Leichter Sprache</target>
+      </trans-unit>
+      <trans-unit id="option.signLanguageUrl.label" resname="option.signLanguageUrl.label">
+        <source>Sign language page URL</source>
+        <target>URL der Seite in Gebärdensprache</target>
+      </trans-unit>
       <trans-unit id="option.disclaimer.label" resname="option.disclaimer.label">
         <source>Disclaimer text</source>
         <target>Haftungsausschluss-Text</target>

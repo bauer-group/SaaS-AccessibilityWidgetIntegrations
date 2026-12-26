@@ -3,6 +3,8 @@
 ## 3.1.0
 
 - Fixed: Shopware refused to install versions 2.0.0 to 3.0.0, because the names of the feature settings contained an underscore.
+- Three new optional links in the widget panel: report a barrier, easy read and sign language. They lead to pages of your own.
+- If you host the widget files yourself, the links need widget 2.1 or later.
 
 ## 3.0.0
 

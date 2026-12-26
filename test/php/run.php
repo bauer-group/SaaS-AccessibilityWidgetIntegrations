@@ -122,13 +122,15 @@ foreach (['corePath', 'coreIntegrity', 'cssPath', 'cssIntegrity', 'respectReduce
 }
 
 // The widget drops every other link target, so the plugins must not pass one on.
-foreach (['/accessibility', 'statement.html', '?page=1', '#top', 'https://example.com/a', 'mailto:a@example.com'] as $url) {
-    [$config] = $run(['statementUrl' => $url]);
-    $same("link target $url is kept", $url, $config['statementUrl'] ?? null);
-}
-foreach (['tel:+49123', '//example.com', '\\\\example.com', '/\\example.com', 'javascript:alert(1)', "java\tscript:alert(1)", 'data:text/html,x', 'https://'] as $url) {
-    [$config] = $run(['statementUrl' => $url]);
-    $same("link target $url is dropped", false, isset($config['statementUrl']));
+foreach (['statementUrl', 'feedbackUrl', 'easyLanguageUrl', 'signLanguageUrl'] as $key) {
+    foreach (['/accessibility', 'statement.html', '?page=1', '#top', 'https://example.com/a', 'mailto:a@example.com'] as $url) {
+        [$config] = $run([$key => $url]);
+        $same("$key target $url is kept", $url, $config[$key] ?? null);
+    }
+    foreach (['tel:+49123', '//example.com', '\\\\example.com', '/\\example.com', 'javascript:alert(1)', "java\tscript:alert(1)", 'data:text/html,x', 'https://'] as $url) {
+        [$config] = $run([$key => $url]);
+        $same("$key target $url is dropped", false, isset($config[$key]));
+    }
 }
 
 if ($platform === 'wordpress') {

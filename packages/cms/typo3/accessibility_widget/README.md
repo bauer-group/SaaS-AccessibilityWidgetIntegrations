@@ -28,7 +28,7 @@ Composer-installed extensions are active automatically — **nothing else to wir
 
 ## Configuration
 
-**Admin Tools → Settings → Extension Configuration → `accessibility_widget`.** Every option is exposed, grouped (**Appearance / Behavior / Content / Features / Advanced**) with **bilingual (EN + DE)** labels following the backend language — position, offset, colour, locale, the 19 accessibility features (two comma-separated lists), behaviour, the accessibility-statement URL and advanced self-hosting. Full option list: **[configuration reference](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
+**Admin Tools → Settings → Extension Configuration → `accessibility_widget`.** Every option is exposed, grouped (**Appearance / Behavior / Content / Features / Advanced**) with **bilingual (EN + DE)** labels following the backend language — position, offset, colour, locale, the 19 accessibility features (two comma-separated lists), behaviour, the panel links (accessibility statement, feedback, easy read, sign language) and advanced self-hosting. Full option list: **[configuration reference](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
 
 ## JavaScript optimizers
 
@@ -74,7 +74,7 @@ Per Composer installierte Extensions sind automatisch aktiv — **mehr ist nicht
 
 ### Konfiguration
 
-**Admin-Werkzeuge → Einstellungen → Extension-Konfiguration → `accessibility_widget`.** Jede Option ist verfügbar, gruppiert (**Darstellung / Verhalten / Inhalt / Funktionen / Erweitert**) mit **zweisprachigen (EN + DE)** Labels gemäß Backend-Sprache — Position, Abstand, Farbe, Sprache, die 19 Barrierefreiheits-Funktionen (zwei kommagetrennte Listen), Verhalten, URL der Barrierefreiheitserklärung und erweitertes Self-Hosting. Komplette Optionsliste: **[Konfigurations-Referenz](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
+**Admin-Werkzeuge → Einstellungen → Extension-Konfiguration → `accessibility_widget`.** Jede Option ist verfügbar, gruppiert (**Darstellung / Verhalten / Inhalt / Funktionen / Erweitert**) mit **zweisprachigen (EN + DE)** Labels gemäß Backend-Sprache — Position, Abstand, Farbe, Sprache, die 19 Barrierefreiheits-Funktionen (zwei kommagetrennte Listen), Verhalten, die Links im Panel (Barrierefreiheitserklärung, Feedback, Leichte Sprache, Gebärdensprache) und erweitertes Self-Hosting. Komplette Optionsliste: **[Konfigurations-Referenz](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
 
 ### JavaScript-Optimierung
 

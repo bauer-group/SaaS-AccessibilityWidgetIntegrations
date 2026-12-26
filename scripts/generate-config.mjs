@@ -852,6 +852,22 @@ ${JSON.stringify(schema, null, 2)}
 `;
 }
 
+const LINKS = SCALARS.filter((o) => o.validate === 'url-safe').map((o) => o.key);
+
+/** Liquid that empties `_<key>` unless the widget would accept the link target. */
+function shopifyLinkCheck(key) {
+  return `  assign _${key} = ${key} | default: '' | strip
+  assign _head = _${key} | slice: 0, 2 | url_encode | replace: '%5C', '%2F'
+  assign _scheme = _${key} | split: ':' | first | downcase
+  if _head == '%2F%2F'
+    assign _${key} = ''
+  elsif _${key} contains ':'
+    unless _scheme == 'http' or _scheme == 'https' or _scheme == 'mailto' or _scheme contains '/' or _scheme contains '?' or _scheme contains '#'
+      assign _${key} = ''
+    endunless
+  endif`;
+}
+
 function emitShopifySnippetRegion() {
   return `
 {%- liquid
@@ -873,16 +889,7 @@ function emitShopifySnippetRegion() {
     Link targets as the widget accepts them: http, https, mailto or a path on
     this site. It would drop anything else and show no link.
   endcomment
-  assign _statement = statementUrl | default: '' | strip
-  assign _head = _statement | slice: 0, 2 | url_encode | replace: '%5C', '%2F'
-  assign _scheme = _statement | split: ':' | first | downcase
-  if _head == '%2F%2F'
-    assign _statement = ''
-  elsif _statement contains ':'
-    unless _scheme == 'http' or _scheme == 'https' or _scheme == 'mailto' or _scheme contains '/' or _scheme contains '?' or _scheme contains '#'
-      assign _statement = ''
-    endunless
-  endif
+${LINKS.map(shopifyLinkCheck).join('\n')}
 -%}
 <script>
   window.AccessibilityWidgetConfig = {
@@ -915,9 +922,11 @@ function emitShopifySnippetRegion() {
     {%- if buttonLabel != blank %}
     buttonLabel: {{ buttonLabel | json }},
     {%- endif %}
-    {%- if _statement != blank %}
-    statementUrl: {{ _statement | json }},
-    {%- endif %}
+${LINKS.map(
+  (key) => `    {%- if _${key} != blank %}
+    ${key}: {{ _${key} | json }},
+    {%- endif %}`,
+).join('\n')}
     {%- if disclaimer != blank %}
     disclaimer: {{ disclaimer | json }},
     {%- endif %}

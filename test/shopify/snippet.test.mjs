@@ -78,6 +78,8 @@ test('keeps the default shortcut unless the setting was emptied', () => {
   assert.equal(render({ keyboardShortcut: 'alt+w' }).config.keyboardShortcut, 'alt+w');
 });
 
+const LINKS = ['statementUrl', 'feedbackUrl', 'easyLanguageUrl', 'signLanguageUrl'];
+
 // The widget drops every other link target, so the snippet must not pass one on.
 for (const url of [
   '/pages/accessibility',
@@ -89,9 +91,11 @@ for (const url of [
   'HTTPS://example.com',
   'mailto:a@example.com',
 ]) {
-  test(`keeps the link target ${url}`, () => {
-    assert.equal(render({ statementUrl: url }).config.statementUrl, url);
-  });
+  for (const key of LINKS) {
+    test(`keeps the ${key} target ${url}`, () => {
+      assert.equal(render({ [key]: url }).config[key], url);
+    });
+  }
 }
 for (const url of [
   'tel:+49123',
@@ -102,7 +106,9 @@ for (const url of [
   ' JavaScript:alert(1)',
   'data:text/html,x',
 ]) {
-  test(`drops the link target ${url}`, () => {
-    assert.equal(render({ statementUrl: url }).config.statementUrl, undefined);
-  });
+  for (const key of LINKS) {
+    test(`drops the ${key} target ${url}`, () => {
+      assert.equal(render({ [key]: url }).config[key], undefined);
+    });
+  }
 }

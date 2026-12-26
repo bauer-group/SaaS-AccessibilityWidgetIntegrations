@@ -3,6 +3,8 @@
 ## 3.1.0
 
 - Behoben: Shopware lehnte die Installation der Versionen 2.0.0 bis 3.0.0 ab, weil die Namen der Funktions-Einstellungen einen Unterstrich enthielten.
+- Drei neue optionale Links im Panel des Widgets: Barriere melden, Leichte Sprache und Gebärdensprache. Sie führen zu Ihren eigenen Seiten.
+- Wer die Widget-Dateien selbst hostet, braucht für die Links Widget 2.1 oder neuer.
 
 ## 3.0.0
 

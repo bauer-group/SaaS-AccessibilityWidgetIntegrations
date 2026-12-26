@@ -71,13 +71,25 @@
       "label": "URL der Barrierefreiheitserklärung",
       "info": "Link zu Ihrer Barrierefreiheitserklärung: http(s)- oder mailto-URL oder ein Pfad wie /barrierefreiheit."
     },
+    "feedbackUrl": {
+      "label": "URL der Feedback-Seite",
+      "info": "Seite oder E-Mail-Adresse, um Barrieren zu melden, z. B. /kontakt oder mailto:barrierefreiheit@example.com."
+    },
+    "easyLanguageUrl": {
+      "label": "URL der Seite in Leichter Sprache",
+      "info": "Link zu Ihrer eigenen Seite in Leichter Sprache. Das Widget vereinfacht selbst keinen Text."
+    },
+    "signLanguageUrl": {
+      "label": "URL der Seite in Gebärdensprache",
+      "info": "Link zu Ihrer eigenen Seite oder Ihrem Video in Gebärdensprache. Das Widget übersetzt selbst nichts."
+    },
     "disclaimer": {
       "label": "Haftungsausschluss-Text",
       "info": "Kurzer Hinweis im Widget-Panel."
     },
     "assetBase": {
       "label": "Asset-Basis-URL",
-      "info": "Leer = Laden vom BAUER GROUP CDN (empfohlen, immer aktuell). Zum Self-Hosting den Ordner mit Loader, Core und i18n-Ordner eines 2.x-Release angeben."
+      "info": "Leer = Laden vom BAUER GROUP CDN (empfohlen, immer aktuell). Zum Self-Hosting den Ordner mit Loader, Core und i18n-Ordner eines 2.x-Release angeben; die Links für Feedback, Leichte Sprache und Gebärdensprache brauchen 2.1 oder neuer."
     },
     "corePath": {
       "label": "Core-Skript-URL",

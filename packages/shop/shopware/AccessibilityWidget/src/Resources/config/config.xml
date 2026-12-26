@@ -251,6 +251,30 @@
     </input-field>
 
     <input-field type="text">
+      <name>feedbackUrl</name>
+      <label>Feedback page URL</label>
+      <label lang="de-DE">URL der Feedback-Seite</label>
+      <helpText>Page or e-mail address where visitors report a barrier, such as /contact or mailto:access@example.com.</helpText>
+      <helpText lang="de-DE">Seite oder E-Mail-Adresse, um Barrieren zu melden, z. B. /kontakt oder mailto:barrierefreiheit@example.com.</helpText>
+    </input-field>
+
+    <input-field type="text">
+      <name>easyLanguageUrl</name>
+      <label>Easy read page URL</label>
+      <label lang="de-DE">URL der Seite in Leichter Sprache</label>
+      <helpText>Link to your own page in easy read. The widget does not simplify any text.</helpText>
+      <helpText lang="de-DE">Link zu Ihrer eigenen Seite in Leichter Sprache. Das Widget vereinfacht selbst keinen Text.</helpText>
+    </input-field>
+
+    <input-field type="text">
+      <name>signLanguageUrl</name>
+      <label>Sign language page URL</label>
+      <label lang="de-DE">URL der Seite in Gebärdensprache</label>
+      <helpText>Link to your own page or video in sign language. The widget does not translate anything.</helpText>
+      <helpText lang="de-DE">Link zu Ihrer eigenen Seite oder Ihrem Video in Gebärdensprache. Das Widget übersetzt selbst nichts.</helpText>
+    </input-field>
+
+    <input-field type="text">
       <name>disclaimer</name>
       <label>Disclaimer text</label>
       <label lang="de-DE">Haftungsausschluss-Text</label>
@@ -823,8 +847,8 @@
       <name>assetBase</name>
       <label>Asset base URL</label>
       <label lang="de-DE">Asset-Basis-URL</label>
-      <helpText>Empty loads from the BAUER GROUP CDN (recommended, always current). To self-host, enter the folder with the loader, the core and the i18n folder of one 2.x release.</helpText>
-      <helpText lang="de-DE">Leer = Laden vom BAUER GROUP CDN (empfohlen, immer aktuell). Zum Self-Hosting den Ordner mit Loader, Core und i18n-Ordner eines 2.x-Release angeben.</helpText>
+      <helpText>Empty loads from the BAUER GROUP CDN (recommended, always current). To self-host, enter the folder with the loader, the core and the i18n folder of one 2.x release; the feedback, easy read and sign language links need 2.1 or later.</helpText>
+      <helpText lang="de-DE">Leer = Laden vom BAUER GROUP CDN (empfohlen, immer aktuell). Zum Self-Hosting den Ordner mit Loader, Core und i18n-Ordner eines 2.x-Release angeben; die Links für Feedback, Leichte Sprache und Gebärdensprache brauchen 2.1 oder neuer.</helpText>
     </input-field>
 
     <input-field type="text">

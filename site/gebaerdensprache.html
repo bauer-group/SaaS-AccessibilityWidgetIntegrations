@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gebärdensprache / Sign language — Accessibility Widget Integrations</title>
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+
+    <script>
+      try {
+        const s = localStorage.getItem('theme');
+        if (s === 'light' || s === 'dark') document.documentElement.dataset.theme = s;
+        else if (matchMedia('(prefers-color-scheme: light)').matches)
+          document.documentElement.dataset.theme = 'light';
+      } catch {
+        /* ignore */
+      }
+    </script>
+    <link rel="stylesheet" href="./assets/styles.css" />
+
+    <script>
+      window.AccessibilityWidgetConfig = {
+        locale: 'auto',
+        fallbackLocale: 'de',
+        position: 'bottom-right',
+        primaryColor: '#0058a3',
+        statementUrl: '/barrierefreiheit.html',
+        feedbackUrl: '/barrierefreiheit.html#feedback',
+        easyLanguageUrl: '/leichte-sprache.html',
+        signLanguageUrl: '/gebaerdensprache.html',
+        hideOnPrint: true,
+      };
+    </script>
+    <script
+      src="https://widgets.professional-hosting.com/accessibility-widget/v2/accessibility-widget-loader.min.js"
+      defer
+    ></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Zum Inhalt springen / Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="./" aria-label="Accessibility Widget Integrations — Startseite">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="-4 -4 32 32" width="28" height="28">
+              <rect x="-4" y="-4" width="32" height="32" rx="7" fill="var(--accent)" />
+              <g
+                fill="none"
+                stroke="#fff"
+                stroke-width="2.25"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="16" cy="4" r="1" />
+                <path d="m18 19 1-7-6 1" />
+                <path d="m5 8 3-3 5.5 3-2.36 3.5" />
+                <path d="M4.24 14.5a5 5 0 0 0 6.88 6" />
+                <path d="M13.76 17.5a5 5 0 0 0-6.88-6" />
+              </g>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>Accessibility Widget</strong>
+            <small>Integrations</small>
+          </span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main" class="legal">
+      <div class="wrap">
+        <a class="back" href="./">← Zurück zur Übersicht / Back to overview</a>
+        <article class="legal-doc">
+          <div class="lang-block">
+            <span class="lang-tag">Deutsch</span>
+            <h1>Gebärdensprache</h1>
+            <p>
+              Auf dieser Website gibt es <strong>noch kein Video in Gebärdensprache</strong>. Die
+              Seite zeigt, wohin der Link „Gebärdensprache“ im Panel des Widgets führt: auf eine
+              Seite Ihrer eigenen Website mit Ihren Videos.
+            </p>
+            <h2>Was auf eine solche Seite gehört</h2>
+            <p>
+              Öffentliche Stellen des Bundes müssen auf ihrer Startseite in Deutscher
+              Gebärdensprache und in Leichter Sprache erläutern (§ 4 der
+              <a href="https://www.gesetze-im-internet.de/bitv_2_0/" rel="noopener">BITV 2.0</a>):
+            </p>
+            <ul>
+              <li>die wesentlichen Inhalte der Website,</li>
+              <li>wie man sich auf ihr zurechtfindet,</li>
+              <li>die wesentlichen Inhalte der Erklärung zur Barrierefreiheit,</li>
+              <li>
+                wo es auf der Website weitere Inhalte in Deutscher Gebärdensprache und in Leichter
+                Sprache gibt.
+              </li>
+            </ul>
+            <p>Auch für andere Websites ist das ein guter Anfang.</p>
+            <h2>Was das Widget macht</h2>
+            <p>
+              Es zeigt den Link, wenn <code>signLanguageUrl</code> gesetzt ist. Es übersetzt selbst
+              nichts und zeigt keinen Avatar: Gebärdensprachen sind eigenständige Sprachen. Für gute
+              Videos braucht es Menschen, die gebärden.
+            </p>
+          </div>
+
+          <div class="lang-block" lang="en">
+            <span class="lang-tag">English</span>
+            <h1>Sign language</h1>
+            <p>
+              This website has <strong>no sign language video yet</strong>. The page shows where the
+              link “Sign language” (in German: <span lang="de">„Gebärdensprache“</span>) in the
+              widget’s panel leads: to a page of your own website with your videos.
+            </p>
+            <h2>What belongs on such a page</h2>
+            <p>
+              German federal public bodies must explain on their start page, in German Sign Language
+              and in Leichte Sprache, the German form of easy read (§ 4 of the
+              <a href="https://www.gesetze-im-internet.de/bitv_2_0/" rel="noopener">BITV 2.0</a>,
+              German text):
+            </p>
+            <ul>
+              <li>the main content of the website,</li>
+              <li>how to find your way around it,</li>
+              <li>the main points of the accessibility statement,</li>
+              <li>where the website offers more in German Sign Language and Leichte Sprache.</li>
+            </ul>
+            <p>For other websites this is a good starting point, too.</p>
+            <h2>What the widget does</h2>
+            <p>
+              It shows the link when <code>signLanguageUrl</code> is set. It translates nothing
+              itself and shows no avatar: a sign language is a language of its own and needs people
+              who sign it.
+            </p>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <strong>BAUER GROUP</strong>
+          <span>Today, Tomorrow, Together</span>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-h">Rechtliches / Legal</h2>
+          <nav class="footer-links" aria-label="Legal">
+            <a href="./impressum.html">Impressum / Legal notice</a>
+            <a href="./barrierefreiheit.html"
+              >Barrierefreiheitserklärung / Accessibility statement</a
+            >
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

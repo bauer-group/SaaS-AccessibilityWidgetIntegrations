@@ -45,6 +45,9 @@ help are shipped in **English and German**; each admin UI renders in its own lan
 | Key | Type | Default | Description (EN) | Beschreibung (DE) |
 | --- | --- | --- | --- | --- |
 | `statementUrl` | url | — | Link to your accessibility statement: an http(s) or mailto URL, or a path such as /accessibility. | Link zu Ihrer Barrierefreiheitserklärung: http(s)- oder mailto-URL oder ein Pfad wie /barrierefreiheit. |
+| `feedbackUrl` | url | — | Page or e-mail address where visitors report a barrier, such as /contact or mailto:access@example.com. | Seite oder E-Mail-Adresse, um Barrieren zu melden, z. B. /kontakt oder mailto:barrierefreiheit@example.com. |
+| `easyLanguageUrl` | url | — | Link to your own page in easy read. The widget does not simplify any text. | Link zu Ihrer eigenen Seite in Leichter Sprache. Das Widget vereinfacht selbst keinen Text. |
+| `signLanguageUrl` | url | — | Link to your own page or video in sign language. The widget does not translate anything. | Link zu Ihrer eigenen Seite oder Ihrem Video in Gebärdensprache. Das Widget übersetzt selbst nichts. |
 | `disclaimer` | string | — | Short note shown in the widget panel. | Kurzer Hinweis im Widget-Panel. |
 
 ## Features — Funktionen
@@ -75,6 +78,6 @@ help are shipped in **English and German**; each admin UI renders in its own lan
 
 | Key | Type | Default | Description (EN) | Beschreibung (DE) |
 | --- | --- | --- | --- | --- |
-| `assetBase` | url | — | Empty loads from the BAUER GROUP CDN (recommended, always current). To self-host, enter the folder with the loader, the core and the i18n folder of one 2.x release. | Leer = Laden vom BAUER GROUP CDN (empfohlen, immer aktuell). Zum Self-Hosting den Ordner mit Loader, Core und i18n-Ordner eines 2.x-Release angeben. |
+| `assetBase` | url | — | Empty loads from the BAUER GROUP CDN (recommended, always current). To self-host, enter the folder with the loader, the core and the i18n folder of one 2.x release; the feedback, easy read and sign language links need 2.1 or later. | Leer = Laden vom BAUER GROUP CDN (empfohlen, immer aktuell). Zum Self-Hosting den Ordner mit Loader, Core und i18n-Ordner eines 2.x-Release angeben; die Links für Feedback, Leichte Sprache und Gebärdensprache brauchen 2.1 oder neuer. |
 | `corePath` | url | — | Only if the core is not in the same folder as the loader. The i18n folder must be next to the core. | Nur nötig, wenn der Core nicht im selben Ordner wie der Loader liegt. Der i18n-Ordner muss neben dem Core liegen. |
 | `coreIntegrity` | string | — | Subresource Integrity hash of a self-hosted core. Update it with every new core file, otherwise the browser blocks the widget. Has no effect while the asset base URL and the core URL are empty. | Subresource-Integrity-Hash eines selbst gehosteten Core. Bei jeder neuen Core-Datei anpassen, sonst blockiert der Browser das Widget. Ohne Wirkung, solange Asset-Basis-URL und Core-URL leer sind. |
