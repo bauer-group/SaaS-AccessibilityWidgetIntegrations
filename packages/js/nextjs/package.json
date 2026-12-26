@@ -42,6 +42,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
+    "test": "node test/build.mjs",
     "clean": "rimraf dist tsconfig.build.tsbuildinfo"
   },
   "peerDependencies": {
@@ -55,6 +56,7 @@
     "@types/react": "^19.3.4",
     "next": "^16.5.3",
     "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "rimraf": "^6.1.5",
     "typescript": "^5.8.0"
   },

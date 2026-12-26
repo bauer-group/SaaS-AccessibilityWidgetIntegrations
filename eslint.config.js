@@ -9,7 +9,7 @@ export default tseslint.config(
       '**/dist/**',
       '**/build/**',
       '**/.output/**',
-      'packages/js/nuxt/test/.app/**',
+      'packages/js/*/test/.app/**',
       '**/coverage/**',
       '**/.astro/**',
       '**/node_modules/**',
