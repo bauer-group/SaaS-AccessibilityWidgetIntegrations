@@ -104,6 +104,8 @@ composer require bauer-group/accessibility-widget-magento   # or -typo3 / -shopw
 
 Keep the `version` field **absent** from every `composer.json` — the generator injects
 it per tag (`composer validate` runs with `--no-check-publish`, so version-less is fine).
+`package-plugins.mjs` writes it into the Shopware ZIP, because Shopware compares that
+version to offer an update and to run the plugin's migrations.
 
 ## WordPress.org
 

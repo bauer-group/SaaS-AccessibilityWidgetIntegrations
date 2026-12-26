@@ -6,7 +6,7 @@
  *
  * Uses `git archive` so each ZIP contains the plugin under its required root
  * folder name (stores reject a wrong structure) and exactly the committed files
- * — no node_modules, no build cruft. Output lands in dist-artifacts/.
+ * — no node_modules, no build cruft; only Shopware's composer.json gets a version. Output lands in dist-artifacts/.
  *
  * The version defaults to the root package.json version (which semantic-release
  * has bumped at the released tag); pass an explicit version to override.
@@ -36,6 +36,9 @@ if (!SEMVER.test(version)) {
  * src     — path of the plugin within the repo
  * folder  — required root folder name inside the ZIP
  * name    — artifact file stem (platform-prefixed for a tidy release page)
+ * hasVersionInComposer — write the version into composer.json inside the ZIP.
+ *   Shopware reads it from there; without it, every ZIP counts as 1.0.0, so the
+ *   Administration never offers an update and never runs the plugin's update().
  */
 const PLUGINS = [
   {
@@ -62,6 +65,7 @@ const PLUGINS = [
     src: 'packages/shop/shopware/AccessibilityWidget',
     folder: 'AccessibilityWidget',
     name: 'shopware-accessibility-widget',
+    hasVersionInComposer: true,
   },
   {
     src: 'packages/shop/magento/BauerGroup_AccessibilityWidget',
@@ -73,18 +77,21 @@ const PLUGINS = [
 mkdirSync(OUT, { recursive: true });
 
 const built = [];
-for (const { src, folder, name } of PLUGINS) {
+for (const { src, folder, name, hasVersionInComposer } of PLUGINS) {
   const out = join(OUT, `${name}-${version}.zip`);
   // No shell: args are passed literally, so the version can never inject.
   // HEAD:<src> archives that subtree; --prefix nests it under the required folder.
-  execFileSync(
-    'git',
-    ['archive', '--format=zip', `--prefix=${folder}/`, '-o', out, `HEAD:${src}`],
-    {
-      cwd: ROOT,
-      stdio: 'inherit',
-    },
-  );
+  const args = ['archive', '--format=zip', `--prefix=${folder}/`, '-o', out];
+  if (hasVersionInComposer) {
+    const manifest = execFileSync('git', ['show', `HEAD:${src}/composer.json`], { cwd: ROOT });
+    const { name: composerName, ...rest } = JSON.parse(manifest);
+    const content = JSON.stringify({ name: composerName, version, ...rest }, null, 2);
+    args.push(`--add-virtual-file=${folder}/composer.json:${content}\n`);
+    args.push(`HEAD:${src}`, ':(exclude)composer.json');
+  } else {
+    args.push(`HEAD:${src}`);
+  }
+  execFileSync('git', args, { cwd: ROOT, stdio: 'inherit' });
   built.push(out);
 }
 
