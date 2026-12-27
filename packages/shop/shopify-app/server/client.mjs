@@ -4,6 +4,7 @@ const byId = (id) => document.getElementById(id);
 function show(id) {
   for (const state of ['loading', 'error', 'active', 'inactive']) byId(state).hidden = state !== id;
   byId('status').hidden = id === 'error';
+  byId('setup').hidden = id !== 'inactive';
 }
 
 async function refresh() {

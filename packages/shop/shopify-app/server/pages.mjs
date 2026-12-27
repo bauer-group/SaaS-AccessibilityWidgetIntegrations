@@ -81,15 +81,13 @@ export function homePage(apiKey, lang) {
           </s-stack>
         </div>
       </s-section>
-      <s-section heading="${t.how}">
-        <s-stack gap="base">
-          <s-ordered-list>
-${steps.map((step) => `            <s-list-item>${step}</s-list-item>`).join('\n')}
-          </s-ordered-list>
-          <s-paragraph>${fill(t.off, labels)}</s-paragraph>
-        </s-stack>
+      <s-section id="setup" heading="${t.how}" hidden>
+        <s-ordered-list>
+${steps.map((step) => `          <s-list-item>${step}</s-list-item>`).join('\n')}
+        </s-ordered-list>
       </s-section>
       <s-section heading="${t.good}">
+        <s-paragraph>${fill(t.off, labels)}</s-paragraph>
         <s-paragraph>${t.links} <s-link href="shopify://admin/pages/new" target="_top">${t.addPage}</s-link></s-paragraph>
         <s-paragraph>${t.honest}</s-paragraph>
         <s-paragraph>${t.data} <s-link href="/privacy?locale=${lang}" target="_blank">${privacy.title}</s-link></s-paragraph>
