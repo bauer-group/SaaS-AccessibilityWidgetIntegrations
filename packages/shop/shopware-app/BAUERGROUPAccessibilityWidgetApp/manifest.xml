@@ -9,7 +9,7 @@
         <description lang="de-DE">Ergänzt Ihren Shop um ein Barrierefreiheits-Panel. Besucher passen Schriftgröße, Kontrast, Abstände und mehr an. Es lädt von den Servern der BAUER GROUP; Sie hosten nichts selbst.</description>
         <author>BAUER GROUP</author>
         <copyright>(c) BAUER GROUP</copyright>
-        <version>3.4.0</version>
+        <version>4.0.0</version>
         <icon>Resources/config/plugin.png</icon>
         <license>MIT</license>
         <compatibility>~6.7.12</compatibility>

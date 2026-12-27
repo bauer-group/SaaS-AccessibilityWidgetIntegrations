@@ -4,7 +4,7 @@ Tags: accessibility, a11y, bfsg, wcag, barrierefreiheit
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 3.4.0
+Stable tag: 4.0.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -88,7 +88,7 @@ They are deleted, too. Deactivating or updating the plugin keeps them.
 
 == Changelog ==
 
-= Unreleased =
+= 4.0.0 =
 * The plugin has a new folder, "bauergroup-accessibility-widget". WordPress therefore treats it as another plugin: install and activate it, then delete the older version. The settings are taken over.
 * Deleting the plugin now also deletes its settings. Updating and deactivating keep them.
 * All texts of the settings page can be translated on translate.wordpress.org.
@@ -116,7 +116,7 @@ They are deleted, too. Deactivating or updating the plugin keeps them.
 
 == Upgrade Notice ==
 
-= Unreleased =
+= 4.0.0 =
 New folder: install and activate this plugin, then delete the older version. The settings are taken over.
 
 = 3.3.0 =

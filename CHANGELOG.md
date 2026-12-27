@@ -4,6 +4,63 @@ All notable changes to this project are documented here. This file is maintained
 automatically by [semantic-release](https://github.com/semantic-release/semantic-release)
 on every release to `main`.
 
+## [4.0.0](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/compare/v3.4.0...v4.0.0) (2026-12-27)
+
+### ⚠ BREAKING CHANGES
+
+* **drupal:** Drupal treats the module as a new one. Enable it, then
+  uninstall the old one. The settings are taken over. Overrides in
+  `settings.php` need the new name.
+* **typo3:** the extension key is `bauergroup_accessibility`. Run
+  `typo3 extension:setup` after the update. Without Composer, activate the
+  new extension and then remove `accessibility_widget`.
+* **magento:** the Magento module is called
+  BAUERGROUP_AccessibilityWidget instead of BauerGroup_AccessibilityWidget.
+  Delete the old folder in app/code before copying the new one, and rename
+  template overrides in themes. See docs/upgrade-to-4.0.md.
+* **wordpress:** WordPress treats the plugin as a new one. Install and
+  activate it, then delete the older version. The settings are taken over.
+
+### 🚀 Features
+
+* **app-server:** moved the Shopify server into a shared app server ([0326231](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/032623129ee59d3d097cca92cb4dbdb8019f234d))
+* **drupal:** added a help page and texts per language ([0956155](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/0956155ed4d3e70fc9985ed3373e4809529588ca))
+* **drupal:** renamed the module to bauergroup_accessibility_widget ([6c20d19](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/6c20d19ec01261980500067d5276ef583aaaa2dd))
+* **magento:** checked the number fields before saving ([184953c](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/184953cc21d674aa9ebc2c665293a69bea511797))
+* **magento:** renamed the module to BAUERGROUP_AccessibilityWidget ([259dc6c](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/259dc6c24bb6b9c52741a756384106b726148f4b))
+* **shopify:** hid the setup steps once the panel is switched on ([51d14e4](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/51d14e46be31a25e39a880cb269771a82822161c))
+* **shopware:** added a switch for the widget per sales channel ([03fb595](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/03fb595d116a617e6042cc95f3d604885660379f))
+* **shopware:** added an app for the Shopware Cloud ([5ed7726](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/5ed7726b80f1fcd7c514f9f776b0023218af0ad3))
+* **site:** listed the Shopware Cloud app and TYPO3 14 ([32a0e91](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/32a0e91453a86966ede07dfaf366c2eaf3ebf873))
+* **typo3:** added support for TYPO3 14 ([02b0aa3](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/02b0aa3e9cb7b8c61196a5366a00ea9e44378317))
+* **typo3:** renamed the extension to bauergroup_accessibility ([97183dd](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/97183dd5ec97b89eaa9034c72f9f73bdbd0c8824))
+* **wordpress:** added the pictures for the listing on WordPress.org ([c2ebd0e](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/c2ebd0eaae768d7c0a304cedef72aefb698be5a7))
+* **wordpress:** removed the settings when the plugin is deleted ([a62ee64](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/a62ee64f6a01ed46e5fe9ab00e7a9d8f8cba0072))
+* **wordpress:** renamed the plugin to bauergroup-accessibility-widget ([094764b](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/094764b9fc66f48d6cc79ee5a31297f9f8310638))
+
+### 🐛 Bug Fixes
+
+* **build:** kept LF line endings in plugin ZIPs built on Windows ([f71a594](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/f71a59465f0cef1a683a5ef19005d7e6615321e1))
+* **magento:** declared the PHP versions and modules that are used ([6fa067e](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/6fa067ebf9518f567e78476ead8c568d93b98e4e))
+* **magento:** kept setup:upgrade running after the new module name ([806377a](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/806377a1adafccbeb2cc8f695d8c7c8843b97c7d))
+* **magento:** met the coding standard of the Marketplace ([cf7753d](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/cf7753db191bd91218202feb5ea0b737bc6b1629))
+* **release:** kept old versions installable after the new folder names ([efd12cc](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/efd12cce31b6c5c96c213db3d8b806590a6b54c4))
+* **release:** wrote the version into the Magento ZIP ([0e37464](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/0e374648a1a9758e71bbb1b8224a5057fc2f41a7))
+* **shopify:** answered HEAD requests like GET ([ca8ccc5](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/ca8ccc5f22d2c731f2e23f3651b4c5b5c29c7527))
+* **shopify:** moved the app to a domain without the word Shopify ([e2321e8](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/e2321e8db0d798589387e24c193eeead3a76b6b4))
+* **shopware:** fixed cache, uninstallation and covered shop buttons ([79bab50](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/79bab50b4b3c5ec93c8b7741d75b6776ddac348e))
+* **shopware:** kept the app silent where the plugin is switched off ([f8088c2](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/f8088c268d4cb54c489b8eeaa055d04d8dec8303))
+* **typo3:** gave the tabs of the settings page proper names ([7cf6dac](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/7cf6dac0e5915ebfab48620478313b614509a0a8))
+* **typo3:** kept the old settings after an update with Composer ([bfe8ca9](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/bfe8ca90300f9dd87928d15ce68c96ccb2459c03))
+* **typo3:** kept the settings under a hash-based CSP ([9e73a3d](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/9e73a3d9eb31021ae314bedb50f0a337bb200ab2))
+* **wordpress:** encoded the inline configuration with wp_json_encode ([f7dbcae](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/f7dbcae6e4dbe3f46810d2f96c3869fbad2fe142))
+* **wordpress:** made number fields wide enough for the z-index ([421e854](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/421e85423be47984b76f70175b1ae5b69d511f83))
+* **wordpress:** made the admin texts translatable on WordPress.org ([a447d90](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/a447d90e1f873d94600ded497a44e23f35a24742))
+
+### 💄 UI/UX Improvements
+
+* **wordpress:** moved the note on the missing script version ([d8c064e](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/d8c064e74d78ba2b1f0b537c1dddf65de3b9fcff))
+
 ## [3.4.0](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/compare/v3.3.0...v3.4.0) (2026-12-27)
 
 ### 🚀 Features

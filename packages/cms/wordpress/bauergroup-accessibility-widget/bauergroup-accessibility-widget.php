@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       BAUER GROUP Accessibility Widget
  * Description:       Adds an accessibility panel for your visitors: text size, contrast, read aloud and more. Loaded from the BAUER GROUP CDN.
- * Version:           3.4.0
+ * Version:           4.0.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Author:            BAUER GROUP
@@ -25,7 +25,7 @@ if (!defined('ABSPATH')) {
 
 require_once __DIR__ . '/inc/ConfigBuilder.php';
 
-define('BAUERGROUP_ACCESSIBILITY_WIDGET_VERSION', '3.4.0');
+define('BAUERGROUP_ACCESSIBILITY_WIDGET_VERSION', '4.0.0');
 define('BAUERGROUP_ACCESSIBILITY_WIDGET_SLUG', 'bauergroup-accessibility-widget');
 
 /** Settings option key. */
