@@ -5,7 +5,7 @@
 # Keeps no data. If it is down, the panel keeps working in the stores.
 #
 # COOLIFY HOSTNAME MAPPING:
-#   → accessibility-shopify.widget.professional-hosting.com → 3000
+#   → accessibility-app.widget.professional-hosting.com → 3000
 # =============================================================================
 
 services:

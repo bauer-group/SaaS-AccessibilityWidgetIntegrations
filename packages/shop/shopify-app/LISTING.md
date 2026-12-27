@@ -12,7 +12,7 @@ Texts for the submission form. The limits are Shopify's; the listing may not con
 | Category             | Under store design: tag **Accessibility**                                 |
 | Search terms         | accessibility, accessibility widget, text size, high contrast, read aloud |
 | Pricing              | Free                                                                      |
-| Privacy policy       | <https://accessibility-shopify.widget.professional-hosting.com/privacy>   |
+| Privacy policy       | <https://accessibility-app.widget.professional-hosting.com/privacy>       |
 | Support e-mail       | info@ge.bauer-group.com                                                   |
 | Install requirements | Merchant must have the online store sales channel                         |
 

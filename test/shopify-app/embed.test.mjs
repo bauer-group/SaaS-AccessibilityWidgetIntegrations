@@ -112,6 +112,14 @@ test('stays within the limits of Shopify', () => {
   for (const [file, content] of locales) assert.ok(Buffer.byteLength(content) < 15_000, file);
 });
 
+test('no address of the app contains a word that Shopify forbids in domains', () => {
+  const addresses = read('shopify.app.toml').match(/https:\/\/[^"]+/g);
+  assert.ok(addresses.length >= 3);
+  for (const address of addresses) {
+    assert.doesNotMatch(new URL(address).hostname, /shopif|example/i, address);
+  }
+});
+
 test('loads only from servers that the app declares', () => {
   const [, sources] = read('shopify.app.toml').match(/^allowed_sources = (\[.*\])$/m);
   for (const [, src] of template.matchAll(/<script src="([^"]+)"/g)) {
