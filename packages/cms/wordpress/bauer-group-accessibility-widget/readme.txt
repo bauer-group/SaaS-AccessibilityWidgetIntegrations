@@ -83,7 +83,7 @@ They are deleted, too. Deactivating or updating the plugin keeps them.
 
 1. The panel opened on a website.
 2. The same page with high contrast and larger text.
-3. Settings: appearance and behavior.
+3. Settings: position, color and language of the button and the panel.
 4. Settings: leave each feature to the visitor, switch it on or off, or remove it.
 
 == Changelog ==
