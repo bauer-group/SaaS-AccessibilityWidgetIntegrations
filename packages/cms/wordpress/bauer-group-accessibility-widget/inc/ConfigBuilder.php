@@ -91,7 +91,7 @@ final class ConfigBuilder
      */
     public static function toJson(array $config): string
     {
-        return json_encode(
+        return wp_json_encode(
             $config,
             JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
                 | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE

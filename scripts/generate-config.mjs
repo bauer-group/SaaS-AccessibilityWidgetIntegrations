@@ -1372,6 +1372,8 @@ const PHP_BUILDERS = [
     file: `${WP_DIR}/inc/ConfigBuilder.php`,
     // Not the namespace of versions up to 3.1: the old plugin can be active next to this one.
     namespace: 'BauerGroup\\AccessibilityWidget\\WordPress',
+    // The review of WordPress.org asks for it.
+    jsonEncode: 'wp_json_encode',
   },
   { file: `${DRUPAL_DIR}/src/ConfigBuilder.php`, namespace: 'Drupal\\bg_accessibility_widget' },
   { file: `${TYPO3_DIR}/Classes/ConfigBuilder.php`, namespace: 'BauerGroup\\AccessibilityWidget' },
@@ -1382,7 +1384,7 @@ const PHP_BUILDERS = [
   },
 ];
 
-function emitPhpBuilder(namespace) {
+function emitPhpBuilder({ namespace, jsonEncode = 'json_encode' }) {
   const code = read('config/php/ConfigBuilder.php').split('\ndeclare(strict_types=1);\n')[1];
   return `<?php
 
@@ -1392,7 +1394,9 @@ function emitPhpBuilder(namespace) {
  */
 
 declare(strict_types=1);
-${code.replace(/^namespace .*;$/m, () => `namespace ${namespace};`)}`;
+${code
+  .replace(/^namespace .*;$/m, () => `namespace ${namespace};`)
+  .replace('return json_encode(', `return ${jsonEncode}(`)}`;
 }
 
 const JS_PKGS = ['react', 'vue', 'angular', 'svelte', 'nuxt', 'astro'];
@@ -1412,10 +1416,10 @@ const TARGETS = [
   })),
 
   // PHP plugins — the class that turns stored settings into the runtime config.
-  ...PHP_BUILDERS.map(({ file, namespace }) => ({
-    file,
+  ...PHP_BUILDERS.map((builder) => ({
+    file: builder.file,
     mode: 'full',
-    content: () => emitPhpBuilder(namespace),
+    content: () => emitPhpBuilder(builder),
   })),
 
   // The MIT licence asks for its text in every copy, and each package ships alone.
