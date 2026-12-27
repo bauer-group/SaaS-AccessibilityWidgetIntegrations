@@ -149,6 +149,16 @@ if ($platform === 'wordpress') {
     $same('every text is in the catalogs', [], array_values(array_diff($used, $known)));
     $same('the catalogs have no other text', [], array_values(array_diff($known, $used)));
 
+    // Deleting the plugin removes its settings on every site, but nothing of the old plugin.
+    define('WP_UNINSTALL_PLUGIN', 'bauer-group-accessibility-widget/bauer-group-accessibility-widget.php');
+    $options = ['bgaw_options' => ['position' => 'top-left'], 'bgaw_settings_version' => 1, 'accessibility_widget_options' => []];
+    $GLOBALS['wp'] = $options;
+    require "$dir/uninstall.php";
+    $same('uninstall: single site', ['accessibility_widget_options' => []], $GLOBALS['wp']);
+    $GLOBALS['sites'] = [1 => $options, 2 => $options];
+    require "$dir/uninstall.php";
+    $same('uninstall: every site of a network', array_fill(1, 2, ['accessibility_widget_options' => []]), $GLOBALS['sites']);
+
     // Plugin versions up to 3.1 can be active next to this one and must not load the widget, too.
     foreach (['enqueue', 'sanitize', 'settings_page'] as $name) {
         eval("function accessibility_widget_$name() {}");

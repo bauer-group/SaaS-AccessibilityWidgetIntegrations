@@ -27,6 +27,28 @@ function __(string $text, string $domain): string
 {
     return $text;
 }
+function delete_option(string $name): void
+{
+    unset($GLOBALS['wp'][$name]);
+}
+function is_multisite(): bool
+{
+    return isset($GLOBALS['sites']);
+}
+function get_sites(array $args): array
+{
+    // Without a number WordPress returns only 100 sites.
+    return ($args['number'] ?? 100) === 0 && $args['fields'] === 'ids' ? array_keys($GLOBALS['sites']) : [];
+}
+function switch_to_blog(int $id): void
+{
+    $GLOBALS['wp'] = &$GLOBALS['sites'][$id];
+}
+function restore_current_blog(): void
+{
+    unset($GLOBALS['wp']);
+    $GLOBALS['wp'] = [];
+}
 function wp_parse_args(array $args, array $defaults): array
 {
     return array_merge($defaults, $args);
