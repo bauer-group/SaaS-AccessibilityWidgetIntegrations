@@ -1,95 +1,135 @@
-# Accessibility Widget — Drupal 10 to 12 Module
+# BAUER GROUP Accessibility Widget
 
-<a id="english"></a>
+This module adds a button to every public page of your site. The button opens a
+panel where visitors adjust the page to their needs: text size, contrast,
+spacing, a readable font, a reading guide, read aloud and more. The widget is a
+service hosted by BAUER GROUP. The module connects it to your site and gives you
+a settings page in English and German.
 
-> Drupal 10 to 12 module that loads the BAUER GROUP Accessibility Widget (BFSG / EN 301 549 / WCAG 2.2 AA).
+The widget helps visitors. It does not make a site conform to WCAG, EN 301 549
+or any law by itself.
 
-**🇬🇧 English** · [🇩🇪 Deutsch](#-deutsch)
+For a full description of the module, visit the
+[project page](https://www.drupal.org/project/bg_accessibility_widget).
+
+Submit bug reports and feature suggestions, or track changes in the
+[issue queue](https://www.drupal.org/project/issues/bg_accessibility_widget).
+
+## Table of contents
+
+- Requirements
+- Installation
+- Configuration
+- Troubleshooting
+- Upgrading
+- Generated files and third-party assets
+- Maintainers
+
+## Requirements
+
+This module requires no modules outside of Drupal core.
+
+The browsers of your visitors load a script from
+`widgets.professional-hosting.com`. That server sees their IP address. The
+widget is not part of this module and has its own license (AGPL-3.0-only or
+commercial). You can also host the widget files yourself.
 
 ## Installation
 
-**No assets to host** — the widget loads from the BAUER GROUP CDN (floating `v2` path) and stays current automatically.
+Install as you would normally install a contributed Drupal module. For further
+information, see
+[Installing Drupal Modules](https://www.drupal.org/docs/extending-drupal/installing-drupal-modules).
 
-1. Download `drupal-accessibility-widget-<version>.zip` from the [GitHub Releases](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/releases/latest) and extract the `bg_accessibility_widget/` folder into `web/modules/custom/`.
-2. Enable it:
-
-```bash
+```shell
+composer require drupal/bg_accessibility_widget
 drush en bg_accessibility_widget
 ```
+
+Without Drush, enable the module under Administration > Extend or, from Drupal
+11.4, with `vendor/bin/dr en bg_accessibility_widget`.
+
+Without Composer: download `drupal-accessibility-widget-<version>.zip` from the
+[GitHub releases](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/releases/latest)
+and extract the folder `bg_accessibility_widget` into `web/modules/custom`.
 
 ## Configuration
 
-**Configuration → User interface → BAUER GROUP Accessibility Widget** (`/admin/config/user-interface/bg-accessibility-widget`). Every option is exposed, grouped into collapsible sections (**Appearance / Behavior / Content / Features / Advanced**) and rendered in the **active interface language (EN + DE)** — position, offset, colour, locale, the 19 accessibility features, behaviour, the panel links (accessibility statement, feedback, easy read, sign language) and advanced self-hosting. Full option list: **[configuration reference](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
+The button appears on all public pages as soon as the module is enabled. It does
+not load on administration pages.
 
-## JavaScript optimizers
+1. Go to Administration > Configuration > User interface > BAUER GROUP
+   Accessibility Widget. You need the permission "Administer site
+   configuration".
+1. Choose the color, position and language of the button.
+1. Under "Content", link your accessibility statement and your contact page.
+1. Under "Features", switch single functions on or off, or hide them.
+1. Save the configuration.
 
-If a contributed module or a CDN combines, inlines, renames or delays scripts, exclude `accessibility-widget-loader` and the inline script with `AccessibilityWidgetConfig` from it. The loader finds the rest of the widget through its own address; without it the button shows up, but the panel does not open.
+The panel contains a link to its provider. To hide it, switch on
+`Hide "powered by"` under "Behavior".
 
-## Upgrading from 3.2 or older
+On a multilingual site, enable the Configuration Translation module of Drupal
+core. The settings page then has a tab where you translate the button label, the
+disclaimer and the links.
 
-Up to 3.2 the module was called `accessibility_widget`. That name belongs to another vendor on Drupal.org, so the module has a new one and Drupal treats it as another module:
+The
+[configuration reference](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)
+explains every option.
 
-1. Install and enable the new module as described above, while the old one is still enabled. It takes over the settings.
-2. Uninstall the old module (`drush pm:uninstall accessibility_widget`) and delete its folder. As long as it is enabled, it keeps loading the widget and the new one stays silent.
+## Troubleshooting
 
-If the site exports its configuration, export it again after step 2 (`drush config:export`). Overrides in `settings.php` need the new name `bg_accessibility_widget.settings`.
+If the button shows up but the panel does not open, check whether a module or a
+CDN combines, inlines, renames or delays scripts. Exclude
+`accessibility-widget-loader` and the inline script with
+`AccessibilityWidgetConfig` from it. The loader finds the rest of the widget
+through its own address.
 
-**If you deploy the site from Git, use two deployments.** Drupal breaks off the installation if the folder of an enabled module is missing:
+If your site sends a Content Security Policy, see the
+[CSP recipes](https://github.com/bauer-group/SaaS-AccessibilityWidget/blob/main/docs/csp.md)
+of the widget.
 
-1. The first contains both folders and the new export. It enables the new module and uninstalls the old one, through `drush config:import` or by hand.
-2. Only the second deletes the folder `accessibility_widget`.
+## Upgrading
 
-Self-hosted widget files must be replaced, too. Details: [upgrade guide](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md).
+Run the database updates after every update of the module, with
+`drush updatedb` or at `/update.php`.
 
-## License
+If you used the ZIP from GitHub and now install with Composer, delete the folder
+`web/modules/custom/bg_accessibility_widget` first. The settings stay.
 
-GPL-2.0-or-later · © 2026 BAUER GROUP — required by Drupal.org; the widget loaded at runtime is separately licensed (AGPL-3.0-only or commercial).
+### From 3.2 or older
 
----
+Up to 3.2 the module was called `accessibility_widget`. That name belongs to
+another vendor on Drupal.org, so Drupal treats this one as a new module:
 
-<a id="-deutsch"></a>
+1. Install and enable the new module while the old one is still enabled. It
+   takes over the settings.
+1. Uninstall the old module (`drush pm:uninstall accessibility_widget`) and
+   delete its folder. As long as it is enabled, it keeps loading the widget and
+   the new one stays silent.
 
-## 🇩🇪 Deutsch
+If the site exports its configuration, export it again afterwards
+(`drush config:export`). Overrides in `settings.php` need the new name
+`bg_accessibility_widget.settings`.
 
-> Modul für Drupal 10 bis 12, das das BAUER GROUP Accessibility Widget lädt (BFSG / EN 301 549 / WCAG 2.2 AA).
+If you deploy the site from Git, use two deployments, because Drupal stops when
+the folder of an enabled module is missing. The first contains both folders and
+the new export. Only the second deletes the folder `accessibility_widget`.
 
-[🇬🇧 English](#english) · **🇩🇪 Deutsch**
+Self-hosted widget files must be replaced, too. See the
+[upgrade guide](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md).
 
-### Installation
+## Generated files and third-party assets
 
-**Keine Assets zu hosten** — das Widget lädt vom BAUER GROUP CDN (wandernder `v2`-Pfad) und bleibt automatisch aktuell.
+The module is developed on
+[GitHub](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations)
+together with the integrations for other systems. A script there builds the
+files marked "AUTO-GENERATED", `config/install` and `config/schema`. Changes
+made on Drupal.org must also be made there.
 
-1. `drupal-accessibility-widget-<version>.zip` von den [GitHub Releases](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/releases/latest) herunterladen und den Ordner `bg_accessibility_widget/` nach `web/modules/custom/` entpacken.
-2. Aktivieren:
+The symbol in `logo.png` is the icon "accessibility" of
+[Lucide](https://lucide.dev/icons/accessibility), © Lucide Contributors, under
+the [ISC license](https://lucide.dev/license).
 
-```bash
-drush en bg_accessibility_widget
-```
+## Maintainers
 
-### Konfiguration
-
-**Konfiguration → Benutzeroberfläche → BAUER GROUP Accessibility Widget** (`/admin/config/user-interface/bg-accessibility-widget`). Jede Option ist verfügbar, gruppiert in einklappbare Bereiche (**Darstellung / Verhalten / Inhalt / Funktionen / Erweitert**) und in der **aktiven Oberflächensprache (EN + DE)** dargestellt — Position, Abstand, Farbe, Sprache, die 19 Barrierefreiheits-Funktionen, Verhalten, die Links im Panel (Barrierefreiheitserklärung, Feedback, Leichte Sprache, Gebärdensprache) und erweitertes Self-Hosting. Komplette Optionsliste: **[Konfigurations-Referenz](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
-
-### JavaScript-Optimierung
-
-Fasst ein Zusatzmodul oder ein CDN Skripte zusammen, bettet sie ein, benennt sie um oder verzögert sie, dann `accessibility-widget-loader` und das Inline-Skript mit `AccessibilityWidgetConfig` davon ausnehmen. Der Loader findet den Rest des Widgets über seine eigene Adresse; ohne sie erscheint zwar die Schaltfläche, aber das Panel öffnet sich nicht.
-
-### Umstieg von 3.2 oder älter
-
-Bis 3.2 hieß das Modul `accessibility_widget`. Dieser Name gehört auf Drupal.org einem anderen Anbieter. Das Modul hat deshalb einen neuen, und Drupal behandelt es als weiteres Modul:
-
-1. Das neue Modul wie oben beschrieben installieren und aktivieren, solange das alte noch aktiv ist. Es übernimmt die Einstellungen.
-2. Das alte Modul deinstallieren (`drush pm:uninstall accessibility_widget`) und seinen Ordner löschen. Solange es aktiv ist, lädt es weiter das Widget, und das neue bleibt still.
-
-Exportiert die Website ihre Konfiguration, nach Schritt 2 erneut exportieren (`drush config:export`). Overrides in `settings.php` brauchen den neuen Namen `bg_accessibility_widget.settings`.
-
-**Wird die Website aus Git bereitgestellt, sind zwei Bereitstellungen nötig.** Drupal bricht die Installation ab, wenn der Ordner eines aktiven Moduls fehlt:
-
-1. Die erste enthält beide Ordner und den neuen Export. Sie aktiviert das neue Modul und deinstalliert das alte, über `drush config:import` oder von Hand.
-2. Erst die zweite löscht den Ordner `accessibility_widget`.
-
-Selbst gehostete Widget-Dateien müssen ebenfalls ersetzt werden. Details: [Upgrade-Anleitung](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md#-deutsch).
-
-### Lizenz
-
-GPL-2.0-or-later · © 2026 BAUER GROUP — von Drupal.org gefordert; das zur Laufzeit geladene Widget ist separat lizenziert (AGPL-3.0-only oder kommerziell).
+- [BAUER GROUP](https://bauer-group.com)

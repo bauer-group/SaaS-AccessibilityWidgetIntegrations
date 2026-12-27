@@ -1,0 +1,5 @@
+# Files that are not part of the packages.
+/.gitattributes export-ignore
+/.gitlab-ci.yml export-ignore
+/logo_svg.txt export-ignore
+/tests export-ignore

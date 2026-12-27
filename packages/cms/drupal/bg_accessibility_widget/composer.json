@@ -1,0 +1,11 @@
+{
+  "name": "drupal/bg_accessibility_widget",
+  "description": "Adds the hosted BAUER GROUP Accessibility Widget to a Drupal site.",
+  "type": "drupal-module",
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://www.drupal.org/project/bg_accessibility_widget",
+  "support": {
+    "issues": "https://www.drupal.org/project/issues/bg_accessibility_widget",
+    "source": "https://git.drupalcode.org/project/bg_accessibility_widget"
+  }
+}
