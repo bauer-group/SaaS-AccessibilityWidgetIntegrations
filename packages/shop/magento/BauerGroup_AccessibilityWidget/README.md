@@ -2,27 +2,31 @@
 
 <a id="english"></a>
 
-> Magento 2.4 module (Adobe Commerce / Open Source) that loads the BAUER GROUP Accessibility Widget (BFSG / EN 301 549 / WCAG 2.2 AA).
+> Module for Magento Open Source 2.4.7 to 2.4.9 (PHP 8.1 to 8.5) that loads the BAUER GROUP Accessibility Widget. The widget is an aid for visitors; it does not make a store legally compliant.
 
 **🇬🇧 English** · [🇩🇪 Deutsch](#-deutsch)
 
 ## Installation via Composer
 
-The module is **not on Packagist** (public Packagist can't host subdirectory packages from a monorepo). It ships from a small static Composer repository, so add that once, then require as usual:
+**From the Magento Marketplace:** nothing to prepare; Composer uses the access keys of your Marketplace account.
+
+**Without the Marketplace:** register the Composer repository of BAUER GROUP once per project. The module is not on Packagist.
 
 ```bash
-# 1. Register the BAUER GROUP Composer repository (one-time, per project)
 composer config repositories.bauer-group-accessibility composer \
   https://accessibility-integration.widget.professional-hosting.com/composer
+```
 
-# 2. Require + enable the module
+Then, in both cases:
+
+```bash
 composer require bauer-group/accessibility-widget-magento
 bin/magento module:enable BauerGroup_AccessibilityWidget
 bin/magento setup:upgrade
 bin/magento cache:flush
 ```
 
-In production mode also run `bin/magento setup:static-content:deploy`. **No assets to host** — the widget loads from the BAUER GROUP CDN (floating `v2` path) and the module injects the config + loader into the storefront automatically.
+In production mode run `bin/magento setup:di:compile` and `bin/magento setup:static-content:deploy` before `cache:flush`. **No assets to host** — the widget loads from the BAUER GROUP CDN (floating `v2` path) and the module injects the config + loader into the storefront automatically.
 
 > **Without Composer:** download `magento-accessibility-widget-<version>.zip` from the [GitHub Releases](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/releases/latest), extract it to `app/code/BauerGroup/AccessibilityWidget/`, then run the `module:enable` / `setup:upgrade` steps above.
 
@@ -48,27 +52,31 @@ MIT · © 2026 BAUER GROUP — the widget loaded at runtime is separately licens
 
 ## 🇩🇪 Deutsch
 
-> Magento-2.4-Modul (Adobe Commerce / Open Source), das das BAUER GROUP Accessibility Widget lädt (BFSG / EN 301 549 / WCAG 2.2 AA).
+> Modul für Magento Open Source 2.4.7 bis 2.4.9 (PHP 8.1 bis 8.5), das das BAUER GROUP Accessibility Widget lädt. Das Widget ist eine Hilfe für Besucher; es macht einen Shop nicht rechtskonform.
 
 [🇬🇧 English](#english) · **🇩🇪 Deutsch**
 
 ### Installation per Composer
 
-Das Modul ist **nicht auf Packagist** (öffentliches Packagist kann keine Unterordner-Pakete aus einem Monorepo hosten). Es kommt aus einem kleinen statischen Composer-Repository — dieses einmal hinzufügen, dann wie gewohnt installieren:
+**Aus dem Magento Marketplace:** nichts vorzubereiten; Composer nutzt die Zugangsschlüssel des eigenen Marketplace-Kontos.
+
+**Ohne Marketplace:** einmal je Projekt das Composer-Repository der BAUER GROUP registrieren. Das Modul ist nicht auf Packagist.
 
 ```bash
-# 1. BAUER GROUP Composer-Repository registrieren (einmalig je Projekt)
 composer config repositories.bauer-group-accessibility composer \
   https://accessibility-integration.widget.professional-hosting.com/composer
+```
 
-# 2. Modul installieren + aktivieren
+Danach in beiden Fällen:
+
+```bash
 composer require bauer-group/accessibility-widget-magento
 bin/magento module:enable BauerGroup_AccessibilityWidget
 bin/magento setup:upgrade
 bin/magento cache:flush
 ```
 
-Im Produktionsmodus zusätzlich `bin/magento setup:static-content:deploy` ausführen. **Keine Assets zu hosten** — das Widget lädt vom BAUER GROUP CDN (wandernder `v2`-Pfad), und das Modul injiziert Config + Loader automatisch in die Storefront.
+Im Produktionsmodus vor `cache:flush` noch `bin/magento setup:di:compile` und `bin/magento setup:static-content:deploy` ausführen. **Keine Assets zu hosten** — das Widget lädt vom BAUER GROUP CDN (wandernder `v2`-Pfad), und das Modul injiziert Config + Loader automatisch in die Storefront.
 
 > **Ohne Composer:** `magento-accessibility-widget-<version>.zip` von den [GitHub Releases](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/releases/latest) herunterladen, nach `app/code/BauerGroup/AccessibilityWidget/` entpacken, dann die `module:enable`-/`setup:upgrade`-Schritte oben ausführen.
 
