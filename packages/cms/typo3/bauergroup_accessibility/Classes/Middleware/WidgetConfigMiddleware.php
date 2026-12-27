@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace BauerGroup\AccessibilityWidget\Middleware;
+namespace BAUERGROUP\Accessibility\Middleware;
 
-use BauerGroup\AccessibilityWidget\ConfigBuilder;
+use BAUERGROUP\Accessibility\ConfigBuilder;
+use BAUERGROUP\Accessibility\Settings;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
-use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
 use TYPO3\CMS\Core\Http\StreamFactory;
 use TYPO3\CMS\Core\Security\ContentSecurityPolicy\ConsumableNonce;
 use TYPO3\CMS\Core\Security\ContentSecurityPolicy\Directive;
@@ -25,6 +25,10 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
  */
 final class WidgetConfigMiddleware implements MiddlewareInterface
 {
+    public function __construct(private readonly Settings $settings)
+    {
+    }
+
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
         // Consumed before the page is rendered: TYPO3 (since 13.4.20) decides during
@@ -51,13 +55,7 @@ final class WidgetConfigMiddleware implements MiddlewareInterface
     private function buildHtml(ServerRequestInterface $request, string $nonce): string
     {
         $schema = require dirname(__DIR__, 2) . '/Configuration/config-schema.php';
-
-        try {
-            $conf = GeneralUtility::makeInstance(ExtensionConfiguration::class)->get('accessibility_widget');
-        } catch (\Throwable) {
-            $conf = [];
-        }
-        $conf = is_array($conf) ? $conf : [];
+        $conf = $this->settings->get();
 
         ['config' => $config, 'loader' => $loader] = ConfigBuilder::build(
             $schema,

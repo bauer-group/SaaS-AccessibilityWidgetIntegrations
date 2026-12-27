@@ -1313,8 +1313,8 @@ function emitShopifyAppLocale(lang) {
 // GUI). Like Shopify, the 19 features collapse to two comma-separated string
 // fields. A PSR-15 middleware injects the config securely (replaces the previous
 // raw TypoScript interpolation). Field labels are bilingual via LLL/XLIFF.
-const TYPO3_DIR = 'packages/cms/typo3/accessibility_widget';
-const TYPO3_LLL = 'LLL:EXT:accessibility_widget/Resources/Private/Language/locallang.xlf:';
+const TYPO3_DIR = 'packages/cms/typo3/bauergroup_accessibility';
+const TYPO3_LLL = 'LLL:EXT:bauergroup_accessibility/Resources/Private/Language/locallang.xlf:';
 
 /** Structural descriptor (compact features) consumed by the middleware. */
 function typo3Fields() {
@@ -1430,7 +1430,7 @@ function emitTypo3Xlf(lang) {
   const langAttr = isDe ? ' target-language="de"' : '';
   return `<?xml version="1.0" encoding="UTF-8"?>
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
-  <file source-language="en"${langAttr} datatype="plaintext" original="EXT:accessibility_widget/Resources/Private/Language/locallang.xlf" product-name="accessibility_widget">
+  <file source-language="en"${langAttr} datatype="plaintext" original="EXT:bauergroup_accessibility/Resources/Private/Language/locallang.xlf" product-name="bauergroup_accessibility">
     <body>
 ${body}
     </body>
@@ -1521,7 +1521,7 @@ const PHP_BUILDERS = [
     jsonEncode: 'wp_json_encode',
   },
   { file: `${DRUPAL_DIR}/src/ConfigBuilder.php`, namespace: 'Drupal\\bg_accessibility_widget' },
-  { file: `${TYPO3_DIR}/Classes/ConfigBuilder.php`, namespace: 'BauerGroup\\AccessibilityWidget' },
+  { file: `${TYPO3_DIR}/Classes/ConfigBuilder.php`, namespace: 'BAUERGROUP\\Accessibility' },
   { file: `${SHOPWARE_DIR}/src/ConfigBuilder.php`, namespace: SHOPWARE_NAME },
   {
     file: `${MAGENTO_DIR}/Model/ConfigBuilder.php`,

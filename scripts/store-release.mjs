@@ -62,14 +62,17 @@ export const STORES = {
       ),
   },
   typo3: {
-    path: 'packages/cms/typo3/accessibility_widget',
+    path: 'packages/cms/typo3/bauergroup_accessibility',
     ignore: "^ *'version' => ",
     // The first version may come from CI as well, so an unknown extension is no error.
     published: async () =>
       parseTerVersions(
-        await get('https://extensions.typo3.org/api/v1/extension/accessibility_widget/versions', {
-          missing: '[]',
-        }),
+        await get(
+          'https://extensions.typo3.org/api/v1/extension/bauergroup_accessibility/versions',
+          {
+            missing: '[]',
+          },
+        ),
       ),
   },
   drupal: {

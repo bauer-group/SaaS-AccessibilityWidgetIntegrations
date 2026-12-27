@@ -14,6 +14,30 @@ namespace Psr\Http\Server {
     interface RequestHandlerInterface {}
 }
 
+namespace TYPO3\CMS\Core {
+    interface SingletonInterface {}
+}
+
+namespace TYPO3\CMS\Core\Attribute {
+    #[\Attribute]
+    final class AsEventListener
+    {
+        public function __construct(string $identifier) {}
+    }
+}
+
+namespace TYPO3\CMS\Core\Package\Event {
+    final class PackageInitializationEvent
+    {
+        public function __construct(private readonly string $extensionKey) {}
+
+        public function getExtensionKey(): string
+        {
+            return $this->extensionKey;
+        }
+    }
+}
+
 namespace TYPO3\CMS\Core\Utility {
     final class GeneralUtility
     {
@@ -31,12 +55,12 @@ namespace TYPO3\CMS\Core\Configuration {
 
         public function get(string $extension): array
         {
-            return self::$stored;
+            return self::$stored[$extension] ?? throw new \RuntimeException("No settings for $extension.");
         }
 
-        public function set(string $extension, array $configuration): void
+        public function set(string $extension, ?array $configuration = null): void
         {
-            self::$stored = $configuration;
+            self::$stored[$extension] = $configuration;
         }
     }
 }
@@ -93,12 +117,15 @@ namespace TYPO3\CMS\Install\Updates {
 }
 
 namespace {
-    use BauerGroup\AccessibilityWidget\Middleware\WidgetConfigMiddleware;
-    use BauerGroup\AccessibilityWidget\Updates\DefaultShortcutUpgradeWizard;
+    use BAUERGROUP\Accessibility\EventListener\TakeOverSettings;
+    use BAUERGROUP\Accessibility\Middleware\WidgetConfigMiddleware;
+    use BAUERGROUP\Accessibility\Settings;
+    use BAUERGROUP\Accessibility\Updates\DefaultShortcutUpgradeWizard;
     use Psr\Http\Message\ResponseInterface;
     use Psr\Http\Message\ServerRequestInterface;
     use Psr\Http\Server\RequestHandlerInterface;
     use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
+    use TYPO3\CMS\Core\Package\Event\PackageInitializationEvent;
     use TYPO3\CMS\Core\Security\ContentSecurityPolicy\ConsumableNonce;
 
     final class StubResponse implements ResponseInterface
@@ -121,17 +148,19 @@ namespace {
         }
     }
 
-    $dir = $root . '/packages/cms/typo3/accessibility_widget/Classes';
+    $dir = $root . '/packages/cms/typo3/bauergroup_accessibility/Classes';
     require $dir . '/ConfigBuilder.php';
+    require $dir . '/Settings.php';
+    require $dir . '/EventListener/TakeOverSettings.php';
     require $dir . '/Middleware/WidgetConfigMiddleware.php';
     require $dir . '/Updates/DefaultShortcutUpgradeWizard.php';
 
     $render = static function (array $stored, ?ConsumableNonce $nonce = null, ?object $policyBag = null): string {
         // Extension Configuration stores every value as a string.
-        ExtensionConfiguration::$stored = array_map(
+        ExtensionConfiguration::$stored = ['bauergroup_accessibility' => array_map(
             static fn ($v) => is_bool($v) ? ($v ? '1' : '0') : (string) $v,
             $stored
-        );
+        )];
         $request = new class ($nonce, $policyBag) implements ServerRequestInterface {
             public function __construct(public readonly ?ConsumableNonce $nonce, private readonly ?object $policyBag) {}
 
@@ -152,20 +181,53 @@ namespace {
             }
         };
 
-        return (new WidgetConfigMiddleware())->process($request, $handler)->getBody();
+        return (new WidgetConfigMiddleware(new Settings(new ExtensionConfiguration())))->process($request, $handler)->getBody();
     };
 
     $migrate = static function (string $shortcut): string {
-        ExtensionConfiguration::$stored = ['keyboardShortcut' => $shortcut, 'locale' => 'de'];
-        $wizard = new DefaultShortcutUpgradeWizard(new ExtensionConfiguration());
+        $settings = new Settings(new ExtensionConfiguration());
+        $old = ['keyboardShortcut' => $shortcut, 'locale' => 'de', 'cssPath' => '/a.css'];
+        $foreign = ['position' => 'top-left', 'apiKey' => 'x'];
+        $setup = static fn (string $key) => (new TakeOverSettings($settings))(new PackageInitializationEvent($key));
+
+        // Up to 3.4 the key was accessibility_widget. TYPO3 stores the defaults under the new key first.
+        ExtensionConfiguration::$stored = ['accessibility_widget' => $old, 'bauergroup_accessibility' => ['locale' => 'auto']];
+        $setup('news');
+        if ($settings->get() !== $old || ExtensionConfiguration::$stored['bauergroup_accessibility'] !== ['locale' => 'auto']) {
+            throw new LogicException('Until the extension is set up, the old settings must count and stay.');
+        }
+        $setup('bauergroup_accessibility');
+        if (ExtensionConfiguration::$stored !== ['accessibility_widget' => null, 'bauergroup_accessibility' => $old]) {
+            throw new LogicException('The settings must move to the new key.');
+        }
+        $settings->set(['locale' => 'fr']);
+        $setup('bauergroup_accessibility');
+        if ($settings->get() !== ['locale' => 'fr']) {
+            throw new LogicException('The settings must move only once.');
+        }
+        // As long as the old extension is active, TYPO3 stores its defaults again.
+        ExtensionConfiguration::$stored['accessibility_widget'] = ['locale' => 'auto', 'hideOnPrint' => '1', 'debug' => '0'];
+        $setup('bauergroup_accessibility');
+        if ($settings->get() !== ['locale' => 'fr']) {
+            throw new LogicException('Defaults of the old extension must not replace the settings.');
+        }
+        ExtensionConfiguration::$stored = ['accessibility_widget' => $foreign];
+        $setup('bauergroup_accessibility');
+        if ($settings->get() !== [] || ExtensionConfiguration::$stored !== ['accessibility_widget' => $foreign]) {
+            throw new LogicException('Settings of another extension must stay untouched.');
+        }
+
+        // The wizard may run before the extension is set up.
+        ExtensionConfiguration::$stored = ['accessibility_widget' => $old];
+        $wizard = new DefaultShortcutUpgradeWizard($settings);
         if ($wizard->updateNecessary()) {
             $wizard->executeUpdate();
         }
-        if ($wizard->updateNecessary() || ExtensionConfiguration::$stored['locale'] !== 'de') {
+        if ($wizard->updateNecessary() || $settings->get()['locale'] !== 'de') {
             throw new LogicException('The wizard must finish and keep the other settings.');
         }
 
-        return ExtensionConfiguration::$stored['keyboardShortcut'];
+        return $settings->get()['keyboardShortcut'];
     };
 
     return ['render' => $render, 'migrate' => $migrate];

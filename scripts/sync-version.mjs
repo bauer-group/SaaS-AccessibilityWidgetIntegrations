@@ -45,7 +45,7 @@ const REGEX_TARGETS = [
     edits: [{ re: /^(Stable tag:\s*)(\S+)()$/m }],
   },
   {
-    file: 'packages/cms/typo3/accessibility_widget/ext_emconf.php',
+    file: 'packages/cms/typo3/bauergroup_accessibility/ext_emconf.php',
     edits: [{ re: /('version'\s*=>\s*')([^']+)(')/ }],
   },
   {

@@ -23,7 +23,7 @@
           "packages/js/*/package.json",
           "packages/cms/wordpress/bauergroup-accessibility-widget/bauergroup-accessibility-widget.php",
           "packages/cms/wordpress/bauergroup-accessibility-widget/readme.txt",
-          "packages/cms/typo3/accessibility_widget/ext_emconf.php",
+          "packages/cms/typo3/bauergroup_accessibility/ext_emconf.php",
           "packages/cms/drupal/bg_accessibility_widget/bg_accessibility_widget.info.yml",
           "packages/shop/shopware/BAUERGROUPAccessibilityWidget/CHANGELOG_de-DE.md",
           "packages/shop/shopware/BAUERGROUPAccessibilityWidget/CHANGELOG_en-GB.md",

@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-namespace BauerGroup\AccessibilityWidget;
+namespace BAUERGROUP\Accessibility;
 
 /**
  * Turns stored plugin settings into window.AccessibilityWidgetConfig.

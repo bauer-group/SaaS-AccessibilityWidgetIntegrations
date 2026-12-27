@@ -28,14 +28,14 @@ Composer-installed extensions are active automatically — **nothing else to wir
 
 ## Installation without Composer
 
-1. Download `accessibility_widget_<version>.zip` from the [GitHub Releases](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/releases/latest). Keep the file name: TYPO3 reads the extension key from it.
+1. Download `bauergroup_accessibility_<version>.zip` from the [GitHub Releases](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/releases/latest). Keep the file name: TYPO3 reads the extension key from it.
 2. Open the Extensions module (TYPO3 14: **System → Extensions**, TYPO3 13: **Admin Tools → Extensions**), choose **Upload Extension** and select the file. For an update, also tick **Overwrite**. The settings are kept.
 
-If TYPO3 answers "Extension accessibility_widget is not available", it is the first extension in the folder `typo3conf/ext`, which the upload cannot handle. In this case, unpack the ZIP into `typo3conf/ext/accessibility_widget` and activate the extension in the module.
+If TYPO3 answers "Extension bauergroup_accessibility is not available", it is the first extension in the folder `typo3conf/ext`, which the upload cannot handle. In this case, unpack the ZIP into `typo3conf/ext/bauergroup_accessibility` and activate the extension in the module.
 
 ## Configuration
 
-**System → Settings → Extension Configuration → `accessibility_widget`** (TYPO3 13: **Admin Tools → Settings**). Every option is exposed, grouped (**Appearance / Behavior / Content / Features / Advanced**) with English labels (TYPO3 always shows this page in English) — position, offset, colour, locale, the 19 accessibility features (two comma-separated lists), behaviour, the panel links (accessibility statement, feedback, easy read, sign language) and advanced self-hosting. The panel ends with a small "Powered by" link, which you can turn off under **Behavior**. Full option list: **[configuration reference](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
+**System → Settings → Extension Configuration → `bauergroup_accessibility`** (TYPO3 13: **Admin Tools → Settings**). Every option is exposed, grouped (**Appearance / Behavior / Content / Features / Advanced**) with English labels (TYPO3 always shows this page in English) — position, offset, colour, locale, the 19 accessibility features (two comma-separated lists), behaviour, the panel links (accessibility statement, feedback, easy read, sign language) and advanced self-hosting. The panel ends with a small "Powered by" link, which you can turn off under **Behavior**. Full option list: **[configuration reference](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
 
 ## External service
 
@@ -56,9 +56,16 @@ If the frontend policy of TYPO3 is active, the extension adds the CDN to it and 
 
 If an extension or a CDN combines, inlines, renames or delays scripts, exclude `accessibility-widget-loader` and the inline script with `AccessibilityWidgetConfig` from it. The loader finds the rest of the widget through its own address; without it the button shows up, but the panel does not open.
 
+## Upgrading from 3.4 or older
+
+The extension key is now `bauergroup_accessibility` instead of `accessibility_widget`; the Composer package keeps its name.
+
+- **With Composer:** run `composer require bauer-group/accessibility-widget-typo3:^4.0`, then `vendor/bin/typo3 extension:setup`. This moves your settings to the new key in `config/system/settings.php`. If that file is in Git, commit the change. Until then the old settings stay in effect.
+- **Without Composer:** upload and activate the new ZIP as described above, then deactivate and remove the old extension `accessibility_widget`. The settings are taken over when the new one is activated.
+
 ## Upgrading from 2.x
 
-Get the new version with `composer require bauer-group/accessibility-widget-typo3:^3.0` (or install the new ZIP), then run `vendor/bin/typo3 extension:setup` and then the upgrade wizard: `vendor/bin/typo3 upgrade:run accessibilityWidgetDefaultShortcut`, or **System → Upgrade → Upgrade Wizard** (TYPO3 13: **Admin Tools → Upgrade**). Self-hosted widget files must be replaced, too. Details: [upgrade guide](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md).
+In addition to the steps above, run the upgrade wizard: `vendor/bin/typo3 upgrade:run accessibilityWidgetDefaultShortcut`, or **System → Upgrade → Upgrade Wizard** (TYPO3 13: **Admin Tools → Upgrade**). Self-hosted widget files must be replaced, too. Details: [upgrade guide](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md).
 
 ## License
 
@@ -96,14 +103,14 @@ Per Composer installierte Extensions sind automatisch aktiv — **mehr ist nicht
 
 ### Installation ohne Composer
 
-1. `accessibility_widget_<version>.zip` von den [GitHub Releases](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/releases/latest) herunterladen. Den Dateinamen nicht ändern: TYPO3 liest daraus den Schlüssel der Extension.
+1. `bauergroup_accessibility_<version>.zip` von den [GitHub Releases](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/releases/latest) herunterladen. Den Dateinamen nicht ändern: TYPO3 liest daraus den Schlüssel der Extension.
 2. Das Modul für Extensions öffnen (TYPO3 14: **System → Extension**, TYPO3 13: **Verwaltungswerkzeuge → Erweiterungen**), oben die Schaltfläche zum Hochladen wählen und die Datei angeben. Für ein Update zusätzlich das Überschreiben ankreuzen. Die Einstellungen bleiben erhalten.
 
-Meldet TYPO3 „Extension accessibility_widget is not available“, ist sie die erste Extension im Ordner `typo3conf/ext`; damit kommt das Hochladen nicht zurecht. Dann das ZIP nach `typo3conf/ext/accessibility_widget` entpacken und die Extension im Modul aktivieren.
+Meldet TYPO3 „Extension bauergroup_accessibility is not available“, ist sie die erste Extension im Ordner `typo3conf/ext`; damit kommt das Hochladen nicht zurecht. Dann das ZIP nach `typo3conf/ext/bauergroup_accessibility` entpacken und die Extension im Modul aktivieren.
 
 ### Konfiguration
 
-**System → Einstellungen → Extension Configuration → `accessibility_widget`** (TYPO3 13: **Verwaltungswerkzeuge → Einstellungen**). Jede Option ist verfügbar, gruppiert (**Appearance / Behavior / Content / Features / Advanced**) mit englischen Beschriftungen (TYPO3 zeigt diese Seite immer auf Englisch) — Position, Abstand, Farbe, Sprache, die 19 Barrierefreiheits-Funktionen (zwei kommagetrennte Listen), Verhalten, die Links im Panel (Barrierefreiheitserklärung, Feedback, Leichte Sprache, Gebärdensprache) und erweitertes Self-Hosting. Am Ende des Panels steht ein kleiner Link „Powered by“, der sich unter **Behavior** ausschalten lässt. Komplette Optionsliste: **[Konfigurations-Referenz](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
+**System → Einstellungen → Extension Configuration → `bauergroup_accessibility`** (TYPO3 13: **Verwaltungswerkzeuge → Einstellungen**). Jede Option ist verfügbar, gruppiert (**Appearance / Behavior / Content / Features / Advanced**) mit englischen Beschriftungen (TYPO3 zeigt diese Seite immer auf Englisch) — Position, Abstand, Farbe, Sprache, die 19 Barrierefreiheits-Funktionen (zwei kommagetrennte Listen), Verhalten, die Links im Panel (Barrierefreiheitserklärung, Feedback, Leichte Sprache, Gebärdensprache) und erweitertes Self-Hosting. Am Ende des Panels steht ein kleiner Link „Powered by“, der sich unter **Behavior** ausschalten lässt. Komplette Optionsliste: **[Konfigurations-Referenz](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
 
 ### Externer Dienst
 
@@ -124,9 +131,16 @@ Ist die Frontend-Policy von TYPO3 aktiv, trägt die Extension das CDN darin ein 
 
 Fasst eine Extension oder ein CDN Skripte zusammen, bettet sie ein, benennt sie um oder verzögert sie, dann `accessibility-widget-loader` und das Inline-Skript mit `AccessibilityWidgetConfig` davon ausnehmen. Der Loader findet den Rest des Widgets über seine eigene Adresse; ohne sie erscheint zwar die Schaltfläche, aber das Panel öffnet sich nicht.
 
+### Umstieg von 3.4 oder älter
+
+Der Extension-Key heißt jetzt `bauergroup_accessibility` statt `accessibility_widget`; das Composer-Paket behält seinen Namen.
+
+- **Mit Composer:** `composer require bauer-group/accessibility-widget-typo3:^4.0` ausführen, dann `vendor/bin/typo3 extension:setup`. Das übernimmt die Einstellungen in `config/system/settings.php` unter den neuen Key. Liegt diese Datei in Git, die Änderung committen. Bis dahin gelten die alten Einstellungen weiter.
+- **Ohne Composer:** das neue ZIP wie oben beschrieben hochladen und aktivieren, dann die alte Extension `accessibility_widget` deaktivieren und entfernen. Beim Aktivieren der neuen werden die Einstellungen übernommen.
+
 ### Umstieg von 2.x
 
-Die neue Version mit `composer require bauer-group/accessibility-widget-typo3:^3.0` holen (oder das neue ZIP installieren), dann `vendor/bin/typo3 extension:setup` und dann den Upgrade-Assistenten ausführen: `vendor/bin/typo3 upgrade:run accessibilityWidgetDefaultShortcut` oder **System → Upgrade → Upgrade Wizard** (TYPO3 13: **Verwaltungswerkzeuge → Aktualisierung**). Selbst gehostete Widget-Dateien müssen ebenfalls ersetzt werden. Details: [Upgrade-Anleitung](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md#-deutsch).
+Zusätzlich zu den Schritten oben den Upgrade-Assistenten ausführen: `vendor/bin/typo3 upgrade:run accessibilityWidgetDefaultShortcut` oder **System → Upgrade → Upgrade Wizard** (TYPO3 13: **Verwaltungswerkzeuge → Aktualisierung**). Selbst gehostete Widget-Dateien müssen ebenfalls ersetzt werden. Details: [Upgrade-Anleitung](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md#-deutsch).
 
 ### Lizenz
 

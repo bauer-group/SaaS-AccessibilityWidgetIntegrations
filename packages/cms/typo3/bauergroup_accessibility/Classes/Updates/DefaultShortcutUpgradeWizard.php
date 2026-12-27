@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace BauerGroup\AccessibilityWidget\Updates;
+namespace BAUERGROUP\Accessibility\Updates;
 
-use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
+use BAUERGROUP\Accessibility\Settings;
 use TYPO3\CMS\Install\Attribute\UpgradeWizard;
 use TYPO3\CMS\Install\Updates\UpgradeWizardInterface;
 
@@ -15,7 +15,7 @@ use TYPO3\CMS\Install\Updates\UpgradeWizardInterface;
 #[UpgradeWizard('accessibilityWidgetDefaultShortcut')]
 final class DefaultShortcutUpgradeWizard implements UpgradeWizardInterface
 {
-    public function __construct(private readonly ExtensionConfiguration $extensionConfiguration)
+    public function __construct(private readonly Settings $settings)
     {
     }
 
@@ -31,15 +31,12 @@ final class DefaultShortcutUpgradeWizard implements UpgradeWizardInterface
 
     public function updateNecessary(): bool
     {
-        return ($this->configuration()['keyboardShortcut'] ?? null) === 'ctrl+alt+a';
+        return ($this->settings->get()['keyboardShortcut'] ?? null) === 'ctrl+alt+a';
     }
 
     public function executeUpdate(): bool
     {
-        $this->extensionConfiguration->set(
-            'accessibility_widget',
-            ['keyboardShortcut' => 'alt+shift+k'] + $this->configuration()
-        );
+        $this->settings->set(['keyboardShortcut' => 'alt+shift+k'] + $this->settings->get());
 
         return true;
     }
@@ -47,14 +44,5 @@ final class DefaultShortcutUpgradeWizard implements UpgradeWizardInterface
     public function getPrerequisites(): array
     {
         return [];
-    }
-
-    private function configuration(): array
-    {
-        try {
-            return (array) $this->extensionConfiguration->get('accessibility_widget');
-        } catch (\Throwable) {
-            return [];
-        }
     }
 }

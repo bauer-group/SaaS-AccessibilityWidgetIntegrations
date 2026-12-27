@@ -31,7 +31,7 @@ const MIN_VERSION = [2, 0, 0];
 
 /** The Composer plugins: source dir + the release ZIP file stem. */
 const PACKAGES = [
-  { dir: 'packages/cms/typo3/accessibility_widget', zipStem: 'typo3-accessibility-widget' },
+  { dir: 'packages/cms/typo3/bauergroup_accessibility', zipStem: 'typo3-accessibility-widget' },
   {
     dir: 'packages/shop/shopware/BAUERGROUPAccessibilityWidget',
     zipStem: 'shopware-accessibility-widget',

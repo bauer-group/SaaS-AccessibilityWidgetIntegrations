@@ -71,16 +71,16 @@ const PLUGINS = [
     rewrite: [`${WP_SLUG}.php`, withoutUpdateUri],
   },
   {
-    src: 'packages/cms/typo3/accessibility_widget',
-    folder: 'accessibility_widget',
+    src: 'packages/cms/typo3/bauergroup_accessibility',
+    folder: 'bauergroup_accessibility',
     out: `typo3-accessibility-widget-${version}`,
   },
   {
     // TER and the Extension Manager of TYPO3 want the files at the top and read the extension key
     // from this file name. The ZIP above stays the `dist` of the Composer repository.
-    src: 'packages/cms/typo3/accessibility_widget',
+    src: 'packages/cms/typo3/bauergroup_accessibility',
     folder: '',
-    out: `accessibility_widget_${version}`,
+    out: `bauergroup_accessibility_${version}`,
   },
   {
     src: 'packages/cms/drupal/bg_accessibility_widget',
