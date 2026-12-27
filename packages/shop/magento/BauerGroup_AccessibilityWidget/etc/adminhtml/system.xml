@@ -25,14 +25,17 @@
         <field id="offsetX" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Horizontal offset (px)</label>
           <comment>Distance from the screen edge.</comment>
+          <validate>validate-digits</validate>
         </field>
         <field id="offsetY" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Vertical offset (px)</label>
           <comment>Distance from the screen edge.</comment>
+          <validate>validate-digits</validate>
         </field>
         <field id="zIndex" translate="label comment" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>z-index</label>
           <comment>Stacking order of the widget. Increase if it sits behind other elements.</comment>
+          <validate>validate-digits</validate>
         </field>
         <field id="primaryColor" translate="label comment" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Brand color</label>

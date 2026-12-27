@@ -725,6 +725,7 @@ function emitMagentoSystemXml() {
           `          <label>${xmlEscape(f.label.en)}</label>`,
         ];
         if (f.help?.en) lines.push(`          <comment>${xmlEscape(f.help.en)}</comment>`);
+        if (f.type === 'int') lines.push('          <validate>validate-digits</validate>');
         if (src) lines.push(`          <source_model>${src}</source_model>`);
         lines.push('        </field>');
         return lines.join('\n');
