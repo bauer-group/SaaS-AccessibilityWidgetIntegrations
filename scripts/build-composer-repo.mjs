@@ -44,7 +44,7 @@ const PACKAGES = [
     replacedBy: 'bauer-group/accessibility-widget-shopware6',
   },
   {
-    dir: 'packages/shop/magento/BauerGroup_AccessibilityWidget',
+    dir: 'packages/shop/magento/BAUERGROUP_AccessibilityWidget',
     zipStem: 'magento-accessibility-widget',
   },
 ];

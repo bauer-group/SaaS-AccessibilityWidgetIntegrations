@@ -7,7 +7,7 @@
 
 declare(strict_types=1);
 
-namespace BauerGroup\AccessibilityWidget\Model;
+namespace BAUERGROUP\AccessibilityWidget\Model;
 
 /**
  * Structural descriptor (no labels) of the settings, read by ViewModel\Loader.

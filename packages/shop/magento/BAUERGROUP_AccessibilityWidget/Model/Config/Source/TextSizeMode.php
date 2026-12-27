@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace BauerGroup\AccessibilityWidget\Model\Config\Source;
+namespace BAUERGROUP\AccessibilityWidget\Model\Config\Source;
 
 use Magento\Framework\Data\OptionSourceInterface;
 

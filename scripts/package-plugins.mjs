@@ -113,8 +113,8 @@ const PLUGINS = [
     exclude: ['.config'],
   },
   {
-    src: 'packages/shop/magento/BauerGroup_AccessibilityWidget',
-    folder: 'BauerGroup_AccessibilityWidget',
+    src: 'packages/shop/magento/BAUERGROUP_AccessibilityWidget',
+    folder: 'BAUERGROUP_AccessibilityWidget',
     out: `magento-accessibility-widget-${version}`,
     rewrite: ['composer.json', withVersion],
   },

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace BauerGroup\AccessibilityWidget\ViewModel;
+namespace BAUERGROUP\AccessibilityWidget\ViewModel;
 
-use BauerGroup\AccessibilityWidget\Model\ConfigBuilder;
-use BauerGroup\AccessibilityWidget\Model\ConfigSchema;
+use BAUERGROUP\AccessibilityWidget\Model\ConfigBuilder;
+use BAUERGROUP\AccessibilityWidget\Model\ConfigSchema;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
 use Magento\Store\Model\ScopeInterface;

@@ -637,8 +637,8 @@ const emitDrupalBuilder = () =>
     .replace(/\}\n$/, '\n}\n');
 
 // ── Magento emitters ────────────────────────────────────────────────────────
-const MAGENTO_DIR = 'packages/shop/magento/BauerGroup_AccessibilityWidget';
-const MAGENTO_SRC_NS = 'BauerGroup\\AccessibilityWidget\\Model\\Config\\Source\\';
+const MAGENTO_DIR = 'packages/shop/magento/BAUERGROUP_AccessibilityWidget';
+const MAGENTO_SRC_NS = 'BAUERGROUP\\AccessibilityWidget\\Model\\Config\\Source\\';
 const xmlEscape = (s) =>
   String(s)
     .replace(/&/g, '&amp;')
@@ -748,7 +748,7 @@ ${fieldsXml}
       <class>separator-top</class>
       <label>Accessibility Widget</label>
       <tab>general</tab>
-      <resource>BauerGroup_AccessibilityWidget::config</resource>
+      <resource>BAUERGROUP_AccessibilityWidget::config</resource>
 ${emitMagentoGeneralGroup()}
 ${groupsXml}
     </section>
@@ -796,7 +796,7 @@ function emitMagentoSchema() {
 
 declare(strict_types=1);
 
-namespace BauerGroup\\AccessibilityWidget\\Model;
+namespace BAUERGROUP\\AccessibilityWidget\\Model;
 
 /**
  * Structural descriptor (no labels) of the settings, read by ViewModel\\Loader.
@@ -819,7 +819,7 @@ function magentoSourceClass(name, options) {
 
 declare(strict_types=1);
 
-namespace BauerGroup\\AccessibilityWidget\\Model\\Config\\Source;
+namespace BAUERGROUP\\AccessibilityWidget\\Model\\Config\\Source;
 
 use Magento\\Framework\\Data\\OptionSourceInterface;
 
@@ -1779,7 +1779,7 @@ const PHP_BUILDERS = [
   { file: `${SHOPWARE_DIR}/src/ConfigBuilder.php`, namespace: SHOPWARE_NAME },
   {
     file: `${MAGENTO_DIR}/Model/ConfigBuilder.php`,
-    namespace: 'BauerGroup\\AccessibilityWidget\\Model',
+    namespace: 'BAUERGROUP\\AccessibilityWidget\\Model',
   },
 ];
 

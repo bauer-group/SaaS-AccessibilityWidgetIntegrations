@@ -152,7 +152,7 @@
       <code>bin/magento maintenance:disable</code>. This also applies to updating and uninstalling.
     </p>
     <pre><code>composer require bauer-group/accessibility-widget-magento
-bin/magento module:enable BauerGroup_AccessibilityWidget
+bin/magento module:enable BAUERGROUP_AccessibilityWidget
 bin/magento setup:upgrade</code></pre>
     <p>In production mode, also run:</p>
     <pre><code>bin/magento setup:di:compile
@@ -332,7 +332,7 @@ bin/magento setup:static-content:deploy</code></pre>
     </p>
 
     <h2>Uninstallation</h2>
-    <pre><code>bin/magento module:disable BauerGroup_AccessibilityWidget
+    <pre><code>bin/magento module:disable BAUERGROUP_AccessibilityWidget
 composer remove bauer-group/accessibility-widget-magento
 bin/magento setup:upgrade
 bin/magento cache:flush</code></pre>

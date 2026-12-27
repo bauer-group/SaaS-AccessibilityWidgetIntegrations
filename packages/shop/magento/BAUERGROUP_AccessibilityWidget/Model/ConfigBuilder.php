@@ -7,13 +7,13 @@
 
 declare(strict_types=1);
 
-namespace BauerGroup\AccessibilityWidget\Model;
+namespace BAUERGROUP\AccessibilityWidget\Model;
 
 /**
  * Turns stored plugin settings into window.AccessibilityWidgetConfig.
  *
  * Free of platform APIs: the plugin passes its generated schema and a callback
- * that reads one stored setting. Not final: the Magento Marketplace rejects that.
+ * that reads one stored setting. The Magento Marketplace forbids final classes.
  */
 class ConfigBuilder
 {

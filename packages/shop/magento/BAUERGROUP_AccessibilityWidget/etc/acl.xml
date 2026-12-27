@@ -7,7 +7,7 @@
         <resource id="Magento_Backend::stores">
           <resource id="Magento_Backend::stores_settings">
             <resource id="Magento_Config::config">
-              <resource id="BauerGroup_AccessibilityWidget::config" title="Accessibility Widget" sortOrder="900"/>
+              <resource id="BAUERGROUP_AccessibilityWidget::config" title="Accessibility Widget" sortOrder="900"/>
             </resource>
           </resource>
         </resource>

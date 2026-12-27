@@ -2,7 +2,9 @@
 
 /**
  * @file
- * Hooks for Drupal 10. Later versions call BauergroupAccessibilityWidgetHooks directly.
+ * Hooks for Drupal 10.
+ *
+ * Later versions call BauergroupAccessibilityWidgetHooks directly.
  *
  * Not through a service: after an update of the files, pages must work before
  * the cache is rebuilt.

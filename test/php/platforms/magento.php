@@ -28,9 +28,10 @@ namespace Magento\Framework\Setup\Patch {
 }
 
 namespace {
-    use BauerGroup\AccessibilityWidget\Model\ConfigSchema;
-    use BauerGroup\AccessibilityWidget\Setup\Patch\Data\MigrateDefaultShortcut;
-    use BauerGroup\AccessibilityWidget\ViewModel\Loader;
+    use BAUERGROUP\AccessibilityWidget\Model\ConfigSchema;
+    use BAUERGROUP\AccessibilityWidget\Setup\Patch\Data\MigrateDefaultShortcut;
+    use BAUERGROUP\AccessibilityWidget\Setup\Patch\Data\RenameAclResource;
+    use BAUERGROUP\AccessibilityWidget\ViewModel\Loader;
     use Magento\Framework\App\Config\ScopeConfigInterface;
     use Magento\Framework\Setup\ModuleDataSetupInterface;
 
@@ -76,11 +77,12 @@ namespace {
         }
     }
 
-    $dir = $root . '/packages/shop/magento/BauerGroup_AccessibilityWidget';
+    $dir = $root . '/packages/shop/magento/BAUERGROUP_AccessibilityWidget';
     require $dir . '/Model/ConfigBuilder.php';
     require $dir . '/Model/ConfigSchema.php';
     require $dir . '/ViewModel/Loader.php';
     require $dir . '/Setup/Patch/Data/MigrateDefaultShortcut.php';
+    require $dir . '/Setup/Patch/Data/RenameAclResource.php';
 
     $render = static function (array $stored) use ($dir): string {
         $block = new StubBlock(new Loader(new StubScopeConfig($stored, simplexml_load_file($dir . '/etc/config.xml'))));
@@ -125,5 +127,31 @@ namespace {
         return $setup->shortcut;
     };
 
-    return ['render' => $render, 'migrate' => $migrate];
+    /** The arguments of the database update that moves the permission of the admin roles. */
+    $moveAcl = static function (): array {
+        $setup = new class implements ModuleDataSetupInterface {
+            public array $update = [];
+
+            public function getConnection(): self
+            {
+                return $this;
+            }
+
+            public function getTable(string $name): string
+            {
+                return $name;
+            }
+
+            public function update(string $table, array $values, array $where): void
+            {
+                $this->update = [$table, $values, $where];
+            }
+        };
+        (new RenameAclResource($setup))->apply();
+
+        return $setup->update;
+    };
+    $aliases = (new ReflectionClass(MigrateDefaultShortcut::class))->newInstanceWithoutConstructor()->getAliases();
+
+    return ['render' => $render, 'migrate' => $migrate, 'moveAcl' => $moveAcl, 'aliases' => $aliases];
 }

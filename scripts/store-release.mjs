@@ -103,7 +103,7 @@ export const STORES = {
     changelogs: SHOPWARE_CHANGELOGS,
   },
   magento: {
-    path: 'packages/shop/magento/BauerGroup_AccessibilityWidget',
+    path: 'packages/shop/magento/BAUERGROUP_AccessibilityWidget',
     ignore: 'setup_version=',
   },
 };

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace BauerGroup\AccessibilityWidget\Setup\Patch\Data;
+namespace BAUERGROUP\AccessibilityWidget\Setup\Patch\Data;
 
 use Magento\Framework\Setup\ModuleDataSetupInterface;
 use Magento\Framework\Setup\Patch\DataPatchInterface;
@@ -50,6 +50,7 @@ class MigrateDefaultShortcut implements DataPatchInterface
      */
     public function getAliases(): array
     {
-        return [];
+        // Its name up to 3.4. Without it, Magento would run the patch a second time.
+        return ['BauerGroup\\AccessibilityWidget\\Setup\\Patch\\Data\\MigrateDefaultShortcut'];
     }
 }

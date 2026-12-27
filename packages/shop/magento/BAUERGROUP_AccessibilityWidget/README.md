@@ -21,14 +21,14 @@ Then, in both cases:
 
 ```bash
 composer require bauer-group/accessibility-widget-magento
-bin/magento module:enable BauerGroup_AccessibilityWidget
+bin/magento module:enable BAUERGROUP_AccessibilityWidget
 bin/magento setup:upgrade
 bin/magento cache:flush
 ```
 
 In production mode run `bin/magento setup:di:compile` and `bin/magento setup:static-content:deploy` before `cache:flush`. **No assets to host** — the widget loads from the BAUER GROUP CDN (floating `v2` path) and the module injects the config + loader into the storefront automatically.
 
-> **Without Composer:** download `magento-accessibility-widget-<version>.zip` from the [GitHub Releases](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/releases/latest), extract it to `app/code/BauerGroup/AccessibilityWidget/`, then run the `module:enable` / `setup:upgrade` steps above.
+> **Without Composer:** download `magento-accessibility-widget-<version>.zip` from the [GitHub Releases](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/releases/latest), extract it to `app/code/BAUERGROUP/AccessibilityWidget/`, then run the `module:enable` / `setup:upgrade` steps above.
 
 ## Configuration
 
@@ -38,9 +38,17 @@ In production mode run `bin/magento setup:di:compile` and `bin/magento setup:sta
 
 If an optimization extension or a CDN combines, inlines, renames or delays scripts, exclude `accessibility-widget-loader` and the inline script with `AccessibilityWidgetConfig` from it. The loader finds the rest of the widget through its own address; without it the button shows up, but the panel does not open.
 
+## Upgrading from 3.4 or older
+
+The module is now called `BAUERGROUP_AccessibilityWidget` instead of `BauerGroup_AccessibilityWidget`. The Composer package, all settings and the permissions of admin roles stay.
+
+1. With Composer: `composer require bauer-group/accessibility-widget-magento:^4.0`. Without Composer: delete `app/code/BauerGroup/AccessibilityWidget`, then extract the new ZIP to `app/code/BAUERGROUP/AccessibilityWidget/`. Both folders together stop the shop.
+2. Run `bin/magento setup:upgrade` and `bin/magento cache:flush`; in production mode run `bin/magento setup:di:compile` and `bin/magento setup:static-content:deploy` in between.
+3. If your theme overrides the template, rename its folder `BauerGroup_AccessibilityWidget`, too. If `app/etc/config.php` is in Git, commit the change.
+
 ## Upgrading from 2.x
 
-Get the new version with `composer require bauer-group/accessibility-widget-magento:^3.0` (or replace the folder with the one from the new ZIP), then run `bin/magento setup:upgrade` and `bin/magento cache:flush`. In production mode run `bin/magento setup:di:compile` and `bin/magento setup:static-content:deploy` in between; without them the storefront has no CSS and JavaScript. The settings are migrated automatically. Self-hosted widget files must be replaced, too. Details: [upgrade guide](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md).
+The same steps apply. Self-hosted widget files must be replaced, too. Details: [upgrade guide](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md).
 
 ## License
 
@@ -71,14 +79,14 @@ Danach in beiden Fällen:
 
 ```bash
 composer require bauer-group/accessibility-widget-magento
-bin/magento module:enable BauerGroup_AccessibilityWidget
+bin/magento module:enable BAUERGROUP_AccessibilityWidget
 bin/magento setup:upgrade
 bin/magento cache:flush
 ```
 
 Im Produktionsmodus vor `cache:flush` noch `bin/magento setup:di:compile` und `bin/magento setup:static-content:deploy` ausführen. **Keine Assets zu hosten** — das Widget lädt vom BAUER GROUP CDN (wandernder `v2`-Pfad), und das Modul injiziert Config + Loader automatisch in die Storefront.
 
-> **Ohne Composer:** `magento-accessibility-widget-<version>.zip` von den [GitHub Releases](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/releases/latest) herunterladen, nach `app/code/BauerGroup/AccessibilityWidget/` entpacken, dann die `module:enable`-/`setup:upgrade`-Schritte oben ausführen.
+> **Ohne Composer:** `magento-accessibility-widget-<version>.zip` von den [GitHub Releases](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/releases/latest) herunterladen, nach `app/code/BAUERGROUP/AccessibilityWidget/` entpacken, dann die `module:enable`-/`setup:upgrade`-Schritte oben ausführen.
 
 ### Konfiguration
 
@@ -88,9 +96,17 @@ Im Produktionsmodus vor `cache:flush` noch `bin/magento setup:di:compile` und `b
 
 Fasst eine Optimierungs-Extension oder ein CDN Skripte zusammen, bettet sie ein, benennt sie um oder verzögert sie, dann `accessibility-widget-loader` und das Inline-Skript mit `AccessibilityWidgetConfig` davon ausnehmen. Der Loader findet den Rest des Widgets über seine eigene Adresse; ohne sie erscheint zwar die Schaltfläche, aber das Panel öffnet sich nicht.
 
+### Umstieg von 3.4 oder älter
+
+Das Modul heißt jetzt `BAUERGROUP_AccessibilityWidget` statt `BauerGroup_AccessibilityWidget`. Das Composer-Paket, alle Einstellungen und die Rechte der Admin-Rollen bleiben.
+
+1. Mit Composer: `composer require bauer-group/accessibility-widget-magento:^4.0`. Ohne Composer: `app/code/BauerGroup/AccessibilityWidget` löschen und erst dann das neue ZIP nach `app/code/BAUERGROUP/AccessibilityWidget/` entpacken. Beide Ordner zusammen legen den Shop lahm.
+2. `bin/magento setup:upgrade` und `bin/magento cache:flush` ausführen, im Produktionsmodus dazwischen `bin/magento setup:di:compile` und `bin/magento setup:static-content:deploy`.
+3. Überschreibt Ihr Theme das Template, auch dort den Ordner `BauerGroup_AccessibilityWidget` umbenennen. Liegt `app/etc/config.php` in Git, die Änderung committen.
+
 ### Umstieg von 2.x
 
-Die neue Version mit `composer require bauer-group/accessibility-widget-magento:^3.0` holen (oder den Ordner durch den aus dem neuen ZIP ersetzen), dann `bin/magento setup:upgrade` und `bin/magento cache:flush` ausführen. Im Produktionsmodus dazwischen `bin/magento setup:di:compile` und `bin/magento setup:static-content:deploy` ausführen, sonst fehlen im Shop CSS und JavaScript. Die Einstellungen werden automatisch angepasst. Selbst gehostete Widget-Dateien müssen ebenfalls ersetzt werden. Details: [Upgrade-Anleitung](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md#-deutsch).
+Es gelten dieselben Schritte. Selbst gehostete Widget-Dateien müssen ebenfalls ersetzt werden. Details: [Upgrade-Anleitung](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md#-deutsch).
 
 ### Lizenz
 

@@ -193,9 +193,24 @@ if ($platform === 'magento') {
     $html = $render(['assetBase' => '/media/aw']);
     $same('CSP: both scripts carry the nonce', 2, substr_count($html, ' nonce="test-nonce"'));
 
+    // The module was called BauerGroup_AccessibilityWidget up to 3.4.
+    $resource = 'BAUERGROUP_AccessibilityWidget::config';
+    $same('permission of the admin roles is moved', [
+        'authorization_rule',
+        ['resource_id' => $resource],
+        ['resource_id = ?' => 'BauerGroup_AccessibilityWidget::config'],
+    ], $tools['moveAcl']());
+    foreach (['acl.xml', 'adminhtml/system.xml'] as $file) {
+        $xml = file_get_contents("$root/packages/shop/magento/BAUERGROUP_AccessibilityWidget/etc/$file");
+        $same("$file uses that permission", true, str_contains($xml, $resource));
+    }
+    $same('finished migration does not run again under its new name', [
+        'BauerGroup\\AccessibilityWidget\\Setup\\Patch\\Data\\MigrateDefaultShortcut',
+    ], $tools['aliases']);
+
     // The Marketplace rejects a module with any of these, even with a constant path.
     $forbidden = [T_FINAL, T_INCLUDE, T_INCLUDE_ONCE, T_REQUIRE, T_REQUIRE_ONCE];
-    $module = "$root/packages/shop/magento/BauerGroup_AccessibilityWidget";
+    $module = "$root/packages/shop/magento/BAUERGROUP_AccessibilityWidget";
     foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($module, FilesystemIterator::SKIP_DOTS)) as $file) {
         if (in_array($file->getExtension(), ['php', 'phtml'], true)) {
             $tokens = array_column(array_filter(token_get_all(file_get_contents((string) $file)), 'is_array'), 0);

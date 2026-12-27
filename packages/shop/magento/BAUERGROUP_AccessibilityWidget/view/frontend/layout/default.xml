@@ -5,11 +5,11 @@
     <referenceBlock name="before.body.end">
       <block class="Magento\Framework\View\Element\Template"
              name="accessibility.widget.loader"
-             template="BauerGroup_AccessibilityWidget::loader.phtml"
+             template="BAUERGROUP_AccessibilityWidget::loader.phtml"
              ifconfig="accessibility_widget/general/enabled"
              after="-">
         <arguments>
-          <argument name="view_model" xsi:type="object">BauerGroup\AccessibilityWidget\ViewModel\Loader</argument>
+          <argument name="view_model" xsi:type="object">BAUERGROUP\AccessibilityWidget\ViewModel\Loader</argument>
         </arguments>
       </block>
     </referenceBlock>

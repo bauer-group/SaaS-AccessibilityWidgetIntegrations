@@ -19,7 +19,7 @@
   },
   "autoload": {
     "psr-4": {
-      "BauerGroup\\AccessibilityWidget\\": ""
+      "BAUERGROUP\\AccessibilityWidget\\": ""
     },
     "files": [
       "registration.php"

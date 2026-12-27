@@ -48,6 +48,10 @@ Simple HTML, at most 10,000 characters. For the first listing:
 <p>First version on the Marketplace. Changes since version 3.4.0:</p>
 <ul>
   <li>Runs on Magento Open Source 2.4.7, 2.4.8 and 2.4.9 with PHP 8.1 to 8.5.</li>
+  <li>
+    The module is now called BAUERGROUP_AccessibilityWidget. A copy in app/code must be deleted
+    before the update.
+  </li>
   <li>The settings page reports numbers that are not valid before it saves them.</li>
 </ul>
 <p>Existing settings are kept.</p>
@@ -81,7 +85,7 @@ In this order; the first one is the main picture.
 
 ### Long description
 
-Use the buttons of the editor for headings, lists and links. **Owner:** replace the two addresses marked below when the pages exist.
+Use the buttons of the editor for headings, lists and links. **Owner:** replace `OWNER-PRIVACY-PAGE` with the address of the published privacy policy.
 
 > **[BAUER GROUP](https://accessibility.widget.professional-hosting.com)** develops the Accessibility Widget and runs the service that delivers it.
 >

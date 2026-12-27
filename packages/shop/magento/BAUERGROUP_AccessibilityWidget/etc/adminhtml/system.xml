@@ -6,7 +6,7 @@
       <class>separator-top</class>
       <label>Accessibility Widget</label>
       <tab>general</tab>
-      <resource>BauerGroup_AccessibilityWidget::config</resource>
+      <resource>BAUERGROUP_AccessibilityWidget::config</resource>
       <group id="general" translate="label" type="text" sortOrder="5" showInDefault="1" showInWebsite="1" showInStore="1">
         <label>General</label>
         <field id="enabled" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
@@ -20,7 +20,7 @@
         <field id="position" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Position</label>
           <comment>Where the floating button appears.</comment>
-          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\Position</source_model>
+          <source_model>BAUERGROUP\AccessibilityWidget\Model\Config\Source\Position</source_model>
         </field>
         <field id="offsetX" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Horizontal offset (px)</label>
@@ -44,12 +44,12 @@
         <field id="locale" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Language</label>
           <comment>Widget UI language. &quot;Auto&quot; detects the browser/page language.</comment>
-          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\Locale</source_model>
+          <source_model>BAUERGROUP\AccessibilityWidget\Model\Config\Source\Locale</source_model>
         </field>
         <field id="fallbackLocale" translate="label comment" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Fallback language</label>
           <comment>Used with &quot;Auto&quot; when the widget supports neither the page language nor the browser language.</comment>
-          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FallbackLocale</source_model>
+          <source_model>BAUERGROUP\AccessibilityWidget\Model\Config\Source\FallbackLocale</source_model>
         </field>
         <field id="buttonLabel" translate="label comment" type="text" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Button label</label>
@@ -66,7 +66,7 @@
         <field id="textSizeMode" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Font size method</label>
           <comment>&quot;zoom&quot; enlarges the whole page, &quot;rem&quot; only text sized in rem or em. Use &quot;rem&quot; if tooltips or menus appear in the wrong place.</comment>
-          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\TextSizeMode</source_model>
+          <source_model>BAUERGROUP\AccessibilityWidget\Model\Config\Source\TextSizeMode</source_model>
         </field>
         <field id="hideOnPrint" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Hide on print</label>
@@ -120,83 +120,83 @@
         <field id="feature_fontSize" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Font size</label>
           <comment>On by default: 1.2 times the font size.</comment>
-          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
+          <source_model>BAUERGROUP\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
         <field id="feature_lineHeight" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Line height</label>
           <comment>On by default: line height 1.8.</comment>
-          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
+          <source_model>BAUERGROUP\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
         <field id="feature_letterSpacing" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Letter spacing</label>
           <comment>On by default: 0.05 em more spacing.</comment>
-          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
+          <source_model>BAUERGROUP\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
         <field id="feature_textSpacing" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Text spacing</label>
-          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
+          <source_model>BAUERGROUP\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
         <field id="feature_textAlign" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Align text left</label>
-          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
+          <source_model>BAUERGROUP\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
         <field id="feature_contrast" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Contrast</label>
           <comment>On by default: high contrast.</comment>
-          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
+          <source_model>BAUERGROUP\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
         <field id="feature_grayscale" translate="label" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Grayscale</label>
-          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
+          <source_model>BAUERGROUP\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
         <field id="feature_saturation" translate="label comment" type="select" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Saturation</label>
           <comment>On by default: less color (half the saturation).</comment>
-          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
+          <source_model>BAUERGROUP\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
         <field id="feature_invertColors" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Invert colors</label>
-          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
+          <source_model>BAUERGROUP\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
         <field id="feature_dyslexiaFont" translate="label" type="select" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Readable font</label>
-          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
+          <source_model>BAUERGROUP\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
         <field id="feature_highlightLinks" translate="label" type="select" sortOrder="110" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Highlight links</label>
-          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
+          <source_model>BAUERGROUP\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
         <field id="feature_pauseAnimations" translate="label" type="select" sortOrder="120" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Pause animations</label>
-          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
+          <source_model>BAUERGROUP\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
         <field id="feature_hideImages" translate="label" type="select" sortOrder="130" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Hide images</label>
-          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
+          <source_model>BAUERGROUP\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
         <field id="feature_bigCursor" translate="label" type="select" sortOrder="140" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Big cursor</label>
-          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
+          <source_model>BAUERGROUP\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
         <field id="feature_focusOutline" translate="label" type="select" sortOrder="150" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Focus outline</label>
-          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
+          <source_model>BAUERGROUP\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
         <field id="feature_readingMask" translate="label" type="select" sortOrder="160" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Reading mask</label>
-          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
+          <source_model>BAUERGROUP\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
         <field id="feature_readingGuide" translate="label" type="select" sortOrder="170" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Reading guide</label>
-          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
+          <source_model>BAUERGROUP\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
         <field id="feature_tts" translate="label" type="select" sortOrder="180" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Text to speech</label>
-          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
+          <source_model>BAUERGROUP\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
         <field id="feature_structureNav" translate="label" type="select" sortOrder="190" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Structure navigation</label>
-          <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
+          <source_model>BAUERGROUP\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
       </group>
       <group id="advanced" translate="label" type="text" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
