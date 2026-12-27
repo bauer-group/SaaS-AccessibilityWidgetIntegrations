@@ -32,6 +32,8 @@ const MIN_VERSION = [2, 0, 0];
 /** The Composer plugins: source dir + the release ZIP file stem. */
 const PACKAGES = [
   { dir: 'packages/cms/typo3/bauergroup_accessibility', zipStem: 'typo3-accessibility-widget' },
+  // The folder up to 3.4. The tags still have it, and without it the old versions would vanish.
+  { dir: 'packages/cms/typo3/accessibility_widget', zipStem: 'typo3-accessibility-widget' },
   {
     dir: 'packages/shop/shopware/BAUERGROUPAccessibilityWidget',
     zipStem: 'shopware-accessibility-widget',
@@ -45,6 +47,11 @@ const PACKAGES = [
   },
   {
     dir: 'packages/shop/magento/BAUERGROUP_AccessibilityWidget',
+    zipStem: 'magento-accessibility-widget',
+  },
+  // The folder up to 3.4, as above.
+  {
+    dir: 'packages/shop/magento/BauerGroup_AccessibilityWidget',
     zipStem: 'magento-accessibility-widget',
   },
 ];

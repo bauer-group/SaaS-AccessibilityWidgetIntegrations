@@ -65,7 +65,7 @@ const REGEX_TARGETS = [
 const CHANGELOGS = [
   [
     'packages/cms/wordpress/bauergroup-accessibility-widget/readme.txt',
-    /^= Unreleased =$/m,
+    /^= Unreleased =$/gm,
     '= % =',
   ],
   ...[SHOPWARE, SHOPWARE_APP].flatMap((folder) =>
