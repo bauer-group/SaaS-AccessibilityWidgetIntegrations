@@ -28,7 +28,7 @@ bin/magento cache:flush
 
 In production mode run `bin/magento setup:di:compile` and `bin/magento setup:static-content:deploy` before `cache:flush`. **No assets to host** — the widget loads from the BAUER GROUP CDN (floating `v2` path) and the module injects the config + loader into the storefront automatically.
 
-> **Without Composer:** download `magento-accessibility-widget-<version>.zip` from the [GitHub Releases](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/releases/latest), extract it to `app/code/BAUERGROUP/AccessibilityWidget/`, then run the `module:enable` / `setup:upgrade` steps above.
+> **Without Composer:** download `magento-accessibility-widget-<version>.zip` from the [GitHub Releases](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/releases/latest), extract it and copy the content of its folder `BAUERGROUP_AccessibilityWidget` to `app/code/BAUERGROUP/AccessibilityWidget/`, so that `registration.php` lies directly in there. Then run the `module:enable` / `setup:upgrade` steps above.
 
 ## Configuration
 
@@ -42,7 +42,7 @@ If an optimization extension or a CDN combines, inlines, renames or delays scrip
 
 The module is now called `BAUERGROUP_AccessibilityWidget` instead of `BauerGroup_AccessibilityWidget`. The Composer package, all settings and the permissions of admin roles stay.
 
-1. With Composer: `composer require bauer-group/accessibility-widget-magento:^4.0`. Without Composer: delete `app/code/BauerGroup/AccessibilityWidget`, then extract the new ZIP to `app/code/BAUERGROUP/AccessibilityWidget/`. Both folders together stop the shop.
+1. With Composer: `composer require bauer-group/accessibility-widget-magento:^4.0`. Without Composer: delete `app/code/BauerGroup/AccessibilityWidget`, then copy the content of the new ZIP to `app/code/BAUERGROUP/AccessibilityWidget/` as described above. Both folders together stop the shop.
 2. Run `bin/magento setup:upgrade` and `bin/magento cache:flush`; in production mode run `bin/magento setup:di:compile` and `bin/magento setup:static-content:deploy` in between.
 3. If your theme overrides the template, rename its folder `BauerGroup_AccessibilityWidget`, too. If `app/etc/config.php` is in Git, commit the change.
 
@@ -86,7 +86,7 @@ bin/magento cache:flush
 
 Im Produktionsmodus vor `cache:flush` noch `bin/magento setup:di:compile` und `bin/magento setup:static-content:deploy` ausführen. **Keine Assets zu hosten** — das Widget lädt vom BAUER GROUP CDN (wandernder `v2`-Pfad), und das Modul injiziert Config + Loader automatisch in die Storefront.
 
-> **Ohne Composer:** `magento-accessibility-widget-<version>.zip` von den [GitHub Releases](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/releases/latest) herunterladen, nach `app/code/BAUERGROUP/AccessibilityWidget/` entpacken, dann die `module:enable`-/`setup:upgrade`-Schritte oben ausführen.
+> **Ohne Composer:** `magento-accessibility-widget-<version>.zip` von den [GitHub Releases](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/releases/latest) herunterladen, entpacken und den Inhalt des Ordners `BAUERGROUP_AccessibilityWidget` nach `app/code/BAUERGROUP/AccessibilityWidget/` kopieren, sodass `registration.php` direkt darin liegt. Dann die `module:enable`-/`setup:upgrade`-Schritte oben ausführen.
 
 ### Konfiguration
 
@@ -100,7 +100,7 @@ Fasst eine Optimierungs-Extension oder ein CDN Skripte zusammen, bettet sie ein,
 
 Das Modul heißt jetzt `BAUERGROUP_AccessibilityWidget` statt `BauerGroup_AccessibilityWidget`. Das Composer-Paket, alle Einstellungen und die Rechte der Admin-Rollen bleiben.
 
-1. Mit Composer: `composer require bauer-group/accessibility-widget-magento:^4.0`. Ohne Composer: `app/code/BauerGroup/AccessibilityWidget` löschen und erst dann das neue ZIP nach `app/code/BAUERGROUP/AccessibilityWidget/` entpacken. Beide Ordner zusammen legen den Shop lahm.
+1. Mit Composer: `composer require bauer-group/accessibility-widget-magento:^4.0`. Ohne Composer: `app/code/BauerGroup/AccessibilityWidget` löschen und erst dann den Inhalt des neuen ZIP wie oben beschrieben nach `app/code/BAUERGROUP/AccessibilityWidget/` kopieren. Beide Ordner zusammen legen den Shop lahm.
 2. `bin/magento setup:upgrade` und `bin/magento cache:flush` ausführen, im Produktionsmodus dazwischen `bin/magento setup:di:compile` und `bin/magento setup:static-content:deploy`.
 3. Überschreibt Ihr Theme das Template, auch dort den Ordner `BauerGroup_AccessibilityWidget` umbenennen. Liegt `app/etc/config.php` in Git, die Änderung committen.
 

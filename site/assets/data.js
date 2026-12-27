@@ -1,7 +1,7 @@
 /**
  * Single source of truth for the integrations directory.
  *
- * The 13 integrations all ship under ONE locked version per release, so a single
+ * The 14 integrations all ship under ONE locked version per release, so a single
  * GitHub Releases API call (see app.js) supplies the version for every card and
  * the ZIP download URLs for the CMS/shop plugins. Nothing here hard-codes a
  * version — the page reads it live so it never goes stale.

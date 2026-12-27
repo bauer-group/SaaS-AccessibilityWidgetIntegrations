@@ -18,9 +18,9 @@ Slug: `bauergroup-accessibility-widget`. All texts come from the plugin itself, 
 
 ## Switching on the automatic updates
 
-1. Remove the header `Update URI`, the comment below it and its check in `test/php/run.php`, in a commit of the type `fix(wordpress)`.
-2. In the WordPress.org profile, create an SVN password (it is not the login password). Save it as the secret `WPORG_SVN_PASSWORD` and the user name as `WPORG_SVN_USERNAME`.
-3. Set the variable `PUBLISH_WORDPRESS_ORG` to `true`.
+1. In the WordPress.org profile, create an SVN password (it is not the login password). Save it as the secret `WPORG_SVN_PASSWORD` and the user name as `WPORG_SVN_USERNAME`.
+2. Set the variable `PUBLISH_WORDPRESS_ORG` to `true`.
+3. Remove the header `Update URI`, the comment below it and its check in `test/php/run.php`, in a commit of the type `fix(wordpress)`. Its release uploads the first version, so do this last.
 4. For the live preview, a committer opens **Advanced** on the plugin page and makes it public.
 
 Sites with the ZIP from GitHub get no updates from WordPress.org. Their owners upload the new ZIP once and choose **Replace current with uploaded**. They must not delete the plugin first, because that deletes its settings. Say so in the release notes.
@@ -54,9 +54,9 @@ Slug: `bauergroup-accessibility-widget`. Alle Texte kommen aus dem Plugin selbst
 
 ### Automatische Updates einschalten
 
-1. Die Kopfzeile `Update URI`, den Kommentar darunter und ihre Prüfung in `test/php/run.php` entfernen, in einem Commit vom Typ `fix(wordpress)`.
-2. Im Profil auf WordPress.org ein SVN-Passwort erzeugen (nicht das Anmeldepasswort). Als Secret `WPORG_SVN_PASSWORD` speichern, den Benutzernamen als `WPORG_SVN_USERNAME`.
-3. Die Variable `PUBLISH_WORDPRESS_ORG` auf `true` setzen.
+1. Im Profil auf WordPress.org ein SVN-Passwort erzeugen (nicht das Anmeldepasswort). Als Secret `WPORG_SVN_PASSWORD` speichern, den Benutzernamen als `WPORG_SVN_USERNAME`.
+2. Die Variable `PUBLISH_WORDPRESS_ORG` auf `true` setzen.
+3. Die Kopfzeile `Update URI`, den Kommentar darunter und ihre Prüfung in `test/php/run.php` entfernen, in einem Commit vom Typ `fix(wordpress)`. Dessen Release lädt die erste Version hoch, darum kommt das zuletzt.
 4. Für die Live-Vorschau öffnet ein Berechtigter auf der Plugin-Seite **Advanced** und macht sie öffentlich.
 
 Websites mit dem ZIP von GitHub bekommen keine Updates von WordPress.org. Ihre Betreiber laden das neue ZIP einmal hoch und wählen **Aktuelle durch hochgeladene Version ersetzen**. Das Plugin vorher nicht löschen, denn dabei gehen die Einstellungen verloren. Das gehört in die Versionshinweise.

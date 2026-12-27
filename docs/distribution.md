@@ -9,8 +9,9 @@ locked version** to every channel.
   Commits and the last git tag.
 - During `prepare`, `@semantic-release/exec` runs `scripts/sync-version.mjs <version>`,
   which writes that one version into **every** manifest and plugin header (npm
-  packages + WordPress, TYPO3, Drupal, Magento, Shopware, Shopify). Composer manifests stay
-  version-less on purpose — `build-composer-repo.mjs` injects the version per git tag.
+  packages + WordPress, TYPO3, Shopware app, Shopify). Composer manifests stay version-less
+  on purpose — `build-composer-repo.mjs` injects the version per git tag. Drupal, Magento and
+  the Shopware plugin get theirs from `package-plugins.mjs`, only in the ZIP.
 - All of those files are committed in the release commit and the `vX.Y.Z` tag.
 - `release-artifacts.yml` builds the ZIPs only when the Release run published a new
   release; `workflow_dispatch` with a tag rebuilds them for an existing one.
@@ -102,8 +103,9 @@ composer require bauer-group/accessibility-widget-magento   # or -typo3 / -shopw
 
 Keep the `version` field **absent** from every `composer.json` — the generator injects
 it per tag (`composer validate` runs with `--no-check-publish`, so version-less is fine).
-`package-plugins.mjs` writes it into the Shopware ZIP, because Shopware compares that
-version to offer an update and to run the plugin's migrations.
+`package-plugins.mjs` writes it into the Shopware and Magento ZIPs: Shopware compares that
+version to offer an update and to run the plugin's migrations, and the Magento Marketplace
+rejects a ZIP without it.
 
 ## Stores
 

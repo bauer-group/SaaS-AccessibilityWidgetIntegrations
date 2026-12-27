@@ -23,7 +23,7 @@ Project name: `bauergroup_accessibility_widget`. Drupal.org has no review and no
 
 ## Switching on the automatic updates
 
-1. **Ask first:** the rules want automation to be approved. One short question at <https://git.drupalcode.org/project/infrastructure/-/issues> is the safe way: we push branch and tag of our own module from GitHub, a few times a month. Write it in your own words; unreviewed AI texts are closed there.
+1. **Ask first:** the rules want automation to be approved. One short question at <https://www.drupal.org/project/issues/infrastructure> is the safe way: we push branch and tag of our own module from GitHub, a few times a month. Write it in your own words; unreviewed AI texts are closed there.
 2. **Token:** in the project, **Settings → Access tokens → Add new token**, scope `write_repository`, role **Developer** (**Maintainer** if the push is refused), valid for one year.
 3. **GitHub:** save it as the secret `DRUPALORG_TOKEN` and set the variable `PUBLISH_DRUPAL_ORG` to `true`.
 
@@ -61,7 +61,7 @@ Projektname: `bauergroup_accessibility_widget`. Drupal.org hat keine Prüfung un
 
 ### Automatische Updates einschalten
 
-1. **Vorher fragen:** Nach den Regeln muss Automatisierung genehmigt sein. Sicher ist eine kurze Frage unter <https://git.drupalcode.org/project/infrastructure/-/issues>: Wir übertragen Branch und Tag unseres eigenen Moduls von GitHub aus, einige Male im Monat. In eigenen Worten schreiben; ungeprüfte KI-Texte werden dort geschlossen.
+1. **Vorher fragen:** Nach den Regeln muss Automatisierung genehmigt sein. Sicher ist eine kurze Frage unter <https://www.drupal.org/project/issues/infrastructure>: Wir übertragen Branch und Tag unseres eigenen Moduls von GitHub aus, einige Male im Monat. In eigenen Worten schreiben; ungeprüfte KI-Texte werden dort geschlossen.
 2. **Token:** im Projekt **Settings → Access tokens → Add new token**, Recht `write_repository`, Rolle **Developer** (**Maintainer**, falls der Upload abgelehnt wird), gültig für ein Jahr.
 3. **GitHub:** als Secret `DRUPALORG_TOKEN` speichern und die Variable `PUBLISH_DRUPAL_ORG` auf `true` setzen.
 
