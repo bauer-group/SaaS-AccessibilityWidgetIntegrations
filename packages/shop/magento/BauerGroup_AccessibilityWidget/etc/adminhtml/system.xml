@@ -114,16 +114,19 @@
       </group>
       <group id="features" translate="label" type="text" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
         <label>Features</label>
-        <field id="feature_fontSize" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+        <field id="feature_fontSize" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Font size</label>
+          <comment>On by default: 1.2 times the font size.</comment>
           <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
-        <field id="feature_lineHeight" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+        <field id="feature_lineHeight" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Line height</label>
+          <comment>On by default: line height 1.8.</comment>
           <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
-        <field id="feature_letterSpacing" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+        <field id="feature_letterSpacing" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Letter spacing</label>
+          <comment>On by default: 0.05 em more spacing.</comment>
           <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
         <field id="feature_textSpacing" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
@@ -134,16 +137,18 @@
           <label>Align text left</label>
           <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
-        <field id="feature_contrast" translate="label" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+        <field id="feature_contrast" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Contrast</label>
+          <comment>On by default: high contrast.</comment>
           <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
         <field id="feature_grayscale" translate="label" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Grayscale</label>
           <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
-        <field id="feature_saturation" translate="label" type="select" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+        <field id="feature_saturation" translate="label comment" type="select" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
           <label>Saturation</label>
+          <comment>On by default: less color (half the saturation).</comment>
           <source_model>BauerGroup\AccessibilityWidget\Model\Config\Source\FeatureState</source_model>
         </field>
         <field id="feature_invertColors" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="1" showInStore="1">

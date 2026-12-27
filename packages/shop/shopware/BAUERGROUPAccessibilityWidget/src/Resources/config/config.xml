@@ -292,6 +292,8 @@
       <defaultValue>default</defaultValue>
       <label>Font size</label>
       <label lang="de-DE">Schriftgröße</label>
+      <helpText>On by default: 1.2 times the font size.</helpText>
+      <helpText lang="de-DE">Standardmäßig an: 1,2-fache Schriftgröße.</helpText>
       <options>
         <option>
           <id>default</id>
@@ -321,6 +323,8 @@
       <defaultValue>default</defaultValue>
       <label>Line height</label>
       <label lang="de-DE">Zeilenhöhe</label>
+      <helpText>On by default: line height 1.8.</helpText>
+      <helpText lang="de-DE">Standardmäßig an: 1,8-fache Zeilenhöhe.</helpText>
       <options>
         <option>
           <id>default</id>
@@ -350,6 +354,8 @@
       <defaultValue>default</defaultValue>
       <label>Letter spacing</label>
       <label lang="de-DE">Buchstabenabstand</label>
+      <helpText>On by default: 0.05 em more spacing.</helpText>
+      <helpText lang="de-DE">Standardmäßig an: 0,05 em mehr Abstand.</helpText>
       <options>
         <option>
           <id>default</id>
@@ -437,6 +443,8 @@
       <defaultValue>default</defaultValue>
       <label>Contrast</label>
       <label lang="de-DE">Kontrast</label>
+      <helpText>On by default: high contrast.</helpText>
+      <helpText lang="de-DE">Standardmäßig an: hoher Kontrast.</helpText>
       <options>
         <option>
           <id>default</id>
@@ -495,6 +503,8 @@
       <defaultValue>default</defaultValue>
       <label>Saturation</label>
       <label lang="de-DE">Sättigung</label>
+      <helpText>On by default: less color (half the saturation).</helpText>
+      <helpText lang="de-DE">Standardmäßig an: weniger Farbe (halbe Sättigung).</helpText>
       <options>
         <option>
           <id>default</id>

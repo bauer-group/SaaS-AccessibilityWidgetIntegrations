@@ -33,7 +33,7 @@ Pass `config` in the action options — fully typed (`WidgetConfig`), accepting 
 ```svelte
 <div
   use:accessibilityWidget={{
-    config: { position: 'bottom-left', locale: 'de', initialFeatures: { contrast: true } },
+    config: { position: 'bottom-left', locale: 'de', initialFeatures: { focusOutline: true } },
   }}
 ></div>
 ```
@@ -83,7 +83,7 @@ Zero-Config — die Action einmal an ein beliebiges Element hängen (z. B. im Ro
 ```svelte
 <div
   use:accessibilityWidget={{
-    config: { position: 'bottom-left', locale: 'de', initialFeatures: { contrast: true } },
+    config: { position: 'bottom-left', locale: 'de', initialFeatures: { focusOutline: true } },
   }}
 ></div>
 ```

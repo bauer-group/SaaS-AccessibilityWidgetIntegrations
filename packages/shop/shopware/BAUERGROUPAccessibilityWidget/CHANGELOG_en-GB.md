@@ -3,6 +3,7 @@
 ## 3.3.0
 
 - The plugin is now called BAUERGROUPAccessibilityWidget, the name it gets in the Shopware Store. Shopware treats it as a new plugin: install it, then uninstall the old one. The settings are taken over.
+- Font size, line height, letter spacing, contrast and saturation now take effect when set to “On by default”. Until now this setting had almost no effect. Please check whether you want these features on for every new visitor.
 
 ## 3.1.0
 

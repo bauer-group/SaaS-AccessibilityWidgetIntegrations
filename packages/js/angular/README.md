@@ -37,7 +37,7 @@ The `[config]` input is fully typed (`WidgetConfig`) and accepts **every** optio
 
 ```ts
 template: `<accessibility-widget
-  [config]="{ position: 'bottom-left', locale: 'de', initialFeatures: { contrast: true } }"
+  [config]="{ position: 'bottom-left', locale: 'de', initialFeatures: { focusOutline: true } }"
 />`;
 ```
 
@@ -90,7 +90,7 @@ Der `[config]`-Input ist vollständig typisiert (`WidgetConfig`) und akzeptiert 
 
 ```ts
 template: `<accessibility-widget
-  [config]="{ position: 'bottom-left', locale: 'de', initialFeatures: { contrast: true } }"
+  [config]="{ position: 'bottom-left', locale: 'de', initialFeatures: { focusOutline: true } }"
 />`;
 ```
 

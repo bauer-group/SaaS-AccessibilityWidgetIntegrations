@@ -3,6 +3,7 @@
 ## 3.3.0
 
 - Das Plugin heißt jetzt BAUERGROUPAccessibilityWidget, wie im Shopware Store. Shopware behandelt es als neues Plugin: installieren, dann das alte deinstallieren. Die Einstellungen werden übernommen.
+- Schriftgröße, Zeilenhöhe, Buchstabenabstand, Kontrast und Sättigung wirken jetzt, wenn sie auf „Standardmäßig an“ stehen. Bisher blieb diese Einstellung fast ohne Wirkung. Bitte prüfen Sie, ob Sie diese Funktionen für alle neuen Besucher einschalten möchten.
 
 ## 3.1.0
 

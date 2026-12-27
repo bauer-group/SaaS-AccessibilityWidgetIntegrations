@@ -44,7 +44,7 @@ In sections that accept theme blocks you can use **Add block** → **Accessibili
   position: 'bottom-left',
   locale: 'auto',
   primaryColor: '#0058a3',
-  initiallyEnabled: 'contrast' %}
+  initiallyEnabled: 'focusOutline' %}
 ```
 
 ## Configuration
@@ -117,7 +117,7 @@ In Sektionen, die Theme-Blöcke zulassen, geht stattdessen auch **Block hinzufü
   position: 'bottom-left',
   locale: 'auto',
   primaryColor: '#0058a3',
-  initiallyEnabled: 'contrast' %}
+  initiallyEnabled: 'focusOutline' %}
 ```
 
 ### Konfiguration

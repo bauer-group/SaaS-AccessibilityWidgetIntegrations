@@ -95,8 +95,8 @@
         <target>Core-SRI-Hash</target>
       </trans-unit>
       <trans-unit id="option.initiallyEnabled.label" resname="option.initiallyEnabled.label">
-        <source>Initially enabled features (comma-separated IDs)</source>
-        <target>Standardmäßig aktivierte Funktionen (kommagetrennte IDs)</target>
+        <source>Initially enabled features (comma-separated IDs): Features with levels start at font size 1.2, line height 1.8, letter spacing 0.05 em, high contrast and half the saturation.</source>
+        <target>Standardmäßig aktivierte Funktionen (kommagetrennte IDs): Funktionen mit Stufen starten mit 1,2-facher Schriftgröße, 1,8-facher Zeilenhöhe, 0,05 em Buchstabenabstand, hohem Kontrast und halber Sättigung.</target>
       </trans-unit>
       <trans-unit id="option.disabledFeatures.label" resname="option.disabledFeatures.label">
         <source>Hidden features (comma-separated IDs)</source>

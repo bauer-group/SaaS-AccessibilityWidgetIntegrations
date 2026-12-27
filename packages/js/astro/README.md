@@ -37,7 +37,7 @@ The `config` prop is fully typed (`WidgetConfig`) and accepts **every** option o
 
 ```astro
 <AccessibilityWidget
-  config={{ position: 'bottom-left', locale: 'de', initialFeatures: { contrast: true } }}
+  config={{ position: 'bottom-left', locale: 'de', initialFeatures: { focusOutline: true } }}
 />
 ```
 
@@ -90,7 +90,7 @@ Die `config`-Prop ist vollständig typisiert (`WidgetConfig`) und akzeptiert **j
 
 ```astro
 <AccessibilityWidget
-  config={{ position: 'bottom-left', locale: 'de', initialFeatures: { contrast: true } }}
+  config={{ position: 'bottom-left', locale: 'de', initialFeatures: { focusOutline: true } }}
 />
 ```
 

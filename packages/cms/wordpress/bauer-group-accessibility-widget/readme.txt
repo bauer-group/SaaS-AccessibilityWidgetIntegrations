@@ -45,6 +45,9 @@ The service is provided by BAUER GROUP: [licence and terms](https://github.com/b
 
 == Changelog ==
 
+= 3.3.0 =
+* Font size, line height, letter spacing, contrast and saturation now take effect when set to "On by default". Until now this setting had almost no effect. Please check whether you want these features on for every new visitor.
+
 = 3.2.0 =
 * The plugin is now called "BAUER GROUP Accessibility Widget" and has its own folder. It takes over the settings of the old plugin "Accessibility Widget" (2.0 or later), which you can then delete.
 
@@ -60,6 +63,9 @@ The service is provided by BAUER GROUP: [licence and terms](https://github.com/b
 * Removed: stylesheet URL, stylesheet SRI hash and "Respect reduced motion" (the widget always does).
 
 == Upgrade Notice ==
+
+= 3.3.0 =
+Font size, line height, letter spacing, contrast and saturation now take effect when set to "On by default". Please check whether you want them on for every new visitor.
 
 = 3.2.0 =
 New name and folder: install and activate this plugin, then delete the old plugin "Accessibility Widget". The settings are taken over.

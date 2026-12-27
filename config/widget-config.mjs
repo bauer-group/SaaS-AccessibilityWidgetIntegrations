@@ -139,14 +139,49 @@ export const TEXT_SIZE_MODES = ['zoom', 'rem'];
 
 /** The 19 widget features, in display order, with bilingual labels. */
 export const FEATURES = [
-  { id: 'fontSize', label: { en: 'Font size', de: 'Schriftgröße' } },
-  { id: 'lineHeight', label: { en: 'Line height', de: 'Zeilenhöhe' } },
-  { id: 'letterSpacing', label: { en: 'Letter spacing', de: 'Buchstabenabstand' } },
+  {
+    id: 'fontSize',
+    label: { en: 'Font size', de: 'Schriftgröße' },
+    help: {
+      en: 'On by default: 1.2 times the font size.',
+      de: 'Standardmäßig an: 1,2-fache Schriftgröße.',
+    },
+  },
+  {
+    id: 'lineHeight',
+    label: { en: 'Line height', de: 'Zeilenhöhe' },
+    help: {
+      en: 'On by default: line height 1.8.',
+      de: 'Standardmäßig an: 1,8-fache Zeilenhöhe.',
+    },
+  },
+  {
+    id: 'letterSpacing',
+    label: { en: 'Letter spacing', de: 'Buchstabenabstand' },
+    help: {
+      en: 'On by default: 0.05 em more spacing.',
+      de: 'Standardmäßig an: 0,05 em mehr Abstand.',
+    },
+  },
   { id: 'textSpacing', label: { en: 'Text spacing', de: 'Textabstände' } },
   { id: 'textAlign', label: { en: 'Align text left', de: 'Text linksbündig' } },
-  { id: 'contrast', label: { en: 'Contrast', de: 'Kontrast' } },
+  {
+    id: 'contrast',
+    label: { en: 'Contrast', de: 'Kontrast' },
+    help: {
+      en: 'On by default: high contrast.',
+      de: 'Standardmäßig an: hoher Kontrast.',
+    },
+  },
   { id: 'grayscale', label: { en: 'Grayscale', de: 'Graustufen' } },
-  { id: 'saturation', label: { en: 'Saturation', de: 'Sättigung' } },
+  {
+    id: 'saturation',
+    label: { en: 'Saturation', de: 'Sättigung' },
+    help: {
+      en: 'On by default: less color (half the saturation).',
+      de: 'Standardmäßig an: weniger Farbe (halbe Sättigung).',
+    },
+  },
   { id: 'invertColors', label: { en: 'Invert colors', de: 'Farben invertieren' } },
   { id: 'dyslexiaFont', label: { en: 'Readable font', de: 'Lesefreundliche Schrift' } },
   { id: 'highlightLinks', label: { en: 'Highlight links', de: 'Links hervorheben' } },

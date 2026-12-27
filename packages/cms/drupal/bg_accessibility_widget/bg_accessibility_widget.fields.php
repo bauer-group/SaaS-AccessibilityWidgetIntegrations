@@ -705,6 +705,10 @@ return [
         'en' => 'Font size',
         'de' => 'Schriftgröße',
       ],
+      'help' => [
+        'en' => 'On by default: 1.2 times the font size.',
+        'de' => 'Standardmäßig an: 1,2-fache Schriftgröße.',
+      ],
       'optionsTranslatable' => true,
       'options' => [
         [
@@ -747,6 +751,10 @@ return [
         'en' => 'Line height',
         'de' => 'Zeilenhöhe',
       ],
+      'help' => [
+        'en' => 'On by default: line height 1.8.',
+        'de' => 'Standardmäßig an: 1,8-fache Zeilenhöhe.',
+      ],
       'optionsTranslatable' => true,
       'options' => [
         [
@@ -788,6 +796,10 @@ return [
       'label' => [
         'en' => 'Letter spacing',
         'de' => 'Buchstabenabstand',
+      ],
+      'help' => [
+        'en' => 'On by default: 0.05 em more spacing.',
+        'de' => 'Standardmäßig an: 0,05 em mehr Abstand.',
       ],
       'optionsTranslatable' => true,
       'options' => [
@@ -915,6 +927,10 @@ return [
         'en' => 'Contrast',
         'de' => 'Kontrast',
       ],
+      'help' => [
+        'en' => 'On by default: high contrast.',
+        'de' => 'Standardmäßig an: hoher Kontrast.',
+      ],
       'optionsTranslatable' => true,
       'options' => [
         [
@@ -998,6 +1014,10 @@ return [
       'label' => [
         'en' => 'Saturation',
         'de' => 'Sättigung',
+      ],
+      'help' => [
+        'en' => 'On by default: less color (half the saturation).',
+        'de' => 'Standardmäßig an: weniger Farbe (halbe Sättigung).',
       ],
       'optionsTranslatable' => true,
       'options' => [

@@ -29,7 +29,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       accessibilityWidget: {
-        config: { position: 'bottom-left', locale: 'de', initialFeatures: { contrast: true } },
+        config: { position: 'bottom-left', locale: 'de', initialFeatures: { focusOutline: true } },
       },
     },
   },
@@ -79,7 +79,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       accessibilityWidget: {
-        config: { position: 'bottom-left', locale: 'de', initialFeatures: { contrast: true } },
+        config: { position: 'bottom-left', locale: 'de', initialFeatures: { focusOutline: true } },
       },
     },
   },

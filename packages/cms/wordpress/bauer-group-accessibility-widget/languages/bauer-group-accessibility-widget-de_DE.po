@@ -162,11 +162,20 @@ msgstr "Standardzustand je Funktion. „Ausgeblendet“ entfernt die Funktion au
 msgid "Font size"
 msgstr "Schriftgröße"
 
+msgid "On by default: 1.2 times the font size."
+msgstr "Standardmäßig an: 1,2-fache Schriftgröße."
+
 msgid "Line height"
 msgstr "Zeilenhöhe"
 
+msgid "On by default: line height 1.8."
+msgstr "Standardmäßig an: 1,8-fache Zeilenhöhe."
+
 msgid "Letter spacing"
 msgstr "Buchstabenabstand"
+
+msgid "On by default: 0.05 em more spacing."
+msgstr "Standardmäßig an: 0,05 em mehr Abstand."
 
 msgid "Text spacing"
 msgstr "Textabstände"
@@ -177,11 +186,17 @@ msgstr "Text linksbündig"
 msgid "Contrast"
 msgstr "Kontrast"
 
+msgid "On by default: high contrast."
+msgstr "Standardmäßig an: hoher Kontrast."
+
 msgid "Grayscale"
 msgstr "Graustufen"
 
 msgid "Saturation"
 msgstr "Sättigung"
+
+msgid "On by default: less color (half the saturation)."
+msgstr "Standardmäßig an: weniger Farbe (halbe Sättigung)."
 
 msgid "Invert colors"
 msgstr "Farben invertieren"

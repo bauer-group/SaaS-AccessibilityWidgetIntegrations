@@ -162,10 +162,19 @@ msgstr ""
 msgid "Font size"
 msgstr ""
 
+msgid "On by default: 1.2 times the font size."
+msgstr ""
+
 msgid "Line height"
 msgstr ""
 
+msgid "On by default: line height 1.8."
+msgstr ""
+
 msgid "Letter spacing"
+msgstr ""
+
+msgid "On by default: 0.05 em more spacing."
 msgstr ""
 
 msgid "Text spacing"
@@ -177,10 +186,16 @@ msgstr ""
 msgid "Contrast"
 msgstr ""
 
+msgid "On by default: high contrast."
+msgstr ""
+
 msgid "Grayscale"
 msgstr ""
 
 msgid "Saturation"
+msgstr ""
+
+msgid "On by default: less color (half the saturation)."
 msgstr ""
 
 msgid "Invert colors"

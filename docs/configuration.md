@@ -12,7 +12,8 @@ help are shipped in **English and German**; each admin UI renders in its own lan
 - `offsetX` / `offsetY` → `offset: { x, y }`
 - per-feature tri-state `feature_<id>` (`default|on|off|disabled`) → `initialFeatures` + `disabledFeatures`
   (Shopify and TYPO3 use two compact comma-separated fields instead, within their platform limits;
-  Shopware allows no underscore in a setting name: `featureFontSize`)
+  Shopware allows no underscore in a setting name: `featureFontSize`). A feature with levels starts
+  at its first effective level, named in the table; the level itself cannot be configured
 - `assetBase` derives `corePath` unless that is set explicitly (Advanced); with neither, the
   loader finds the core on the CDN and checks its integrity itself
 
@@ -55,14 +56,14 @@ help are shipped in **English and German**; each admin UI renders in its own lan
 
 | Key | Type | Default | Description (EN) | Beschreibung (DE) |
 | --- | --- | --- | --- | --- |
-| `feature_fontSize` | tri-state | `default` | Font size | Schriftgröße |
-| `feature_lineHeight` | tri-state | `default` | Line height | Zeilenhöhe |
-| `feature_letterSpacing` | tri-state | `default` | Letter spacing | Buchstabenabstand |
+| `feature_fontSize` | tri-state | `default` | Font size. On by default: 1.2 times the font size. | Schriftgröße. Standardmäßig an: 1,2-fache Schriftgröße. |
+| `feature_lineHeight` | tri-state | `default` | Line height. On by default: line height 1.8. | Zeilenhöhe. Standardmäßig an: 1,8-fache Zeilenhöhe. |
+| `feature_letterSpacing` | tri-state | `default` | Letter spacing. On by default: 0.05 em more spacing. | Buchstabenabstand. Standardmäßig an: 0,05 em mehr Abstand. |
 | `feature_textSpacing` | tri-state | `default` | Text spacing | Textabstände |
 | `feature_textAlign` | tri-state | `default` | Align text left | Text linksbündig |
-| `feature_contrast` | tri-state | `default` | Contrast | Kontrast |
+| `feature_contrast` | tri-state | `default` | Contrast. On by default: high contrast. | Kontrast. Standardmäßig an: hoher Kontrast. |
 | `feature_grayscale` | tri-state | `default` | Grayscale | Graustufen |
-| `feature_saturation` | tri-state | `default` | Saturation | Sättigung |
+| `feature_saturation` | tri-state | `default` | Saturation. On by default: less color (half the saturation). | Sättigung. Standardmäßig an: weniger Farbe (halbe Sättigung). |
 | `feature_invertColors` | tri-state | `default` | Invert colors | Farben invertieren |
 | `feature_dyslexiaFont` | tri-state | `default` | Readable font | Lesefreundliche Schrift |
 | `feature_highlightLinks` | tri-state | `default` | Highlight links | Links hervorheben |

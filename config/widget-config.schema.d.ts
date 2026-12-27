@@ -17,6 +17,8 @@ export interface Group {
 export interface Feature {
   id: string;
   label: I18nString;
+  /** What “On by default” means for a feature that has levels. */
+  help?: I18nString;
 }
 
 export interface FeatureState {

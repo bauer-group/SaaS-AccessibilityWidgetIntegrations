@@ -45,7 +45,7 @@ The `config` prop is fully typed (`WidgetConfig`) and accepts **every** option o
     primaryColor: '#0058a3',
     locale: 'de',
     offset: { x: 24, y: 24 },
-    initialFeatures: { contrast: true },
+    initialFeatures: { focusOutline: true },
     disabledFeatures: ['tts'],
     statementUrl: '/accessibility',
   }}
@@ -154,7 +154,7 @@ Die `config`-Prop ist vollständig typisiert (`WidgetConfig`) und akzeptiert **j
     primaryColor: '#0058a3',
     locale: 'de',
     offset: { x: 24, y: 24 },
-    initialFeatures: { contrast: true },
+    initialFeatures: { focusOutline: true },
     disabledFeatures: ['tts'],
     statementUrl: '/barrierefreiheit',
   }}

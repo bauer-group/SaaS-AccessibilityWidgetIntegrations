@@ -40,7 +40,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
 ```tsx
 <AccessibilityWidgetClient
-  config={{ position: 'bottom-left', locale: 'de', initialFeatures: { contrast: true } }}
+  config={{ position: 'bottom-left', locale: 'de', initialFeatures: { focusOutline: true } }}
 />
 ```
 
@@ -96,7 +96,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
 ```tsx
 <AccessibilityWidgetClient
-  config={{ position: 'bottom-left', locale: 'de', initialFeatures: { contrast: true } }}
+  config={{ position: 'bottom-left', locale: 'de', initialFeatures: { focusOutline: true } }}
 />
 ```
 
