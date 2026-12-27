@@ -3,5 +3,4 @@ type: module
 description: 'Adds an accessibility panel to the site: text size, contrast, spacing, read aloud and more.'
 core_version_requirement: ^10 || ^11 || ^12
 package: 'Accessibility'
-version: '3.4.0'
 configure: bg_accessibility_widget.settings

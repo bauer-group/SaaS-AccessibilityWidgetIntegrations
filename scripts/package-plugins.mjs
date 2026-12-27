@@ -40,6 +40,10 @@ const withVersion = (manifest) => {
   return `${JSON.stringify({ name, version, ...rest }, null, 2)}\n`;
 };
 
+/** Drupal.org adds the version itself, so the repository has none. Without it, the ZIP from GitHub
+ *  has no version on the Extend page of Drupal. */
+const withInfoVersion = (yml) => `${yml}version: '${version}'\n`;
+
 /** The review of WordPress.org rejects this header; the ZIP from GitHub needs it until the slug
  *  is ours, see the comment below it. */
 const withoutUpdateUri = (php) =>
@@ -86,6 +90,7 @@ const PLUGINS = [
     src: 'packages/cms/drupal/bg_accessibility_widget',
     folder: 'bg_accessibility_widget',
     out: `drupal-accessibility-widget-${version}`,
+    rewrite: ['bg_accessibility_widget.info.yml', withInfoVersion],
   },
   {
     src: 'packages/shop/shopify',
