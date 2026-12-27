@@ -116,12 +116,11 @@ function bgaw_enqueue(): void
     wp_enqueue_script('bgaw-config');
     wp_add_inline_script('bgaw-config', 'window.AccessibilityWidgetConfig = ' . ConfigBuilder::toJson($config) . ';', 'before');
 
-    // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- the CDN URL carries the major version.
     wp_enqueue_script(
         'bgaw-loader',
         esc_url($loader),
         [],
-        null,
+        null, // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- the CDN URL carries the major version.
         ['strategy' => 'defer', 'in_footer' => true]
     );
 }
