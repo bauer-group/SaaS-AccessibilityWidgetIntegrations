@@ -863,6 +863,73 @@ const emitMagentoI18n = (translated) =>
     .map((p) => csvRow(p.en, translated ? p.de : p.en))
     .join('\n')}\n`;
 
+/** The user guide that the Marketplace requires; scripts/build-user-guide.mjs prints it as PDF. */
+const MAGENTO_GUIDE = 'packages/shop/magento/listing/user-guide.html';
+/** What each function does. The review compares the guide with the panel, so none may be missing. */
+const MAGENTO_GUIDE_FEATURES = {
+  fontSize: 'Enlarges the text in three steps.',
+  lineHeight: 'Adds space between the lines in two steps.',
+  letterSpacing: 'Adds space between the letters in two steps.',
+  textSpacing: 'Sets line, paragraph, letter and word spacing together.',
+  textAlign: 'Aligns running text to the start of the line instead of justifying or centering it.',
+  contrast: 'Switches between normal, high, dark and inverted contrast.',
+  grayscale: 'Removes all color.',
+  saturation: 'Lowers or raises the strength of the colors.',
+  invertColors: 'Inverts the colors of the page. Pictures keep theirs.',
+  dyslexiaFont: 'Shows the text in a highly legible font that is installed on the device.',
+  highlightLinks: 'Underlines and highlights every link.',
+  pauseAnimations:
+    'Stops animations, transitions and playing media. Animated GIF files keep playing.',
+  hideImages: 'Hides pictures and background pictures.',
+  bigCursor: 'Shows a larger mouse pointer.',
+  focusOutline: 'Draws a thick outline around the focused element.',
+  readingMask: 'Dims the page except for a strip at the height of the pointer.',
+  readingGuide: 'Shows a horizontal bar that follows the pointer.',
+  tts: 'Reads the selected text, or else the main content of the page, aloud.',
+  structureNav: 'Lists the headings and areas of the page to jump to.',
+};
+
+function emitMagentoGuideSettings() {
+  const table = (label, head, rows) =>
+    `<h3>${xmlEscape(label)}</h3>
+<table>
+  <thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead>
+  <tbody>
+${rows.map((cells) => `    <tr>${cells.map((c, i) => (i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`)).join('')}</tr>`).join('\n')}
+  </tbody>
+</table>`;
+  // A select shows the label of its value; feature states are explained above their table.
+  const defaultText = (f) => {
+    if (f.type === 'bool') return f.default ? 'Yes' : 'No';
+    const value = f.options ? S.enumLabel(f.default) : (f.default ?? '');
+    return value === '' ? 'empty' : xmlEscape(value);
+  };
+  const { label, enabled } = MAGENTO_GENERAL;
+  return `\n${[
+    table(
+      label.en,
+      ['Setting', 'Default', 'Effect'],
+      [[xmlEscape(enabled.label.en), 'Yes', xmlEscape(enabled.help.en)]],
+    ),
+    ...S.GROUPS.map((g) => {
+      const fields = flatFields().filter((f) => f.group === g.id);
+      if (g.id === 'features') {
+        const rows = fields.map((f) => {
+          const effect = MAGENTO_GUIDE_FEATURES[f.feature];
+          if (!effect) throw new Error(`User guide: no text for the feature ${f.feature}`);
+          return [f.label.en, S.FEATURE_STATES[0].label.en, `${effect} ${f.help?.en ?? ''}`.trim()];
+        });
+        return table(g.label.en, ['Function', 'Default', 'Effect'], rows);
+      }
+      return table(
+        g.label.en,
+        ['Setting', 'Default', 'Effect'],
+        fields.map((f) => [xmlEscape(f.label.en), defaultText(f), xmlEscape(f.help.en)]),
+      );
+    }),
+  ].join('\n')}\n`;
+}
+
 // ── Shopware emitters ───────────────────────────────────────────────────────
 /** Starts with the manufacturer prefix that Shopware registered for BAUER GROUP. */
 const SHOPWARE_NAME = 'BAUERGROUPAccessibilityWidget';
@@ -1822,6 +1889,13 @@ const TARGETS = [
   },
   { file: `${MAGENTO_DIR}/i18n/en_US.csv`, mode: 'full', content: () => emitMagentoI18n(false) },
   { file: `${MAGENTO_DIR}/i18n/de_DE.csv`, mode: 'full', content: () => emitMagentoI18n(true) },
+  {
+    file: MAGENTO_GUIDE,
+    mode: 'region',
+    begin: '<!-- BEGIN GENERATED SETTINGS -->',
+    end: '<!-- END GENERATED SETTINGS -->',
+    inner: emitMagentoGuideSettings,
+  },
 
   // Shopware — full config.xml (native bilingual labels) + structural descriptor.
   {
