@@ -87,15 +87,15 @@ function wp_add_inline_script(string $handle, string $code): void
     $GLOBALS['wp']['html'] .= '<script>' . $code . '</script>';
 }
 
-require $root . '/packages/cms/wordpress/bauer-group-accessibility-widget/bauer-group-accessibility-widget.php';
+require $root . '/packages/cms/wordpress/bauergroup-accessibility-widget/bauergroup-accessibility-widget.php';
 
 $render = static function (array $stored): string {
     // The settings page stores every value as a string.
     $GLOBALS['wp'] = [
-        'bgaw_options' => array_map(static fn ($v) => is_bool($v) ? ($v ? '1' : '') : (string) $v, $stored),
+        'bauergroup_accessibility_widget_options' => array_map(static fn ($v) => is_bool($v) ? ($v ? '1' : '') : (string) $v, $stored),
         'html' => '',
     ];
-    bgaw_enqueue();
+    bauergroup_accessibility_widget_enqueue();
 
     return $GLOBALS['wp']['html'];
 };
@@ -105,30 +105,37 @@ $migrate = static function (string $shortcut): string {
 
     // From 2.x: renames the option, removes options that are gone, replaces the old default shortcut.
     $GLOBALS['wp'] = ['accessibility_widget_options' => $old, 'html' => ''];
-    bgaw_upgrade();
-    $migrated = $GLOBALS['wp']['bgaw_options'];
+    bauergroup_accessibility_widget_upgrade();
+    $migrated = $GLOBALS['wp']['bauergroup_accessibility_widget_options'];
     if (isset($migrated['cssPath']) || $migrated['position'] !== 'top-left') {
         throw new LogicException('Wrong settings after an update from 2.x: ' . json_encode($migrated));
     }
 
     // Only once: an admin may choose the old shortcut again.
-    $GLOBALS['wp']['bgaw_options']['keyboardShortcut'] = 'ctrl+alt+a';
-    bgaw_upgrade();
-    if ($GLOBALS['wp']['bgaw_options']['keyboardShortcut'] !== 'ctrl+alt+a') {
+    $GLOBALS['wp']['bauergroup_accessibility_widget_options']['keyboardShortcut'] = 'ctrl+alt+a';
+    bauergroup_accessibility_widget_upgrade();
+    if ($GLOBALS['wp']['bauergroup_accessibility_widget_options']['keyboardShortcut'] !== 'ctrl+alt+a') {
         throw new LogicException('The update must not run twice.');
     }
 
     // From 3.x, whose own update has run: every shortcut is the admin's choice.
     $GLOBALS['wp'] = ['accessibility_widget_options' => ['keyboardShortcut' => $shortcut], 'accessibility_widget_settings_version' => 1, 'html' => ''];
-    bgaw_upgrade();
-    if ($GLOBALS['wp']['bgaw_options'] !== ['keyboardShortcut' => $shortcut]) {
+    bauergroup_accessibility_widget_upgrade();
+    if ($GLOBALS['wp']['bauergroup_accessibility_widget_options'] !== ['keyboardShortcut' => $shortcut]) {
         throw new LogicException('Wrong settings after an update from 3.x.');
     }
 
+    // From 3.2 to 3.4: the newer of the two old options counts, unchanged.
+    $GLOBALS['wp'] = ['accessibility_widget_options' => $old, 'bgaw_options' => ['keyboardShortcut' => $shortcut, 'position' => 'bottom-left'], 'bgaw_settings_version' => 1, 'html' => ''];
+    bauergroup_accessibility_widget_upgrade();
+    if ($GLOBALS['wp']['bauergroup_accessibility_widget_options'] !== ['keyboardShortcut' => $shortcut, 'position' => 'bottom-left']) {
+        throw new LogicException('Wrong settings after an update from 3.2 to 3.4.');
+    }
+
     // Settings of the new plugin win over those of the old one.
-    $GLOBALS['wp'] = ['accessibility_widget_options' => $old, 'bgaw_options' => ['position' => 'top-right'], 'html' => ''];
-    bgaw_upgrade();
-    if ($GLOBALS['wp']['bgaw_options'] !== ['position' => 'top-right']) {
+    $GLOBALS['wp'] = ['accessibility_widget_options' => $old, 'bgaw_options' => $old, 'bauergroup_accessibility_widget_options' => ['position' => 'top-right'], 'html' => ''];
+    bauergroup_accessibility_widget_upgrade();
+    if ($GLOBALS['wp']['bauergroup_accessibility_widget_options'] !== ['position' => 'top-right']) {
         throw new LogicException('The update must not overwrite settings of the new plugin.');
     }
 

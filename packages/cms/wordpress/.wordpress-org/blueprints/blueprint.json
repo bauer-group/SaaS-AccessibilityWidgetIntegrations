@@ -8,7 +8,7 @@
       "step": "installPlugin",
       "pluginData": {
         "resource": "wordpress.org/plugins",
-        "slug": "bauer-group-accessibility-widget"
+        "slug": "bauergroup-accessibility-widget"
       },
       "options": { "activate": true }
     }

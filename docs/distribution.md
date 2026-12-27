@@ -110,7 +110,7 @@ version to offer an update and to run the plugin's migrations.
 
 ## WordPress.org
 
-The plugin's slug is `bauer-group-accessibility-widget`: WordPress.org derives it from the
+The plugin's slug is `bauergroup-accessibility-widget`: WordPress.org derives it from the
 plugin name, and `accessibility-widget` belongs to another vendor there.
 
 1. Create the WordPress.org account `bauergroup`, the name under `Contributors` in

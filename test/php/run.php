@@ -139,39 +139,41 @@ foreach (['statementUrl', 'feedbackUrl', 'easyLanguageUrl', 'signLanguageUrl'] a
 
 if ($platform === 'wordpress') {
     // Until the slug on WordPress.org is ours; see the note in the plugin header.
-    $plugin = file_get_contents("$root/packages/cms/wordpress/bauer-group-accessibility-widget/bauer-group-accessibility-widget.php");
+    $plugin = file_get_contents("$root/packages/cms/wordpress/bauergroup-accessibility-widget/bauergroup-accessibility-widget.php");
     preg_match('~^ \* Update URI:\s+https://([^/\s]+)~m', $plugin, $match);
     $same('updates never come from WordPress.org', 'github.com', $match[1] ?? null);
 
     // Texts in the main file are written by hand, their catalogs are not.
-    $dir = "$root/packages/cms/wordpress/bauer-group-accessibility-widget";
+    $dir = "$root/packages/cms/wordpress/bauergroup-accessibility-widget";
     preg_match('~^ \* Description:\s+(.+)$~m', $plugin, $description);
-    preg_match_all("~\b(?:__|esc_html_e)\('((?:[^'\\\\]|\\\\.)*)', 'bauer-group-accessibility-widget'\)~", $plugin . file_get_contents("$dir/inc/config-schema.php"), $used);
-    preg_match_all('~^msgid "(.+)"$~m', file_get_contents("$dir/languages/bauer-group-accessibility-widget.pot"), $known);
+    preg_match_all("~\b(?:__|esc_html_e)\('((?:[^'\\\\]|\\\\.)*)', 'bauergroup-accessibility-widget'\)~", $plugin . file_get_contents("$dir/inc/config-schema.php"), $used);
+    preg_match_all('~^msgid "(.+)"$~m', file_get_contents("$dir/languages/bauergroup-accessibility-widget.pot"), $known);
     $used = array_unique([$description[1], ...array_map('stripslashes', $used[1])]);
     $known = array_map('stripslashes', $known[1]);
     $same('every text is in the catalogs', [], array_values(array_diff($used, $known)));
     $same('the catalogs have no other text', [], array_values(array_diff($known, $used)));
 
     // Deleting the plugin removes its settings on every site, but nothing of the old plugin.
-    define('WP_UNINSTALL_PLUGIN', 'bauer-group-accessibility-widget/bauer-group-accessibility-widget.php');
-    $options = ['bgaw_options' => ['position' => 'top-left'], 'bgaw_settings_version' => 1, 'accessibility_widget_options' => []];
+    define('WP_UNINSTALL_PLUGIN', 'bauergroup-accessibility-widget/bauergroup-accessibility-widget.php');
+    $options = ['bauergroup_accessibility_widget_options' => ['position' => 'top-left'], 'bauergroup_accessibility_widget_settings_version' => 1, 'accessibility_widget_options' => [], 'bgaw_options' => []];
     $GLOBALS['wp'] = $options;
     require "$dir/uninstall.php";
-    $same('uninstall: single site', ['accessibility_widget_options' => []], $GLOBALS['wp']);
+    $same('uninstall: single site', ['accessibility_widget_options' => [], 'bgaw_options' => []], $GLOBALS['wp']);
     $GLOBALS['sites'] = [1 => $options, 2 => $options];
     require "$dir/uninstall.php";
-    $same('uninstall: every site of a network', array_fill(1, 2, ['accessibility_widget_options' => []]), $GLOBALS['sites']);
+    $same('uninstall: every site of a network', array_fill(1, 2, ['accessibility_widget_options' => [], 'bgaw_options' => []]), $GLOBALS['sites']);
 
-    // Plugin versions up to 3.1 can be active next to this one and must not load the widget, too.
-    foreach (['enqueue', 'sanitize', 'settings_page'] as $name) {
-        eval("function accessibility_widget_$name() {}");
+    // Plugin versions up to 3.4 can be active next to this one and must not load the widget, too.
+    foreach (['accessibility_widget', 'bgaw'] as $prefix) {
+        foreach (['enqueue', 'sanitize', 'settings_page'] as $name) {
+            eval("function {$prefix}_$name() {}");
+        }
+        add_action('wp_enqueue_scripts', "{$prefix}_enqueue");
+        add_action('admin_menu', "{$prefix}_settings_page");
     }
-    add_action('wp_enqueue_scripts', 'accessibility_widget_enqueue');
-    add_action('admin_menu', 'accessibility_widget_settings_page');
-    bgaw_replace_old_plugin();
-    $same('only the new plugin loads the widget', ['bgaw_enqueue'], $GLOBALS['actions']['wp_enqueue_scripts']);
-    $same('only the new plugin has a settings page', ['bgaw_settings_page'], $GLOBALS['actions']['admin_menu']);
+    bauergroup_accessibility_widget_replace_old_plugin();
+    $same('only the new plugin loads the widget', ['bauergroup_accessibility_widget_enqueue'], $GLOBALS['actions']['wp_enqueue_scripts']);
+    $same('only the new plugin has a settings page', ['bauergroup_accessibility_widget_settings_page'], $GLOBALS['actions']['admin_menu']);
 }
 if ($platform === 'typo3') {
     $html = $render([], new \TYPO3\CMS\Core\Security\ContentSecurityPolicy\ConsumableNonce());

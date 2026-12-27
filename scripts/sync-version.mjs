@@ -34,14 +34,14 @@ const SHOPWARE_APP = 'packages/shop/shopware-app/BAUERGROUPAccessibilityWidgetAp
  */
 const REGEX_TARGETS = [
   {
-    file: 'packages/cms/wordpress/bauer-group-accessibility-widget/bauer-group-accessibility-widget.php',
+    file: 'packages/cms/wordpress/bauergroup-accessibility-widget/bauergroup-accessibility-widget.php',
     edits: [
       { re: /^( \* Version:\s+)(\S+)()$/m },
-      { re: /(define\('BGAW_VERSION',\s*')([^']+)('\);)/ },
+      { re: /(define\('BAUERGROUP_ACCESSIBILITY_WIDGET_VERSION',\s*')([^']+)('\);)/ },
     ],
   },
   {
-    file: 'packages/cms/wordpress/bauer-group-accessibility-widget/readme.txt',
+    file: 'packages/cms/wordpress/bauergroup-accessibility-widget/readme.txt',
     edits: [{ re: /^(Stable tag:\s*)(\S+)()$/m }],
   },
   {
@@ -72,7 +72,7 @@ const REGEX_TARGETS = [
  */
 const CHANGELOGS = [
   [
-    'packages/cms/wordpress/bauer-group-accessibility-widget/readme.txt',
+    'packages/cms/wordpress/bauergroup-accessibility-widget/readme.txt',
     /^= Unreleased =$/m,
     '= % =',
   ],

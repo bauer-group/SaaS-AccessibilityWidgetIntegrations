@@ -89,6 +89,7 @@ They are deleted, too. Deactivating or updating the plugin keeps them.
 == Changelog ==
 
 = Unreleased =
+* The plugin has a new folder, "bauergroup-accessibility-widget". WordPress therefore treats it as another plugin: install and activate it, then delete the older version. The settings are taken over.
 * Deleting the plugin now also deletes its settings. Updating and deactivating keep them.
 * All texts of the settings page can be translated on translate.wordpress.org.
 * The field for the z-index shows the whole number.
@@ -114,6 +115,9 @@ They are deleted, too. Deactivating or updating the plugin keeps them.
 * Removed: stylesheet URL, stylesheet SRI hash and "Respect reduced motion" (the widget always does).
 
 == Upgrade Notice ==
+
+= Unreleased =
+New folder: install and activate this plugin, then delete the older version. The settings are taken over.
 
 = 3.3.0 =
 Font size, line height, letter spacing, contrast and saturation now take effect when set to "On by default". Please check whether you want them on for every new visitor.

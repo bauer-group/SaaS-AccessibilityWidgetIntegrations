@@ -148,7 +148,7 @@ jobs:
           node scripts/package-plugins.mjs "$VERSION"
           unzip -q "dist-artifacts/wordpress-org/$SLUG.zip" -d dist-artifacts/wordpress-org
         env:
-          SLUG: bauer-group-accessibility-widget
+          SLUG: bauergroup-accessibility-widget
 
       - name: 🚀 WordPress.org plugin deploy (SVN)
         if: ${{ steps.gate.outputs.publish == 'true' }}
@@ -156,8 +156,8 @@ jobs:
         env:
           SVN_USERNAME: ${{ secrets.WPORG_SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.WPORG_SVN_PASSWORD }}
-          SLUG: bauer-group-accessibility-widget
-          BUILD_DIR: dist-artifacts/wordpress-org/bauer-group-accessibility-widget
+          SLUG: bauergroup-accessibility-widget
+          BUILD_DIR: dist-artifacts/wordpress-org/bauergroup-accessibility-widget
           # Replaces all pictures in the store with the ones in this folder.
           ASSETS_DIR: packages/cms/wordpress/.wordpress-org
 

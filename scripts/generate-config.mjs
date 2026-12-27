@@ -272,7 +272,7 @@ function fieldDefault(f) {
 
 // ── WordPress emitters ──────────────────────────────────────────────────────
 /** Slug, folder and text domain; `accessibility-widget` belongs to another vendor on WordPress.org. */
-const WP_SLUG = 'bauer-group-accessibility-widget';
+const WP_SLUG = 'bauergroup-accessibility-widget';
 const WP_DIR = `packages/cms/wordpress/${WP_SLUG}`;
 
 /** Texts in the plugin's main file (not in the schema) that still need DE+EN. */
@@ -287,8 +287,8 @@ const WP_CHROME = [
   },
   { en: 'Documentation', de: 'Dokumentation' },
   {
-    en: 'BAUER GROUP Accessibility Widget has replaced the old plugin “Accessibility Widget” and taken over its settings. You can delete the old plugin.',
-    de: 'BAUER GROUP Accessibility Widget hat das alte Plugin „Accessibility Widget“ ersetzt und dessen Einstellungen übernommen. Das alte Plugin kann gelöscht werden.',
+    en: 'BAUER GROUP Accessibility Widget has taken over the settings of its version 3.4 or older, which is still active under the old name. You can delete the older version.',
+    de: 'BAUER GROUP Accessibility Widget hat die Einstellungen seiner Version 3.4 oder älter übernommen, die unter dem alten Namen noch aktiv ist. Die ältere Version kann gelöscht werden.',
   },
 ];
 
@@ -1509,7 +1509,9 @@ const PHP_BUILDERS = [
   {
     file: `${WP_DIR}/inc/ConfigBuilder.php`,
     // Not the namespace of versions up to 3.1: the old plugin can be active next to this one.
-    namespace: 'BauerGroup\\AccessibilityWidget\\WordPress',
+    // PHP ignores upper and lower case here, so this must differ in more than that from the
+    // namespace up to 3.4, `BauerGroup\\AccessibilityWidget\\WordPress`: both can be active.
+    namespace: 'BAUERGROUP\\AccessibilityWidget',
     // The review of WordPress.org asks for it.
     jsonEncode: 'wp_json_encode',
   },

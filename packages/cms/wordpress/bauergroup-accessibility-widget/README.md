@@ -27,12 +27,12 @@ Deleting the plugin deletes its settings, too. Deactivating or updating it keeps
 
 If a caching or optimization plugin (WP Rocket, Autoptimize, LiteSpeed Cache, …) combines, inlines, renames or delays scripts, exclude `accessibility-widget-loader` and the inline script with `AccessibilityWidgetConfig` from it. The loader finds the rest of the widget through its own address; without it the button shows up, but the panel does not open.
 
-## Upgrading from 3.1 or older
+## Upgrading from 3.4 or older
 
-Up to 3.1 the plugin was called “Accessibility Widget” and lived in the folder `accessibility-widget`. WordPress therefore treats the new ZIP as another plugin:
+Older versions live in another folder: `bauer-group-accessibility-widget` (3.2 to 3.4) or `accessibility-widget` (up to 3.1). WordPress therefore treats the new ZIP as another plugin:
 
-1. Install and activate the new ZIP as described above. It takes over the settings of the old plugin.
-2. Delete the old plugin “Accessibility Widget”. As long as it is active, the new one keeps it from loading the widget a second time.
+1. Install and activate the new ZIP as described above. It takes over the settings.
+2. Delete the older version; the plugin list shows its version number. As long as it is active, the new one keeps it from loading the widget a second time.
 
 From 1.x, enter the primary color and the address of self-hosted files again; they were stored differently. From 1.x and 2.x, self-hosted widget files must be replaced, too. Details: [upgrade guide](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md).
 
@@ -71,12 +71,12 @@ Beim Löschen des Plugins werden auch seine Einstellungen gelöscht. Beim Deakti
 
 Fasst ein Cache- oder Optimierungs-Plugin (WP Rocket, Autoptimize, LiteSpeed Cache …) Skripte zusammen, bettet sie ein, benennt sie um oder verzögert sie, dann `accessibility-widget-loader` und das Inline-Skript mit `AccessibilityWidgetConfig` davon ausnehmen. Der Loader findet den Rest des Widgets über seine eigene Adresse; ohne sie erscheint zwar die Schaltfläche, aber das Panel öffnet sich nicht.
 
-### Umstieg von 3.1 oder älter
+### Umstieg von 3.4 oder älter
 
-Bis 3.1 hieß das Plugin „Accessibility Widget“ und lag im Ordner `accessibility-widget`. WordPress behandelt das neue ZIP deshalb als weiteres Plugin:
+Ältere Versionen liegen in einem anderen Ordner: `bauer-group-accessibility-widget` (3.2 bis 3.4) oder `accessibility-widget` (bis 3.1). WordPress behandelt das neue ZIP deshalb als weiteres Plugin:
 
-1. Das neue ZIP wie oben beschrieben installieren und aktivieren. Es übernimmt die Einstellungen des alten Plugins.
-2. Das alte Plugin „Accessibility Widget“ löschen. Solange es aktiv ist, verhindert das neue, dass es das Widget ein zweites Mal lädt.
+1. Das neue ZIP wie oben beschrieben installieren und aktivieren. Es übernimmt die Einstellungen.
+2. Die ältere Version löschen; die Plugin-Liste zeigt ihre Versionsnummer. Solange sie aktiv ist, verhindert das neue Plugin, dass sie das Widget ein zweites Mal lädt.
 
 Beim Umstieg von 1.x die Primärfarbe und die Adresse selbst gehosteter Dateien neu eintragen; sie waren anders gespeichert. Von 1.x und 2.x aus müssen auch selbst gehostete Widget-Dateien ersetzt werden. Details: [Upgrade-Anleitung](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md#-deutsch).
 

@@ -45,7 +45,7 @@ const withVersion = (manifest) => {
 const withoutUpdateUri = (php) =>
   php.replace(/^ \* Update URI:.*\n \*\/\n\n(\/\/.*\n)+\n/m, ' */\n\n');
 
-const WP_SLUG = 'bauer-group-accessibility-widget';
+const WP_SLUG = 'bauergroup-accessibility-widget';
 /** WordPress.org accepts no hidden files and reads readme.txt instead of README.md. */
 const WP_EXCLUDE = ['README.md'];
 

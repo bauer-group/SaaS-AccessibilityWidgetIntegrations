@@ -53,12 +53,12 @@ const SHOPWARE_CHANGELOGS = ['CHANGELOG_en-GB.md', 'CHANGELOG_de-DE.md'].map((fi
  */
 export const STORES = {
   wordpress: {
-    path: 'packages/cms/wordpress/bauer-group-accessibility-widget',
-    ignore: '^( \\* Version:|define\\(.BGAW_VERSION|Stable tag:)',
+    path: 'packages/cms/wordpress/bauergroup-accessibility-widget',
+    ignore: '^( \\* Version:|define\\(.BAUERGROUP_ACCESSIBILITY_WIDGET_VERSION|Stable tag:)',
     changelogs: [['readme.txt', (version) => `= ${version} =`]],
     published: async () =>
       parseSvnTags(
-        await get('https://plugins.svn.wordpress.org/bauer-group-accessibility-widget/tags/'),
+        await get('https://plugins.svn.wordpress.org/bauergroup-accessibility-widget/tags/'),
       ),
   },
   typo3: {
