@@ -170,8 +170,8 @@ export const INTEGRATIONS = [
     color: '#FF8700',
     onColor: '#0b1020',
     delivery: 'zip',
-    assetPrefix: 'typo3-accessibility-widget',
-    req: { en: 'TYPO3 13 · PHP', de: 'TYPO3 13 · PHP' },
+    assetPrefix: 'bauergroup_accessibility',
+    req: { en: 'TYPO3 13/14 · PHP', de: 'TYPO3 13/14 · PHP' },
     desc: {
       en: 'Extension (GPL-2.0-or-later). Upload in the Extension Manager or install via Composer.',
       de: 'Extension (GPL-2.0-or-later). Upload im Extension-Manager oder Installation per Composer.',
@@ -228,6 +228,22 @@ export const INTEGRATIONS = [
       de: 'Plugin. Upload unter Admin → Erweiterungen → Meine Erweiterungen, dann aktivieren.',
     },
     source: 'packages/shop/shopware',
+  },
+  {
+    id: 'shopware-cloud',
+    category: 'shop',
+    name: 'Shopware Cloud',
+    mono: 'SC',
+    color: '#189EFF',
+    onColor: '#ffffff',
+    delivery: 'zip',
+    assetPrefix: 'shopware-cloud-accessibility-widget',
+    req: { en: 'Shopware 6.7.12+ · App', de: 'Shopware 6.7.12+ · App' },
+    desc: {
+      en: 'App for shops hosted by Shopware, where plugins cannot be installed. Upload in Admin → Extensions → My extensions.',
+      de: 'App für Shops, die Shopware hostet und die keine Plugins erlauben. Upload unter Admin → Erweiterungen → Meine Erweiterungen.',
+    },
+    source: 'packages/shop/shopware-app',
   },
   {
     id: 'magento',

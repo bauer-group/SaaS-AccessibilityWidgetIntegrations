@@ -177,8 +177,9 @@ async function loadRelease() {
     release.version = (data.tag_name || '').replace(/^v/, '');
     release.tagUrl = data.html_url || RELEASES_PAGE;
     for (const a of data.assets || []) {
-      // Match "wordpress-accessibility-widget-1.2.3.zip" → prefix "wordpress-accessibility-widget"
-      const prefix = a.name.replace(/-\d.*\.zip$/, '');
+      // "wordpress-accessibility-widget-1.2.3.zip" → prefix "wordpress-accessibility-widget";
+      // TYPO3 prescribes "<extension key>_1.2.3.zip"
+      const prefix = a.name.replace(/[-_]\d.*\.zip$/, '');
       release.assets.set(prefix, { url: a.browser_download_url, size: a.size, name: a.name });
     }
     release.ok = Boolean(release.version);
