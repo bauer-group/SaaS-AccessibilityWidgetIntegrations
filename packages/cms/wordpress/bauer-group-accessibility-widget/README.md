@@ -2,7 +2,7 @@
 
 <a id="english"></a>
 
-> WordPress plugin that loads the BAUER GROUP Accessibility Widget (BFSG / EN 301 549 / WCAG 2.2 AA).
+> WordPress plugin that loads the BAUER GROUP Accessibility Widget: a panel with which visitors adapt text size, contrast and more. It does not make a website compliant with BFSG, EN 301 549 or WCAG.
 
 **🇬🇧 English** · [🇩🇪 Deutsch](#-deutsch)
 
@@ -18,6 +18,10 @@ That's it — the widget appears on the front end immediately.
 ## Configuration
 
 **Settings → Accessibility Widget.** Every option is exposed, grouped into **Appearance / Behavior / Content / Features / Advanced** and shown **bilingual (EN + DE)** in your admin language — position, offset, colour, locale, the 19 accessibility features, behaviour, the panel links (accessibility statement, feedback, easy read, sign language) and advanced self-hosting. Full option list: **[configuration reference](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
+
+The panel shows a small “Powered by” line. **Hide "powered by"** under Behavior turns it off.
+
+Deleting the plugin deletes its settings, too. Deactivating or updating it keeps them.
 
 ## JavaScript optimizers
 
@@ -42,7 +46,7 @@ MIT · © 2026 BAUER GROUP — the widget loaded at runtime is separately licens
 
 ## 🇩🇪 Deutsch
 
-> WordPress-Plugin, das das BAUER GROUP Accessibility Widget lädt (BFSG / EN 301 549 / WCAG 2.2 AA).
+> WordPress-Plugin, das das BAUER GROUP Accessibility Widget lädt: ein Bedienfeld, mit dem Besucher Schriftgröße, Kontrast und mehr anpassen. Es macht eine Website nicht konform mit BFSG, EN 301 549 oder WCAG.
 
 [🇬🇧 English](#english) · **🇩🇪 Deutsch**
 
@@ -58,6 +62,10 @@ Fertig — das Widget erscheint sofort im Frontend.
 ### Konfiguration
 
 **Einstellungen → Accessibility Widget.** Jede Option ist verfügbar, gruppiert in **Darstellung / Verhalten / Inhalt / Funktionen / Erweitert** und **zweisprachig (EN + DE)** in der Admin-Sprache — Position, Abstand, Farbe, Sprache, die 19 Barrierefreiheits-Funktionen, Verhalten, die Links im Panel (Barrierefreiheitserklärung, Feedback, Leichte Sprache, Gebärdensprache) und erweitertes Self-Hosting. Komplette Optionsliste: **[Konfigurations-Referenz](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
+
+Das Panel zeigt eine kleine Zeile „Powered by“. **„Powered by“ ausblenden** unter Verhalten schaltet sie ab.
+
+Beim Löschen des Plugins werden auch seine Einstellungen gelöscht. Beim Deaktivieren oder Aktualisieren bleiben sie erhalten.
 
 ### JavaScript-Optimierung
 
