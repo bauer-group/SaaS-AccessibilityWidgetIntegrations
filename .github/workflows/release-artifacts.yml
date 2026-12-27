@@ -110,6 +110,34 @@ jobs:
           TAG: ${{ needs.resolve.outputs.tag }}
           GH_TOKEN: ${{ github.token }}
 
+  # A job of its own: a browser that fails here must not hold up the stores.
+  magento-user-guide:
+    name: 📘 Attach the Magento user guide
+    needs: [resolve, package-zips]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: 📥 Checkout release tag
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.resolve.outputs.tag }}
+
+      - name: 📦 Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: 📘 Print the guide as PDF
+        run: node scripts/build-user-guide.mjs
+
+      - name: ⬆️ Attach the PDF to the release
+        run: gh release upload "$TAG" dist-artifacts/magento-user-guide.pdf --clobber
+        env:
+          TAG: ${{ needs.resolve.outputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+
   # The store jobs below skip a release that leaves their plugin unchanged, see
   # scripts/store-release.mjs. A failed upload turns the run red; no other job depends on it.
   deploy-wordpress-org:

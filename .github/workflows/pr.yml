@@ -137,6 +137,15 @@ jobs:
             shopware-cli extension validate "$zip" --only builtin
           done
 
+      # The Marketplace rejects a module with a finding of severity 10.
+      - name: 🧲 Magento coding standard
+        run: |
+          set -euo pipefail
+          unzip -q dist-artifacts/magento-*.zip -d dist-artifacts/check-magento
+          composer create-project magento/magento-coding-standard:^42 "$RUNNER_TEMP/mcs" --no-interaction --no-progress --quiet
+          "$RUNNER_TEMP/mcs/vendor/bin/phpcs" --standard=Magento2 --extensions=php,phtml \
+            --error-severity=10 --warning-severity=0 --ignore-annotations dist-artifacts/check-magento
+
       - name: 📰 WordPress Plugin Check
         uses: WordPress/plugin-check-action@v1.1.9
         with:

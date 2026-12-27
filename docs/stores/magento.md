@@ -17,7 +17,7 @@ Module: `BAUERGROUP_AccessibilityWidget`, package `bauer-group/accessibility-wid
 1. **Account:** open a company account at <https://commercedeveloper.adobe.com>. The vendor name must be `bauer-group`, like the first part of the package name; it cannot be changed after the first sale.
 2. **Profile:** address, PayPal address and tax form (both also for free extensions), support address, privacy policy, logo, and the trader details that the EU requires. The last ones are public.
 3. **New extension:** title, platform **M2**, price 0. A normal account may offer it only for **Open Source**, not for Adobe Commerce.
-4. **Technical submission:** the ZIP of the GitHub release, licence MIT, the user guide as PDF, release notes.
+4. **Technical submission:** the ZIP and the user guide (`magento-user-guide.pdf`) of the GitHub release, licence MIT, release notes.
 5. **Marketing submission:** description, category, icon and pictures from the folder above.
 6. Submit both. Adobe has up to 90 business days; no answer by then counts as a rejection.
 
@@ -58,7 +58,7 @@ Modul: `BAUERGROUP_AccessibilityWidget`, Paket `bauer-group/accessibility-widget
 1. **Konto:** unter <https://commercedeveloper.adobe.com> ein Firmenkonto eröffnen. Der Anbietername muss `bauer-group` lauten, wie der erste Teil des Paketnamens; nach dem ersten Verkauf ist er nicht mehr änderbar.
 2. **Profil:** Anschrift, PayPal-Adresse und Steuerformular (beides auch für kostenlose Erweiterungen), Support-Adresse, Datenschutzerklärung, Logo und die Händlerangaben, die die EU verlangt. Letztere sind öffentlich.
 3. **Neue Erweiterung:** Titel, Plattform **M2**, Preis 0. Ein normales Konto darf sie nur für **Open Source** anbieten, nicht für Adobe Commerce.
-4. **Technische Einreichung:** das ZIP vom GitHub-Release, Lizenz MIT, das Benutzerhandbuch als PDF, Versionshinweise.
+4. **Technische Einreichung:** das ZIP und das Benutzerhandbuch (`magento-user-guide.pdf`) vom GitHub-Release, Lizenz MIT, Versionshinweise.
 5. **Marketing-Einreichung:** Beschreibung, Kategorie, Symbol und Bilder aus dem Ordner oben.
 6. Beides einreichen. Adobe hat bis zu 90 Werktage; keine Antwort bis dahin gilt als Ablehnung.
 
