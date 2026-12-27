@@ -60,7 +60,7 @@ If an extension or a CDN combines, inlines, renames or delays scripts, exclude `
 
 The extension key is now `bauergroup_accessibility` instead of `accessibility_widget`; the Composer package keeps its name.
 
-- **With Composer:** run `composer require bauer-group/accessibility-widget-typo3:^4.0`, then `vendor/bin/typo3 extension:setup`. This moves your settings to the new key in `config/system/settings.php`. If that file is in Git, commit the change. Until then the old settings stay in effect.
+- **With Composer:** run `composer require bauer-group/accessibility-widget-typo3:^4.0`, then `vendor/bin/typo3 extension:setup`. This moves your settings to the new key in `config/system/settings.php`. If that file is in Git, commit the change. Run the second command directly after the first: until then the old settings stay in effect, but TYPO3 deletes settings of a removed extension on some occasions.
 - **Without Composer:** upload and activate the new ZIP as described above, then deactivate and remove the old extension `accessibility_widget`. The settings are taken over when the new one is activated.
 
 ## Upgrading from 2.x
@@ -135,7 +135,7 @@ Fasst eine Extension oder ein CDN Skripte zusammen, bettet sie ein, benennt sie 
 
 Der Extension-Key heißt jetzt `bauergroup_accessibility` statt `accessibility_widget`; das Composer-Paket behält seinen Namen.
 
-- **Mit Composer:** `composer require bauer-group/accessibility-widget-typo3:^4.0` ausführen, dann `vendor/bin/typo3 extension:setup`. Das übernimmt die Einstellungen in `config/system/settings.php` unter den neuen Key. Liegt diese Datei in Git, die Änderung committen. Bis dahin gelten die alten Einstellungen weiter.
+- **Mit Composer:** `composer require bauer-group/accessibility-widget-typo3:^4.0` ausführen, dann `vendor/bin/typo3 extension:setup`. Das übernimmt die Einstellungen in `config/system/settings.php` unter den neuen Key. Liegt diese Datei in Git, die Änderung committen. Den zweiten Befehl direkt nach dem ersten ausführen: Bis dahin gelten die alten Einstellungen weiter, aber TYPO3 löscht bei manchen Gelegenheiten die Einstellungen einer entfernten Extension.
 - **Ohne Composer:** das neue ZIP wie oben beschrieben hochladen und aktivieren, dann die alte Extension `accessibility_widget` deaktivieren und entfernen. Beim Aktivieren der neuen werden die Einstellungen übernommen.
 
 ### Umstieg von 2.x

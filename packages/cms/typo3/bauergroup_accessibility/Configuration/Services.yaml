@@ -7,6 +7,7 @@ services:
   BAUERGROUP\Accessibility\:
     resource: '../Classes/*'
 
-  # Resolved by the middleware dispatcher via the container, so it must be public.
-  BAUERGROUP\Accessibility\Middleware\WidgetConfigMiddleware:
+  # Resolved by the middleware dispatcher via the container, so they must be public.
+  BAUERGROUP\Accessibility\Middleware\:
+    resource: '../Classes/Middleware/*'
     public: true

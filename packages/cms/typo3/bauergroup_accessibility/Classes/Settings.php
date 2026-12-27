@@ -49,14 +49,21 @@ final class Settings implements SingletonInterface
 
     private function toTakeOver(): ?array
     {
+        $old = $this->old();
+
+        return $this->hasOwnValues($old) && !$this->hasOwnValues($this->stored(self::KEY)) ? $old : null;
+    }
+
+    private function hasOwnValues(array $settings): bool
+    {
         $defaults = $this->defaults();
-        foreach ($this->stored(self::KEY) as $key => $value) {
+        foreach ($settings as $key => $value) {
             if ((string) $value !== ($defaults[$key] ?? '')) {
-                return null;
+                return true;
             }
         }
 
-        return $this->old() ?: null;
+        return false;
     }
 
     private function old(): array
@@ -80,14 +87,13 @@ final class Settings implements SingletonInterface
         );
     }
 
+    /**
+     * Not through ExtensionConfiguration::get(): for a key that is not stored, it deletes the
+     * settings of all inactive extensions, and with Composer the old one is inactive.
+     */
     private function stored(string $key): array
     {
-        try {
-            $stored = $this->extensionConfiguration->get($key);
-        } catch (\Throwable) {
-            // Nothing is stored under this key.
-            return [];
-        }
+        $stored = $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS'][$key] ?? [];
 
         return is_array($stored) ? $stored : [];
     }

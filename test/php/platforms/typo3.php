@@ -51,16 +51,14 @@ namespace TYPO3\CMS\Core\Utility {
 namespace TYPO3\CMS\Core\Configuration {
     final class ExtensionConfiguration
     {
-        public static array $stored = [];
-
         public function get(string $extension): array
         {
-            return self::$stored[$extension] ?? throw new \RuntimeException("No settings for $extension.");
+            throw new \LogicException('For a missing key, TYPO3 deletes the settings of inactive extensions here.');
         }
 
         public function set(string $extension, ?array $configuration = null): void
         {
-            self::$stored[$extension] = $configuration;
+            $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS'][$extension] = $configuration;
         }
     }
 }
@@ -118,6 +116,7 @@ namespace TYPO3\CMS\Install\Updates {
 
 namespace {
     use BAUERGROUP\Accessibility\EventListener\TakeOverSettings;
+    use BAUERGROUP\Accessibility\Middleware\TakeOverSettingsMiddleware;
     use BAUERGROUP\Accessibility\Middleware\WidgetConfigMiddleware;
     use BAUERGROUP\Accessibility\Settings;
     use BAUERGROUP\Accessibility\Updates\DefaultShortcutUpgradeWizard;
@@ -152,12 +151,13 @@ namespace {
     require $dir . '/ConfigBuilder.php';
     require $dir . '/Settings.php';
     require $dir . '/EventListener/TakeOverSettings.php';
+    require $dir . '/Middleware/TakeOverSettingsMiddleware.php';
     require $dir . '/Middleware/WidgetConfigMiddleware.php';
     require $dir . '/Updates/DefaultShortcutUpgradeWizard.php';
 
     $render = static function (array $stored, ?ConsumableNonce $nonce = null, ?object $policyBag = null): string {
         // Extension Configuration stores every value as a string.
-        ExtensionConfiguration::$stored = ['bauergroup_accessibility' => array_map(
+        $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS'] = ['bauergroup_accessibility' => array_map(
             static fn ($v) => is_bool($v) ? ($v ? '1' : '0') : (string) $v,
             $stored
         )];
@@ -191,13 +191,13 @@ namespace {
         $setup = static fn (string $key) => (new TakeOverSettings($settings))(new PackageInitializationEvent($key));
 
         // Up to 3.4 the key was accessibility_widget. TYPO3 stores the defaults under the new key first.
-        ExtensionConfiguration::$stored = ['accessibility_widget' => $old, 'bauergroup_accessibility' => ['locale' => 'auto']];
+        $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS'] = ['accessibility_widget' => $old, 'bauergroup_accessibility' => ['locale' => 'auto']];
         $setup('news');
-        if ($settings->get() !== $old || ExtensionConfiguration::$stored['bauergroup_accessibility'] !== ['locale' => 'auto']) {
+        if ($settings->get() !== $old || $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['bauergroup_accessibility'] !== ['locale' => 'auto']) {
             throw new LogicException('Until the extension is set up, the old settings must count and stay.');
         }
         $setup('bauergroup_accessibility');
-        if (ExtensionConfiguration::$stored !== ['accessibility_widget' => null, 'bauergroup_accessibility' => $old]) {
+        if ($GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS'] !== ['accessibility_widget' => null, 'bauergroup_accessibility' => $old]) {
             throw new LogicException('The settings must move to the new key.');
         }
         $settings->set(['locale' => 'fr']);
@@ -206,19 +206,39 @@ namespace {
             throw new LogicException('The settings must move only once.');
         }
         // As long as the old extension is active, TYPO3 stores its defaults again.
-        ExtensionConfiguration::$stored['accessibility_widget'] = ['locale' => 'auto', 'hideOnPrint' => '1', 'debug' => '0'];
+        $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['accessibility_widget'] = ['locale' => 'auto', 'hideOnPrint' => '1', 'debug' => '0'];
         $setup('bauergroup_accessibility');
         if ($settings->get() !== ['locale' => 'fr']) {
             throw new LogicException('Defaults of the old extension must not replace the settings.');
         }
-        ExtensionConfiguration::$stored = ['accessibility_widget' => $foreign];
+        $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS'] = ['accessibility_widget' => $foreign];
         $setup('bauergroup_accessibility');
-        if ($settings->get() !== [] || ExtensionConfiguration::$stored !== ['accessibility_widget' => $foreign]) {
+        if ($settings->get() !== [] || $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS'] !== ['accessibility_widget' => $foreign]) {
             throw new LogicException('Settings of another extension must stay untouched.');
         }
 
+        // The Admin Tools would delete the old settings, so the first request to the backend moves them.
+        $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS'] = ['accessibility_widget' => $old];
+        (new TakeOverSettingsMiddleware($settings))->process(
+            new class () implements ServerRequestInterface {},
+            new class () implements RequestHandlerInterface {
+                public function handle(ServerRequestInterface $request): ResponseInterface
+                {
+                    return new StubResponse('');
+                }
+            }
+        );
+        if ($GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS'] !== ['accessibility_widget' => null, 'bauergroup_accessibility' => $old]) {
+            throw new LogicException('The first request to the backend must move the settings.');
+        }
+        $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS'] = $defaults = ['accessibility_widget' => ['locale' => 'auto'], 'bauergroup_accessibility' => ['locale' => 'auto']];
+        $settings->takeOver();
+        if ($GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS'] !== $defaults) {
+            throw new LogicException('Defaults need no move: it would write the file again and again.');
+        }
+
         // The wizard may run before the extension is set up.
-        ExtensionConfiguration::$stored = ['accessibility_widget' => $old];
+        $GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS'] = ['accessibility_widget' => $old];
         $wizard = new DefaultShortcutUpgradeWizard($settings);
         if ($wizard->updateNecessary()) {
             $wizard->executeUpdate();
