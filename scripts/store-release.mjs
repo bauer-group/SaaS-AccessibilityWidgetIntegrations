@@ -104,7 +104,6 @@ export const STORES = {
   },
   magento: {
     path: 'packages/shop/magento/BAUERGROUP_AccessibilityWidget',
-    ignore: 'setup_version=',
   },
 };
 

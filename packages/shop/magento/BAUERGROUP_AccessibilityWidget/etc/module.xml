@@ -1,5 +1,7 @@
 <?xml version="1.0"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
-  <module name="BAUERGROUP_AccessibilityWidget" setup_version="3.4.0"/>
+  <!-- No setup_version: Magento would store the name in setup_module, where the name up to 3.4,
+       BauerGroup_AccessibilityWidget, counts as a duplicate, and setup:upgrade would stop. -->
+  <module name="BAUERGROUP_AccessibilityWidget"/>
 </config>

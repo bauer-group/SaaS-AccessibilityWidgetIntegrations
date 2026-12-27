@@ -29,7 +29,6 @@
           "packages/shop/shopware-app/BAUERGROUPAccessibilityWidgetApp/CHANGELOG_de-DE.md",
           "packages/shop/shopware-app/BAUERGROUPAccessibilityWidgetApp/CHANGELOG_en-GB.md",
           "packages/shop/shopware-app/BAUERGROUPAccessibilityWidgetApp/manifest.xml",
-          "packages/shop/magento/BAUERGROUP_AccessibilityWidget/etc/module.xml",
           "packages/shop/shopify/snippets/accessibility-widget.liquid"
         ],
         "message": "chore(release): ${nextRelease.version}\n\n${nextRelease.notes}"

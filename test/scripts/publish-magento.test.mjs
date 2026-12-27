@@ -19,9 +19,8 @@ before(() => {
   const release = (subject, code, version) => {
     mkdirSync(module, { recursive: true });
     writeFileSync(join(module, 'code.php'), code);
-    writeFileSync(join(module, 'module.xml'), `<module\n  setup_version="${version}"\n/>\n`);
     git('add', '.');
-    git('commit', '--quiet', '--message', subject);
+    git('commit', '--quiet', '--allow-empty', '--message', subject);
     git('tag', `v${version}`);
   };
   git('init', '--quiet');

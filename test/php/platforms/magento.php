@@ -25,6 +25,16 @@ namespace Magento\Framework\Setup {
 
 namespace Magento\Framework\Setup\Patch {
     interface DataPatchInterface {}
+
+    final class PatchHistory
+    {
+        public function __construct(private readonly array $applied) {}
+
+        public function isApplied(string $patch): bool
+        {
+            return in_array($patch, $this->applied, true);
+        }
+    }
 }
 
 namespace {
@@ -34,6 +44,7 @@ namespace {
     use BAUERGROUP\AccessibilityWidget\ViewModel\Loader;
     use Magento\Framework\App\Config\ScopeConfigInterface;
     use Magento\Framework\Setup\ModuleDataSetupInterface;
+    use Magento\Framework\Setup\Patch\PatchHistory;
 
     final class StubScopeConfig implements ScopeConfigInterface
     {
@@ -95,7 +106,7 @@ namespace {
         return ob_get_clean();
     };
 
-    $migrate = static function (string $shortcut) use ($dir): string {
+    $migrate = static function (string $shortcut, array $applied = []) use ($dir): string {
         $setup = new class ($shortcut) implements ModuleDataSetupInterface {
             public string $path = '';
 
@@ -119,8 +130,8 @@ namespace {
                 }
             }
         };
-        (new MigrateDefaultShortcut($setup))->apply();
-        if (!in_array($setup->path, array_column(ConfigSchema::SCHEMA['fields'], 'path'), true)) {
+        (new MigrateDefaultShortcut($setup, new PatchHistory($applied)))->apply();
+        if (!$applied && !in_array($setup->path, array_column(ConfigSchema::SCHEMA['fields'], 'path'), true)) {
             throw new LogicException("No such setting: $setup->path");
         }
 
@@ -151,7 +162,6 @@ namespace {
 
         return $setup->update;
     };
-    $aliases = (new ReflectionClass(MigrateDefaultShortcut::class))->newInstanceWithoutConstructor()->getAliases();
 
-    return ['render' => $render, 'migrate' => $migrate, 'moveAcl' => $moveAcl, 'aliases' => $aliases];
+    return ['render' => $render, 'migrate' => $migrate, 'moveAcl' => $moveAcl];
 }

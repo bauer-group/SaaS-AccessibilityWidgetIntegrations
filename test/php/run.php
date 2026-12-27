@@ -204,9 +204,11 @@ if ($platform === 'magento') {
         $xml = file_get_contents("$root/packages/shop/magento/BAUERGROUP_AccessibilityWidget/etc/$file");
         $same("$file uses that permission", true, str_contains($xml, $resource));
     }
-    $same('finished migration does not run again under its new name', [
-        'BauerGroup\\AccessibilityWidget\\Setup\\Patch\\Data\\MigrateDefaultShortcut',
-    ], $tools['aliases']);
+    $oldPatch = 'BauerGroup\\AccessibilityWidget\\Setup\\Patch\\Data\\MigrateDefaultShortcut';
+    $same('finished migration does not run again under its new name', 'ctrl+alt+a', $migrate('ctrl+alt+a', [$oldPatch]));
+    // With a setup_version, setup:upgrade stops: the database treats both names as the same.
+    $module = simplexml_load_file("$root/packages/shop/magento/BAUERGROUP_AccessibilityWidget/etc/module.xml")->module;
+    $same('module has no setup_version', ['BAUERGROUP_AccessibilityWidget', false], [(string) $module['name'], isset($module['setup_version'])]);
 
     // The Marketplace rejects a module with any of these, even with a constant path.
     $forbidden = [T_FINAL, T_INCLUDE, T_INCLUDE_ONCE, T_REQUIRE, T_REQUIRE_ONCE];
