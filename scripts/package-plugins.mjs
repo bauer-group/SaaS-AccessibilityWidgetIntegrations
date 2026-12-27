@@ -34,7 +34,8 @@ if (!SEMVER.test(version)) {
 }
 
 /** Shopware reads the version from composer.json; without it, every ZIP counts as 1.0.0, so the
- *  Administration never offers an update and never runs the plugin's update(). */
+ *  Administration never offers an update and never runs the plugin's update(). The Magento
+ *  Marketplace rejects a ZIP without it. */
 const withVersion = (manifest) => {
   const { name, ...rest } = JSON.parse(manifest);
   return `${JSON.stringify({ name, version, ...rest }, null, 2)}\n`;
@@ -115,6 +116,7 @@ const PLUGINS = [
     src: 'packages/shop/magento/BauerGroup_AccessibilityWidget',
     folder: 'BauerGroup_AccessibilityWidget',
     out: `magento-accessibility-widget-${version}`,
+    rewrite: ['composer.json', withVersion],
   },
 ];
 
