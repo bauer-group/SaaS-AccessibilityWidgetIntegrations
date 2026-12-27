@@ -725,7 +725,8 @@ html[data-theme='light'] .card-ver {
   padding-top: 0;
   margin-top: 0;
 }
-.legal-doc p + h2:first-of-type {
+.legal-doc p + h2:first-of-type,
+.legal-doc address + h2:first-of-type {
   margin-top: 2rem;
 }
 .legal-doc h2[id] {
