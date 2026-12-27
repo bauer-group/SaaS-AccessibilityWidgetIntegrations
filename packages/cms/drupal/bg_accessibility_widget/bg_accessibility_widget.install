@@ -7,6 +7,8 @@
 
 declare(strict_types=1);
 
+use Drupal\bg_accessibility_widget\WidgetSettings;
+
 /**
  * Implements hook_install().
  *
@@ -21,7 +23,7 @@ function bg_accessibility_widget_install(bool $is_syncing): void {
   // Editable, because the other way includes the overrides of settings.php.
   $old = \Drupal::configFactory()->getEditable('accessibility_widget.settings');
   $config = \Drupal::configFactory()->getEditable('bg_accessibility_widget.settings');
-  foreach (bg_accessibility_widget_fields()['fields'] as $field) {
+  foreach (WidgetSettings::schema()['fields'] as $field) {
     if (($value = $old->get($field['key'])) !== NULL) {
       $config->set($field['key'], $value);
     }
@@ -33,5 +35,6 @@ function bg_accessibility_widget_install(bool $is_syncing): void {
   if ($schema < 10301 && $old->get('keyboardShortcut') === 'ctrl+alt+a') {
     $config->set('keyboardShortcut', 'alt+shift+k');
   }
+  $config->set('langcode', \Drupal::languageManager()->getDefaultLanguage()->getId());
   $config->save();
 }

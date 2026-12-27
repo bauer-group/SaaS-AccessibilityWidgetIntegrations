@@ -14,6 +14,29 @@ namespace Drupal\Core\Render {
     }
 }
 
+namespace Drupal\Core\StringTranslation {
+    final class TranslatableMarkup
+    {
+        public function __construct(string $string, array $arguments = [], array $options = []) {}
+    }
+
+    trait StringTranslationTrait {}
+}
+
+namespace Drupal\Core\Config {
+    interface ConfigFactoryInterface {}
+}
+
+namespace Drupal\Core\Routing {
+    final class AdminContext
+    {
+        public function isAdminRoute(): bool
+        {
+            return \Drupal::$isAdminRoute;
+        }
+    }
+}
+
 namespace Drupal\Core\Cache {
     final class CacheableMetadata
     {
@@ -49,6 +72,9 @@ namespace Drupal\Core\Cache {
 }
 
 namespace {
+    use Drupal\Core\Config\ConfigFactoryInterface;
+    use Drupal\Core\Routing\AdminContext;
+
     final class Drupal
     {
         public static array $stored = [];
@@ -57,25 +83,44 @@ namespace {
         public static int $oldSchema = 10301;
         public static bool $isAdminRoute = false;
 
-        /** Stands for the two services that the module uses. */
         public static function service(string $id): object
         {
+            if ($id === 'router.admin_context') {
+                return new AdminContext();
+            }
+
             return new class () {
                 public function getInstalledVersion(string $module): int
                 {
                     return \Drupal::$oldSchema;
                 }
+            };
+        }
 
-                public function isAdminRoute(): bool
+        /** Stands for the language manager and the default language. */
+        public static function languageManager(): object
+        {
+            return new class () {
+                public function getDefaultLanguage(): self
                 {
-                    return \Drupal::$isAdminRoute;
+                    return $this;
+                }
+
+                public function getId(): string
+                {
+                    return 'de';
                 }
             };
         }
 
         public static function configFactory(): object
         {
-            return new class () {
+            return new class () implements ConfigFactoryInterface {
+                public function get(string $name): object
+                {
+                    return \Drupal::config($name);
+                }
+
                 public function getEditable(string $name): object
                 {
                     return new class ($name) {
@@ -120,6 +165,8 @@ namespace {
 
     $dir = $root . '/packages/cms/drupal/bg_accessibility_widget';
     require $dir . '/src/ConfigBuilder.php';
+    require $dir . '/src/WidgetSettings.php';
+    require $dir . '/src/Hook/BgAccessibilityWidgetHooks.php';
     require $dir . '/bg_accessibility_widget.module';
     require $dir . '/bg_accessibility_widget.install';
 
@@ -153,7 +200,7 @@ namespace {
             \Drupal::$stored = [];
             bg_accessibility_widget_install(false);
             ksort(\Drupal::$stored);
-            if (array_keys(\Drupal::$stored) !== ['feature_textAlign', 'keyboardShortcut'] || \Drupal::$stored['feature_textAlign'] !== 'on') {
+            if (array_keys(\Drupal::$stored) !== ['feature_textAlign', 'keyboardShortcut', 'langcode'] || \Drupal::$stored['feature_textAlign'] !== 'on') {
                 throw new LogicException('Wrong settings taken over: ' . json_encode(\Drupal::$stored));
             }
             $results[] = \Drupal::$stored['keyboardShortcut'];

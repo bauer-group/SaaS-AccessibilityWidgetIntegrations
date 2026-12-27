@@ -7,13 +7,13 @@ namespace Drupal\bg_accessibility_widget\Form;
 use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\bg_accessibility_widget\ConfigBuilder;
+use Drupal\bg_accessibility_widget\WidgetSettings;
 
 /**
  * Configure Accessibility Widget settings.
  *
- * The form is generated from the shared schema (bg_accessibility_widget.fields.php):
- * one collapsible group per section, one element per option, rendered in the
- * active interface language (German or English).
+ * The form follows the generated schema in WidgetSettings: one collapsible
+ * group per section, one element per option.
  */
 final class SettingsForm extends ConfigFormBase {
 
@@ -38,45 +38,40 @@ final class SettingsForm extends ConfigFormBase {
    */
   public function buildForm(array $form, FormStateInterface $form_state): array {
     $config = $this->config(self::SETTINGS);
-    $schema = bg_accessibility_widget_fields();
-    $lang = bg_accessibility_widget_lang();
+    $schema = WidgetSettings::schema();
 
     foreach ($schema['groups'] as $group) {
       $form[$group['id']] = [
         '#type' => 'details',
-        '#title' => $group['label'][$lang] ?? $group['label']['en'],
+        '#title' => $group['label'],
+        '#description' => $group['help'] ?? NULL,
         '#open' => $group['id'] === 'appearance',
       ];
     }
 
     foreach ($schema['fields'] as $field) {
-      $form[$field['group']][$field['key']] = $this->element($field, $config->get($field['key']), $lang);
+      $form[$field['group']][$field['key']] = $this->element($field, $config->get($field['key']));
     }
 
     return parent::buildForm($form, $form_state);
   }
 
   /**
-   * Build the render element for a single field.
+   * Builds the render element for a single field.
    */
-  private function element(array $field, mixed $stored, string $lang): array {
+  private function element(array $field, mixed $stored): array {
     $default = $stored ?? ($field['default'] ?? '');
-    $element = ['#title' => $field['label'][$lang] ?? $field['label']['en']];
+    $element = ['#title' => $field['label']];
 
     if (!empty($field['help'])) {
-      $element['#description'] = $field['help'][$lang] ?? $field['help']['en'];
+      $element['#description'] = $field['help'];
     }
 
     switch ($field['type']) {
       case 'enum':
       case 'feature_state':
-        $options = [];
-        foreach ($field['options'] as $opt) {
-          $label = $opt['label'];
-          $options[$opt['value']] = is_array($label) ? ($label[$lang] ?? $label['en']) : $label;
-        }
         $element['#type'] = 'select';
-        $element['#options'] = $options;
+        $element['#options'] = $field['options'];
         $element['#default_value'] = (string) $default;
         break;
 
@@ -115,24 +110,21 @@ final class SettingsForm extends ConfigFormBase {
    * {@inheritdoc}
    */
   public function validateForm(array &$form, FormStateInterface $form_state): void {
-    $de = bg_accessibility_widget_lang() === 'de';
-    foreach (bg_accessibility_widget_fields()['fields'] as $field) {
+    foreach (WidgetSettings::schema()['fields'] as $field) {
       $value = trim((string) $form_state->getValue($field['key']));
       if ($value === '') {
         continue;
       }
-      if ($field['type'] === 'color' && !preg_match('/^#[0-9A-Fa-f]{3,8}$/', $value)) {
+      if ($field['type'] === 'color' && !preg_match('/^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i', $value)) {
         $form_state->setErrorByName(
           $field['key'],
-          $de ? 'Bitte eine gültige Hex-Farbe eingeben, z. B. #0058a3.' : 'Enter a valid hex color, for example #0058a3.'
+          $this->t('Enter a valid hex color, for example #0058a3.', [], ['context' => 'bg_accessibility_widget'])
         );
       }
       if (($field['validate'] ?? '') === 'url-safe' && !ConfigBuilder::isSafeUrl($value)) {
         $form_state->setErrorByName(
           $field['key'],
-          $de
-            ? 'Bitte eine http(s)- oder mailto-URL oder einen Pfad wie /barrierefreiheit eingeben.'
-            : 'Enter an http(s) or mailto URL, or a path such as /accessibility.'
+          $this->t('Enter an http(s) or mailto URL, or a path such as /accessibility.', [], ['context' => 'bg_accessibility_widget'])
         );
       }
     }
@@ -144,12 +136,12 @@ final class SettingsForm extends ConfigFormBase {
    */
   public function submitForm(array &$form, FormStateInterface $form_state): void {
     $config = $this->config(self::SETTINGS);
-    foreach (bg_accessibility_widget_fields()['fields'] as $field) {
+    foreach (WidgetSettings::schema()['fields'] as $field) {
       $value = $form_state->getValue($field['key']);
       $config->set($field['key'], match ($field['type']) {
         'bool' => (bool) $value,
         'int' => (int) $value,
-        default => (string) $value,
+        default => trim((string) $value),
       });
     }
     $config->save();

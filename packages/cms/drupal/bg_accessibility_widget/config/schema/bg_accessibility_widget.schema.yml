@@ -1,37 +1,149 @@
 bg_accessibility_widget.settings:
   type: config_object
   label: 'Accessibility Widget settings'
+  constraints:
+    FullyValidatable: ~
   mapping:
     position:
       type: string
       label: 'Position'
+      constraints:
+        Choice:
+          choices:
+            - 'bottom-right'
+            - 'bottom-left'
+            - 'top-right'
+            - 'top-left'
     offsetX:
       type: integer
       label: 'Horizontal offset (px)'
+      constraints:
+        Range:
+          min: 0
     offsetY:
       type: integer
       label: 'Vertical offset (px)'
+      constraints:
+        Range:
+          min: 0
     zIndex:
       type: integer
       label: 'z-index'
+      constraints:
+        Range:
+          min: 0
     primaryColor:
       type: string
       label: 'Brand color'
+      constraints:
+        Regex:
+          pattern: '/^(?:#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8}))?$/i'
+          message: 'Enter a valid hex color, for example #0058a3.'
     locale:
       type: string
       label: 'Language'
+      constraints:
+        Choice:
+          choices:
+            - 'auto'
+            - 'de'
+            - 'en'
+            - 'fr'
+            - 'es'
+            - 'it'
+            - 'pl'
+            - 'tr'
+            - 'ar'
+            - 'zh'
+            - 'hi'
+            - 'pt'
+            - 'bn'
+            - 'ru'
+            - 'ja'
+            - 'ko'
+            - 'vi'
+            - 'fa'
+            - 'ur'
+            - 'th'
+            - 'id'
+            - 'he'
+            - 'nl'
+            - 'sv'
+            - 'cs'
+            - 'el'
+            - 'hu'
+            - 'ro'
+            - 'uk'
+            - 'lv'
+            - 'bg'
+            - 'hr'
+            - 'da'
+            - 'et'
+            - 'fi'
+            - 'ga'
+            - 'lt'
+            - 'mt'
+            - 'sk'
+            - 'sl'
     fallbackLocale:
       type: string
       label: 'Fallback language'
+      constraints:
+        Choice:
+          choices:
+            - 'de'
+            - 'en'
+            - 'fr'
+            - 'es'
+            - 'it'
+            - 'pl'
+            - 'tr'
+            - 'ar'
+            - 'zh'
+            - 'hi'
+            - 'pt'
+            - 'bn'
+            - 'ru'
+            - 'ja'
+            - 'ko'
+            - 'vi'
+            - 'fa'
+            - 'ur'
+            - 'th'
+            - 'id'
+            - 'he'
+            - 'nl'
+            - 'sv'
+            - 'cs'
+            - 'el'
+            - 'hu'
+            - 'ro'
+            - 'uk'
+            - 'lv'
+            - 'bg'
+            - 'hr'
+            - 'da'
+            - 'et'
+            - 'fi'
+            - 'ga'
+            - 'lt'
+            - 'mt'
+            - 'sk'
+            - 'sl'
     buttonLabel:
-      type: string
-      label: 'Button label'
+      type: label
+      label: 'Button label (accessibility panel)'
     draggableFab:
       type: boolean
       label: 'Draggable button'
     textSizeMode:
       type: string
       label: 'Font size method'
+      constraints:
+        Choice:
+          choices:
+            - 'zoom'
+            - 'rem'
     hideOnPrint:
       type: boolean
       label: 'Hide on print'
@@ -48,77 +160,210 @@ bg_accessibility_widget.settings:
       type: boolean
       label: 'Debug logging'
     statementUrl:
-      type: string
-      label: 'Accessibility statement URL'
+      type: label
+      label: 'Accessibility statement URL (accessibility panel)'
     feedbackUrl:
-      type: string
-      label: 'Feedback page URL'
+      type: label
+      label: 'Feedback page URL (accessibility panel)'
     easyLanguageUrl:
-      type: string
-      label: 'Easy read page URL'
+      type: label
+      label: 'Easy read page URL (accessibility panel)'
     signLanguageUrl:
-      type: string
-      label: 'Sign language page URL'
+      type: label
+      label: 'Sign language page URL (accessibility panel)'
     disclaimer:
-      type: string
-      label: 'Disclaimer text'
+      type: text
+      label: 'Disclaimer text (accessibility panel)'
     feature_fontSize:
       type: string
       label: 'Font size'
+      constraints:
+        Choice:
+          choices:
+            - 'default'
+            - 'on'
+            - 'off'
+            - 'disabled'
     feature_lineHeight:
       type: string
       label: 'Line height'
+      constraints:
+        Choice:
+          choices:
+            - 'default'
+            - 'on'
+            - 'off'
+            - 'disabled'
     feature_letterSpacing:
       type: string
       label: 'Letter spacing'
+      constraints:
+        Choice:
+          choices:
+            - 'default'
+            - 'on'
+            - 'off'
+            - 'disabled'
     feature_textSpacing:
       type: string
       label: 'Text spacing'
+      constraints:
+        Choice:
+          choices:
+            - 'default'
+            - 'on'
+            - 'off'
+            - 'disabled'
     feature_textAlign:
       type: string
       label: 'Align text left'
+      constraints:
+        Choice:
+          choices:
+            - 'default'
+            - 'on'
+            - 'off'
+            - 'disabled'
     feature_contrast:
       type: string
       label: 'Contrast'
+      constraints:
+        Choice:
+          choices:
+            - 'default'
+            - 'on'
+            - 'off'
+            - 'disabled'
     feature_grayscale:
       type: string
       label: 'Grayscale'
+      constraints:
+        Choice:
+          choices:
+            - 'default'
+            - 'on'
+            - 'off'
+            - 'disabled'
     feature_saturation:
       type: string
       label: 'Saturation'
+      constraints:
+        Choice:
+          choices:
+            - 'default'
+            - 'on'
+            - 'off'
+            - 'disabled'
     feature_invertColors:
       type: string
       label: 'Invert colors'
+      constraints:
+        Choice:
+          choices:
+            - 'default'
+            - 'on'
+            - 'off'
+            - 'disabled'
     feature_dyslexiaFont:
       type: string
       label: 'Readable font'
+      constraints:
+        Choice:
+          choices:
+            - 'default'
+            - 'on'
+            - 'off'
+            - 'disabled'
     feature_highlightLinks:
       type: string
       label: 'Highlight links'
+      constraints:
+        Choice:
+          choices:
+            - 'default'
+            - 'on'
+            - 'off'
+            - 'disabled'
     feature_pauseAnimations:
       type: string
       label: 'Pause animations'
+      constraints:
+        Choice:
+          choices:
+            - 'default'
+            - 'on'
+            - 'off'
+            - 'disabled'
     feature_hideImages:
       type: string
       label: 'Hide images'
+      constraints:
+        Choice:
+          choices:
+            - 'default'
+            - 'on'
+            - 'off'
+            - 'disabled'
     feature_bigCursor:
       type: string
       label: 'Big cursor'
+      constraints:
+        Choice:
+          choices:
+            - 'default'
+            - 'on'
+            - 'off'
+            - 'disabled'
     feature_focusOutline:
       type: string
       label: 'Focus outline'
+      constraints:
+        Choice:
+          choices:
+            - 'default'
+            - 'on'
+            - 'off'
+            - 'disabled'
     feature_readingMask:
       type: string
       label: 'Reading mask'
+      constraints:
+        Choice:
+          choices:
+            - 'default'
+            - 'on'
+            - 'off'
+            - 'disabled'
     feature_readingGuide:
       type: string
       label: 'Reading guide'
+      constraints:
+        Choice:
+          choices:
+            - 'default'
+            - 'on'
+            - 'off'
+            - 'disabled'
     feature_tts:
       type: string
       label: 'Text to speech'
+      constraints:
+        Choice:
+          choices:
+            - 'default'
+            - 'on'
+            - 'off'
+            - 'disabled'
     feature_structureNav:
       type: string
       label: 'Structure navigation'
+      constraints:
+        Choice:
+          choices:
+            - 'default'
+            - 'on'
+            - 'off'
+            - 'disabled'
     assetBase:
       type: string
       label: 'Asset base URL'

@@ -225,6 +225,24 @@ if ($platform === 'drupal') {
         $same("$page: cache tags", ['other', 'config:bg_accessibility_widget.settings'], $attachments['#cache']['tags']);
         $same("$page: cache contexts", ['route'], $attachments['#cache']['contexts']);
     }
+
+    // Drupal looks the German texts up by the English literal, so none may be missing or left over.
+    $dir = "$root/packages/cms/drupal/bg_accessibility_widget";
+    $literals = [];
+    foreach (['src/WidgetSettings.php', 'src/Form/SettingsForm.php', 'src/Hook/BgAccessibilityWidgetHooks.php'] as $file) {
+        preg_match_all('~(?:TranslatableMarkup|->t)\((?|\'([^\']+)\'|"([^"]+)"), \[.*?\], \[\'context\' => \'bg_accessibility_widget\'\]~', file_get_contents("$dir/$file"), $matches);
+        $literals = [...$literals, ...$matches[1]];
+    }
+    preg_match_all("~^  description: '(.+)'$~m", file_get_contents("$dir/bg_accessibility_widget.links.menu.yml"), $matches);
+    $german = require "$dir/translations/de.php";
+    $texts = array_unique([...$literals, ...$matches[1]]);
+    $same('texts without German', [], array_values(array_diff($texts, array_keys($german['bg_accessibility_widget']))));
+    $same('German without a text', [], array_values(array_diff(array_keys($german['bg_accessibility_widget']), $texts)));
+
+    // The same for the texts that Drupal looks up without a context.
+    preg_match("~^description: '(.+)'$~m", file_get_contents("$dir/bg_accessibility_widget.info.yml"), $match);
+    preg_match_all("~type: (?:label|text)\n +label: '(.+)'~", file_get_contents("$dir/config/schema/bg_accessibility_widget.schema.yml"), $matches);
+    $same('German texts without context', [$match[1], ...$matches[1]], array_keys($german['']));
 }
 
 // The update changes the old default shortcut, but no choice of the admin.
