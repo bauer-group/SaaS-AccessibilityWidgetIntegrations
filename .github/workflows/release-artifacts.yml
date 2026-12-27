@@ -169,15 +169,13 @@ jobs:
           git config user.name "BAUER GROUP Bot"
           git config user.email "info@ge.bauer-group.com"
           remote="https://oauth2:${DRUPALORG_TOKEN}@${DRUPALORG_REPO}"
-          # Isolate the module to its own commit history, then push branch + tag.
+          # Isolate the module to its own commit history, then push branch + tag. Without --force:
+          # a published release must not change, and a manual run for an old tag would reset the branch.
           subtree_sha="$(git subtree split --prefix=packages/cms/drupal/bg_accessibility_widget HEAD)"
-          git push "${remote}" "${subtree_sha}:refs/heads/${DRUPALORG_BRANCH}" --force
-          git tag -f "${VERSION}" "${subtree_sha}"
-          git push "${remote}" "refs/tags/${VERSION}" --force
+          git push "${remote}" "${subtree_sha}:refs/heads/${VERSION%%.*}.x" "${subtree_sha}:refs/tags/${VERSION}"
         env:
           DRUPALORG_TOKEN: ${{ secrets.DRUPALORG_TOKEN }}
           DRUPALORG_REPO: ${{ vars.DRUPALORG_REPO }}
-          DRUPALORG_BRANCH: ${{ vars.DRUPALORG_BRANCH }}
           VERSION: ${{ needs.resolve.outputs.version }}
 
   deploy-shopify-app:

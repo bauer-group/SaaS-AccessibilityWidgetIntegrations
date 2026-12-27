@@ -18,15 +18,16 @@ locked version** to every channel.
 
 ## Channels at a glance
 
-| Channel                                                    | What                                | Automation                                                      |
-| ---------------------------------------------------------- | ----------------------------------- | --------------------------------------------------------------- |
-| npm                                                        | 7 JS wrappers                       | `release.yml` → `publish-npm` (OIDC), every release             |
-| GitHub Packages                                            | 7 JS wrappers (mirror)              | `release.yml` → `publish-github`                                |
-| Composer (static repo)                                     | TYPO3, Shopware, Magento (Composer) | `pages.yml` builds `site/composer/packages.json`, every release |
-| WordPress.org                                              | WordPress plugin                    | `release-artifacts.yml`, gated `vars.PUBLISH_WORDPRESS_ORG`     |
-| Drupal.org                                                 | Drupal module                       | `release-artifacts.yml`, gated `vars.PUBLISH_DRUPAL_ORG`        |
-| GitHub Release ZIPs                                        | all 6 CMS/shop plugins              | `release-artifacts.yml`, every release                          |
-| Shopify / Shopware Store / Magento Marketplace / TYPO3 TER | review-gated                        | ZIP hand-off, manual submit                                     |
+| Channel                                          | What                                | Automation                                                      |
+| ------------------------------------------------ | ----------------------------------- | --------------------------------------------------------------- |
+| npm                                              | 7 JS wrappers                       | `release.yml` → `publish-npm` (OIDC), every release             |
+| GitHub Packages                                  | 7 JS wrappers (mirror)              | `release.yml` → `publish-github`                                |
+| Composer (static repo)                           | TYPO3, Shopware, Magento (Composer) | `pages.yml` builds `site/composer/packages.json`, every release |
+| WordPress.org                                    | WordPress plugin                    | `release-artifacts.yml`, gated `vars.PUBLISH_WORDPRESS_ORG`     |
+| Drupal.org                                       | Drupal module                       | `release-artifacts.yml`, gated; release published by hand       |
+| Shopify App Store                                | app embed (server: Coolify)         | `release-artifacts.yml`, gated `vars.PUBLISH_SHOPIFY_APP`       |
+| GitHub Release ZIPs                              | all 6 CMS/shop plugins              | `release-artifacts.yml`, every release                          |
+| Shopware Store / Magento Marketplace / TYPO3 TER | plugins                             | not listed yet, see [the plan](#listing-in-the-stores)          |
 
 ## Directory & downloads (GitHub Pages)
 
@@ -143,11 +144,23 @@ the review will look at:
 The Drupal module is **GPL-2.0-or-later** (Drupal.org requires GPL-2.0+; the rest of
 the repo is MIT).
 
-1. Create the project on Drupal.org and obtain Git access.
-2. Set repo variables `DRUPALORG_REPO` (host/path of the project git) and
-   `DRUPALORG_BRANCH`, plus secret `DRUPALORG_TOKEN`; set `PUBLISH_DRUPAL_ORG=true`.
-3. Each release pushes the module subtree + tag to Drupal.org, which packages it for
-   `composer require drupal/...`.
+1. Register a personal Drupal.org account for one named person (shared accounts may not
+   commit) and accept the Git agreement. Create a **Module project**, type **Full project**,
+   with the name `bg_accessibility_widget`.
+2. Push the module folder as the root of the branch `{major}.x` and a tag without `v`. Do not copy
+   the folder into a new repository: the automatic push of step 4 would no longer fit its history.
+
+   ```bash
+   sha=$(git subtree split --prefix=packages/cms/drupal/bg_accessibility_widget v3.3.0)
+   git push <project's Git address> "$sha:refs/heads/3.x" "$sha:refs/tags/3.3.0"
+   ```
+
+3. On the project page choose **Add new release**, select the tag and save. Only then does
+   Drupal.org build the package for `composer require drupal/bg_accessibility_widget`. Drupal.org
+   has no way to automate this step.
+4. The job in `release-artifacts.yml` can do step 2. Automation needs the approval of the
+   Drupal.org infrastructure team first. Then set the variables `DRUPALORG_REPO` (host/path of the
+   project's Git) and `PUBLISH_DRUPAL_ORG=true` and the secret `DRUPALORG_TOKEN`.
 
 ## Shopify App Store
 
@@ -166,12 +179,57 @@ that ship separately:
 
 This is the only integration that needs a server of ours. All other plugins run on the customer's server.
 
-## Review-gated stores (manual submit)
+## Listing in the stores
 
-Shopify, Shopware Store, Magento Marketplace and TYPO3 TER require manual review.
-Every release attaches versioned ZIPs (built by `scripts/package-plugins.mjs`, with
-the correct root folder per store) to the GitHub Release — download the relevant ZIP
-and submit it to the store. TER can additionally be scripted later with `typo3/tailor`.
+What is left to do per store, in the recommended order. The owner needs the accounts; the code is ready
+unless a line says otherwise. Researched in December 2026.
+
+| Store               | Cost              | Review                      | Ready                         |
+| ------------------- | ----------------- | --------------------------- | ----------------------------- |
+| WordPress.org       | free              | by hand, before the listing | yes, see above                |
+| Shopify App Store   | one-time fee      | by hand, before the listing | yes, see above                |
+| Shopware Store      | see your contract | automatic, then by hand     | yes                           |
+| Drupal.org          | free              | none                        | yes, see above                |
+| TYPO3 TER           | free              | automatic checks only       | open: licence, texts, archive |
+| Magento Marketplace | free              | up to 90 business days      | open: code and user guide     |
+
+### Shopware Store
+
+1. In the Shopware account, create the extension `BAUERGROUPAccessibilityWidget` with the licence MIT.
+   Neither can be changed later.
+2. Fill in the texts (short text 150 to 185 characters), at least one screenshot of the shop and one of the
+   administration (1920 × 1080 or larger), and name the external service: the script comes from
+   `widgets.professional-hosting.com`, which sees the IP address of the visitors.
+3. Check the ZIP from the GitHub Release with `shopware-cli extension validate <zip> --exclude-formatters`,
+   upload it and request the review.
+
+Every version for the store needs an entry for exactly that version in both `CHANGELOG_*.md` files. Uploads
+can be automated later with `shopware-cli account producer extension upload`. Shops in the Shopware Cloud
+cannot install plugins; they would need a separate app package.
+
+### TYPO3 TER
+
+1. Create an account on TYPO3.org and register the key `accessibility_widget`. Do this before anyone
+   publishes the package on Packagist, because a key that was there first cannot be claimed.
+2. Decide on the licence: the TYPO3 documentation asks for GPL-2.0-or-later, the extension is MIT.
+3. Set the state in `ext_emconf.php` from `alpha` to `stable` and write its texts in English.
+4. Publish with `typo3/tailor` (`tailor ter:publish <version> accessibility_widget --path=…`). The web form
+   rejects the ZIP from the GitHub Release, because its files are inside a folder.
+
+Recommended before that: support for TYPO3 14.
+
+### Magento Marketplace
+
+Four changes are needed before the first submission:
+
+- the version in the `composer.json` of the ZIP
+- no `final` class in `Model/ConfigBuilder.php`
+- no `require` in `ViewModel/Loader.php`
+- a PHP constraint that matches the supported Magento versions
+
+The store also asks for a user guide in English as a PDF, a company account with PayPal address and tax form,
+and the public trader details. Have the terms checked first: they forbid copyleft code in extensions, and
+the widget that the module loads is AGPL-3.0-only or commercial.
 
 ## Required secrets / variables
 
@@ -180,7 +238,9 @@ and submit it to the store. TER can additionally be scripted later with `typo3/t
 | `WPORG_SVN_USERNAME`, `WPORG_SVN_PASSWORD` | secret   | WordPress.org deploy        |
 | `PUBLISH_WORDPRESS_ORG`                    | variable | enable WordPress.org deploy |
 | `DRUPALORG_TOKEN`                          | secret   | Drupal.org push             |
-| `DRUPALORG_REPO`, `DRUPALORG_BRANCH`       | variable | Drupal.org push             |
+| `DRUPALORG_REPO`                           | variable | Drupal.org push             |
 | `PUBLISH_DRUPAL_ORG`                       | variable | enable Drupal.org push      |
+| `SHOPIFY_SERVICE_ACCOUNT_TOKEN`            | secret   | Shopify app deploy          |
+| `PUBLISH_SHOPIFY_APP`                      | variable | enable Shopify app deploy   |
 
 npm OIDC and the GitHub Packages mirror need no secrets (OIDC / `GITHUB_TOKEN`).
