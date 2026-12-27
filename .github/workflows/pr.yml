@@ -3,7 +3,8 @@
 # =============================================================================
 # Validates both ecosystems: the JS wrappers (lint/format/typecheck/build/test +
 # version-drift guard), the PHP plugins (syntax lint, injector smoke test and
-# composer validate) and the container of the Shopify app. Contributions from outside also need a sign-off (DCO).
+# composer validate), the container of the app server and the
+# checks of the stores. Contributions from outside also need a sign-off (DCO).
 # =============================================================================
 
 name: ✅ PR
@@ -74,6 +75,14 @@ jobs:
           npx --yes @shopify/cli@5 theme check --path packages/shop/shopify-app/extensions/accessibility-panel \
             --config theme-check:theme-app-extension --fail-level warning --no-color
 
+      - name: 🔐 Shopify app security check
+        env:
+          SHOPIFY_CLI_NO_ANALYTICS: '1'
+          OPT_OUT_INSTRUMENTATION: 'true'
+        run: >
+          npx --yes @shopify/cli@5 app security check --path packages/shop/shopify-app
+          --skip-instructions --blocking high --no-input --no-color
+
       - name: 🏗️ Build
         run: pnpm build
 
@@ -98,6 +107,40 @@ jobs:
         env:
           SHOPIFY_API_KEY: test
           SHOPIFY_API_SECRET: test
+
+  # The checks the stores run themselves, on the ZIPs as customers get them.
+  stores:
+    name: 🏬 Store checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v7
+
+      - name: 📦 Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: 🗜️ Build the ZIPs
+        run: |
+          node scripts/package-plugins.mjs
+          unzip -q dist-artifacts/wordpress-org/bauergroup-accessibility-widget.zip -d dist-artifacts/check
+
+      - name: 🧰 Install shopware-cli
+        uses: shopware/shopware-cli-action@v3.0.0
+
+      - name: 🛍️ Shopware
+        run: |
+          set -euo pipefail
+          for zip in dist-artifacts/shopware-*.zip; do
+            shopware-cli extension validate "$zip" --only builtin
+          done
+
+      - name: 📰 WordPress Plugin Check
+        uses: WordPress/plugin-check-action@v1.1.9
+        with:
+          build-dir: dist-artifacts/check/bauergroup-accessibility-widget
 
   dco:
     name: ✍️ Sign-off (DCO)
