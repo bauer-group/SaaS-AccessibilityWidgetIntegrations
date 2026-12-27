@@ -4,8 +4,8 @@
  *
  *   node scripts/package-plugins.mjs [version]
  *
- * Uses `git archive` so each ZIP contains the plugin under its required root
- * folder name (stores reject a wrong structure) and exactly the committed files
+ * Uses `git archive` so each ZIP has the structure that its store requires (most
+ * want one root folder with a fixed name) and contains exactly the committed files
  * — no node_modules, no build cruft — except for the changes listed
  * under `rewrite`. Output lands in dist-artifacts/.
  *
@@ -51,9 +51,8 @@ const WP_EXCLUDE = ['README.md'];
 
 /**
  * src     — path of the plugin within the repo
- * folder  — required root folder name inside the ZIP
- * out     — path of the ZIP in dist-artifacts/; only those at its top go to the release page,
- *   where the platform prefix keeps them tidy
+ * folder  — required root folder name inside the ZIP; empty: the files lie at its top
+ * out     — path of the ZIP in dist-artifacts/; only those at its top go to the release page
  * exclude — files left out
  * rewrite — [file, change]: a file whose content differs from the repo
  */
@@ -75,6 +74,13 @@ const PLUGINS = [
     src: 'packages/cms/typo3/accessibility_widget',
     folder: 'accessibility_widget',
     out: `typo3-accessibility-widget-${version}`,
+  },
+  {
+    // TER and the Extension Manager of TYPO3 want the files at the top and read the extension key
+    // from this file name. The ZIP above stays the `dist` of the Composer repository.
+    src: 'packages/cms/typo3/accessibility_widget',
+    folder: '',
+    out: `accessibility_widget_${version}`,
   },
   {
     src: 'packages/cms/drupal/bg_accessibility_widget',
@@ -115,7 +121,8 @@ for (const { src, folder, out, exclude = [], rewrite } of PLUGINS) {
   // No shell: args are passed literally, so the version can never inject.
   // HEAD:<src> archives that subtree; --prefix nests it under the required folder.
   // The subtree has no .gitattributes: without autocrlf=false, Windows would write CRLF.
-  const args = ['-c', 'core.autocrlf=false', 'archive', '--format=zip', `--prefix=${folder}/`];
+  const prefix = folder && `${folder}/`;
+  const args = ['-c', 'core.autocrlf=false', 'archive', '--format=zip', `--prefix=${prefix}`];
   args.push('-o', zip);
   const omit = [...exclude];
   if (rewrite) {
@@ -124,7 +131,7 @@ for (const { src, folder, out, exclude = [], rewrite } of PLUGINS) {
       cwd: ROOT,
       encoding: 'utf8',
     });
-    args.push(`--add-virtual-file=${folder}/${file}:${change(content)}`);
+    args.push(`--add-virtual-file=${prefix}${file}:${change(content)}`);
     omit.push(file);
   }
   args.push(`HEAD:${src}`, ...omit.map((file) => `:(exclude)${file}`));
