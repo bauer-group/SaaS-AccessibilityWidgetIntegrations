@@ -20,6 +20,44 @@ namespace Shopware\Core\System\SystemConfig {
         {
             self::$written[] = [$path, $value, $salesChannelId];
         }
+
+        public function delete(string $path): void
+        {
+            self::$written = array_values(array_filter(self::$written, static fn (array $row): bool => $row[0] !== $path));
+        }
+    }
+}
+
+namespace Shopware\Core\System\SystemConfig\Event {
+    final class SystemConfigMultipleChangedEvent
+    {
+        public function __construct(private readonly array $config, private readonly ?string $salesChannelId) {}
+
+        public function getConfig(): array
+        {
+            return $this->config;
+        }
+
+        public function getSalesChannelId(): ?string
+        {
+            return $this->salesChannelId;
+        }
+    }
+}
+
+namespace Shopware\Core\Framework\Adapter\Cache {
+    final class CacheInvalidator
+    {
+        /** @var list<string> */
+        public static array $tags = [];
+
+        public function invalidate(array $tags, bool $force = false): void
+        {
+            if (!$force) {
+                throw new \LogicException('Without force, Shopware drops the pages minutes later.');
+            }
+            array_push(self::$tags, ...$tags);
+        }
     }
 }
 
@@ -51,6 +89,16 @@ namespace Shopware\Storefront\Event {
 
 namespace Shopware\Core\Framework\Plugin\Context {
     final class InstallContext {}
+
+    final class UninstallContext
+    {
+        public function __construct(private readonly bool $keepUserData) {}
+
+        public function keepUserData(): bool
+        {
+            return $this->keepUserData;
+        }
+    }
 }
 
 namespace Shopware\Core\Framework {
@@ -59,6 +107,8 @@ namespace Shopware\Core\Framework {
         public function __construct(protected object $container) {}
 
         public function install(Plugin\Context\InstallContext $installContext): void {}
+
+        public function uninstall(Plugin\Context\UninstallContext $uninstallContext): void {}
 
         public function getName(): string
         {
@@ -94,15 +144,20 @@ namespace Doctrine\DBAL {
 
 namespace {
     use BAUERGROUPAccessibilityWidget\BAUERGROUPAccessibilityWidget;
+    use BAUERGROUPAccessibilityWidget\Subscriber\CacheSubscriber;
     use BAUERGROUPAccessibilityWidget\Subscriber\StorefrontConfigSubscriber;
     use Doctrine\DBAL\Connection;
+    use Shopware\Core\Framework\Adapter\Cache\CacheInvalidator;
     use Shopware\Core\Framework\Plugin\Context\InstallContext;
+    use Shopware\Core\Framework\Plugin\Context\UninstallContext;
+    use Shopware\Core\System\SystemConfig\Event\SystemConfigMultipleChangedEvent;
     use Shopware\Core\System\SystemConfig\SystemConfigService;
     use Shopware\Storefront\Event\StorefrontRenderEvent;
 
     $dir = $root . '/packages/shop/shopware/BAUERGROUPAccessibilityWidget/src';
     require $dir . '/BAUERGROUPAccessibilityWidget.php';
     require $dir . '/ConfigBuilder.php';
+    require $dir . '/Subscriber/CacheSubscriber.php';
     require $dir . '/Subscriber/StorefrontConfigSubscriber.php';
 
     // Shopware refuses to install the plugin if a name breaks this rule of its config.xsd.
@@ -130,13 +185,14 @@ namespace {
             . '<script src="' . htmlspecialchars($loader, ENT_QUOTES) . '" defer></script>';
     };
 
-    $migrate = static function (string $shortcut): string {
-        $container = new class () {
-            public function get(string $class): object
-            {
-                return new $class();
-            }
-        };
+    $container = new class () {
+        public function get(string $class): object
+        {
+            return new $class();
+        }
+    };
+
+    $migrate = static function (string $shortcut) use ($container): string {
         $row = static fn (string $name, mixed $value, ?string $channel): array => [
             'name' => "AccessibilityWidget.config.$name",
             'value' => json_encode(['_value' => $value]),
@@ -168,5 +224,37 @@ namespace {
         return $results[1][1];
     };
 
-    return ['render' => $render, 'migrate' => $migrate];
+    /** What the template gets. */
+    $pageData = static function (): array {
+        SystemConfigService::$stored = [];
+        $event = new StorefrontRenderEvent();
+        (new StorefrontConfigSubscriber(new SystemConfigService()))->onRender($event);
+
+        return $event->parameters['bauergroupAccessibilityWidget'];
+    };
+
+    /** Settings of the plugin's own that are left after the uninstallation. */
+    $uninstall = static function (bool $keepUserData) use ($container): array {
+        SystemConfigService::$written = [['BAUERGROUPAccessibilityWidget.oldSettingsTakenOver', true, null]];
+        (new BAUERGROUPAccessibilityWidget($container))->uninstall(new UninstallContext($keepUserData));
+
+        return array_column(SystemConfigService::$written, 0);
+    };
+
+    /** Cache tags that are dropped when this setting changes. */
+    $changeSetting = static function (string $path, ?string $salesChannelId): array {
+        CacheInvalidator::$tags = [];
+        (new CacheSubscriber(new CacheInvalidator()))
+            ->onConfigChanged(new SystemConfigMultipleChangedEvent([$path => 'x'], $salesChannelId));
+
+        return CacheInvalidator::$tags;
+    };
+
+    return [
+        'render' => $render,
+        'migrate' => $migrate,
+        'pageData' => $pageData,
+        'uninstall' => $uninstall,
+        'changeSetting' => $changeSetting,
+    ];
 }

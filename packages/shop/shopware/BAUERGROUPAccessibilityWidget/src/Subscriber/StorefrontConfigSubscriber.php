@@ -29,8 +29,8 @@ final class StorefrontConfigSubscriber implements EventSubscriberInterface
 
     public function onRender(StorefrontRenderEvent $event): void
     {
-        $schema = require __DIR__ . '/../Resources/config/config-schema.php';
         $salesChannelId = $event->getSalesChannelContext()->getSalesChannelId();
+        $schema = require __DIR__ . '/../Resources/config/config-schema.php';
 
         ['config' => $config, 'loader' => $loader] = ConfigBuilder::build(
             $schema,
@@ -40,6 +40,8 @@ final class StorefrontConfigSubscriber implements EventSubscriberInterface
         $event->setParameter('bauergroupAccessibilityWidget', [
             'config' => ConfigBuilder::toJson($config),
             'loader' => $loader,
+            'position' => $config['position'],
+            'offset' => $config['offset'],
         ]);
     }
 }

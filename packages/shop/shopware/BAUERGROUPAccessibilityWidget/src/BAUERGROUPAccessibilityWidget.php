@@ -7,12 +7,15 @@ namespace BAUERGROUPAccessibilityWidget;
 use Doctrine\DBAL\Connection;
 use Shopware\Core\Framework\Plugin;
 use Shopware\Core\Framework\Plugin\Context\InstallContext;
+use Shopware\Core\Framework\Plugin\Context\UninstallContext;
 use Shopware\Core\System\SystemConfig\SystemConfigService;
 
 final class BAUERGROUPAccessibilityWidget extends Plugin
 {
     /** Name of the plugin up to 3.2. */
     private const OLD_NAME = 'AccessibilityWidget';
+
+    private const TAKEN_OVER = 'BAUERGROUPAccessibilityWidget.oldSettingsTakenOver';
 
     public function install(InstallContext $installContext): void
     {
@@ -21,14 +24,23 @@ final class BAUERGROUPAccessibilityWidget extends Plugin
         $this->takeOverOldSettings();
     }
 
+    public function uninstall(UninstallContext $uninstallContext): void
+    {
+        parent::uninstall($uninstallContext);
+
+        // Shopware itself deletes only the settings of config.xml.
+        if (!$uninstallContext->keepUserData()) {
+            $this->container->get(SystemConfigService::class)->delete(self::TAKEN_OVER);
+        }
+    }
+
     private function takeOverOldSettings(): void
     {
         // Not through SystemConfigService::get(): it hides the settings of a deactivated plugin.
         $connection = $this->container->get(Connection::class);
         // Only once: Shopware keeps settings of the old plugin, and they must not overwrite newer ones
         // when this plugin is installed again.
-        $done = $this->getName() . '.oldSettingsTakenOver';
-        if ($connection->fetchOne('SELECT 1 FROM system_config WHERE configuration_key = :key', ['key' => $done]) !== false) {
+        if ($connection->fetchOne('SELECT 1 FROM system_config WHERE configuration_key = :key', ['key' => self::TAKEN_OVER]) !== false) {
             return;
         }
         $rows = $connection->fetchAllAssociative(
@@ -55,7 +67,7 @@ final class BAUERGROUPAccessibilityWidget extends Plugin
             $this->container->get(SystemConfigService::class)->set($path, $value, $row['salesChannelId']);
         }
         if ($rows) {
-            $this->container->get(SystemConfigService::class)->set($done, true);
+            $this->container->get(SystemConfigService::class)->set(self::TAKEN_OVER, true);
         }
     }
 }

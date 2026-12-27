@@ -8,5 +8,14 @@
   {% if bauergroupAccessibilityWidget is defined and accessibilityWidget is not defined %}
     <script>window.AccessibilityWidgetConfig = {{ bauergroupAccessibilityWidget.config|raw }};</script>
     <script src="{{ bauergroupAccessibilityWidget.loader|escape('html_attr') }}" defer data-aw-loader="1"></script>
+    {# Keeps the button (48px) off the cookie notice's buttons and Shopware's "back to top". #}
+    {% if bauergroupAccessibilityWidget.position == 'bottom-right' %}
+      <style>
+        body .cookie-permission-container { padding-right: {{ bauergroupAccessibilityWidget.offset.x + 64 }}px }
+        body .scroll-up-button { margin-bottom: {{ bauergroupAccessibilityWidget.offset.y + 36 }}px }
+      </style>
+    {% elseif bauergroupAccessibilityWidget.position == 'bottom-left' %}
+      <style>body .cookie-permission-container { padding-left: {{ bauergroupAccessibilityWidget.offset.x + 64 }}px }</style>
+    {% endif %}
   {% endif %}
 {% endblock %}

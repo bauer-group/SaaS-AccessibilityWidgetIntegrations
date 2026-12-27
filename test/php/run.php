@@ -38,7 +38,7 @@ $root = dirname(__DIR__, 2);
  * @var callable(array<string, mixed>): string $render Renders a page with these stored settings.
  * @var callable(string): string $migrate Updates a store that has this shortcut and returns the new one.
  */
-['render' => $render, 'migrate' => $migrate] = require __DIR__ . "/platforms/$platform.php";
+['render' => $render, 'migrate' => $migrate] = $tools = require __DIR__ . "/platforms/$platform.php";
 
 $checks = 0;
 $failures = [];
@@ -177,6 +177,19 @@ if ($platform === 'typo3') {
 if ($platform === 'magento') {
     $html = $render(['assetBase' => '/media/aw']);
     $same('CSP: both scripts carry the nonce', 2, substr_count($html, ' nonce="test-nonce"'));
+}
+if ($platform === 'shopware') {
+    $data = $tools['pageData']();
+    $same('template: place of the button', ['bottom-right', ['x' => 20, 'y' => 20]], [$data['position'], $data['offset']]);
+
+    $marker = 'BAUERGROUPAccessibilityWidget.oldSettingsTakenOver';
+    $same('uninstall, keep data', [$marker], $tools['uninstall'](true));
+    $same('uninstall, delete data', [], $tools['uninstall'](false));
+
+    $color = 'BAUERGROUPAccessibilityWidget.config.primaryColor';
+    $same('cache: one sales channel', ['system.config-abc'], $tools['changeSetting']($color, 'abc'));
+    $same('cache: all sales channels', ['system.config-'], $tools['changeSetting']($color, null));
+    $same('cache: setting of another plugin', [], $tools['changeSetting']('Other.config.primaryColor', null));
 }
 if ($platform === 'drupal') {
     foreach ([false, true] as $isAdminRoute) {
