@@ -5,6 +5,15 @@
     <title>Appearance</title>
     <title lang="de-DE">Darstellung</title>
 
+    <input-field type="bool">
+      <name>active</name>
+      <defaultValue>true</defaultValue>
+      <label>Show the widget</label>
+      <label lang="de-DE">Widget anzeigen</label>
+      <helpText>Can be switched off for single sales channels: select the sales channel at the top first.</helpText>
+      <helpText lang="de-DE">Lässt sich für einzelne Verkaufskanäle ausschalten: dazu oben zuerst den Verkaufskanal wählen.</helpText>
+    </input-field>
+
     <input-field type="single-select">
       <name>position</name>
       <defaultValue>bottom-right</defaultValue>
@@ -13,10 +22,26 @@
       <helpText>Where the floating button appears.</helpText>
       <helpText lang="de-DE">Wo die Schaltfläche erscheint.</helpText>
       <options>
-        <option><id>bottom-right</id><name>bottom-right</name></option>
-        <option><id>bottom-left</id><name>bottom-left</name></option>
-        <option><id>top-right</id><name>top-right</name></option>
-        <option><id>top-left</id><name>top-left</name></option>
+        <option>
+          <id>bottom-right</id>
+          <name>Bottom right</name>
+          <name lang="de-DE">Unten rechts</name>
+        </option>
+        <option>
+          <id>bottom-left</id>
+          <name>Bottom left</name>
+          <name lang="de-DE">Unten links</name>
+        </option>
+        <option>
+          <id>top-right</id>
+          <name>Top right</name>
+          <name lang="de-DE">Oben rechts</name>
+        </option>
+        <option>
+          <id>top-left</id>
+          <name>Top left</name>
+          <name lang="de-DE">Oben links</name>
+        </option>
       </options>
     </input-field>
 
@@ -187,8 +212,16 @@
       <helpText>&quot;zoom&quot; enlarges the whole page, &quot;rem&quot; only text sized in rem or em. Use &quot;rem&quot; if tooltips or menus appear in the wrong place.</helpText>
       <helpText lang="de-DE">„zoom“ vergrößert die ganze Seite, „rem“ nur Text mit rem- oder em-Größen. „rem“ wählen, wenn Tooltips oder Menüs falsch platziert sind.</helpText>
       <options>
-        <option><id>zoom</id><name>zoom</name></option>
-        <option><id>rem</id><name>rem</name></option>
+        <option>
+          <id>zoom</id>
+          <name>Whole page (zoom)</name>
+          <name lang="de-DE">Ganze Seite (zoom)</name>
+        </option>
+        <option>
+          <id>rem</id>
+          <name>Text only (rem)</name>
+          <name lang="de-DE">Nur Text (rem)</name>
+        </option>
       </options>
     </input-field>
 

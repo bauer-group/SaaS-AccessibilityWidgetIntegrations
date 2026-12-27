@@ -30,6 +30,11 @@ final class StorefrontConfigSubscriber implements EventSubscriberInterface
     public function onRender(StorefrontRenderEvent $event): void
     {
         $salesChannelId = $event->getSalesChannelContext()->getSalesChannelId();
+        // Null: the plugin was updated, but its new settings are not stored yet.
+        if ($this->systemConfig->get('BAUERGROUPAccessibilityWidget.config.active', $salesChannelId) === false) {
+            return;
+        }
+
         $schema = require __DIR__ . '/../Resources/config/config-schema.php';
 
         ['config' => $config, 'loader' => $loader] = ConfigBuilder::build(

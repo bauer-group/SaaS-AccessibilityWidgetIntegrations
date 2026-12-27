@@ -700,8 +700,33 @@ function shopwareDefault(f) {
   return f.default !== undefined && f.default !== '' ? String(f.default) : null;
 }
 
+/** Not in the shared schema: turns the widget off, for all or for single sales channels. */
+const SHOPWARE_ACTIVE_XML = `    <input-field type="bool">
+      <name>active</name>
+      <defaultValue>true</defaultValue>
+      <label>Show the widget</label>
+      <label lang="de-DE">Widget anzeigen</label>
+      <helpText>Can be switched off for single sales channels: select the sales channel at the top first.</helpText>
+      <helpText lang="de-DE">Lässt sich für einzelne Verkaufskanäle ausschalten: dazu oben zuerst den Verkaufskanal wählen.</helpText>
+    </input-field>
+
+`;
+
+const SHOPWARE_TEXT_SIZE_MODES = {
+  zoom: { en: 'Whole page (zoom)', de: 'Ganze Seite (zoom)' },
+  rem: { en: 'Text only (rem)', de: 'Nur Text (rem)' },
+};
+
+/** The languages keep their names, also "Auto": the help texts refer to it. */
+function shopwareOptionLabel(f, { value, label }) {
+  if (f.key === 'position') return SHOPIFY_APP_OPTIONS[value];
+  if (f.key === 'textSizeMode') return SHOPWARE_TEXT_SIZE_MODES[value];
+  return label;
+}
+
 function shopwareOptionsXml(f) {
   return f.options
+    .map((opt) => ({ ...opt, label: shopwareOptionLabel(f, opt) }))
     .map((opt) => {
       if (typeof opt.label === 'string') {
         return `        <option><id>${xmlEscape(opt.value)}</id><name>${xmlEscape(opt.label)}</name></option>`;
@@ -745,7 +770,7 @@ function emitShopwareConfigXml() {
     <title>${xmlEscape(g.label.en)}</title>
     <title lang="de-DE">${xmlEscape(g.label.de)}</title>
 
-${fieldsXml}
+${g === S.GROUPS[0] ? SHOPWARE_ACTIVE_XML : ''}${fieldsXml}
   </card>`;
   }).join('\n\n');
 

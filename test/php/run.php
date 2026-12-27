@@ -179,8 +179,10 @@ if ($platform === 'magento') {
     $same('CSP: both scripts carry the nonce', 2, substr_count($html, ' nonce="test-nonce"'));
 }
 if ($platform === 'shopware') {
-    $data = $tools['pageData']();
+    $data = $tools['pageData'](true);
     $same('template: place of the button', ['bottom-right', ['x' => 20, 'y' => 20]], [$data['position'], $data['offset']]);
+    $same('switched off', null, $tools['pageData'](false));
+    $same('switch not stored yet: on', true, $tools['pageData'](null) !== null);
 
     $marker = 'BAUERGROUPAccessibilityWidget.oldSettingsTakenOver';
     $same('uninstall, keep data', [$marker], $tools['uninstall'](true));

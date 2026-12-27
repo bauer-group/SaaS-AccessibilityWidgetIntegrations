@@ -167,7 +167,9 @@ namespace {
     }
     $paths = array_column((require $dir . '/Resources/config/config-schema.php')['fields'], 'path', 'key');
     $settings = array_map(static fn (string $name): string => "BAUERGROUPAccessibilityWidget.config.$name", $names);
-    if (array_diff($paths, $settings) || array_diff($settings, $paths)) {
+    // The switch is no option of the widget, so only config.xml has it.
+    $switch = 'BAUERGROUPAccessibilityWidget.config.active';
+    if (array_diff($paths, $settings) || array_values(array_diff($settings, $paths)) !== [$switch]) {
         throw new LogicException('config.xml and config-schema.php name different settings');
     }
 
@@ -224,13 +226,13 @@ namespace {
         return $results[1][1];
     };
 
-    /** What the template gets. */
-    $pageData = static function (): array {
-        SystemConfigService::$stored = [];
+    /** What the template gets with this value of the switch; null if the widget is off. */
+    $pageData = static function (?bool $active) use ($switch): ?array {
+        SystemConfigService::$stored = [$switch => $active];
         $event = new StorefrontRenderEvent();
         (new StorefrontConfigSubscriber(new SystemConfigService()))->onRender($event);
 
-        return $event->parameters['bauergroupAccessibilityWidget'];
+        return $event->parameters['bauergroupAccessibilityWidget'] ?? null;
     };
 
     /** Settings of the plugin's own that are left after the uninstallation. */
