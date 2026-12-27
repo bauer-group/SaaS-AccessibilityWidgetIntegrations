@@ -30,7 +30,7 @@ Only the owner can fill these fields. Apart from them, only the pictures and the
 | Geographic requirements | None                                                                                          |
 | Integrations            | None                                                                                          |
 | Protected customer data | Opt out: the app uses none                                                                    |
-| Privacy policy          | <https://accessibility-app.widget.professional-hosting.com/privacy>                           |
+| Privacy policy          | <https://accessibility-app.widget.professional-hosting.com/shopify/privacy>                   |
 | Support e-mail          | info@ge.bauer-group.com                                                                       |
 | Demo store hint         | Choose the round button at the bottom right, then “Easier to see”. The store changes at once. |
 

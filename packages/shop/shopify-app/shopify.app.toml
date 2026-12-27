@@ -3,7 +3,7 @@ name = "BAUER GROUP Accessibility"
 # Public ID from the settings of the app in the Dev Dashboard. Enter it by hand, see README.md.
 client_id = ""
 # Shopify does not allow its own name or "example" in the domain.
-application_url = "https://accessibility-app.widget.professional-hosting.com"
+application_url = "https://accessibility-app.widget.professional-hosting.com/shopify"
 embedded = true
 
 # The app reads and writes no store data.
@@ -11,14 +11,14 @@ embedded = true
 scopes = ""
 
 [auth]
-redirect_urls = ["https://accessibility-app.widget.professional-hosting.com/"]
+redirect_urls = ["https://accessibility-app.widget.professional-hosting.com/shopify"]
 
 [webhooks]
 api_version = "2026-10"
 
 [[webhooks.subscriptions]]
 compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
-uri = "/webhooks"
+uri = "https://accessibility-app.widget.professional-hosting.com/shopify/webhooks"
 
 # Where the app embed loads the panel from.
 [network_access]

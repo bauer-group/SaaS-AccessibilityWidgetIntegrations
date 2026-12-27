@@ -3,4 +3,4 @@ name = "app-home"
 roles = ["frontend", "backend"]
 
 [commands]
-dev = "node server/index.mjs"
+dev = "node ../../../services/app-server/server/index.mjs /shopify"

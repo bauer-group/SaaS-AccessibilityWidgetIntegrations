@@ -10,7 +10,9 @@ function show(id) {
 async function refresh() {
   try {
     const token = await window.shopify.idToken();
-    const response = await fetch('/api/setup', { headers: { Authorization: `Bearer ${token}` } });
+    const response = await fetch('/shopify/api/setup', {
+      headers: { Authorization: `Bearer ${token}` },
+    });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const { editorUrl, embed } = await response.json();
     for (const button of document.querySelectorAll('[data-editor]')) button.href = editorUrl;

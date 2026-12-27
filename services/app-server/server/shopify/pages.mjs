@@ -58,7 +58,7 @@ export function homePage(apiKey, lang) {
     <title>${APP}</title>
     <script src="https://cdn.shopify.com/shopifycloud/app-bridge.js"></script>
     <script src="https://cdn.shopify.com/shopifycloud/polaris-2.js"></script>
-    <script src="/client.mjs" type="module"></script>
+    <script src="/shopify/client.mjs" type="module"></script>
     <style>[hidden] { display: none !important; }</style>
   </head>
   <body>
@@ -90,7 +90,7 @@ ${steps.map((step) => `          <s-list-item>${step}</s-list-item>`).join('\n')
         <s-paragraph>${fill(t.off, labels)}</s-paragraph>
         <s-paragraph>${t.links} <s-link href="shopify://admin/pages/new" target="_top">${t.addPage}</s-link></s-paragraph>
         <s-paragraph>${t.honest}</s-paragraph>
-        <s-paragraph>${t.data} <s-link href="/privacy?locale=${lang}" target="_blank">${privacy.title}</s-link></s-paragraph>
+        <s-paragraph>${t.data} <s-link href="/shopify/privacy?locale=${lang}" target="_blank">${privacy.title}</s-link></s-paragraph>
         <s-paragraph>${t.help}: <s-link href="mailto:${SUPPORT}">${SUPPORT}</s-link></s-paragraph>
       </s-section>
     </s-page>
@@ -126,7 +126,7 @@ export function outsidePage(lang) {
     'Shopify',
     `<h1>${APP}</h1>
       <p>${home.openInShopify}</p>
-      <p><a href="/privacy?locale=${lang}">${privacy.title}</a></p>`,
+      <p><a href="/shopify/privacy?locale=${lang}">${privacy.title}</a></p>`,
   );
 }
 

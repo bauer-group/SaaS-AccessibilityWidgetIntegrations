@@ -1,9 +1,10 @@
-/** Runs the server of the Shopify app and checks what the App Store review checks, too. */
+/** Runs the app server with the Shopify app and checks what the App Store review checks, too. */
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
 import { createServer } from 'node:http';
 import { after, before, test } from 'node:test';
-import { createHandler } from '../../packages/shop/shopify-app/server/app.mjs';
+import { createHandler } from '../../services/app-server/server/app.mjs';
+import { shopifyRoutes } from '../../services/app-server/server/shopify/app.mjs';
 
 const apiKey = 'client-id-123';
 const secret = 'test-secret';
@@ -13,7 +14,9 @@ let base;
 let server;
 
 before(async () => {
-  server = createServer(createHandler({ apiKey, secret, log: (...entry) => logs.push(entry) }));
+  const log = (...entry) => logs.push(entry);
+  const routes = shopifyRoutes({ apiKey, secret, log });
+  server = createServer(createHandler({ '/shopify': routes }, log));
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   base = `http://127.0.0.1:${server.address().port}`;
 });
@@ -36,7 +39,10 @@ function token(claims = {}, { header = { alg: 'HS256', typ: 'JWT' }, key = secre
 }
 
 const setup = (value) =>
-  fetch(`${base}/api/setup`, value ? { headers: { Authorization: `Bearer ${value}` } } : {});
+  fetch(
+    `${base}/shopify/api/setup`,
+    value ? { headers: { Authorization: `Bearer ${value}` } } : {},
+  );
 
 test('a valid ID token gets the link that switches the panel on', async () => {
   const response = await setup(token());
@@ -65,7 +71,7 @@ for (const [name, value] of Object.entries(rejected)) {
 }
 
 test('only the admin of the shop may frame the page', async () => {
-  const response = await fetch(`${base}/?shop=${shop}&locale=de-DE`);
+  const response = await fetch(`${base}/shopify?shop=${shop}&locale=de-DE`);
   assert.equal(
     response.headers.get('content-security-policy'),
     `frame-ancestors https://${shop} https://admin.shopify.com;`,
@@ -77,7 +83,7 @@ test('only the admin of the shop may frame the page', async () => {
 
 for (const query of ['', '?shop=evil.example', '?shop=a.myshopify.com%20https://evil.example']) {
   test(`nobody may frame the page for "${query}"`, async () => {
-    const response = await fetch(`${base}/${query}`);
+    const response = await fetch(`${base}/shopify${query}`);
     assert.equal(response.headers.get('content-security-policy'), "frame-ancestors 'none';");
   });
 }
@@ -92,8 +98,8 @@ test('the page follows the language of the Shopify admin', async () => {
     nb: 'lang="en" dir="ltr"',
     constructor: 'lang="en" dir="ltr"',
   })) {
-    for (const path of [`?shop=${shop}&`, '?', 'privacy?']) {
-      const html = await (await fetch(`${base}/${path}locale=${locale}`)).text();
+    for (const path of [`?shop=${shop}&`, '?', '/privacy?']) {
+      const html = await (await fetch(`${base}/shopify${path}locale=${locale}`)).text();
       assert.ok(html.includes(`<html ${attributes}>`), `${path}${locale}`);
       assert.doesNotMatch(html, /undefined|\{\w+\}/);
     }
@@ -105,14 +111,14 @@ test('the privacy notice is public', async () => {
     ['de', 'Datenschutz'],
     ['en', 'Privacy'],
   ]) {
-    const response = await fetch(`${base}/privacy?locale=${locale}`);
+    const response = await fetch(`${base}/shopify/privacy?locale=${locale}`);
     assert.equal(response.headers.get('content-security-policy'), "frame-ancestors 'none';");
     assert.match(await response.text(), new RegExp(`<h1>${title}</h1>`));
   }
 });
 
 function webhook(body, signature = createHmac('sha256', secret).update(body).digest('base64')) {
-  return fetch(`${base}/webhooks`, {
+  return fetch(`${base}/shopify/webhooks`, {
     method: 'POST',
     body,
     headers: {
@@ -137,9 +143,9 @@ test('answers 401 to webhooks that are not from Shopify', async () => {
 });
 
 test('link checkers that ask with HEAD get the same answer as with GET', async () => {
-  for (const path of ['/', `/?shop=${shop}`, '/privacy', '/health', '/api/setup', '/webhooks']) {
+  for (const path of ['', `?shop=${shop}`, '/privacy', '/api/setup', '/webhooks']) {
     const [head, get] = await Promise.all(
-      ['HEAD', 'GET'].map((method) => fetch(base + path, { method })),
+      ['HEAD', 'GET'].map((method) => fetch(`${base}/shopify${path}`, { method })),
     );
     assert.equal(head.status, get.status, path);
     assert.equal(head.headers.get('content-type'), get.headers.get('content-type'), path);
@@ -148,12 +154,29 @@ test('link checkers that ask with HEAD get the same answer as with GET', async (
 });
 
 test('unknown addresses are not found', async () => {
-  for (const path of ['/server/index.mjs', '/constructor', '/webhooks']) {
+  for (const path of ['/', '/server/index.mjs', '/constructor', '/shopify/webhooks']) {
     assert.equal((await fetch(base + path)).status, 404, path);
   }
 });
 
 test('does not start without the credentials', () => {
-  assert.throws(() => createHandler({ apiKey, secret: '' }));
-  assert.throws(() => createHandler({ apiKey: undefined, secret }));
+  assert.throws(() => shopifyRoutes({ apiKey, secret: '' }));
+  assert.throws(() => shopifyRoutes({ apiKey: undefined, secret }));
+});
+
+test('integrations share the server and keep to their own path', async () => {
+  const answer = (text) => (request, response) => response.end(text);
+  const shared = createServer(
+    createHandler({ '/one': { 'GET /': answer('1') }, '/two': { 'GET /a': answer('2') } }),
+  );
+  await new Promise((resolve) => shared.listen(0, '127.0.0.1', resolve));
+  const read = async (path) => {
+    const response = await fetch(`http://127.0.0.1:${shared.address().port}${path}`);
+    return response.ok ? response.text() : response.status;
+  };
+  assert.deepEqual(
+    await Promise.all(['/one', '/one/', '/two/a', '/two', '/a', '/', '/health'].map(read)),
+    ['1', '1', '2', 404, 404, 404, 'ok'],
+  );
+  shared.close();
 });

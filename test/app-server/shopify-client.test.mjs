@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { setTimeout as wait } from 'node:timers/promises';
 import { Window } from 'happy-dom';
-import { EMBED_HANDLE, homePage } from '../../packages/shop/shopify-app/server/pages.mjs';
+import { EMBED_HANDLE, homePage } from '../../services/app-server/server/shopify/pages.mjs';
 
 const editorUrl = 'https://demo.myshopify.com/admin/themes/current/editor';
 
@@ -33,7 +33,7 @@ test('shows the setup steps only while the panel is switched off', async () => {
   ];
 
   extensions = embedIs('available');
-  await import('../../packages/shop/shopify-app/server/client.mjs');
+  await import('../../services/app-server/server/shopify/client.mjs');
   await wait(50);
   assert.deepEqual(visible(), ['inactive', 'setup']);
 

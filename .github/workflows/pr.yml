@@ -83,8 +83,8 @@ jobs:
       - name: 🧪 Test
         run: pnpm test
 
-  shopify-app:
-    name: 🐳 Shopify app server
+  app-server:
+    name: 🐳 App server
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -94,7 +94,7 @@ jobs:
       # Coolify builds the same compose file and waits for the same health check.
       - name: 🐳 Build and start the container
         run: docker compose -f docker-compose.coolify.yml up --build --wait --wait-timeout 60
-        working-directory: packages/shop/shopify-app
+        working-directory: services/app-server
         env:
           SHOPIFY_API_KEY: test
           SHOPIFY_API_SECRET: test

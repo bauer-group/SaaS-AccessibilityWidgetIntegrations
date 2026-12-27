@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import vm from 'node:vm';
 import { Liquid } from 'liquidjs';
 import { LOCALES } from '../../config/widget-config.mjs';
-import { EMBED_HANDLE } from '../../packages/shop/shopify-app/server/pages.mjs';
+import { EMBED_HANDLE } from '../../services/app-server/server/shopify/pages.mjs';
 
 const app = new URL('../../packages/shop/shopify-app/', import.meta.url);
 const read = (path) => readFileSync(new URL(path, app), 'utf8');
@@ -14,7 +14,7 @@ const [, template, json] = embed.match(/^([\s\S]*){% schema %}([\s\S]*){% endsch
 const schema = JSON.parse(json);
 const files = (dir) => readdirSync(new URL(dir, app)).map((file) => [file, read(dir + file)]);
 const locales = files('extensions/accessibility-panel/locales/');
-const pages = files('server/locales/');
+const pages = files('../../../services/app-server/server/shopify/locales/');
 
 /** Widget language → language tags of Shopify, where they differ. */
 const TAGS = { pt: ['pt-BR', 'pt-PT'], zh: ['zh-CN', 'zh-TW'] };

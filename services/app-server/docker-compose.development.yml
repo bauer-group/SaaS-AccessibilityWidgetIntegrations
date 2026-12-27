@@ -1,0 +1,37 @@
+# =============================================================================
+# BAUER GROUP Accessibility — App Server — Development
+# =============================================================================
+#   docker compose -f docker-compose.development.yml up --build
+#
+# Publishes http://localhost:3000 on this computer only.
+# =============================================================================
+
+name: ${STACK_NAME:-accessibility-app}
+
+x-logging: &logging
+  logging:
+    driver: json-file
+    options:
+      max-size: '25m'
+      max-file: '3'
+
+services:
+  app-server:
+    build: .
+    restart: 'no'
+    <<: *logging
+    environment:
+      TZ: ${TZ:-Etc/UTC}
+      SHOPIFY_API_KEY: ${SHOPIFY_API_KEY:-development}
+      SHOPIFY_API_SECRET: ${SHOPIFY_API_SECRET:-development}
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    ports:
+      - '127.0.0.1:${APP_PORT:-3000}:3000'
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://127.0.0.1:3000/health']
+      interval: 30s
+      timeout: 3s
+      start_period: 5s
+      retries: 3
