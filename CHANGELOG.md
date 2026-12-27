@@ -4,6 +4,14 @@ All notable changes to this project are documented here. This file is maintained
 automatically by [semantic-release](https://github.com/semantic-release/semantic-release)
 on every release to `main`.
 
+## [3.3.0](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/compare/v3.2.0...v3.3.0) (2026-12-27)
+
+### 🚀 Features
+
+* **config:** explained what "on by default" does to leveled features ([bd66ef3](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/bd66ef35af17c1b5493ac8d89056338fbc4e665b))
+* **drupal,shopware:** renamed the plugins to publish them in stores ([f437e1c](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/f437e1c81f86fca8f1a563f77bf29b4ee16b11c8))
+* **shopify:** added the app for the Shopify App Store ([2ccb752](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/2ccb752077aa3a12bc6830c6cb80db04192075d4))
+
 ## [3.2.0](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/compare/v3.1.0...v3.2.0) (2026-12-26)
 
 ### 🚀 Features
