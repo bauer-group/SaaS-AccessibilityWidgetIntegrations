@@ -106,7 +106,9 @@ for (const { src, folder, out, exclude = [], rewrite } of PLUGINS) {
   const zip = join(OUT, `${out}.zip`);
   // No shell: args are passed literally, so the version can never inject.
   // HEAD:<src> archives that subtree; --prefix nests it under the required folder.
-  const args = ['archive', '--format=zip', `--prefix=${folder}/`, '-o', zip];
+  // The subtree has no .gitattributes: without autocrlf=false, Windows would write CRLF.
+  const args = ['-c', 'core.autocrlf=false', 'archive', '--format=zip', `--prefix=${folder}/`];
+  args.push('-o', zip);
   const omit = [...exclude];
   if (rewrite) {
     const [file, change] = rewrite;
