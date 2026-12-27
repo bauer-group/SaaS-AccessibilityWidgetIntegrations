@@ -34,7 +34,7 @@ The app embed and its English and German texts are generated from [`config/widge
 10. **Pictures and screencast:** most pictures are in [`listing`](./listing/). `LISTING.md` names the ones to make in the development store, and holds the shot list for the screencast that the review requires.
 11. **App Store:** fill in the form with [`LISTING.md`](./LISTING.md), including its open fields. Opt out of protected customer data. Run the automated checks on the review page: the app can be submitted only when all of them pass. Only one new app can be in review at a time. Answer mails from the reviewers soon; if several rounds bring no result, Shopify pauses the submission.
 
-After that, releases publish the app embed by themselves once the secret `SHOPIFY_SERVICE_ACCOUNT_TOKEN` and the variable `PUBLISH_SHOPIFY_APP=true` are set in GitHub, see [distribution](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/distribution.md#shopify-app-store). Coolify redeploys the server on every push that changes `services/app-server`.
+After that, releases publish the app embed by themselves once the secret `SHOPIFY_SERVICE_ACCOUNT_TOKEN` and the variable `PUBLISH_SHOPIFY_APP=true` are set in GitHub, see [store guide](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/stores/shopify.md). Coolify redeploys the server on every push that changes `services/app-server`.
 
 ## Development
 
@@ -88,7 +88,7 @@ Die App-Einbettung und ihre englischen und deutschen Texte werden aus [`config/w
 10. **Bilder und Bildschirmvideo:** Die meisten Bilder liegen in [`listing`](./listing/). `LISTING.md` nennt die, die im Entwicklungsshop aufzunehmen sind, und enthält den Ablauf für das Video, das die Prüfung verlangt.
 11. **App Store:** das Formular mit [`LISTING.md`](./LISTING.md) ausfüllen, auch die dort noch offenen Felder. Bei geschützten Kundendaten angeben, dass die App keine nutzt. Die automatischen Prüfungen auf der Review-Seite starten: Einreichen geht erst, wenn alle bestanden sind. Es kann immer nur eine neue App in Prüfung sein. E-Mails der Prüfer bald beantworten; bringen mehrere Runden kein Ergebnis, setzt Shopify die Einreichung aus.
 
-Danach veröffentlichen Releases die App-Einbettung von selbst, sobald in GitHub das Secret `SHOPIFY_SERVICE_ACCOUNT_TOKEN` und die Variable `PUBLISH_SHOPIFY_APP=true` gesetzt sind, siehe [Distribution](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/distribution.md#shopify-app-store). Coolify stellt den Server bei jedem Push neu bereit, der `services/app-server` ändert.
+Danach veröffentlichen Releases die App-Einbettung von selbst, sobald in GitHub das Secret `SHOPIFY_SERVICE_ACCOUNT_TOKEN` und die Variable `PUBLISH_SHOPIFY_APP=true` gesetzt sind, siehe [Store-Anleitung](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/stores/shopify.md#-deutsch). Coolify stellt den Server bei jedem Push neu bereit, der `services/app-server` ändert.
 
 ### Entwicklung
 
