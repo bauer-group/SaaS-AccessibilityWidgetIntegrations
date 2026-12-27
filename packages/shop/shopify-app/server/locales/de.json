@@ -1,0 +1,42 @@
+{
+  "panel": "Barrierefreiheits-Panel",
+  "home": {
+    "loading": "Wird geladen …",
+    "status": "Status",
+    "active": "Eingeschaltet",
+    "inactive": "Ausgeschaltet",
+    "activeText": "Ihre Besucher sehen die Schaltfläche des Barrierefreiheits-Panels auf jeder Seite Ihres Shops.",
+    "inactiveText": "Ein Schritt fehlt noch: Schalten Sie das Panel im Theme-Editor ein und speichern Sie.",
+    "switchOn": "Einschalten",
+    "settings": "Einstellungen ändern",
+    "error": "Die Verbindung zu Shopify ist fehlgeschlagen",
+    "errorText": "Laden Sie diese Seite neu. Hilft das nicht, schalten Sie Ihren Werbeblocker für Shopify aus.",
+    "how": "So richten Sie es ein",
+    "step1": "Wählen Sie „{switchOn}“. Der Theme-Editor öffnet sich in einem neuen Tab, das Panel ist dort schon eingeschaltet.",
+    "step2": "Klicken Sie auf den kleinen Pfeil neben „{panel}“, um Farbe, Position und Sprache einzustellen.",
+    "step3": "Wählen Sie oben rechts „Speichern“. Das Panel ist jetzt in Ihrem veröffentlichten Theme aktiv.",
+    "off": "Zum Ausschalten öffnen Sie den Theme-Editor, wählen links „App-Einbettungen“, schalten „{panel}“ aus und speichern. Im Checkout kann das Panel nicht erscheinen, weil Shopify das dort nicht zulässt.",
+    "good": "Gut zu wissen",
+    "links": "In den Einstellungen können Sie Ihre Erklärung zur Barrierefreiheit und Ihre Kontaktseite verlinken. Besucher finden beides dann im Panel.",
+    "addPage": "Seite anlegen",
+    "honest": "Das Panel hilft Besuchern, Ihren Shop an ihre Bedürfnisse anzupassen. Es ersetzt kein barrierefreies Theme und macht einen Shop nicht allein rechtskonform.",
+    "data": "Die App hat keinen Zugriff auf Ihre Produkte, Bestellungen oder Kunden.",
+    "help": "Hilfe",
+    "openInShopify": "Öffnen Sie diese App in Ihrem Shopify-Adminbereich."
+  },
+  "privacy": {
+    "title": "Datenschutz",
+    "scope": "Diese Hinweise gelten für die Shopify-App „{app}“.",
+    "responsible": "Verantwortlich",
+    "country": "Georgien",
+    "merchants": "Händler",
+    "merchantsServer": "Die App verlangt keinen Zugriff auf Daten Ihres Shops. Wenn Sie sie im Shopify-Adminbereich öffnen, erhält unser Server die Adresse Ihres Shops, ein kurzlebiges Anmelde-Token von Shopify, Ihre IP-Adresse und Ihren Browsertyp. Er zeigt damit die Seite an und speichert diese Daten nicht in einer Datenbank.",
+    "merchantsSettings": "Ihre Einstellungen für das Panel gehören zu Ihrem Theme und bleiben bei Shopify. Wenn Sie die App deinstallieren, verschwindet das Panel aus Ihrem Shop.",
+    "visitors": "Besucher Ihres Shops",
+    "visitorsLoad": "Der Browser der Besucher lädt das Panel von {cdn}, ausgeliefert über Cloudflare. Wie bei jedem Seitenaufruf werden dabei IP-Adresse, Uhrzeit, abgerufene Datei und Browsertyp übertragen. Das Panel setzt keine Cookies und betreibt kein Tracking. Die Einstellungen der Besucher bleiben in deren eigenem Browser.",
+    "visitorsSpeech": "Die Vorlesefunktion nutzt die Stimmen des Browsers. Hat das Gerät keine Stimme für die Sprache der Seite, kann der Browser den Text an seinen Hersteller senden. Einzelheiten: {widgetPrivacy}.",
+    "widgetPrivacy": "Datenschutz des Widgets",
+    "requests": "Anfragen von Shopify zu Auskunft und Löschung",
+    "requestsText": "Wir speichern keine Daten über Ihre Kunden, es gibt also nichts herauszugeben oder zu löschen. Wir bestätigen Shopify diese Anfragen."
+  }
+}

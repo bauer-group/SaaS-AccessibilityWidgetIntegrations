@@ -1,0 +1,42 @@
+{
+  "panel": "Accessibility panel",
+  "home": {
+    "loading": "Loading …",
+    "status": "Status",
+    "active": "Switched on",
+    "inactive": "Switched off",
+    "activeText": "Your visitors see the button of the accessibility panel on every page of your store.",
+    "inactiveText": "One step is missing: switch the panel on in the theme editor and save.",
+    "switchOn": "Switch on",
+    "settings": "Change settings",
+    "error": "The connection to Shopify failed",
+    "errorText": "Reload this page. If that does not help, turn off your ad blocker for Shopify.",
+    "how": "How to set it up",
+    "step1": "Choose “{switchOn}”. The theme editor opens in a new tab, with the panel already switched on.",
+    "step2": "Click the small arrow next to “{panel}” to set the color, position and language.",
+    "step3": "Choose “Save” at the top right. The panel is now live in your published theme.",
+    "off": "To switch the panel off, open the theme editor, choose “App embeds” on the left, turn off “{panel}” and save. The panel cannot be shown in the checkout, because Shopify does not allow it there.",
+    "good": "Good to know",
+    "links": "In the settings you can link your accessibility statement and your contact page. Visitors then find both in the panel.",
+    "addPage": "Create a page",
+    "honest": "The panel helps visitors to adapt your store to their needs. It does not replace an accessible theme, and it does not make a store legally compliant on its own.",
+    "data": "The app has no access to your products, orders or customers.",
+    "help": "Help",
+    "openInShopify": "Open this app in your Shopify admin."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "scope": "This notice covers the Shopify app “{app}”.",
+    "responsible": "Who is responsible",
+    "country": "Georgia",
+    "merchants": "Merchants",
+    "merchantsServer": "The app asks for no access to store data. When you open it in the Shopify admin, our server receives the address of your store, a short-lived sign-in token from Shopify, your IP address and your browser type. It uses them to show the page and does not store them in a database.",
+    "merchantsSettings": "Your settings for the panel are part of your theme and stay with Shopify. Uninstalling the app removes the panel from your store.",
+    "visitors": "Visitors of your store",
+    "visitorsLoad": "The visitor's browser loads the panel from {cdn}, which is served via Cloudflare. As with every web request, the IP address, the time, the requested file and the browser type are transmitted. The panel sets no cookies and does no tracking. The visitor's settings stay in their own browser.",
+    "visitorsSpeech": "Read aloud uses the voices of the browser. If the device has no voice for the language of the page, the browser may send the text to its own vendor. Details: {widgetPrivacy}.",
+    "widgetPrivacy": "privacy of the widget",
+    "requests": "Requests from Shopify to view or delete data",
+    "requestsText": "We store no data about your customers, so there is nothing to hand over or delete. We confirm these requests to Shopify."
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "panel": "Panou de accesibilitate",
+  "home": {
+    "loading": "Se încarcă…",
+    "status": "Stare",
+    "active": "Activat",
+    "inactive": "Dezactivat",
+    "activeText": "Vizitatorii dvs. văd butonul panoului de accesibilitate pe fiecare pagină a magazinului.",
+    "inactiveText": "Mai este un singur pas: activați panoul în editorul de teme și salvați.",
+    "switchOn": "Activați",
+    "settings": "Modificați setările",
+    "error": "Conexiunea cu Shopify a eșuat",
+    "errorText": "Reîncărcați această pagină. Dacă nu ajută, dezactivați blocarea reclamelor pentru Shopify.",
+    "how": "Cum se configurează",
+    "step1": "Alegeți „{switchOn}”. Editorul de teme se deschide într-o filă nouă, cu panoul deja activat.",
+    "step2": "Faceți clic pe săgeata mică de lângă „{panel}” pentru a seta culoarea, poziția și limba.",
+    "step3": "Alegeți „Save” în dreapta sus. Panoul este acum activ în tema publicată.",
+    "off": "Pentru a dezactiva panoul, deschideți editorul de teme, alegeți „App embeds” în stânga, dezactivați „{panel}” și salvați. Panoul nu poate fi afișat la finalizarea comenzii, deoarece Shopify nu permite acest lucru acolo.",
+    "good": "Bine de știut",
+    "links": "În setări puteți adăuga linkuri către declarația de accesibilitate și către pagina de contact. Vizitatorii le găsesc apoi pe amândouă în panou.",
+    "addPage": "Creați o pagină",
+    "honest": "Panoul îi ajută pe vizitatori să adapteze magazinul la nevoile lor. Nu înlocuiește o temă accesibilă și nu asigură, de unul singur, conformitatea legală a unui magazin.",
+    "data": "Aplicația nu are acces la produsele, comenzile sau clienții dvs.",
+    "help": "Ajutor",
+    "openInShopify": "Deschideți această aplicație în zona de administrare Shopify."
+  },
+  "privacy": {
+    "title": "Confidențialitate",
+    "scope": "Această notă se referă la aplicația Shopify „{app}”.",
+    "responsible": "Responsabil",
+    "country": "Georgia",
+    "merchants": "Comercianți",
+    "merchantsServer": "Aplicația nu solicită acces la datele magazinului. Când o deschideți în zona de administrare Shopify, serverul nostru primește adresa magazinului, un token de autentificare de scurtă durată de la Shopify, adresa dvs. IP și tipul browserului. Le folosește pentru a afișa pagina și nu le stochează într-o bază de date.",
+    "merchantsSettings": "Setările dvs. pentru panou fac parte din temă și rămân la Shopify. Dacă dezinstalați aplicația, panoul este eliminat din magazin.",
+    "visitors": "Vizitatorii magazinului dvs.",
+    "visitorsLoad": "Browserul vizitatorului încarcă panoul de la {cdn}, livrat prin Cloudflare. Ca la orice solicitare web, se transmit adresa IP, ora, fișierul solicitat și tipul browserului. Panoul nu plasează cookie-uri și nu urmărește vizitatorii. Setările vizitatorului rămân în propriul browser.",
+    "visitorsSpeech": "Citirea cu voce tare folosește vocile browserului. Dacă dispozitivul nu are o voce pentru limba paginii, browserul poate trimite textul către propriul furnizor. Detalii: {widgetPrivacy}.",
+    "widgetPrivacy": "confidențialitatea widgetului",
+    "requests": "Solicitări de la Shopify privind consultarea sau ștergerea datelor",
+    "requestsText": "Nu stocăm date despre clienții dvs., așadar nu există nimic de predat sau de șters. Trimitem către Shopify o confirmare a acestor solicitări."
+  }
+}

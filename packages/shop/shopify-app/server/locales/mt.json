@@ -1,0 +1,42 @@
+{
+  "panel": "Pannell t'aċċessibbiltà",
+  "home": {
+    "loading": "Qed jitgħabba…",
+    "status": "Status",
+    "active": "Mixgħul",
+    "inactive": "Mitfi",
+    "activeText": "Il-viżitaturi tiegħek jaraw il-buttuna tal-pannell tal-aċċessibbiltà f'kull paġna tal-ħanut tiegħek.",
+    "inactiveText": "Għad fadal pass wieħed: ixgħel il-pannell fl-editur tat-tema u aħżen.",
+    "switchOn": "Ixgħel",
+    "settings": "Ibdel l-issettjar",
+    "error": "Il-konnessjoni ma' Shopify falliet",
+    "errorText": "Erġa' għabbi din il-paġna. Jekk dan ma jgħinx, itfi l-imblokkatur tar-reklami tiegħek għal Shopify.",
+    "how": "Kif tissettjah",
+    "step1": "Agħżel “{switchOn}”. L-editur tat-tema jinfetaħ f'tab ġdida, bil-pannell diġà mixgħul.",
+    "step2": "Ikklikkja l-vleġġa ż-żgħira ħdejn “{panel}” biex tissettja l-kulur, il-pożizzjoni u l-lingwa.",
+    "step3": "Agħżel “Save” fuq nett, fuq il-lemin. Il-pannell issa huwa attiv fit-tema ppubblikata tiegħek.",
+    "off": "Biex titfi l-pannell, iftaħ l-editur tat-tema, agħżel “App embeds” fuq ix-xellug, itfi “{panel}” u aħżen. Il-pannell ma jistax jintwera waqt il-ħlas, għax Shopify ma tippermettix dan hemmhekk.",
+    "good": "Tajjeb li tkun taf",
+    "links": "Fl-issettjar tista' żżid links għad-dikjarazzjoni tal-aċċessibbiltà u għall-paġna ta' kuntatt tiegħek. Il-viżitaturi mbagħad isibuhom it-tnejn fil-pannell.",
+    "addPage": "Oħloq paġna",
+    "honest": "Il-pannell jgħin lill-viżitaturi jadattaw il-ħanut tiegħek għall-bżonnijiet tagħhom. Ma jiħux post tema aċċessibbli, u waħdu ma jagħmilx ħanut konformi mal-liġi.",
+    "data": "L-app m'għandha l-ebda aċċess għall-prodotti, għall-ordnijiet jew għall-klijenti tiegħek.",
+    "help": "Għajnuna",
+    "openInShopify": "Iftaħ din l-app fl-amministrazzjoni ta' Shopify tiegħek."
+  },
+  "privacy": {
+    "title": "Privatezza",
+    "scope": "Dan l-avviż ikopri l-app għal Shopify “{app}”.",
+    "responsible": "Min hu responsabbli",
+    "country": "Georgia",
+    "merchants": "Negozjanti",
+    "merchantsServer": "L-app ma titlob l-ebda aċċess għad-data tal-ħanut. Meta tiftaħha fl-amministrazzjoni ta' Shopify, is-server tagħna jirċievi l-indirizz tal-ħanut tiegħek, token tad-dħul ta' żmien qasir mingħand Shopify, l-indirizz IP tiegħek u t-tip ta' browser tiegħek. Jużahom biex juri l-paġna u ma jaħżinhomx f'bażi tad-data.",
+    "merchantsSettings": "L-issettjar tiegħek għall-pannell huwa parti mit-tema tiegħek u jibqa' għand Shopify. Jekk tiddisinstalla l-app, il-pannell jitneħħa mill-ħanut tiegħek.",
+    "visitors": "Viżitaturi tal-ħanut tiegħek",
+    "visitorsLoad": "Il-browser tal-viżitatur jgħabbi l-pannell minn {cdn}, li jitwassal permezz ta' Cloudflare. Bħal f'kull talba tal-web, jintbagħtu l-indirizz IP, il-ħin, il-fajl mitlub u t-tip ta' browser. Il-pannell ma jużax cookies u ma jagħmel l-ebda traċċar. L-issettjar tal-viżitatur jibqa' fil-browser tiegħu stess.",
+    "visitorsSpeech": "Il-qari b'leħen għoli juża l-vuċijiet tal-browser. Jekk l-apparat ma jkollux vuċi għal-lingwa tal-paġna, il-browser jista' jibgħat it-test lill-fornitur tiegħu stess. Dettalji: {widgetPrivacy}.",
+    "widgetPrivacy": "privatezza tal-widget",
+    "requests": "Talbiet mingħand Shopify biex tintwera jew titħassar data",
+    "requestsText": "Aħna ma naħżnu l-ebda data dwar il-klijenti tiegħek, għalhekk m'hemm xejn x'ngħaddu jew x'inħassru. Nikkonfermaw dawn it-talbiet lil Shopify."
+  }
+}

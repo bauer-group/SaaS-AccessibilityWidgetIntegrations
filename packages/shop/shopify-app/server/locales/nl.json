@@ -1,0 +1,42 @@
+{
+  "panel": "Toegankelijkheidspaneel",
+  "home": {
+    "loading": "Laden …",
+    "status": "Status",
+    "active": "Ingeschakeld",
+    "inactive": "Uitgeschakeld",
+    "activeText": "Je bezoekers zien de knop van het toegankelijkheidspaneel op elke pagina van je winkel.",
+    "inactiveText": "Er ontbreekt nog één stap: schakel het paneel in de themabewerker in en sla de wijziging op.",
+    "switchOn": "Inschakelen",
+    "settings": "Instellingen wijzigen",
+    "error": "De verbinding met Shopify is mislukt",
+    "errorText": "Laad deze pagina opnieuw. Helpt dat niet, schakel dan je adblocker uit voor Shopify.",
+    "how": "Zo stel je het in",
+    "step1": "Kies “{switchOn}”. De themabewerker wordt geopend in een nieuw tabblad en het paneel is daar al ingeschakeld.",
+    "step2": "Klik op het pijltje naast “{panel}” om de kleur, positie en taal in te stellen.",
+    "step3": "Kies rechtsboven “Opslaan”. Het paneel is nu zichtbaar in je gepubliceerde thema.",
+    "off": "Wil je het paneel uitschakelen, open dan de themabewerker, kies links “App-insluitingen”, schakel “{panel}” uit en sla de wijziging op. Het paneel kan niet in de checkout worden getoond, omdat Shopify dat daar niet toestaat.",
+    "good": "Goed om te weten",
+    "links": "In de instellingen kun je je toegankelijkheidsverklaring en je contactpagina koppelen. Bezoekers vinden beide dan in het paneel.",
+    "addPage": "Pagina maken",
+    "honest": "Het paneel helpt bezoekers om je winkel aan hun behoeften aan te passen. Het vervangt geen toegankelijk thema en zorgt er op zichzelf niet voor dat een winkel aan de wet voldoet.",
+    "data": "De app heeft geen toegang tot je producten, bestellingen of klanten.",
+    "help": "Hulp",
+    "openInShopify": "Open deze app in het Shopify-beheercentrum."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "scope": "Deze privacyinformatie geldt voor de Shopify-app “{app}”.",
+    "responsible": "Wie is verantwoordelijk",
+    "country": "Georgië",
+    "merchants": "Winkeliers",
+    "merchantsServer": "De app vraagt geen toegang tot winkelgegevens. Wanneer je de app in het Shopify-beheercentrum opent, ontvangt onze server het adres van je winkel, een kort geldig aanmeldtoken van Shopify, je IP-adres en je browsertype. De server gebruikt deze gegevens om de pagina te tonen en slaat ze niet op in een database.",
+    "merchantsSettings": "Je instellingen voor het paneel horen bij je thema en blijven bij Shopify. Als je de app verwijdert, verdwijnt het paneel uit je winkel.",
+    "visitors": "Bezoekers van je winkel",
+    "visitorsLoad": "De browser van de bezoeker laadt het paneel van {cdn}, dat via Cloudflare wordt geleverd. Zoals bij elk webverzoek worden daarbij het IP-adres, het tijdstip, het opgevraagde bestand en het browsertype verzonden. Het paneel plaatst geen cookies en volgt bezoekers niet. De instellingen van de bezoeker blijven in de eigen browser.",
+    "visitorsSpeech": "De voorleesfunctie gebruikt de stemmen van de browser. Als het apparaat geen stem heeft voor de taal van de pagina, kan de browser de tekst naar de eigen leverancier sturen. Meer informatie: {widgetPrivacy}.",
+    "widgetPrivacy": "privacy van de widget",
+    "requests": "Verzoeken van Shopify om gegevens in te zien of te verwijderen",
+    "requestsText": "We slaan geen gegevens over je klanten op, dus er is niets om te verstrekken of te verwijderen. We bevestigen deze verzoeken aan Shopify."
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "panel": "Juurdepääsetavuse paneel",
+  "home": {
+    "loading": "Laadimine …",
+    "status": "Olek",
+    "active": "Sisse lülitatud",
+    "inactive": "Välja lülitatud",
+    "activeText": "Külastajad näevad juurdepääsetavuse paneeli nuppu teie poe igal lehel.",
+    "inactiveText": "Üks samm on veel puudu: lülitage paneel teemaredaktoris sisse ja salvestage.",
+    "switchOn": "Lülita sisse",
+    "settings": "Muuda seadeid",
+    "error": "Ühendus Shopifyga ebaõnnestus",
+    "errorText": "Laadige see leht uuesti. Kui see ei aita, lülitage reklaamiblokeerija Shopify jaoks välja.",
+    "how": "Kuidas paneel kasutusele võtta",
+    "step1": "Valige „{switchOn}“. Teemaredaktor avaneb uuel vahekaardil ja paneel on seal juba sisse lülitatud.",
+    "step2": "Värvi, asukoha ja keele määramiseks klõpsake väikest noolt „{panel}“ kõrval.",
+    "step3": "Valige paremal üleval „Save“. Paneel on nüüd teie avaldatud teemas nähtav.",
+    "off": "Paneeli väljalülitamiseks avage teemaredaktor, valige vasakul „App embeds“, lülitage „{panel}“ välja ja salvestage. Ostu vormistamise lehel ei saa paneeli kuvada, sest Shopify ei luba seda seal.",
+    "good": "Hea teada",
+    "links": "Seadetes saate lisada lingid oma juurdepääsetavuse avaldusele ja kontaktilehele. Külastajad leiavad siis mõlemad paneelist.",
+    "addPage": "Loo leht",
+    "honest": "Paneel aitab külastajatel kohandada teie poodi oma vajaduste järgi. See ei asenda juurdepääsetavat teemat ega taga üksi poe vastavust seadusele.",
+    "data": "Rakendusel ei ole juurdepääsu teie toodetele, tellimustele ega klientidele.",
+    "help": "Abi",
+    "openInShopify": "Avage see rakendus oma Shopify halduskeskkonnas."
+  },
+  "privacy": {
+    "title": "Privaatsus",
+    "scope": "See teave kehtib Shopify rakenduse „{app}“ kohta.",
+    "responsible": "Kes vastutab",
+    "country": "Gruusia",
+    "merchants": "Poepidajad",
+    "merchantsServer": "Rakendus ei küsi juurdepääsu poe andmetele. Kui avate selle Shopify halduskeskkonnas, saab meie server teie poe aadressi, Shopify lühiajalise sisselogimistõendi, teie IP-aadressi ja brauseri tüübi. Server kasutab neid lehe kuvamiseks ega salvesta neid andmebaasi.",
+    "merchantsSettings": "Teie paneeliseaded on osa teie teemast ja jäävad Shopifysse. Rakenduse desinstallimisel kaob paneel teie poest.",
+    "visitors": "Teie poe külastajad",
+    "visitorsLoad": "Külastaja brauser laadib paneeli aadressilt {cdn}, mille sisu edastatakse Cloudflare’i kaudu. Nagu iga veebipäringu puhul, edastatakse IP-aadress, kellaaeg, küsitud fail ja brauseri tüüp. Paneel ei salvesta küpsiseid ega jälgi külastajaid. Külastaja seaded jäävad tema enda brauserisse.",
+    "visitorsSpeech": "Ettelugemine kasutab brauseri hääli. Kui seadmes ei ole lehe keele jaoks häält, võib brauser saata teksti oma tootjale. Lisateave: {widgetPrivacy}.",
+    "widgetPrivacy": "vidina privaatsus",
+    "requests": "Shopify päringud andmete vaatamiseks või kustutamiseks",
+    "requestsText": "Me ei salvesta teie klientide kohta andmeid, seega ei ole midagi väljastada ega kustutada. Kinnitame need päringud Shopifyle."
+  }
+}

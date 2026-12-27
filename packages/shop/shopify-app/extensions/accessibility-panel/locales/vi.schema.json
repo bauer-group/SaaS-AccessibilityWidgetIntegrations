@@ -1,0 +1,104 @@
+{
+  "name": "Bảng trợ năng",
+  "groups": {
+    "appearance": "Giao diện",
+    "behavior": "Hoạt động",
+    "content": "Nội dung",
+    "features": "Chức năng"
+  },
+  "settings": {
+    "position": {
+      "label": "Vị trí",
+      "info": "Nơi nút nổi xuất hiện."
+    },
+    "offsetX": {
+      "label": "Khoảng cách ngang (px)",
+      "info": "Khoảng cách từ mép màn hình."
+    },
+    "offsetY": {
+      "label": "Khoảng cách dọc (px)",
+      "info": "Khoảng cách từ mép màn hình."
+    },
+    "primaryColor": {
+      "label": "Màu thương hiệu",
+      "info": "Màu của nút nổi."
+    },
+    "locale": {
+      "label": "Ngôn ngữ",
+      "info": "Ngôn ngữ của bảng. “Tự động” sẽ theo ngôn ngữ của trang hoặc của trình duyệt."
+    },
+    "fallbackLocale": {
+      "label": "Ngôn ngữ dự phòng",
+      "info": "Được dùng với “Tự động” khi bảng không hỗ trợ cả ngôn ngữ của trang lẫn ngôn ngữ của trình duyệt."
+    },
+    "buttonLabel": {
+      "label": "Nhãn nút",
+      "info": "Tên nút dành cho công nghệ hỗ trợ. Nếu để trống, tên mặc định theo ngôn ngữ sẽ được dùng."
+    },
+    "draggableFab": {
+      "label": "Nút có thể kéo",
+      "info": "Cho phép khách truy cập kéo nút để đổi vị trí."
+    },
+    "textSizeMode": {
+      "label": "Cách thay đổi cỡ chữ",
+      "info": "“zoom” phóng to toàn bộ trang, “rem” chỉ phóng to văn bản có kích thước tính theo rem hoặc em. Hãy dùng “rem” nếu chú giải công cụ hoặc menu xuất hiện sai vị trí."
+    },
+    "hideOnPrint": {
+      "label": "Ẩn khi in",
+      "info": "Ẩn tiện ích trên các trang được in."
+    },
+    "keyboardShortcut": {
+      "label": "Phím tắt",
+      "info": "Phím tắt để mở tiện ích (ví dụ: alt+shift+k). Nếu để trống, phím tắt sẽ bị tắt."
+    },
+    "statementUrl": {
+      "label": "Tuyên bố trợ năng",
+      "info": "Chọn trang có tuyên bố trợ năng của bạn."
+    },
+    "feedbackUrl": {
+      "label": "Báo cáo rào cản tiếp cận",
+      "info": "Chọn trang mà khách truy cập có thể liên hệ với bạn, chẳng hạn như trang liên hệ."
+    },
+    "easyLanguageUrl": {
+      "label": "Bản dễ đọc",
+      "info": "Chọn trang dễ đọc của riêng bạn. Bảng không đơn giản hóa bất kỳ văn bản nào."
+    },
+    "signLanguageUrl": {
+      "label": "Ngôn ngữ ký hiệu",
+      "info": "Chọn trang hoặc video bằng ngôn ngữ ký hiệu của riêng bạn. Bảng không dịch bất kỳ nội dung nào."
+    },
+    "disclaimer": {
+      "label": "Nội dung tuyên bố miễn trừ trách nhiệm",
+      "info": "Ghi chú ngắn hiển thị trong bảng của tiện ích."
+    }
+  },
+  "options": {
+    "bottom-right": "Dưới bên phải",
+    "bottom-left": "Dưới bên trái",
+    "top-right": "Trên bên phải",
+    "top-left": "Trên bên trái",
+    "auto": "Tự động"
+  },
+  "features_info": "Các chức năng không được đánh dấu sẽ không xuất hiện trong bảng.",
+  "features": {
+    "fontSize": "Cỡ chữ",
+    "lineHeight": "Khoảng cách dòng",
+    "letterSpacing": "Khoảng cách chữ",
+    "textSpacing": "Khoảng cách văn bản",
+    "textAlign": "Căn trái văn bản",
+    "contrast": "Độ tương phản",
+    "grayscale": "Thang độ xám",
+    "saturation": "Độ bão hòa",
+    "invertColors": "Đảo màu",
+    "dyslexiaFont": "Phông chữ dễ đọc",
+    "highlightLinks": "Làm nổi bật liên kết",
+    "pauseAnimations": "Tạm dừng hoạt ảnh",
+    "hideImages": "Ẩn hình ảnh",
+    "bigCursor": "Con trỏ lớn",
+    "focusOutline": "Viền tiêu điểm dày",
+    "readingMask": "Mặt nạ đọc",
+    "readingGuide": "Thanh dẫn đọc",
+    "tts": "Đọc to (TTS)",
+    "structureNav": "Điều hướng cấu trúc"
+  }
+}

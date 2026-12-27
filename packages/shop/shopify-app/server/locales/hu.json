@@ -1,0 +1,42 @@
+{
+  "panel": "Akadálymentességi panel",
+  "home": {
+    "loading": "Betöltés…",
+    "status": "Állapot",
+    "active": "Bekapcsolva",
+    "inactive": "Kikapcsolva",
+    "activeText": "A látogatók az áruház minden oldalán látják az akadálymentességi panel gombját.",
+    "inactiveText": "Még egy lépés hiányzik: kapcsolja be a panelt a sablonszerkesztőben, majd mentse a módosítást.",
+    "switchOn": "Bekapcsolás",
+    "settings": "Beállítások módosítása",
+    "error": "Nem sikerült kapcsolódni a Shopifyhoz",
+    "errorText": "Töltse be újra ezt az oldalt. Ha ez nem segít, kapcsolja ki a reklámblokkolót a Shopify oldalán.",
+    "how": "Így állíthatja be",
+    "step1": "Válassza a „{switchOn}” gombot. A sablonszerkesztő új lapon nyílik meg, és a panel ott már be van kapcsolva.",
+    "step2": "Kattintson az „{panel}” melletti kis nyílra a szín, az elhelyezés és a nyelv beállításához.",
+    "step3": "Válassza a jobb felső sarokban a „Save” gombot. A panel mostantól működik a közzétett sablonban.",
+    "off": "A panel kikapcsolásához nyissa meg a sablonszerkesztőt, válassza a bal oldalon az „App embeds” lehetőséget, kapcsolja ki az „{panel}” elemet, majd mentse a módosítást. A pénztároldalon a panel nem jeleníthető meg, mert a Shopify ott nem engedélyezi.",
+    "good": "Jó tudni",
+    "links": "A beállításokban megadhatja az akadálymentességi nyilatkozat és a kapcsolati oldal hivatkozását. A látogatók mindkettőt megtalálják a panelen.",
+    "addPage": "Oldal létrehozása",
+    "honest": "A panel segít a látogatóknak saját igényeikhez igazítani az áruházat. Nem helyettesíti az akadálymentes sablont, és önmagában nem teszi az áruházat a jogszabályoknak megfelelővé.",
+    "data": "Az alkalmazás nem fér hozzá a termékeihez, a rendeléseihez és a vásárlói adataihoz.",
+    "help": "Súgó",
+    "openInShopify": "Nyissa meg ezt az alkalmazást a Shopify adminfelületén."
+  },
+  "privacy": {
+    "title": "Adatvédelem",
+    "scope": "Ez a tájékoztató a „{app}” nevű Shopify-alkalmazásra vonatkozik.",
+    "responsible": "Ki a felelős",
+    "country": "Grúzia",
+    "merchants": "Kereskedők",
+    "merchantsServer": "Az alkalmazás nem kér hozzáférést az áruház adataihoz. Amikor megnyitja a Shopify adminfelületén, a szerverünk megkapja az áruház címét, egy rövid ideig érvényes bejelentkezési tokent a Shopifytól, valamint az Ön IP-címét és böngészőjének típusát. Ezeket az oldal megjelenítéséhez használja, és nem tárolja adatbázisban.",
+    "merchantsSettings": "A panel beállításai a sablon részét képezik, és a Shopifynál maradnak. Az alkalmazás eltávolításakor a panel eltűnik az áruházból.",
+    "visitors": "Az áruház látogatói",
+    "visitorsLoad": "A látogató böngészője a {cdn} címről tölti be a panelt, a kiszolgálás a Cloudflare-en keresztül történik. Mint minden webes kérésnél, ilyenkor is továbbítódik az IP-cím, az időpont, a kért fájl és a böngésző típusa. A panel nem használ sütiket, és nem követi a látogatókat. A látogató beállításai a saját böngészőjében maradnak.",
+    "visitorsSpeech": "A felolvasás a böngésző hangjait használja. Ha az eszközön nincs hang az oldal nyelvéhez, a böngésző elküldheti a szöveget a saját gyártójának. Részletek: {widgetPrivacy}.",
+    "widgetPrivacy": "a widget adatvédelmi tájékoztatója",
+    "requests": "A Shopify adatbetekintési és adattörlési kérései",
+    "requestsText": "Nem tárolunk adatokat a vásárlóiról, ezért nincs mit kiadni vagy törölni. Az ilyen kéréseket visszaigazoljuk a Shopifynak."
+  }
+}

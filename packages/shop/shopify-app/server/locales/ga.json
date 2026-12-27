@@ -1,0 +1,42 @@
+{
+  "panel": "Painéal inrochtaineachta",
+  "home": {
+    "loading": "Á lódáil …",
+    "status": "Stádas",
+    "active": "Ar siúl",
+    "inactive": "Múchta",
+    "activeText": "Feiceann do chuairteoirí cnaipe an phainéil inrochtaineachta ar gach leathanach de do shiopa.",
+    "inactiveText": "Tá céim amháin fágtha: cuir an painéal ar siúl san eagarthóir téama agus sábháil.",
+    "switchOn": "Cuir ar siúl",
+    "settings": "Athraigh na socruithe",
+    "error": "Theip ar an gceangal le Shopify",
+    "errorText": "Athlódáil an leathanach seo. Mura gcabhraíonn sé sin, múch do bhlocálaí fógraí do Shopify.",
+    "how": "Conas é a shocrú",
+    "step1": "Roghnaigh “{switchOn}”. Osclaítear an t-eagarthóir téama i gcluaisín nua, agus an painéal ar siúl ann cheana féin.",
+    "step2": "Cliceáil an tsaighead bheag in aice le “{panel}” chun an dath, an suíomh agus an teanga a shocrú.",
+    "step3": "Roghnaigh “Save” ag an mbarr ar dheis. Tá an painéal beo anois i do théama foilsithe.",
+    "off": "Chun an painéal a mhúchadh, oscail an t-eagarthóir téama, roghnaigh “App embeds” ar chlé, múch “{panel}” agus sábháil. Ní féidir an painéal a thaispeáint ar leathanach na híocaíochta, mar ní cheadaíonn Shopify ansin é.",
+    "good": "Eolas úsáideach",
+    "links": "Sna socruithe is féidir leat nasc a chur le do ráiteas inrochtaineachta agus le do leathanach teagmhála. Beidh an dá cheann le fáil ag cuairteoirí sa phainéal ansin.",
+    "addPage": "Cruthaigh leathanach",
+    "honest": "Cabhraíonn an painéal le cuairteoirí do shiopa a chur in oiriúint dá gcuid riachtanas. Ní ghlacann sé áit téama inrochtana, agus ní leor é leis féin chun go gcomhlíonfadh siopa an dlí.",
+    "data": "Níl rochtain ag an aip ar do tháirgí, ar d’orduithe ná ar do chustaiméirí.",
+    "help": "Cabhair",
+    "openInShopify": "Oscail an aip seo i do riarachán Shopify."
+  },
+  "privacy": {
+    "title": "Príobháideachas",
+    "scope": "Baineann an fógra seo leis an aip Shopify “{app}”.",
+    "responsible": "Cé atá freagrach",
+    "country": "An tSeoirsia",
+    "merchants": "Trádálaithe",
+    "merchantsServer": "Ní iarrann an aip rochtain ar shonraí an tsiopa. Nuair a osclaíonn tú í i riarachán Shopify, faigheann ár bhfreastalaí seoladh do shiopa, comhartha gearrshaolach sínithe isteach ó Shopify, do sheoladh IP agus cineál do bhrabhsálaí. Úsáideann sé iad chun an leathanach a thaispeáint agus ní stórálann sé i mbunachar sonraí iad.",
+    "merchantsSettings": "Is cuid de do théama iad do shocruithe don phainéal agus fanann siad ag Shopify. Má dhíshuiteálann tú an aip, baintear an painéal de do shiopa.",
+    "visitors": "Cuairteoirí do shiopa",
+    "visitorsLoad": "Lódálann brabhsálaí an chuairteora an painéal ó {cdn}, a sheachadtar trí Cloudflare. Mar a tharlaíonn le gach iarratas gréasáin, seoltar an seoladh IP, an t-am, an comhad a iarradh agus cineál an bhrabhsálaí. Ní shocraíonn an painéal aon fhianán agus ní dhéanann sé aon rianú. Fanann socruithe an chuairteora ina bhrabhsálaí féin.",
+    "visitorsSpeech": "Úsáideann an léamh os ard guthanna an bhrabhsálaí. Mura bhfuil guth ag an ngléas do theanga an leathanaigh, d’fhéadfadh an brabhsálaí an téacs a sheoladh chuig a dhéantóir féin. Tuilleadh eolais: {widgetPrivacy}.",
+    "widgetPrivacy": "príobháideachas na giuirléide",
+    "requests": "Iarratais ó Shopify chun sonraí a fheiceáil nó a scriosadh",
+    "requestsText": "Ní stórálaimid aon sonraí faoi do chustaiméirí, mar sin níl aon rud le tabhairt ar láimh ná le scriosadh. Deimhnímid na hiarratais sin do Shopify."
+  }
+}

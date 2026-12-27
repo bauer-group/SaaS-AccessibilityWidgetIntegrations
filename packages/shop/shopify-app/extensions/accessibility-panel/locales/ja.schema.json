@@ -1,0 +1,104 @@
+{
+  "name": "アクセシビリティパネル",
+  "groups": {
+    "appearance": "外観",
+    "behavior": "動作",
+    "content": "コンテンツ",
+    "features": "機能"
+  },
+  "settings": {
+    "position": {
+      "label": "位置",
+      "info": "フローティングボタンを表示する場所です。"
+    },
+    "offsetX": {
+      "label": "横方向の余白 (px)",
+      "info": "画面の端からの距離です。"
+    },
+    "offsetY": {
+      "label": "縦方向の余白 (px)",
+      "info": "画面の端からの距離です。"
+    },
+    "primaryColor": {
+      "label": "ブランドカラー",
+      "info": "フローティングボタンの色です。"
+    },
+    "locale": {
+      "label": "言語",
+      "info": "パネルの言語です。「自動」では、ページまたはブラウザの言語に合わせます。"
+    },
+    "fallbackLocale": {
+      "label": "代替言語",
+      "info": "「自動」で、パネルがページの言語にもブラウザの言語にも対応していない場合に使用されます。"
+    },
+    "buttonLabel": {
+      "label": "ボタンのラベル",
+      "info": "支援技術に伝わるボタンの名前です。空欄の場合は、各言語の標準の名前を使用します。"
+    },
+    "draggableFab": {
+      "label": "ボタンの移動を許可",
+      "info": "訪問者がボタンをドラッグして位置を変えられるようにします。"
+    },
+    "textSizeMode": {
+      "label": "文字サイズの変更方法",
+      "info": "「zoom」はページ全体を拡大し、「rem」はremまたはemで指定された文字だけを拡大します。ツールチップやメニューの表示位置がずれる場合は「rem」を使用してください。"
+    },
+    "hideOnPrint": {
+      "label": "印刷時に非表示",
+      "info": "印刷したページにウィジェットを表示しません。"
+    },
+    "keyboardShortcut": {
+      "label": "キーボードショートカット",
+      "info": "ウィジェットを開くショートカットです (例: alt+shift+k)。空欄にすると無効になります。"
+    },
+    "statementUrl": {
+      "label": "アクセシビリティ声明",
+      "info": "アクセシビリティ声明を掲載しているページを選択してください。"
+    },
+    "feedbackUrl": {
+      "label": "アクセシビリティの問題を報告",
+      "info": "お問い合わせページなど、訪問者が連絡できるページを選択してください。"
+    },
+    "easyLanguageUrl": {
+      "label": "わかりやすい版",
+      "info": "わかりやすい言葉で書かれた自社のページを選択してください。パネルが文章をやさしく書き換えることはありません。"
+    },
+    "signLanguageUrl": {
+      "label": "手話",
+      "info": "手話による自社のページまたは動画を選択してください。パネルが翻訳を行うことはありません。"
+    },
+    "disclaimer": {
+      "label": "免責事項のテキスト",
+      "info": "ウィジェットのパネルに表示される短い注記です。"
+    }
+  },
+  "options": {
+    "bottom-right": "右下",
+    "bottom-left": "左下",
+    "top-right": "右上",
+    "top-left": "左上",
+    "auto": "自動"
+  },
+  "features_info": "チェックが入っていない機能は、パネルに表示されません。",
+  "features": {
+    "fontSize": "文字サイズ",
+    "lineHeight": "行間",
+    "letterSpacing": "字間",
+    "textSpacing": "テキスト間隔",
+    "textAlign": "テキストを左揃え",
+    "contrast": "コントラスト",
+    "grayscale": "グレースケール",
+    "saturation": "彩度",
+    "invertColors": "色を反転",
+    "dyslexiaFont": "読みやすいフォント",
+    "highlightLinks": "リンクを強調",
+    "pauseAnimations": "アニメーションを停止",
+    "hideImages": "画像を非表示",
+    "bigCursor": "大きいカーソル",
+    "focusOutline": "太いフォーカス枠",
+    "readingMask": "リーディングマスク",
+    "readingGuide": "リーディングガイド",
+    "tts": "読み上げ(TTS)",
+    "structureNav": "構造ナビゲーション"
+  }
+}

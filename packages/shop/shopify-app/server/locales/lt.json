@@ -1,0 +1,42 @@
+{
+  "panel": "Prieinamumo skydelis",
+  "home": {
+    "loading": "Įkeliama…",
+    "status": "Būsena",
+    "active": "Įjungtas",
+    "inactive": "Išjungtas",
+    "activeText": "Lankytojai mato prieinamumo skydelio mygtuką kiekviename jūsų parduotuvės puslapyje.",
+    "inactiveText": "Liko vienas žingsnis: temos rengyklėje įjunkite skydelį ir išsaugokite pakeitimus.",
+    "switchOn": "Įjungti",
+    "settings": "Keisti nustatymus",
+    "error": "Nepavyko užmegzti ryšio su „Shopify“",
+    "errorText": "Įkelkite šį puslapį iš naujo. Jei tai nepadeda, išjunkite reklamos blokavimo priemonę „Shopify“ svetainėje.",
+    "how": "Kaip nustatyti skydelį",
+    "step1": "Pasirinkite „{switchOn}“. Naujame skirtuke atsidarys temos rengyklė, kurioje skydelis jau bus įjungtas.",
+    "step2": "Spustelėkite mažą rodyklę šalia „{panel}“, kad nustatytumėte spalvą, padėtį ir kalbą.",
+    "step3": "Viršuje dešinėje pasirinkite „Save“. Dabar skydelis veikia jūsų paskelbtoje temoje.",
+    "off": "Norėdami išjungti skydelį, atidarykite temos rengyklę, kairėje pasirinkite „App embeds“, išjunkite „{panel}“ ir išsaugokite pakeitimus. Atsiskaitymo puslapyje skydelio rodyti negalima, nes „Shopify“ to neleidžia.",
+    "good": "Naudinga žinoti",
+    "links": "Nustatymuose galite pridėti nuorodas į savo pareiškimą dėl prieinamumo ir kontaktų puslapį. Lankytojai abi nuorodas ras skydelyje.",
+    "addPage": "Sukurti puslapį",
+    "honest": "Skydelis padeda lankytojams pritaikyti jūsų parduotuvę savo poreikiams. Jis nepakeičia prieinamos temos ir pats savaime neužtikrina, kad parduotuvė atitiktų teisės aktų reikalavimus.",
+    "data": "Programėlė neturi prieigos prie jūsų prekių, užsakymų ir klientų duomenų.",
+    "help": "Pagalba",
+    "openInShopify": "Atidarykite šią programėlę savo „Shopify“ administravimo srityje."
+  },
+  "privacy": {
+    "title": "Privatumas",
+    "scope": "Šis pranešimas taikomas „Shopify“ programėlei „{app}“.",
+    "responsible": "Kas atsakingas",
+    "country": "Sakartvelas",
+    "merchants": "Prekybininkai",
+    "merchantsServer": "Programėlė neprašo prieigos prie parduotuvės duomenų. Kai ją atidarote „Shopify“ administravimo srityje, mūsų serveris gauna jūsų parduotuvės adresą, trumpai galiojantį „Shopify“ prisijungimo raktą, jūsų IP adresą ir naršyklės tipą. Šiuos duomenis jis naudoja puslapiui parodyti ir jų nesaugo duomenų bazėje.",
+    "merchantsSettings": "Jūsų skydelio nustatymai yra temos dalis ir lieka „Shopify“ sistemoje. Pašalinus programėlę, skydelis dingsta iš jūsų parduotuvės.",
+    "visitors": "Jūsų parduotuvės lankytojai",
+    "visitorsLoad": "Lankytojo naršyklė įkelia skydelį iš {cdn}; jis pateikiamas per „Cloudflare“. Kaip ir kiekvienos žiniatinklio užklausos metu, perduodamas IP adresas, laikas, prašomas failas ir naršyklės tipas. Skydelis nenaudoja slapukų ir neseka lankytojų. Lankytojo nustatymai lieka jo paties naršyklėje.",
+    "visitorsSpeech": "Skaitymo garsiai funkcija naudoja naršyklės balsus. Jei įrenginyje nėra balso puslapio kalbai, naršyklė gali nusiųsti tekstą savo gamintojui. Išsamiau: {widgetPrivacy}.",
+    "widgetPrivacy": "valdiklio privatumo informacija",
+    "requests": "„Shopify“ užklausos peržiūrėti arba ištrinti duomenis",
+    "requestsText": "Mes nesaugome jokių duomenų apie jūsų klientus, todėl nėra ko pateikti ar ištrinti. Tokių užklausų gavimą „Shopify“ patvirtiname."
+  }
+}

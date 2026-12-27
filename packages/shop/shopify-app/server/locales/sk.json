@@ -1,0 +1,42 @@
+{
+  "panel": "Panel prístupnosti",
+  "home": {
+    "loading": "Načítava sa…",
+    "status": "Stav",
+    "active": "Zapnuté",
+    "inactive": "Vypnuté",
+    "activeText": "Návštevníci vidia tlačidlo panela prístupnosti na každej stránke vášho obchodu.",
+    "inactiveText": "Chýba jeden krok: zapnite panel v editore tém a uložte zmeny.",
+    "switchOn": "Zapnúť",
+    "settings": "Zmeniť nastavenia",
+    "error": "Spojenie so Shopify zlyhalo",
+    "errorText": "Načítajte túto stránku znova. Ak to nepomôže, vypnite pre Shopify blokovanie reklám.",
+    "how": "Ako panel nastaviť",
+    "step1": "Vyberte „{switchOn}“. Editor tém sa otvorí na novej karte a panel v ňom už bude zapnutý.",
+    "step2": "Kliknutím na malú šípku vedľa položky „{panel}“ nastavíte farbu, umiestnenie a jazyk.",
+    "step3": "Vpravo hore vyberte „Save“. Panel je teraz aktívny vo vašej publikovanej téme.",
+    "off": "Ak chcete panel vypnúť, otvorte editor tém, vľavo vyberte „App embeds“, vypnite položku „{panel}“ a uložte zmeny. V pokladni sa panel zobraziť nedá, pretože to tam Shopify neumožňuje.",
+    "good": "Dobré vedieť",
+    "links": "V nastaveniach môžete pridať odkaz na svoje vyhlásenie o prístupnosti a na kontaktnú stránku. Návštevníci potom oboje nájdu v paneli.",
+    "addPage": "Vytvoriť stránku",
+    "honest": "Panel pomáha návštevníkom prispôsobiť si váš obchod podľa ich potrieb. Nenahrádza prístupnú tému a sám osebe nezabezpečí, že obchod spĺňa zákonné požiadavky.",
+    "data": "Aplikácia nemá prístup k vašim produktom, objednávkam ani zákazníkom.",
+    "help": "Pomoc",
+    "openInShopify": "Otvorte túto aplikáciu v administrácii Shopify."
+  },
+  "privacy": {
+    "title": "Ochrana súkromia",
+    "scope": "Tieto informácie sa týkajú aplikácie pre Shopify „{app}“.",
+    "responsible": "Kto je zodpovedný",
+    "country": "Gruzínsko",
+    "merchants": "Obchodníci",
+    "merchantsServer": "Aplikácia nežiada o prístup k údajom obchodu. Keď ju otvoríte v administrácii Shopify, náš server dostane adresu vášho obchodu, krátkodobý prihlasovací token od Shopify, vašu IP adresu a typ prehliadača. Použije ich na zobrazenie stránky a neukladá ich do databázy.",
+    "merchantsSettings": "Vaše nastavenia panela sú súčasťou témy a zostávajú v Shopify. Odinštalovaním aplikácie sa panel z obchodu odstráni.",
+    "visitors": "Návštevníci vášho obchodu",
+    "visitorsLoad": "Prehliadač návštevníka načíta panel z adresy {cdn} prostredníctvom služby Cloudflare. Ako pri každej webovej požiadavke sa prenáša IP adresa, čas, požadovaný súbor a typ prehliadača. Panel neukladá žiadne súbory cookie a návštevníkov nesleduje. Nastavenia návštevníka zostávajú v jeho vlastnom prehliadači.",
+    "visitorsSpeech": "Čítanie nahlas používa hlasy prehliadača. Ak zariadenie nemá hlas pre jazyk stránky, prehliadač môže odoslať text svojmu výrobcovi. Podrobnosti: {widgetPrivacy}.",
+    "widgetPrivacy": "ochrana súkromia vo widgete",
+    "requests": "Žiadosti od Shopify o zobrazenie alebo vymazanie údajov",
+    "requestsText": "O vašich zákazníkoch neukladáme žiadne údaje, takže nie je čo poskytnúť ani vymazať. Tieto žiadosti Shopify potvrdzujeme."
+  }
+}

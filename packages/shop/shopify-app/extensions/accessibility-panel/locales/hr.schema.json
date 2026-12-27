@@ -1,0 +1,104 @@
+{
+  "name": "Ploča za pristupačnost",
+  "groups": {
+    "appearance": "Izgled",
+    "behavior": "Ponašanje",
+    "content": "Sadržaj",
+    "features": "Funkcije"
+  },
+  "settings": {
+    "position": {
+      "label": "Položaj",
+      "info": "Mjesto na kojem se prikazuje plutajući gumb."
+    },
+    "offsetX": {
+      "label": "Vodoravni odmak (px)",
+      "info": "Udaljenost od ruba zaslona."
+    },
+    "offsetY": {
+      "label": "Okomiti odmak (px)",
+      "info": "Udaljenost od ruba zaslona."
+    },
+    "primaryColor": {
+      "label": "Boja robne marke",
+      "info": "Boja plutajućeg gumba."
+    },
+    "locale": {
+      "label": "Jezik",
+      "info": "Jezik ploče. Opcija „Automatski” prati jezik stranice ili preglednika."
+    },
+    "fallbackLocale": {
+      "label": "Zamjenski jezik",
+      "info": "Koristi se uz opciju „Automatski” kada ploča ne podržava ni jezik stranice ni jezik preglednika."
+    },
+    "buttonLabel": {
+      "label": "Oznaka gumba",
+      "info": "Oznaka gumba za čitače zaslona. Prazno polje znači zadani tekst na jeziku ploče."
+    },
+    "draggableFab": {
+      "label": "Pomični gumb",
+      "info": "Omogućuje posjetiteljima da povuku gumb na drugo mjesto."
+    },
+    "textSizeMode": {
+      "label": "Način promjene veličine slova",
+      "info": "„zoom” povećava cijelu stranicu, a „rem” samo tekst čija je veličina zadana u jedinicama rem ili em. Odaberite „rem” ako se opisi alata ili izbornici prikazuju na pogrešnom mjestu."
+    },
+    "hideOnPrint": {
+      "label": "Sakrij pri ispisu",
+      "info": "Skriva widget na ispisanim stranicama."
+    },
+    "keyboardShortcut": {
+      "label": "Tipkovni prečac",
+      "info": "Prečac za otvaranje widgeta (npr. alt+shift+k). Prazno polje onemogućuje prečac."
+    },
+    "statementUrl": {
+      "label": "Izjava o pristupačnosti",
+      "info": "Odaberite stranicu sa svojom izjavom o pristupačnosti."
+    },
+    "feedbackUrl": {
+      "label": "Prijavi prepreku",
+      "info": "Odaberite stranicu na kojoj vam se posjetitelji mogu obratiti, na primjer stranicu za kontakt."
+    },
+    "easyLanguageUrl": {
+      "label": "Lako razumljivo",
+      "info": "Odaberite vlastitu stranicu s lako razumljivim tekstom. Ploča ne pojednostavnjuje tekst."
+    },
+    "signLanguageUrl": {
+      "label": "Znakovni jezik",
+      "info": "Odaberite vlastitu stranicu ili videozapis na znakovnom jeziku. Ploča ništa ne prevodi."
+    },
+    "disclaimer": {
+      "label": "Tekst o odricanju od odgovornosti",
+      "info": "Kratka napomena prikazana na ploči widgeta."
+    }
+  },
+  "options": {
+    "bottom-right": "Dolje desno",
+    "bottom-left": "Dolje lijevo",
+    "top-right": "Gore desno",
+    "top-left": "Gore lijevo",
+    "auto": "Automatski"
+  },
+  "features_info": "Funkcije bez kvačice ne prikazuju se na ploči.",
+  "features": {
+    "fontSize": "Veličina slova",
+    "lineHeight": "Prored",
+    "letterSpacing": "Razmak između slova",
+    "textSpacing": "Razmaci u tekstu",
+    "textAlign": "Poravnaj tekst lijevo",
+    "contrast": "Kontrast",
+    "grayscale": "Nijanse sive",
+    "saturation": "Zasićenost",
+    "invertColors": "Invertiraj boje",
+    "dyslexiaFont": "Čitljiv font",
+    "highlightLinks": "Istakni poveznice",
+    "pauseAnimations": "Pauziraj animacije",
+    "hideImages": "Sakrij slike",
+    "bigCursor": "Veliki pokazivač",
+    "focusOutline": "Debeli okvir fokusa",
+    "readingMask": "Maska za čitanje",
+    "readingGuide": "Ravnalo za čitanje",
+    "tts": "Čitanje naglas (TTS)",
+    "structureNav": "Navigacija po strukturi"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "name": "Panel aksesibilitas",
+  "groups": {
+    "appearance": "Tampilan",
+    "behavior": "Perilaku",
+    "content": "Konten",
+    "features": "Fungsi"
+  },
+  "settings": {
+    "position": {
+      "label": "Posisi",
+      "info": "Tempat tombol mengambang muncul."
+    },
+    "offsetX": {
+      "label": "Jarak horizontal (px)",
+      "info": "Jarak dari tepi layar."
+    },
+    "offsetY": {
+      "label": "Jarak vertikal (px)",
+      "info": "Jarak dari tepi layar."
+    },
+    "primaryColor": {
+      "label": "Warna merek",
+      "info": "Warna tombol mengambang."
+    },
+    "locale": {
+      "label": "Bahasa",
+      "info": "Bahasa panel. “Otomatis” mengikuti bahasa halaman atau bahasa browser."
+    },
+    "fallbackLocale": {
+      "label": "Bahasa cadangan",
+      "info": "Digunakan dengan “Otomatis” jika panel tidak mendukung bahasa halaman maupun bahasa browser."
+    },
+    "buttonLabel": {
+      "label": "Label tombol",
+      "info": "Nama tombol untuk teknologi bantu. Jika kosong, nama bawaan sesuai bahasa akan digunakan."
+    },
+    "draggableFab": {
+      "label": "Tombol dapat digeser",
+      "info": "Izinkan pengunjung menggeser tombol untuk mengubah posisinya."
+    },
+    "textSizeMode": {
+      "label": "Metode ukuran huruf",
+      "info": "“zoom” memperbesar seluruh halaman, “rem” hanya memperbesar teks yang ukurannya memakai rem atau em. Gunakan “rem” jika tooltip atau menu muncul di tempat yang salah."
+    },
+    "hideOnPrint": {
+      "label": "Sembunyikan saat mencetak",
+      "info": "Sembunyikan widget di halaman yang dicetak."
+    },
+    "keyboardShortcut": {
+      "label": "Pintasan keyboard",
+      "info": "Pintasan untuk membuka widget (misalnya alt+shift+k). Kosongkan untuk menonaktifkan."
+    },
+    "statementUrl": {
+      "label": "Pernyataan aksesibilitas",
+      "info": "Pilih halaman yang berisi pernyataan aksesibilitas Anda."
+    },
+    "feedbackUrl": {
+      "label": "Laporkan hambatan",
+      "info": "Pilih halaman tempat pengunjung dapat menghubungi Anda, misalnya halaman kontak Anda."
+    },
+    "easyLanguageUrl": {
+      "label": "Versi mudah dibaca",
+      "info": "Pilih halaman versi mudah dibaca milik Anda sendiri. Panel tidak menyederhanakan teks apa pun."
+    },
+    "signLanguageUrl": {
+      "label": "Bahasa isyarat",
+      "info": "Pilih halaman atau video bahasa isyarat milik Anda sendiri. Panel tidak menerjemahkan apa pun."
+    },
+    "disclaimer": {
+      "label": "Teks penafian",
+      "info": "Catatan singkat yang ditampilkan di panel widget."
+    }
+  },
+  "options": {
+    "bottom-right": "Kanan bawah",
+    "bottom-left": "Kiri bawah",
+    "top-right": "Kanan atas",
+    "top-left": "Kiri atas",
+    "auto": "Otomatis"
+  },
+  "features_info": "Fungsi tanpa tanda centang tidak muncul di panel.",
+  "features": {
+    "fontSize": "Ukuran huruf",
+    "lineHeight": "Tinggi baris",
+    "letterSpacing": "Jarak huruf",
+    "textSpacing": "Jarak teks",
+    "textAlign": "Ratakan teks ke kiri",
+    "contrast": "Kontras",
+    "grayscale": "Skala abu-abu",
+    "saturation": "Saturasi",
+    "invertColors": "Balik warna",
+    "dyslexiaFont": "Font mudah dibaca",
+    "highlightLinks": "Sorot tautan",
+    "pauseAnimations": "Jeda animasi",
+    "hideImages": "Sembunyikan gambar",
+    "bigCursor": "Kursor besar",
+    "focusOutline": "Garis fokus tebal",
+    "readingMask": "Masker baca",
+    "readingGuide": "Pemandu baca",
+    "tts": "Baca nyaring (TTS)",
+    "structureNav": "Navigasi struktur"
+  }
+}

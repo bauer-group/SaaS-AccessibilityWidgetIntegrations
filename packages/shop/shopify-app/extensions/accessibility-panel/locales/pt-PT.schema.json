@@ -1,0 +1,104 @@
+{
+  "name": "Painel de acessibilidade",
+  "groups": {
+    "appearance": "Aspeto",
+    "behavior": "Comportamento",
+    "content": "Conteúdo",
+    "features": "Funcionalidades"
+  },
+  "settings": {
+    "position": {
+      "label": "Posição",
+      "info": "Onde aparece o botão flutuante."
+    },
+    "offsetX": {
+      "label": "Distância horizontal (px)",
+      "info": "Distância até à margem do ecrã."
+    },
+    "offsetY": {
+      "label": "Distância vertical (px)",
+      "info": "Distância até à margem do ecrã."
+    },
+    "primaryColor": {
+      "label": "Cor da marca",
+      "info": "Cor do botão flutuante."
+    },
+    "locale": {
+      "label": "Idioma",
+      "info": "Idioma do painel. «Automático» segue o idioma da página ou do navegador."
+    },
+    "fallbackLocale": {
+      "label": "Idioma alternativo",
+      "info": "Utilizado com «Automático» quando o painel não suporta nem o idioma da página nem o do navegador."
+    },
+    "buttonLabel": {
+      "label": "Etiqueta do botão",
+      "info": "Etiqueta acessível do botão. Se ficar vazia, é utilizado o texto predefinido no idioma do painel."
+    },
+    "draggableFab": {
+      "label": "Botão arrastável",
+      "info": "Permite que os visitantes arrastem o botão para o mudar de sítio."
+    },
+    "textSizeMode": {
+      "label": "Método de ampliação do texto",
+      "info": "«zoom» amplia toda a página; «rem», apenas o texto definido em rem ou em. Utilize «rem» se os menus ou as dicas aparecerem no sítio errado."
+    },
+    "hideOnPrint": {
+      "label": "Ocultar na impressão",
+      "info": "Oculta o widget nas páginas impressas."
+    },
+    "keyboardShortcut": {
+      "label": "Atalho de teclado",
+      "info": "Atalho para abrir o widget (por ex., alt+shift+k). Deixe vazio para o desativar."
+    },
+    "statementUrl": {
+      "label": "Declaração de acessibilidade",
+      "info": "Escolha a página com a sua declaração de acessibilidade."
+    },
+    "feedbackUrl": {
+      "label": "Comunicar uma barreira",
+      "info": "Escolha a página onde os visitantes o podem contactar, por exemplo, a sua página de contacto."
+    },
+    "easyLanguageUrl": {
+      "label": "Leitura fácil",
+      "info": "Escolha a sua própria página em leitura fácil. O painel não simplifica nenhum texto."
+    },
+    "signLanguageUrl": {
+      "label": "Língua gestual",
+      "info": "Escolha a sua própria página ou vídeo em língua gestual. O painel não traduz nada."
+    },
+    "disclaimer": {
+      "label": "Texto de exclusão de responsabilidade",
+      "info": "Nota breve apresentada no painel do widget."
+    }
+  },
+  "options": {
+    "bottom-right": "Inferior direito",
+    "bottom-left": "Inferior esquerdo",
+    "top-right": "Superior direito",
+    "top-left": "Superior esquerdo",
+    "auto": "Automático"
+  },
+  "features_info": "As funcionalidades não assinaladas não aparecem no painel.",
+  "features": {
+    "fontSize": "Tamanho do texto",
+    "lineHeight": "Espaçamento entre linhas",
+    "letterSpacing": "Espaçamento entre letras",
+    "textSpacing": "Espaçamento do texto",
+    "textAlign": "Alinhar texto à esquerda",
+    "contrast": "Contraste",
+    "grayscale": "Tons de cinzento",
+    "saturation": "Saturação",
+    "invertColors": "Inverter cores",
+    "dyslexiaFont": "Tipo de letra legível",
+    "highlightLinks": "Realçar ligações",
+    "pauseAnimations": "Pausar animações",
+    "hideImages": "Ocultar imagens",
+    "bigCursor": "Cursor grande",
+    "focusOutline": "Contorno de foco espesso",
+    "readingMask": "Máscara de leitura",
+    "readingGuide": "Guia de leitura",
+    "tts": "Ler em voz alta (TTS)",
+    "structureNav": "Navegação por estrutura"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "name": "无障碍面板",
+  "groups": {
+    "appearance": "外观",
+    "behavior": "行为",
+    "content": "内容",
+    "features": "功能"
+  },
+  "settings": {
+    "position": {
+      "label": "位置",
+      "info": "悬浮按钮显示的位置。"
+    },
+    "offsetX": {
+      "label": "水平边距 (px)",
+      "info": "与屏幕边缘的距离。"
+    },
+    "offsetY": {
+      "label": "垂直边距 (px)",
+      "info": "与屏幕边缘的距离。"
+    },
+    "primaryColor": {
+      "label": "品牌颜色",
+      "info": "悬浮按钮的颜色。"
+    },
+    "locale": {
+      "label": "语言",
+      "info": "面板的语言。“自动”会跟随页面或浏览器的语言。"
+    },
+    "fallbackLocale": {
+      "label": "备用语言",
+      "info": "选择“自动”时，如果面板既不支持页面的语言，也不支持浏览器的语言，则使用此语言。"
+    },
+    "buttonLabel": {
+      "label": "按钮标签",
+      "info": "供辅助技术识别的按钮名称。留空则使用相应语言的默认名称。"
+    },
+    "draggableFab": {
+      "label": "可拖动按钮",
+      "info": "允许访客拖动按钮来调整其位置。"
+    },
+    "textSizeMode": {
+      "label": "字号调整方式",
+      "info": "“zoom”会放大整个页面，“rem”只放大以 rem 或 em 为单位的文字。如果提示框或菜单的显示位置不正确，请使用“rem”。"
+    },
+    "hideOnPrint": {
+      "label": "打印时隐藏",
+      "info": "在打印的页面上隐藏小组件。"
+    },
+    "keyboardShortcut": {
+      "label": "键盘快捷键",
+      "info": "用于打开小组件的快捷键（例如 alt+shift+k）。留空则停用。"
+    },
+    "statementUrl": {
+      "label": "无障碍声明",
+      "info": "选择包含您的无障碍声明的页面。"
+    },
+    "feedbackUrl": {
+      "label": "报告无障碍问题",
+      "info": "选择访客可以与您联系的页面，例如您的联系页面。"
+    },
+    "easyLanguageUrl": {
+      "label": "易读版",
+      "info": "选择您自己的易读版页面。面板不会简化任何文字。"
+    },
+    "signLanguageUrl": {
+      "label": "手语",
+      "info": "选择您自己的手语页面或视频。面板不会翻译任何内容。"
+    },
+    "disclaimer": {
+      "label": "免责声明文字",
+      "info": "显示在小组件面板中的简短说明。"
+    }
+  },
+  "options": {
+    "bottom-right": "右下",
+    "bottom-left": "左下",
+    "top-right": "右上",
+    "top-left": "左上",
+    "auto": "自动"
+  },
+  "features_info": "未勾选的功能不会显示在面板中。",
+  "features": {
+    "fontSize": "字号",
+    "lineHeight": "行距",
+    "letterSpacing": "字距",
+    "textSpacing": "文本间距",
+    "textAlign": "文本左对齐",
+    "contrast": "对比度",
+    "grayscale": "灰度",
+    "saturation": "饱和度",
+    "invertColors": "反色",
+    "dyslexiaFont": "易读字体",
+    "highlightLinks": "突出显示链接",
+    "pauseAnimations": "暂停动画",
+    "hideImages": "隐藏图片",
+    "bigCursor": "大光标",
+    "focusOutline": "粗焦点框",
+    "readingMask": "阅读遮罩",
+    "readingGuide": "阅读引导",
+    "tts": "朗读（文本转语音）",
+    "structureNav": "结构导航"
+  }
+}

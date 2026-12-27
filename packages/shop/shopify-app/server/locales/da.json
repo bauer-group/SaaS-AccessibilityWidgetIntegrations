@@ -1,0 +1,42 @@
+{
+  "panel": "Tilgængelighedspanel",
+  "home": {
+    "loading": "Indlæser …",
+    "status": "Status",
+    "active": "Slået til",
+    "inactive": "Slået fra",
+    "activeText": "Dine besøgende ser tilgængelighedspanelets knap på alle sider i din butik.",
+    "inactiveText": "Der mangler ét trin: Slå panelet til i temaeditoren, og gem.",
+    "switchOn": "Slå til",
+    "settings": "Skift indstillinger",
+    "error": "Der kunne ikke oprettes forbindelse til Shopify",
+    "errorText": "Genindlæs denne side. Hvis det ikke hjælper, skal du slå din annonceblokering fra for Shopify.",
+    "how": "Sådan kommer du i gang",
+    "step1": "Vælg ”{switchOn}”. Temaeditoren åbner i en ny fane, hvor panelet allerede er slået til.",
+    "step2": "Klik på den lille pil ud for ”{panel}” for at indstille farve, placering og sprog.",
+    "step3": "Vælg ”Gem” øverst til højre. Panelet er nu synligt i dit offentliggjorte tema.",
+    "off": "Hvis du vil slå panelet fra, skal du åbne temaeditoren, vælge ”Appindlejringer” til venstre, slå ”{panel}” fra og gemme. Panelet kan ikke vises i betalingsprocessen, fordi Shopify ikke tillader det der.",
+    "good": "Godt at vide",
+    "links": "I indstillingerne kan du linke til din tilgængelighedserklæring og din kontaktside. Så kan de besøgende finde begge dele i panelet.",
+    "addPage": "Opret en side",
+    "honest": "Panelet hjælper besøgende med at tilpasse din butik til deres behov. Det erstatter ikke et tilgængeligt tema, og det er ikke i sig selv nok til, at en butik overholder loven.",
+    "data": "Appen har ikke adgang til dine produkter, ordrer eller kunder.",
+    "help": "Hjælp",
+    "openInShopify": "Åbn denne app i din Shopify-administrator."
+  },
+  "privacy": {
+    "title": "Databeskyttelse",
+    "scope": "Denne information gælder for Shopify-appen ”{app}”.",
+    "responsible": "Hvem er ansvarlig",
+    "country": "Georgien",
+    "merchants": "Butiksejere",
+    "merchantsServer": "Appen beder ikke om adgang til butikkens data. Når du åbner den i Shopify-administratoren, modtager vores server adressen på din butik, et kortvarigt logintoken fra Shopify, din IP-adresse og din browsertype. Serveren bruger oplysningerne til at vise siden og gemmer dem ikke i en database.",
+    "merchantsSettings": "Dine indstillinger for panelet er en del af dit tema og bliver hos Shopify. Hvis du afinstallerer appen, forsvinder panelet fra din butik.",
+    "visitors": "Besøgende i din butik",
+    "visitorsLoad": "Den besøgendes browser henter panelet fra {cdn}, som leveres via Cloudflare. Som ved alle webanmodninger overføres IP-adressen, tidspunktet, den ønskede fil og browsertypen. Panelet sætter ingen cookies og foretager ingen sporing. Den besøgendes indstillinger bliver i vedkommendes egen browser.",
+    "visitorsSpeech": "Oplæsningen bruger browserens stemmer. Hvis enheden ikke har en stemme til sidens sprog, kan browseren sende teksten til sin egen leverandør. Læs mere: {widgetPrivacy}.",
+    "widgetPrivacy": "databeskyttelse i widgetten",
+    "requests": "Anmodninger fra Shopify om at se eller slette data",
+    "requestsText": "Vi gemmer ingen data om dine kunder, så der er intet at udlevere eller slette. Vi bekræfter disse anmodninger over for Shopify."
+  }
+}

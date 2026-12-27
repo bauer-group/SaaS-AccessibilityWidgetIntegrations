@@ -1,0 +1,104 @@
+{
+  "name": "Pannell t'aċċessibbiltà",
+  "groups": {
+    "appearance": "Dehra",
+    "behavior": "Imġiba",
+    "content": "Kontenut",
+    "features": "Funzjonijiet"
+  },
+  "settings": {
+    "position": {
+      "label": "Pożizzjoni",
+      "info": "Fejn tidher il-buttuna f'wiċċ il-paġna."
+    },
+    "offsetX": {
+      "label": "Distanza orizzontali (px)",
+      "info": "Distanza mit-tarf tal-iskrin."
+    },
+    "offsetY": {
+      "label": "Distanza vertikali (px)",
+      "info": "Distanza mit-tarf tal-iskrin."
+    },
+    "primaryColor": {
+      "label": "Kulur tal-marka",
+      "info": "Kulur tal-buttuna."
+    },
+    "locale": {
+      "label": "Lingwa",
+      "info": "Lingwa tal-pannell. “Awtomatika” ssegwi l-lingwa tal-paġna jew tal-browser."
+    },
+    "fallbackLocale": {
+      "label": "Lingwa ta' riżerva",
+      "info": "Tintuża ma' “Awtomatika” meta l-pannell ma jappoġġa la l-lingwa tal-paġna u lanqas dik tal-browser."
+    },
+    "buttonLabel": {
+      "label": "Tikketta tal-buttuna",
+      "info": "Tikketta aċċessibbli għall-buttuna. Jekk titħalla vojta, jintuża t-test predefinit fil-lingwa tal-pannell."
+    },
+    "draggableFab": {
+      "label": "Buttuna li tista' titmexxa",
+      "info": "Ħalli lill-viżitaturi jkaxkru l-buttuna biex ibiddlulha postha."
+    },
+    "textSizeMode": {
+      "label": "Metodu għat-tkabbir tat-test",
+      "info": "“zoom” ikabbar il-paġna kollha, “rem” ikabbar biss it-test b'daqs f'rem jew em. Uża “rem” jekk il-menus jew it-tooltips jidhru fil-post il-ħażin."
+    },
+    "hideOnPrint": {
+      "label": "Aħbi waqt l-istampar",
+      "info": "Aħbi l-widget fuq paġni stampati."
+    },
+    "keyboardShortcut": {
+      "label": "Shortcut tat-tastiera",
+      "info": "Shortcut biex jinfetaħ il-widget (eż. alt+shift+k). Ħallih vojt biex tiddiżattivah."
+    },
+    "statementUrl": {
+      "label": "Dikjarazzjoni tal-aċċessibbiltà",
+      "info": "Agħżel il-paġna bid-dikjarazzjoni tal-aċċessibbiltà tiegħek."
+    },
+    "feedbackUrl": {
+      "label": "Irrapporta ostaklu",
+      "info": "Agħżel il-paġna minn fejn il-viżitaturi jistgħu jikkuntattjawk, bħall-paġna ta' kuntatt tiegħek."
+    },
+    "easyLanguageUrl": {
+      "label": "Faċli biex taqra",
+      "info": "Agħżel il-paġna tiegħek stess miktuba b'mod li jinqara faċilment. Il-pannell ma jissimplifika l-ebda test."
+    },
+    "signLanguageUrl": {
+      "label": "Lingwa tas-sinjali",
+      "info": "Agħżel il-paġna jew il-vidjo tiegħek stess bil-lingwa tas-sinjali. Il-pannell ma jittraduċi xejn."
+    },
+    "disclaimer": {
+      "label": "Test ta' ċaħda ta' responsabbiltà",
+      "info": "Nota qasira li tintwera fil-pannell tal-widget."
+    }
+  },
+  "options": {
+    "bottom-right": "Isfel nett, lemin",
+    "bottom-left": "Isfel nett, xellug",
+    "top-right": "Fuq nett, lemin",
+    "top-left": "Fuq nett, xellug",
+    "auto": "Awtomatika"
+  },
+  "features_info": "Il-funzjonijiet mingħajr marka ma jidhrux fil-pannell.",
+  "features": {
+    "fontSize": "Daqs tat-tipa",
+    "lineHeight": "Spazju bejn il-linji",
+    "letterSpacing": "Spazju bejn l-ittri",
+    "textSpacing": "Spazjar tat-test",
+    "textAlign": "Allinja t-test lejn ix-xellug",
+    "contrast": "Kuntrast",
+    "grayscale": "Skala tal-griż",
+    "saturation": "Saturazzjoni",
+    "invertColors": "Aqleb il-kuluri",
+    "dyslexiaFont": "Tipa li tinqara faċilment",
+    "highlightLinks": "Enfasizza l-links",
+    "pauseAnimations": "Ippawża l-animazzjonijiet",
+    "hideImages": "Aħbi l-istampi",
+    "bigCursor": "Kursur kbir",
+    "focusOutline": "Qafas tal-fokus oħxon",
+    "readingMask": "Maskra tal-qari",
+    "readingGuide": "Gwida tal-qari",
+    "tts": "Qari b'leħen għoli (TTS)",
+    "structureNav": "Navigazzjoni tal-istruttura"
+  }
+}

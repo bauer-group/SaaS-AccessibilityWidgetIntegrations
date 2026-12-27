@@ -1,0 +1,42 @@
+{
+  "panel": "Tillgänglighetspanel",
+  "home": {
+    "loading": "Laddar …",
+    "status": "Status",
+    "active": "På",
+    "inactive": "Av",
+    "activeText": "Dina besökare ser tillgänglighetspanelens knapp på varje sida i din butik.",
+    "inactiveText": "Ett steg återstår: slå på panelen i temaredigeraren och spara.",
+    "switchOn": "Slå på",
+    "settings": "Ändra inställningar",
+    "error": "Det gick inte att ansluta till Shopify",
+    "errorText": "Ladda om sidan. Om det inte hjälper stänger du av din annonsblockerare för Shopify.",
+    "how": "Så här kommer du i gång",
+    "step1": "Välj ”{switchOn}”. Temaredigeraren öppnas på en ny flik där panelen redan är påslagen.",
+    "step2": "Klicka på den lilla pilen bredvid ”{panel}” för att ställa in färg, position och språk.",
+    "step3": "Välj ”Spara” längst upp till höger. Panelen syns nu i ditt publicerade tema.",
+    "off": "Om du vill stänga av panelen öppnar du temaredigeraren, väljer ”Appinbäddningar” till vänster, stänger av ”{panel}” och sparar. Panelen kan inte visas i kassan, eftersom Shopify inte tillåter det där.",
+    "good": "Bra att veta",
+    "links": "I inställningarna kan du länka till din tillgänglighetsredogörelse och din kontaktsida. Besökarna hittar sedan båda i panelen.",
+    "addPage": "Skapa en sida",
+    "honest": "Panelen hjälper besökare att anpassa din butik efter sina behov. Den ersätter inte ett tillgängligt tema och räcker inte ensam för att en butik ska uppfylla lagkraven.",
+    "data": "Appen har inte åtkomst till dina produkter, ordrar eller kunder.",
+    "help": "Hjälp",
+    "openInShopify": "Öppna den här appen i din Shopify admin."
+  },
+  "privacy": {
+    "title": "Integritet",
+    "scope": "Den här informationen gäller Shopify-appen ”{app}”.",
+    "responsible": "Vem som är ansvarig",
+    "country": "Georgien",
+    "merchants": "Handlare",
+    "merchantsServer": "Appen begär ingen åtkomst till butiksdata. När du öppnar den i Shopify admin får vår server adressen till din butik, en kortlivad inloggningstoken från Shopify, din IP-adress och din webbläsartyp. Servern använder uppgifterna för att visa sidan och lagrar dem inte i någon databas.",
+    "merchantsSettings": "Dina inställningar för panelen är en del av ditt tema och stannar hos Shopify. Om du avinstallerar appen försvinner panelen från din butik.",
+    "visitors": "Besökare i din butik",
+    "visitorsLoad": "Besökarens webbläsare laddar panelen från {cdn}, som levereras via Cloudflare. Precis som vid alla webbförfrågningar överförs IP-adress, tidpunkt, begärd fil och webbläsartyp. Panelen använder inga kakor och ingen spårning. Besökarens inställningar stannar i den egna webbläsaren.",
+    "visitorsSpeech": "Uppläsningen använder webbläsarens röster. Om enheten saknar en röst för sidans språk kan webbläsaren skicka texten till sin egen leverantör. Mer information: {widgetPrivacy}.",
+    "widgetPrivacy": "integritetsinformation för widgeten",
+    "requests": "Förfrågningar från Shopify om att visa eller radera data",
+    "requestsText": "Vi lagrar inga uppgifter om dina kunder, så det finns inget att lämna ut eller radera. Vi bekräftar dessa förfrågningar till Shopify."
+  }
+}

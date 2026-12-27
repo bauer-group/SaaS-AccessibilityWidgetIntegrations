@@ -1,0 +1,42 @@
+{
+  "panel": "Saavutettavuuspaneeli",
+  "home": {
+    "loading": "Ladataan …",
+    "status": "Tila",
+    "active": "Käytössä",
+    "inactive": "Pois käytöstä",
+    "activeText": "Kävijät näkevät saavutettavuuspaneelin painikkeen kauppasi jokaisella sivulla.",
+    "inactiveText": "Yksi vaihe puuttuu: ota paneeli käyttöön teemaeditorissa ja tallenna.",
+    "switchOn": "Ota käyttöön",
+    "settings": "Muuta asetuksia",
+    "error": "Yhteys Shopifyhin epäonnistui",
+    "errorText": "Lataa tämä sivu uudelleen. Jos se ei auta, poista mainosten esto käytöstä Shopifyn osalta.",
+    "how": "Näin otat paneelin käyttöön",
+    "step1": "Valitse ”{switchOn}”. Teemaeditori avautuu uuteen välilehteen, ja paneeli on siellä jo käytössä.",
+    "step2": "Määritä väri, sijainti ja kieli klikkaamalla pientä nuolta kohdan ”{panel}” vieressä.",
+    "step3": "Valitse oikeasta yläkulmasta ”Tallenna”. Paneeli näkyy nyt julkaistussa teemassasi.",
+    "off": "Jos haluat poistaa paneelin käytöstä, avaa teemaeditori, valitse vasemmalta ”Sovelluksen upotukset”, poista ”{panel}” käytöstä ja tallenna. Paneelia ei voi näyttää kassalla, koska Shopify ei salli sitä siellä.",
+    "good": "Hyvä tietää",
+    "links": "Voit lisätä asetuksiin linkit saavutettavuusselosteeseesi ja yhteydenottosivullesi. Kävijät löytävät silloin molemmat paneelista.",
+    "addPage": "Luo sivu",
+    "honest": "Paneeli auttaa kävijöitä mukauttamaan kauppasi tarpeisiinsa. Se ei korvaa saavutettavaa teemaa, eikä se yksinään tee kaupasta lain vaatimusten mukaista.",
+    "data": "Sovelluksella ei ole pääsyä tuotteisiisi, tilauksiisi eikä asiakkaisiisi.",
+    "help": "Ohje",
+    "openInShopify": "Avaa tämä sovellus Shopifyn ohjausnäkymässä."
+  },
+  "privacy": {
+    "title": "Tietosuoja",
+    "scope": "Tämä tietosuojailmoitus koskee Shopify-sovellusta ”{app}”.",
+    "responsible": "Kuka on vastuussa",
+    "country": "Georgia",
+    "merchants": "Kauppiaat",
+    "merchantsServer": "Sovellus ei pyydä pääsyä kaupan tietoihin. Kun avaat sen Shopifyn ohjausnäkymässä, palvelimemme saa kauppasi osoitteen, lyhytikäisen kirjautumistunnisteen Shopifylta, IP-osoitteesi ja selaimesi tyypin. Palvelin käyttää niitä sivun näyttämiseen eikä tallenna niitä tietokantaan.",
+    "merchantsSettings": "Paneelin asetukset ovat osa teemaasi ja pysyvät Shopifyssa. Kun poistat sovelluksen asennuksen, paneeli poistuu kaupastasi.",
+    "visitors": "Kauppasi kävijät",
+    "visitorsLoad": "Kävijän selain lataa paneelin osoitteesta {cdn}, jonka sisältö toimitetaan Cloudflaren kautta. Kuten kaikissa verkkopyynnöissä, tällöin välittyvät IP-osoite, kellonaika, pyydetty tiedosto ja selaimen tyyppi. Paneeli ei aseta evästeitä eikä seuraa kävijöitä. Kävijän asetukset pysyvät hänen omassa selaimessaan.",
+    "visitorsSpeech": "Ääneen lukeminen käyttää selaimen ääniä. Jos laitteessa ei ole ääntä sivun kielelle, selain voi lähettää tekstin omalle toimittajalleen. Lisätietoja: {widgetPrivacy}.",
+    "widgetPrivacy": "widgetin tietosuoja",
+    "requests": "Shopifyn pyynnöt tietojen katselusta tai poistamisesta",
+    "requestsText": "Emme tallenna tietoja asiakkaistasi, joten luovutettavaa tai poistettavaa ei ole. Vahvistamme nämä pyynnöt Shopifylle."
+  }
+}

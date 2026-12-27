@@ -1,0 +1,24 @@
+# Configuration of the App Store app, see README.md.
+name = "BAUER GROUP Accessibility"
+# Public ID from the settings of the app in the Dev Dashboard. Enter it by hand, see README.md.
+client_id = ""
+application_url = "https://accessibility-shopify.widget.professional-hosting.com"
+embedded = true
+
+# The app reads and writes no store data.
+[access_scopes]
+scopes = ""
+
+[auth]
+redirect_urls = ["https://accessibility-shopify.widget.professional-hosting.com/"]
+
+[webhooks]
+api_version = "2026-10"
+
+[[webhooks.subscriptions]]
+compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
+uri = "/webhooks"
+
+# Where the app embed loads the panel from.
+[network_access]
+allowed_sources = ["https://widgets.professional-hosting.com"]

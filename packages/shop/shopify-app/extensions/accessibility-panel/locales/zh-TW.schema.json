@@ -1,0 +1,104 @@
+{
+  "name": "無障礙面板",
+  "groups": {
+    "appearance": "外觀",
+    "behavior": "行為",
+    "content": "內容",
+    "features": "功能"
+  },
+  "settings": {
+    "position": {
+      "label": "位置",
+      "info": "浮動按鈕顯示的位置。"
+    },
+    "offsetX": {
+      "label": "水平邊距 (px)",
+      "info": "與螢幕邊緣的距離。"
+    },
+    "offsetY": {
+      "label": "垂直邊距 (px)",
+      "info": "與螢幕邊緣的距離。"
+    },
+    "primaryColor": {
+      "label": "品牌顏色",
+      "info": "浮動按鈕的顏色。"
+    },
+    "locale": {
+      "label": "語言",
+      "info": "面板的語言。「自動」會採用頁面或瀏覽器的語言。"
+    },
+    "fallbackLocale": {
+      "label": "備用語言",
+      "info": "選擇「自動」時，若面板既不支援頁面的語言，也不支援瀏覽器的語言，就會使用此語言。"
+    },
+    "buttonLabel": {
+      "label": "按鈕標籤",
+      "info": "供輔助技術辨識的按鈕名稱。留空則使用該語言的預設名稱。"
+    },
+    "draggableFab": {
+      "label": "可拖曳按鈕",
+      "info": "讓訪客拖曳按鈕來調整位置。"
+    },
+    "textSizeMode": {
+      "label": "字型大小調整方式",
+      "info": "「zoom」會放大整個頁面，「rem」只會放大以 rem 或 em 為單位的文字。如果工具提示或選單出現在錯誤的位置，請使用「rem」。"
+    },
+    "hideOnPrint": {
+      "label": "列印時隱藏",
+      "info": "在列印的頁面上隱藏小工具。"
+    },
+    "keyboardShortcut": {
+      "label": "鍵盤快速鍵",
+      "info": "用來開啟小工具的快速鍵（例如 alt+shift+k）。留空則停用。"
+    },
+    "statementUrl": {
+      "label": "無障礙聲明",
+      "info": "選擇包含您無障礙聲明的頁面。"
+    },
+    "feedbackUrl": {
+      "label": "回報無障礙問題",
+      "info": "選擇訪客可以與您聯絡的頁面，例如您的聯絡頁面。"
+    },
+    "easyLanguageUrl": {
+      "label": "易讀版",
+      "info": "選擇您自己的易讀版頁面。面板不會簡化任何文字。"
+    },
+    "signLanguageUrl": {
+      "label": "手語",
+      "info": "選擇您自己的手語頁面或影片。面板不會翻譯任何內容。"
+    },
+    "disclaimer": {
+      "label": "免責聲明文字",
+      "info": "顯示在小工具面板中的簡短說明。"
+    }
+  },
+  "options": {
+    "bottom-right": "右下",
+    "bottom-left": "左下",
+    "top-right": "右上",
+    "top-left": "左上",
+    "auto": "自動"
+  },
+  "features_info": "未勾選的功能不會顯示在面板中。",
+  "features": {
+    "fontSize": "字型大小",
+    "lineHeight": "行距",
+    "letterSpacing": "字距",
+    "textSpacing": "文字間距",
+    "textAlign": "文字靠左對齊",
+    "contrast": "對比度",
+    "grayscale": "灰階",
+    "saturation": "飽和度",
+    "invertColors": "反轉色彩",
+    "dyslexiaFont": "易讀字型",
+    "highlightLinks": "醒目顯示連結",
+    "pauseAnimations": "暫停動畫",
+    "hideImages": "隱藏圖片",
+    "bigCursor": "大型游標",
+    "focusOutline": "粗焦點外框",
+    "readingMask": "閱讀遮罩",
+    "readingGuide": "閱讀引導線",
+    "tts": "朗讀（文字轉語音）",
+    "structureNav": "結構導覽"
+  }
+}

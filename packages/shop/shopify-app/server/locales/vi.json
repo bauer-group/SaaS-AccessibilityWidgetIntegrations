@@ -1,0 +1,42 @@
+{
+  "panel": "Bảng trợ năng",
+  "home": {
+    "loading": "Đang tải…",
+    "status": "Trạng thái",
+    "active": "Đang bật",
+    "inactive": "Đang tắt",
+    "activeText": "Khách truy cập nhìn thấy nút của bảng trợ năng trên mọi trang trong cửa hàng của bạn.",
+    "inactiveText": "Còn một bước nữa: hãy bật bảng trong trình biên tập chủ đề rồi lưu.",
+    "switchOn": "Bật",
+    "settings": "Thay đổi cài đặt",
+    "error": "Không thể kết nối với Shopify",
+    "errorText": "Hãy tải lại trang này. Nếu vẫn không được, hãy tắt trình chặn quảng cáo cho Shopify.",
+    "how": "Cách thiết lập",
+    "step1": "Chọn “{switchOn}”. Trình biên tập chủ đề sẽ mở trong tab mới và bảng đã được bật sẵn.",
+    "step2": "Nhấp vào mũi tên nhỏ bên cạnh “{panel}” để đặt màu sắc, vị trí và ngôn ngữ.",
+    "step3": "Chọn “Lưu” ở góc trên bên phải. Bảng hiện đã hoạt động trong chủ đề đã đăng của bạn.",
+    "off": "Để tắt bảng, hãy mở trình biên tập chủ đề, chọn “Ứng dụng nhúng” ở bên trái, tắt “{panel}” rồi lưu. Bảng không thể hiển thị trên trang thanh toán vì Shopify không cho phép.",
+    "good": "Thông tin hữu ích",
+    "links": "Trong phần cài đặt, bạn có thể thêm liên kết đến tuyên bố trợ năng và trang liên hệ của mình. Khi đó, khách truy cập sẽ thấy cả hai trong bảng.",
+    "addPage": "Tạo trang",
+    "honest": "Bảng giúp khách truy cập điều chỉnh cửa hàng của bạn theo nhu cầu của họ. Bảng không thay thế cho một chủ đề dễ tiếp cận với mọi người, và chỉ riêng bảng này không làm cho cửa hàng tuân thủ pháp luật.",
+    "data": "Ứng dụng không có quyền truy cập vào thông tin sản phẩm, đơn hàng hoặc khách hàng của bạn.",
+    "help": "Trợ giúp",
+    "openInShopify": "Hãy mở ứng dụng này trong trang quản trị Shopify của bạn."
+  },
+  "privacy": {
+    "title": "Quyền riêng tư",
+    "scope": "Thông báo này áp dụng cho ứng dụng Shopify “{app}”.",
+    "responsible": "Bên chịu trách nhiệm",
+    "country": "Gruzia",
+    "merchants": "Người bán",
+    "merchantsServer": "Ứng dụng không yêu cầu quyền truy cập vào dữ liệu cửa hàng. Khi bạn mở ứng dụng trong trang quản trị Shopify, máy chủ của chúng tôi nhận được địa chỉ web của cửa hàng, một mã thông báo đăng nhập ngắn hạn từ Shopify, địa chỉ IP và loại trình duyệt của bạn. Máy chủ dùng các thông tin này để hiển thị trang và không lưu chúng vào cơ sở dữ liệu.",
+    "merchantsSettings": "Cài đặt bảng của bạn là một phần của chủ đề và được lưu tại Shopify. Khi bạn gỡ cài đặt ứng dụng, bảng sẽ bị xóa khỏi cửa hàng.",
+    "visitors": "Khách truy cập cửa hàng của bạn",
+    "visitorsLoad": "Trình duyệt của khách truy cập tải bảng từ {cdn}, được phân phối qua Cloudflare. Như với mọi yêu cầu web, địa chỉ IP, thời gian, tệp được yêu cầu và loại trình duyệt sẽ được truyền đi. Bảng không đặt cookie và không theo dõi. Cài đặt của khách truy cập chỉ nằm trong trình duyệt của chính họ.",
+    "visitorsSpeech": "Tính năng đọc to sử dụng giọng đọc của trình duyệt. Nếu thiết bị không có giọng đọc cho ngôn ngữ của trang, trình duyệt có thể gửi văn bản đến nhà cung cấp trình duyệt đó. Chi tiết: {widgetPrivacy}.",
+    "widgetPrivacy": "quyền riêng tư của tiện ích",
+    "requests": "Yêu cầu xem hoặc xóa dữ liệu từ Shopify",
+    "requestsText": "Chúng tôi không lưu trữ dữ liệu nào về khách hàng của bạn, vì vậy không có gì để cung cấp hoặc xóa. Chúng tôi xác nhận các yêu cầu này với Shopify."
+  }
+}

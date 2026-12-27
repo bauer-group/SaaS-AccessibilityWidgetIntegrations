@@ -1,0 +1,104 @@
+{
+  "name": "Saavutettavuuspaneeli",
+  "groups": {
+    "appearance": "Ulkoasu",
+    "behavior": "Toiminta",
+    "content": "Sisältö",
+    "features": "Toiminnot"
+  },
+  "settings": {
+    "position": {
+      "label": "Sijainti",
+      "info": "Missä kelluva painike näkyy."
+    },
+    "offsetX": {
+      "label": "Vaakasuora etäisyys (px)",
+      "info": "Etäisyys näytön reunasta."
+    },
+    "offsetY": {
+      "label": "Pystysuora etäisyys (px)",
+      "info": "Etäisyys näytön reunasta."
+    },
+    "primaryColor": {
+      "label": "Brändiväri",
+      "info": "Kelluvan painikkeen väri."
+    },
+    "locale": {
+      "label": "Kieli",
+      "info": "Paneelin kieli. ”Automaattinen” noudattaa sivun tai selaimen kieltä."
+    },
+    "fallbackLocale": {
+      "label": "Varakieli",
+      "info": "Käytetään, kun valittuna on ”Automaattinen” eikä paneeli tue sivun eikä selaimen kieltä."
+    },
+    "buttonLabel": {
+      "label": "Painikkeen nimi",
+      "info": "Painikkeen saavutettava nimi. Jos kenttä on tyhjä, käytetään paneelin kielen mukaista oletustekstiä."
+    },
+    "draggableFab": {
+      "label": "Siirrettävä painike",
+      "info": "Kävijät voivat vetää painikkeen toiseen paikkaan."
+    },
+    "textSizeMode": {
+      "label": "Tekstin koon muutostapa",
+      "info": "”zoom” suurentaa koko sivun, ”rem” vain tekstin, jonka koko on määritetty rem- tai em-yksiköissä. Käytä arvoa ”rem”, jos työkaluvihjeet tai valikot näkyvät väärässä paikassa."
+    },
+    "hideOnPrint": {
+      "label": "Piilota tulostettaessa",
+      "info": "Piilota widget tulostetuilta sivuilta."
+    },
+    "keyboardShortcut": {
+      "label": "Pikanäppäin",
+      "info": "Pikanäppäin widgetin avaamiseen (esim. alt+shift+k). Jos kenttä on tyhjä, pikanäppäin ei ole käytössä."
+    },
+    "statementUrl": {
+      "label": "Saavutettavuusseloste",
+      "info": "Valitse sivu, jolla saavutettavuusselosteesi on."
+    },
+    "feedbackUrl": {
+      "label": "Ilmoita saavutettavuusongelmasta",
+      "info": "Valitse sivu, jonka kautta kävijät voivat ottaa sinuun yhteyttä, esimerkiksi yhteydenottosivusi."
+    },
+    "easyLanguageUrl": {
+      "label": "Selkokieli",
+      "info": "Valitse oma selkokielinen sivusi. Paneeli ei yksinkertaista tekstejä."
+    },
+    "signLanguageUrl": {
+      "label": "Viittomakieli",
+      "info": "Valitse oma viittomakielinen sivusi tai videosi. Paneeli ei käännä mitään."
+    },
+    "disclaimer": {
+      "label": "Vastuuvapauslausekkeen teksti",
+      "info": "Lyhyt huomautus, joka näkyy widgetin paneelissa."
+    }
+  },
+  "options": {
+    "bottom-right": "Alhaalla oikealla",
+    "bottom-left": "Alhaalla vasemmalla",
+    "top-right": "Ylhäällä oikealla",
+    "top-left": "Ylhäällä vasemmalla",
+    "auto": "Automaattinen"
+  },
+  "features_info": "Toiminnot, joita ei ole valittu, eivät näy paneelissa.",
+  "features": {
+    "fontSize": "Tekstin koko",
+    "lineHeight": "Riviväli",
+    "letterSpacing": "Kirjainväli",
+    "textSpacing": "Tekstin välistys",
+    "textAlign": "Tasaa teksti vasemmalle",
+    "contrast": "Kontrasti",
+    "grayscale": "Harmaasävy",
+    "saturation": "Värikylläisyys",
+    "invertColors": "Käänteiset värit",
+    "dyslexiaFont": "Helppolukuinen fontti",
+    "highlightLinks": "Korosta linkit",
+    "pauseAnimations": "Keskeytä animaatiot",
+    "hideImages": "Piilota kuvat",
+    "bigCursor": "Suuri osoitin",
+    "focusOutline": "Paksu kohdistuskehys",
+    "readingMask": "Lukumaski",
+    "readingGuide": "Lukuviivain",
+    "tts": "Lue ääneen (TTS)",
+    "structureNav": "Rakennenavigointi"
+  }
+}

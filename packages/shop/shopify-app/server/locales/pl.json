@@ -1,0 +1,42 @@
+{
+  "panel": "Panel dostępności",
+  "home": {
+    "loading": "Wczytywanie…",
+    "status": "Stan",
+    "active": "Włączony",
+    "inactive": "Wyłączony",
+    "activeText": "Odwiedzający widzą przycisk panelu dostępności na każdej stronie Twojego sklepu.",
+    "inactiveText": "Brakuje jednego kroku: włącz panel w edytorze szablonów i zapisz zmiany.",
+    "switchOn": "Włącz",
+    "settings": "Zmień ustawienia",
+    "error": "Nie udało się połączyć z Shopify",
+    "errorText": "Odśwież tę stronę. Jeśli to nie pomoże, wyłącz blokowanie reklam dla Shopify.",
+    "how": "Jak skonfigurować panel",
+    "step1": "Wybierz „{switchOn}”. Edytor szablonów otworzy się w nowej karcie, a panel będzie w nim już włączony.",
+    "step2": "Kliknij małą strzałkę obok pozycji „{panel}”, aby ustawić kolor, położenie i język.",
+    "step3": "Wybierz „Zapisz” w prawym górnym rogu. Panel jest teraz widoczny w opublikowanym szablonie.",
+    "off": "Aby wyłączyć panel, otwórz edytor szablonów, wybierz po lewej stronie „Osadzenia aplikacji”, wyłącz pozycję „{panel}” i zapisz zmiany. Panelu nie można wyświetlić na stronach realizacji zakupu, ponieważ Shopify na to nie pozwala.",
+    "good": "Warto wiedzieć",
+    "links": "W ustawieniach możesz dodać linki do oświadczenia o dostępności i do strony kontaktowej. Odwiedzający znajdą je wtedy w panelu.",
+    "addPage": "Utwórz stronę",
+    "honest": "Panel pomaga odwiedzającym dostosować sklep do ich potrzeb. Nie zastępuje dostępnego szablonu i sam nie zapewnia zgodności sklepu z prawem.",
+    "data": "Aplikacja nie ma dostępu do Twoich produktów, zamówień ani klientów.",
+    "help": "Pomoc",
+    "openInShopify": "Otwórz tę aplikację w panelu administracyjnym Shopify."
+  },
+  "privacy": {
+    "title": "Prywatność",
+    "scope": "Ta informacja dotyczy aplikacji Shopify „{app}”.",
+    "responsible": "Podmiot odpowiedzialny",
+    "country": "Gruzja",
+    "merchants": "Sprzedawcy",
+    "merchantsServer": "Aplikacja nie prosi o dostęp do danych sklepu. Gdy otwierasz ją w panelu administracyjnym Shopify, nasz serwer otrzymuje adres Twojego sklepu, krótkotrwały token logowania od Shopify, Twój adres IP i typ przeglądarki. Używa tych danych do wyświetlenia strony i nie zapisuje ich w bazie danych.",
+    "merchantsSettings": "Twoje ustawienia panelu są częścią szablonu i pozostają w Shopify. Odinstalowanie aplikacji usuwa panel ze sklepu.",
+    "visitors": "Odwiedzający Twój sklep",
+    "visitorsLoad": "Przeglądarka odwiedzającego wczytuje panel z adresu {cdn}, obsługiwanego przez Cloudflare. Jak przy każdym żądaniu internetowym przesyłane są adres IP, godzina, żądany plik i typ przeglądarki. Panel nie zapisuje plików cookie i nie śledzi odwiedzających. Ustawienia odwiedzającego pozostają w jego przeglądarce.",
+    "visitorsSpeech": "Funkcja czytania na głos korzysta z głosów przeglądarki. Jeśli urządzenie nie ma głosu dla języka strony, przeglądarka może wysłać tekst do swojego producenta. Szczegóły: {widgetPrivacy}.",
+    "widgetPrivacy": "prywatność w widgecie",
+    "requests": "Żądania Shopify dotyczące wglądu w dane lub ich usunięcia",
+    "requestsText": "Nie przechowujemy żadnych danych Twoich klientów, więc nie ma czego udostępniać ani usuwać. Potwierdzamy Shopify otrzymanie takich żądań."
+  }
+}

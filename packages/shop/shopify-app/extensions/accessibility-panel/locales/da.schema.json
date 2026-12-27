@@ -1,0 +1,104 @@
+{
+  "name": "Tilgængelighedspanel",
+  "groups": {
+    "appearance": "Udseende",
+    "behavior": "Funktionsmåde",
+    "content": "Indhold",
+    "features": "Funktioner"
+  },
+  "settings": {
+    "position": {
+      "label": "Placering",
+      "info": "Hvor den flydende knap vises."
+    },
+    "offsetX": {
+      "label": "Vandret afstand (px)",
+      "info": "Afstand fra skærmens kant."
+    },
+    "offsetY": {
+      "label": "Lodret afstand (px)",
+      "info": "Afstand fra skærmens kant."
+    },
+    "primaryColor": {
+      "label": "Brandfarve",
+      "info": "Farve på den flydende knap."
+    },
+    "locale": {
+      "label": "Sprog",
+      "info": "Panelets sprog. ”Automatisk” følger sidens eller browserens sprog."
+    },
+    "fallbackLocale": {
+      "label": "Reservesprog",
+      "info": "Bruges med ”Automatisk”, når panelet hverken understøtter sidens eller browserens sprog."
+    },
+    "buttonLabel": {
+      "label": "Knappens etiket",
+      "info": "Tilgængelig etiket til knappen. Lad feltet være tomt for at bruge standardteksten på panelets sprog."
+    },
+    "draggableFab": {
+      "label": "Flytbar knap",
+      "info": "Lad besøgende trække knappen til en anden placering."
+    },
+    "textSizeMode": {
+      "label": "Metode til skriftstørrelse",
+      "info": "”zoom” forstørrer hele siden, ”rem” kun tekst med en størrelse i rem eller em. Brug ”rem”, hvis værktøjstip eller menuer vises det forkerte sted."
+    },
+    "hideOnPrint": {
+      "label": "Skjul ved udskrivning",
+      "info": "Skjul widgetten på udskrevne sider."
+    },
+    "keyboardShortcut": {
+      "label": "Tastaturgenvej",
+      "info": "Genvej til at åbne widgetten (f.eks. alt+shift+k). Lad feltet være tomt for at slå genvejen fra."
+    },
+    "statementUrl": {
+      "label": "Tilgængelighedserklæring",
+      "info": "Vælg siden med din tilgængelighedserklæring."
+    },
+    "feedbackUrl": {
+      "label": "Rapportér en barriere",
+      "info": "Vælg den side, hvor besøgende kan kontakte dig, f.eks. din kontaktside."
+    },
+    "easyLanguageUrl": {
+      "label": "Letlæst",
+      "info": "Vælg din egen letlæste side. Panelet forenkler ingen tekst."
+    },
+    "signLanguageUrl": {
+      "label": "Tegnsprog",
+      "info": "Vælg din egen side eller video på tegnsprog. Panelet oversætter ikke noget."
+    },
+    "disclaimer": {
+      "label": "Tekst til ansvarsfraskrivelse",
+      "info": "Kort bemærkning, der vises i widgettens panel."
+    }
+  },
+  "options": {
+    "bottom-right": "Nederst til højre",
+    "bottom-left": "Nederst til venstre",
+    "top-right": "Øverst til højre",
+    "top-left": "Øverst til venstre",
+    "auto": "Automatisk"
+  },
+  "features_info": "Funktioner uden flueben vises ikke i panelet.",
+  "features": {
+    "fontSize": "Skriftstørrelse",
+    "lineHeight": "Linjeafstand",
+    "letterSpacing": "Bogstavafstand",
+    "textSpacing": "Tekstafstand",
+    "textAlign": "Venstrestil tekst",
+    "contrast": "Kontrast",
+    "grayscale": "Gråtoner",
+    "saturation": "Mætning",
+    "invertColors": "Inverter farver",
+    "dyslexiaFont": "Letlæselig skrift",
+    "highlightLinks": "Fremhæv links",
+    "pauseAnimations": "Sæt animationer på pause",
+    "hideImages": "Skjul billeder",
+    "bigCursor": "Stor markør",
+    "focusOutline": "Tyk fokusramme",
+    "readingMask": "Læsemaske",
+    "readingGuide": "Læselineal",
+    "tts": "Læs højt (TTS)",
+    "structureNav": "Strukturnavigation"
+  }
+}

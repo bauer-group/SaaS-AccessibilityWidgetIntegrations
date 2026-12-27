@@ -1,0 +1,42 @@
+{
+  "panel": "Plošča za dostopnost",
+  "home": {
+    "loading": "Nalaganje …",
+    "status": "Stanje",
+    "active": "Vklopljeno",
+    "inactive": "Izklopljeno",
+    "activeText": "Obiskovalci vidijo gumb plošče za dostopnost na vsaki strani vaše trgovine.",
+    "inactiveText": "Manjka še en korak: v urejevalniku tem vklopite ploščo in shranite spremembe.",
+    "switchOn": "Vklopi",
+    "settings": "Spremeni nastavitve",
+    "error": "Povezava s Shopify ni uspela",
+    "errorText": "Znova naložite to stran. Če to ne pomaga, za Shopify izklopite blokiranje oglasov.",
+    "how": "Kako nastavite ploščo",
+    "step1": "Izberite „{switchOn}“. Urejevalnik tem se odpre v novem zavihku, plošča pa je v njem že vklopljena.",
+    "step2": "Kliknite majhno puščico ob elementu „{panel}“, da nastavite barvo, položaj in jezik.",
+    "step3": "Zgoraj desno izberite „Save“. Plošča je zdaj aktivna v vaši objavljeni temi.",
+    "off": "Če želite ploščo izklopiti, odprite urejevalnik tem, na levi izberite „App embeds“, izklopite element „{panel}“ in shranite spremembe. Na strani za zaključek nakupa plošče ni mogoče prikazati, ker Shopify tega tam ne dovoljuje.",
+    "good": "Dobro je vedeti",
+    "links": "V nastavitvah lahko dodate povezavi do svoje izjave o dostopnosti in do strani za stik. Obiskovalci nato oboje najdejo na plošči.",
+    "addPage": "Ustvari stran",
+    "honest": "Plošča obiskovalcem pomaga prilagoditi vašo trgovino svojim potrebam. Ne nadomešča dostopne teme in sama po sebi ne zagotavlja skladnosti trgovine z zakonodajo.",
+    "data": "Aplikacija nima dostopa do vaših izdelkov, naročil ali strank.",
+    "help": "Pomoč",
+    "openInShopify": "Odprite to aplikacijo v skrbniškem vmesniku Shopify."
+  },
+  "privacy": {
+    "title": "Zasebnost",
+    "scope": "To obvestilo velja za aplikacijo Shopify „{app}“.",
+    "responsible": "Kdo je odgovoren",
+    "country": "Gruzija",
+    "merchants": "Trgovci",
+    "merchantsServer": "Aplikacija ne zahteva dostopa do podatkov trgovine. Ko jo odprete v skrbniškem vmesniku Shopify, naš strežnik prejme naslov vaše trgovine, kratkotrajni prijavni žeton platforme Shopify, vaš naslov IP in vrsto brskalnika. Uporabi jih za prikaz strani in jih ne shrani v zbirko podatkov.",
+    "merchantsSettings": "Vaše nastavitve plošče so del teme in ostanejo pri Shopify. Z odstranitvijo aplikacije se plošča odstrani iz trgovine.",
+    "visitors": "Obiskovalci vaše trgovine",
+    "visitorsLoad": "Brskalnik obiskovalca naloži ploščo z naslova {cdn}, ki deluje prek storitve Cloudflare. Kot pri vsaki spletni zahtevi se prenesejo naslov IP, čas, zahtevana datoteka in vrsta brskalnika. Plošča ne nastavlja piškotkov in ne sledi obiskovalcem. Nastavitve obiskovalca ostanejo v njegovem brskalniku.",
+    "visitorsSpeech": "Branje na glas uporablja glasove brskalnika. Če naprava nima glasu za jezik strani, lahko brskalnik besedilo pošlje svojemu proizvajalcu. Podrobnosti: {widgetPrivacy}.",
+    "widgetPrivacy": "zasebnost pripomočka",
+    "requests": "Zahteve platforme Shopify za vpogled v podatke ali njihov izbris",
+    "requestsText": "Podatkov o vaših strankah ne hranimo, zato ni ničesar, kar bi lahko predali ali izbrisali. Te zahteve platformi Shopify potrdimo."
+  }
+}

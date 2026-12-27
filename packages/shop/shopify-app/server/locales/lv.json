@@ -1,0 +1,42 @@
+{
+  "panel": "Piekļūstamības panelis",
+  "home": {
+    "loading": "Notiek ielāde…",
+    "status": "Statuss",
+    "active": "Ieslēgts",
+    "inactive": "Izslēgts",
+    "activeText": "Apmeklētāji redz piekļūstamības paneļa pogu katrā jūsu veikala lapā.",
+    "inactiveText": "Atlicis viens solis: ieslēdziet paneli motīva redaktorā un saglabājiet izmaiņas.",
+    "switchOn": "Ieslēgt",
+    "settings": "Mainīt iestatījumus",
+    "error": "Neizdevās izveidot savienojumu ar Shopify",
+    "errorText": "Atkārtoti ielādējiet šo lapu. Ja tas nepalīdz, izslēdziet reklāmu bloķētāju Shopify vietnē.",
+    "how": "Kā to iestatīt",
+    "step1": "Izvēlieties „{switchOn}”. Jaunā cilnē atvērsies motīva redaktors, un panelis tur jau būs ieslēgts.",
+    "step2": "Noklikšķiniet uz mazās bultiņas blakus „{panel}”, lai iestatītu krāsu, novietojumu un valodu.",
+    "step3": "Augšā pa labi izvēlieties „Save”. Tagad panelis darbojas jūsu publicētajā motīvā.",
+    "off": "Lai paneli izslēgtu, atveriet motīva redaktoru, kreisajā pusē izvēlieties „App embeds”, izslēdziet „{panel}” un saglabājiet izmaiņas. Pirkuma noformēšanas lapā paneli parādīt nevar, jo Shopify to neatļauj.",
+    "good": "Noderīgi zināt",
+    "links": "Iestatījumos varat pievienot saites uz savu piekļūstamības paziņojumu un kontaktu lapu. Apmeklētāji abas saites atradīs panelī.",
+    "addPage": "Izveidot lapu",
+    "honest": "Panelis palīdz apmeklētājiem pielāgot jūsu veikalu savām vajadzībām. Tas neaizstāj piekļūstamu motīvu un pats par sevi nenodrošina veikala atbilstību tiesību aktu prasībām.",
+    "data": "Lietotnei nav piekļuves jūsu precēm, pasūtījumiem un klientu datiem.",
+    "help": "Palīdzība",
+    "openInShopify": "Atveriet šo lietotni savā Shopify administrēšanas panelī."
+  },
+  "privacy": {
+    "title": "Privātums",
+    "scope": "Šis paziņojums attiecas uz Shopify lietotni „{app}”.",
+    "responsible": "Kas ir atbildīgs",
+    "country": "Gruzija",
+    "merchants": "Tirgotāji",
+    "merchantsServer": "Lietotne neprasa piekļuvi veikala datiem. Kad atverat to Shopify administrēšanas panelī, mūsu serveris saņem jūsu veikala adresi, īslaicīgu Shopify pierakstīšanās marķieri, jūsu IP adresi un pārlūkprogrammas veidu. Serveris šos datus izmanto, lai parādītu lapu, un neglabā tos datubāzē.",
+    "merchantsSettings": "Jūsu paneļa iestatījumi ir daļa no motīva un paliek Shopify sistēmā. Kad lietotne tiek atinstalēta, panelis no jūsu veikala pazūd.",
+    "visitors": "Jūsu veikala apmeklētāji",
+    "visitorsLoad": "Apmeklētāja pārlūkprogramma ielādē paneli no {cdn}, un to piegādā Cloudflare. Tāpat kā katrā tīmekļa pieprasījumā, tiek pārsūtīta IP adrese, laiks, pieprasītais fails un pārlūkprogrammas veids. Panelis neizmanto sīkdatnes un neizseko apmeklētājus. Apmeklētāja iestatījumi paliek viņa pārlūkprogrammā.",
+    "visitorsSpeech": "Skaļās lasīšanas funkcija izmanto pārlūkprogrammas balsis. Ja ierīcē nav balss lapas valodai, pārlūkprogramma var nosūtīt tekstu savam izstrādātājam. Sīkāka informācija: {widgetPrivacy}.",
+    "widgetPrivacy": "logrīka privātuma informācija",
+    "requests": "Shopify pieprasījumi skatīt vai dzēst datus",
+    "requestsText": "Mēs neglabājam nekādus datus par jūsu klientiem, tāpēc nav ko izsniegt vai dzēst. Šādu pieprasījumu saņemšanu mēs Shopify apstiprinām."
+  }
+}

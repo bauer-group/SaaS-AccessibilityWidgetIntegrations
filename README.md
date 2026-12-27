@@ -34,14 +34,15 @@ The wrappers are **dependency-free** and load the widget from the **CDN (floatin
 
 ### CMS & shops (`packages/cms/*`, `packages/shop/*` — separate ecosystems, not in the npm workspace)
 
-| Folder                                                | System           | Language |
-| ----------------------------------------------------- | ---------------- | -------- |
-| [`packages/cms/wordpress`](./packages/cms/wordpress/) | WordPress 6/7    | PHP      |
-| [`packages/cms/typo3`](./packages/cms/typo3/)         | TYPO3 13         | PHP      |
-| [`packages/cms/drupal`](./packages/cms/drupal/)       | Drupal 10–12     | PHP      |
-| [`packages/shop/shopify`](./packages/shop/shopify/)   | Shopify (OS 2.0) | Liquid   |
-| [`packages/shop/shopware`](./packages/shop/shopware/) | Shopware 6       | PHP      |
-| [`packages/shop/magento`](./packages/shop/magento/)   | Magento 2.4      | PHP      |
+| Folder                                                      | System            | Language        |
+| ----------------------------------------------------------- | ----------------- | --------------- |
+| [`packages/cms/wordpress`](./packages/cms/wordpress/)       | WordPress 6/7     | PHP             |
+| [`packages/cms/typo3`](./packages/cms/typo3/)               | TYPO3 13          | PHP             |
+| [`packages/cms/drupal`](./packages/cms/drupal/)             | Drupal 10–12      | PHP             |
+| [`packages/shop/shopify`](./packages/shop/shopify/)         | Shopify (OS 2.0)  | Liquid          |
+| [`packages/shop/shopify-app`](./packages/shop/shopify-app/) | Shopify App Store | Liquid, Node.js |
+| [`packages/shop/shopware`](./packages/shop/shopware/)       | Shopware 6        | PHP             |
+| [`packages/shop/magento`](./packages/shop/magento/)         | Magento 2.4       | PHP             |
 
 ## Development (JS wrappers)
 
@@ -122,14 +123,15 @@ Die Wrapper sind **abhängigkeitsfrei** und laden das Widget standardmäßig vom
 
 #### CMS & Shops (`packages/cms/*`, `packages/shop/*` — eigene Ökosysteme, nicht im npm-Workspace)
 
-| Ordner                                                | System           | Sprache |
-| ----------------------------------------------------- | ---------------- | ------- |
-| [`packages/cms/wordpress`](./packages/cms/wordpress/) | WordPress 6/7    | PHP     |
-| [`packages/cms/typo3`](./packages/cms/typo3/)         | TYPO3 13         | PHP     |
-| [`packages/cms/drupal`](./packages/cms/drupal/)       | Drupal 10–12     | PHP     |
-| [`packages/shop/shopify`](./packages/shop/shopify/)   | Shopify (OS 2.0) | Liquid  |
-| [`packages/shop/shopware`](./packages/shop/shopware/) | Shopware 6       | PHP     |
-| [`packages/shop/magento`](./packages/shop/magento/)   | Magento 2.4      | PHP     |
+| Ordner                                                      | System            | Sprache         |
+| ----------------------------------------------------------- | ----------------- | --------------- |
+| [`packages/cms/wordpress`](./packages/cms/wordpress/)       | WordPress 6/7     | PHP             |
+| [`packages/cms/typo3`](./packages/cms/typo3/)               | TYPO3 13          | PHP             |
+| [`packages/cms/drupal`](./packages/cms/drupal/)             | Drupal 10–12      | PHP             |
+| [`packages/shop/shopify`](./packages/shop/shopify/)         | Shopify (OS 2.0)  | Liquid          |
+| [`packages/shop/shopify-app`](./packages/shop/shopify-app/) | Shopify App Store | Liquid, Node.js |
+| [`packages/shop/shopware`](./packages/shop/shopware/)       | Shopware 6        | PHP             |
+| [`packages/shop/magento`](./packages/shop/magento/)         | Magento 2.4       | PHP             |
 
 ### Entwicklung (JS-Wrapper)
 

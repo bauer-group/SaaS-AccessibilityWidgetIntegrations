@@ -1,0 +1,42 @@
+{
+  "panel": "Panel aksesibilitas",
+  "home": {
+    "loading": "Memuat…",
+    "status": "Status",
+    "active": "Aktif",
+    "inactive": "Nonaktif",
+    "activeText": "Pengunjung melihat tombol panel aksesibilitas di setiap halaman toko Anda.",
+    "inactiveText": "Tinggal satu langkah lagi: aktifkan panel di editor tema, lalu simpan.",
+    "switchOn": "Aktifkan",
+    "settings": "Ubah pengaturan",
+    "error": "Koneksi ke Shopify gagal",
+    "errorText": "Muat ulang halaman ini. Jika tidak membantu, nonaktifkan pemblokir iklan Anda untuk Shopify.",
+    "how": "Cara menyiapkannya",
+    "step1": "Pilih “{switchOn}”. Editor tema terbuka di tab baru dengan panel yang sudah aktif.",
+    "step2": "Klik panah kecil di sebelah “{panel}” untuk mengatur warna, posisi, dan bahasa.",
+    "step3": "Pilih “Simpan” di kanan atas. Panel kini aktif di tema yang Anda terbitkan.",
+    "off": "Untuk menonaktifkan panel, buka editor tema, pilih “Sematan aplikasi” di sebelah kiri, nonaktifkan “{panel}”, lalu simpan. Panel tidak dapat ditampilkan di halaman checkout karena Shopify tidak mengizinkannya.",
+    "good": "Perlu diketahui",
+    "links": "Di pengaturan, Anda dapat menautkan pernyataan aksesibilitas dan halaman kontak Anda. Pengunjung kemudian dapat menemukan keduanya di panel.",
+    "addPage": "Buat halaman",
+    "honest": "Panel ini membantu pengunjung menyesuaikan toko Anda dengan kebutuhan mereka. Panel ini tidak menggantikan tema yang aksesibel, dan tidak dengan sendirinya membuat toko mematuhi hukum.",
+    "data": "Aplikasi ini tidak memiliki akses ke data produk, pesanan, atau pelanggan Anda.",
+    "help": "Bantuan",
+    "openInShopify": "Buka aplikasi ini di admin Shopify Anda."
+  },
+  "privacy": {
+    "title": "Privasi",
+    "scope": "Pemberitahuan ini berlaku untuk aplikasi Shopify “{app}”.",
+    "responsible": "Penanggung jawab",
+    "country": "Georgia",
+    "merchants": "Pemilik toko",
+    "merchantsServer": "Aplikasi ini tidak meminta akses ke data toko. Saat Anda membukanya di admin Shopify, server kami menerima alamat web toko Anda, token masuk berumur pendek dari Shopify, alamat IP, dan jenis browser Anda. Server menggunakannya untuk menampilkan halaman dan tidak menyimpannya di basis data.",
+    "merchantsSettings": "Pengaturan panel Anda merupakan bagian dari tema dan tetap berada di Shopify. Jika Anda menghapus instalan aplikasi ini, panel akan hilang dari toko Anda.",
+    "visitors": "Pengunjung toko Anda",
+    "visitorsLoad": "Browser pengunjung memuat panel dari {cdn}, yang disajikan melalui Cloudflare. Seperti pada setiap permintaan web, alamat IP, waktu, file yang diminta, dan jenis browser ikut terkirim. Panel tidak memasang cookie dan tidak melakukan pelacakan. Pengaturan pengunjung tetap berada di browser mereka sendiri.",
+    "visitorsSpeech": "Fitur baca nyaring menggunakan suara dari browser. Jika perangkat tidak memiliki suara untuk bahasa halaman, browser mungkin mengirimkan teks ke penyedia browser tersebut. Selengkapnya: {widgetPrivacy}.",
+    "widgetPrivacy": "privasi widget",
+    "requests": "Permintaan dari Shopify untuk melihat atau menghapus data",
+    "requestsText": "Kami tidak menyimpan data apa pun tentang pelanggan Anda, sehingga tidak ada yang perlu diserahkan atau dihapus. Kami mengonfirmasi permintaan ini kepada Shopify."
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "panel": "Panel de accesibilidad",
+  "home": {
+    "loading": "Cargando…",
+    "status": "Estado",
+    "active": "Activado",
+    "inactive": "Desactivado",
+    "activeText": "Tus visitantes ven el botón del panel de accesibilidad en todas las páginas de tu tienda.",
+    "inactiveText": "Falta un paso: activa el panel en el editor de temas y guarda los cambios.",
+    "switchOn": "Activar",
+    "settings": "Cambiar los ajustes",
+    "error": "No se pudo conectar con Shopify",
+    "errorText": "Vuelve a cargar esta página. Si eso no ayuda, desactiva tu bloqueador de anuncios para Shopify.",
+    "how": "Cómo configurarlo",
+    "step1": "Elige «{switchOn}». El editor de temas se abre en una pestaña nueva, con el panel ya activado.",
+    "step2": "Haz clic en la flecha pequeña junto a «{panel}» para ajustar el color, la posición y el idioma.",
+    "step3": "Elige «Guardar» arriba a la derecha. El panel ya está activo en tu tema publicado.",
+    "off": "Para desactivar el panel, abre el editor de temas, elige «Incrustaciones de aplicación» a la izquierda, desactiva «{panel}» y guarda los cambios. El panel no puede mostrarse en la pantalla de pago, porque Shopify no lo permite ahí.",
+    "good": "Conviene saber",
+    "links": "En los ajustes puedes enlazar tu declaración de accesibilidad y tu página de contacto. Los visitantes encontrarán ambas en el panel.",
+    "addPage": "Crear una página",
+    "honest": "El panel ayuda a los visitantes a adaptar tu tienda a sus necesidades. No sustituye a un tema accesible ni hace por sí solo que una tienda cumpla la ley.",
+    "data": "La aplicación no tiene acceso a tus productos, pedidos ni clientes.",
+    "help": "Ayuda",
+    "openInShopify": "Abre esta aplicación en tu panel de control de Shopify."
+  },
+  "privacy": {
+    "title": "Privacidad",
+    "scope": "Este aviso se refiere a la aplicación para Shopify «{app}».",
+    "responsible": "Responsable",
+    "country": "Georgia",
+    "merchants": "Comerciantes",
+    "merchantsServer": "La aplicación no solicita acceso a los datos de la tienda. Cuando la abres en el panel de control de Shopify, nuestro servidor recibe la dirección de tu tienda, un token de inicio de sesión de Shopify de corta duración, tu dirección IP y tu tipo de navegador. Los utiliza para mostrar la página y no los guarda en ninguna base de datos.",
+    "merchantsSettings": "Tus ajustes del panel forman parte de tu tema y permanecen en Shopify. Al desinstalar la aplicación, el panel desaparece de tu tienda.",
+    "visitors": "Visitantes de tu tienda",
+    "visitorsLoad": "El navegador del visitante carga el panel desde {cdn}, que se distribuye a través de Cloudflare. Como en cualquier solicitud web, se transmiten la dirección IP, la hora, el archivo solicitado y el tipo de navegador. El panel no instala cookies ni realiza ningún seguimiento. Los ajustes del visitante permanecen en su propio navegador.",
+    "visitorsSpeech": "La lectura en voz alta utiliza las voces del navegador. Si el dispositivo no tiene una voz para el idioma de la página, es posible que el navegador envíe el texto a su propio proveedor. Más información: {widgetPrivacy}.",
+    "widgetPrivacy": "privacidad del widget",
+    "requests": "Solicitudes de Shopify para consultar o eliminar datos",
+    "requestsText": "No guardamos ningún dato sobre tus clientes, por lo que no hay nada que entregar ni eliminar. Confirmamos estas solicitudes a Shopify."
+  }
+}

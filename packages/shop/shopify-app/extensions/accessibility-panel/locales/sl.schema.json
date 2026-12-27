@@ -1,0 +1,104 @@
+{
+  "name": "Plošča za dostopnost",
+  "groups": {
+    "appearance": "Videz",
+    "behavior": "Delovanje",
+    "content": "Vsebina",
+    "features": "Funkcije"
+  },
+  "settings": {
+    "position": {
+      "label": "Položaj",
+      "info": "Kje se prikaže plavajoči gumb."
+    },
+    "offsetX": {
+      "label": "Vodoravni odmik (px)",
+      "info": "Razdalja od roba zaslona."
+    },
+    "offsetY": {
+      "label": "Navpični odmik (px)",
+      "info": "Razdalja od roba zaslona."
+    },
+    "primaryColor": {
+      "label": "Barva znamke",
+      "info": "Barva plavajočega gumba."
+    },
+    "locale": {
+      "label": "Jezik",
+      "info": "Jezik plošče. Možnost „Samodejno“ upošteva jezik strani ali brskalnika."
+    },
+    "fallbackLocale": {
+      "label": "Nadomestni jezik",
+      "info": "Uporabi se pri možnosti „Samodejno“, kadar plošča ne podpira ne jezika strani ne jezika brskalnika."
+    },
+    "buttonLabel": {
+      "label": "Oznaka gumba",
+      "info": "Oznaka gumba za bralnike zaslona. Prazno polje pomeni privzeto besedilo v jeziku plošče."
+    },
+    "draggableFab": {
+      "label": "Premični gumb",
+      "info": "Obiskovalcem omogoči, da gumb povlečejo na drugo mesto."
+    },
+    "textSizeMode": {
+      "label": "Način spreminjanja velikosti pisave",
+      "info": "„zoom“ poveča celotno stran, „rem“ pa samo besedilo z velikostjo v enotah rem ali em. Izberite „rem“, če se namigi ali meniji prikazujejo na napačnem mestu."
+    },
+    "hideOnPrint": {
+      "label": "Skrij pri tiskanju",
+      "info": "Skrije pripomoček na natisnjenih straneh."
+    },
+    "keyboardShortcut": {
+      "label": "Bližnjica na tipkovnici",
+      "info": "Bližnjica za odpiranje pripomočka (npr. alt+shift+k). Prazno polje jo onemogoči."
+    },
+    "statementUrl": {
+      "label": "Izjava o dostopnosti",
+      "info": "Izberite stran s svojo izjavo o dostopnosti."
+    },
+    "feedbackUrl": {
+      "label": "Prijavi oviro",
+      "info": "Izberite stran, na kateri lahko obiskovalci stopijo v stik z vami, na primer stran za stik."
+    },
+    "easyLanguageUrl": {
+      "label": "Lahko branje",
+      "info": "Izberite svojo stran v lahkem branju. Plošča ne poenostavlja besedil."
+    },
+    "signLanguageUrl": {
+      "label": "Znakovni jezik",
+      "info": "Izberite svojo stran ali videoposnetek v znakovnem jeziku. Plošča ničesar ne prevaja."
+    },
+    "disclaimer": {
+      "label": "Besedilo o omejitvi odgovornosti",
+      "info": "Kratko obvestilo, prikazano na plošči pripomočka."
+    }
+  },
+  "options": {
+    "bottom-right": "Spodaj desno",
+    "bottom-left": "Spodaj levo",
+    "top-right": "Zgoraj desno",
+    "top-left": "Zgoraj levo",
+    "auto": "Samodejno"
+  },
+  "features_info": "Funkcije brez kljukice niso prikazane na plošči.",
+  "features": {
+    "fontSize": "Velikost pisave",
+    "lineHeight": "Razmik med vrsticami",
+    "letterSpacing": "Razmik med črkami",
+    "textSpacing": "Razmiki v besedilu",
+    "textAlign": "Poravnaj besedilo levo",
+    "contrast": "Kontrast",
+    "grayscale": "Sivine",
+    "saturation": "Nasičenost",
+    "invertColors": "Obrni barve",
+    "dyslexiaFont": "Berljiva pisava",
+    "highlightLinks": "Poudari povezave",
+    "pauseAnimations": "Začasno ustavi animacije",
+    "hideImages": "Skrij slike",
+    "bigCursor": "Velik kazalec",
+    "focusOutline": "Debel okvir fokusa",
+    "readingMask": "Bralna maska",
+    "readingGuide": "Bralno ravnilo",
+    "tts": "Branje na glas (TTS)",
+    "structureNav": "Navigacija po strukturi"
+  }
+}

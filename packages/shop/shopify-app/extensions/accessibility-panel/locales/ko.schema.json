@@ -1,0 +1,104 @@
+{
+  "name": "접근성 패널",
+  "groups": {
+    "appearance": "모양",
+    "behavior": "동작",
+    "content": "콘텐츠",
+    "features": "기능"
+  },
+  "settings": {
+    "position": {
+      "label": "위치",
+      "info": "플로팅 버튼이 표시되는 위치입니다."
+    },
+    "offsetX": {
+      "label": "가로 간격(px)",
+      "info": "화면 가장자리와의 거리입니다."
+    },
+    "offsetY": {
+      "label": "세로 간격(px)",
+      "info": "화면 가장자리와의 거리입니다."
+    },
+    "primaryColor": {
+      "label": "브랜드 색상",
+      "info": "플로팅 버튼의 색상입니다."
+    },
+    "locale": {
+      "label": "언어",
+      "info": "패널의 언어입니다. “자동”은 페이지 또는 브라우저의 언어를 따릅니다."
+    },
+    "fallbackLocale": {
+      "label": "대체 언어",
+      "info": "“자동”일 때 패널이 페이지 언어와 브라우저 언어를 모두 지원하지 않으면 사용됩니다."
+    },
+    "buttonLabel": {
+      "label": "버튼 레이블",
+      "info": "보조 기술에 전달되는 버튼 이름입니다. 비워 두면 해당 언어의 기본값을 사용합니다."
+    },
+    "draggableFab": {
+      "label": "버튼 이동 허용",
+      "info": "방문자가 버튼을 끌어 위치를 바꿀 수 있게 합니다."
+    },
+    "textSizeMode": {
+      "label": "글자 크기 조정 방식",
+      "info": "“zoom”은 페이지 전체를 확대하고, “rem”은 크기가 rem 또는 em으로 지정된 텍스트만 확대합니다. 도움말 풍선이나 메뉴가 잘못된 위치에 나타나면 “rem”을 사용하세요."
+    },
+    "hideOnPrint": {
+      "label": "인쇄 시 숨기기",
+      "info": "인쇄된 페이지에서 위젯을 숨깁니다."
+    },
+    "keyboardShortcut": {
+      "label": "키보드 단축키",
+      "info": "위젯을 여는 단축키입니다(예: alt+shift+k). 비워 두면 사용하지 않습니다."
+    },
+    "statementUrl": {
+      "label": "접근성 선언문",
+      "info": "접근성 선언문이 있는 페이지를 선택하세요."
+    },
+    "feedbackUrl": {
+      "label": "접근성 문제 신고",
+      "info": "문의 페이지처럼 방문자가 연락할 수 있는 페이지를 선택하세요."
+    },
+    "easyLanguageUrl": {
+      "label": "쉬운 정보",
+      "info": "쉬운 말로 직접 작성한 페이지를 선택하세요. 패널이 텍스트를 쉽게 바꿔 주지는 않습니다."
+    },
+    "signLanguageUrl": {
+      "label": "수어",
+      "info": "직접 준비한 수어 페이지나 동영상을 선택하세요. 패널이 번역해 주지는 않습니다."
+    },
+    "disclaimer": {
+      "label": "면책 문구",
+      "info": "위젯 패널에 표시되는 짧은 안내입니다."
+    }
+  },
+  "options": {
+    "bottom-right": "오른쪽 아래",
+    "bottom-left": "왼쪽 아래",
+    "top-right": "오른쪽 위",
+    "top-left": "왼쪽 위",
+    "auto": "자동"
+  },
+  "features_info": "체크 표시가 없는 기능은 패널에 나타나지 않습니다.",
+  "features": {
+    "fontSize": "글자 크기",
+    "lineHeight": "줄 간격",
+    "letterSpacing": "자간",
+    "textSpacing": "텍스트 간격",
+    "textAlign": "텍스트 왼쪽 정렬",
+    "contrast": "명암 대비",
+    "grayscale": "회색조",
+    "saturation": "채도",
+    "invertColors": "색 반전",
+    "dyslexiaFont": "읽기 쉬운 글꼴",
+    "highlightLinks": "링크 강조",
+    "pauseAnimations": "애니메이션 정지",
+    "hideImages": "이미지 숨기기",
+    "bigCursor": "큰 커서",
+    "focusOutline": "굵은 포커스 테두리",
+    "readingMask": "읽기 마스크",
+    "readingGuide": "읽기 가이드",
+    "tts": "읽어주기 (TTS)",
+    "structureNav": "구조 탐색"
+  }
+}

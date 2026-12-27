@@ -1,0 +1,104 @@
+{
+  "name": "Pannello accessibilità",
+  "groups": {
+    "appearance": "Aspetto",
+    "behavior": "Comportamento",
+    "content": "Contenuto",
+    "features": "Funzioni"
+  },
+  "settings": {
+    "position": {
+      "label": "Posizione",
+      "info": "Dove compare il pulsante fluttuante."
+    },
+    "offsetX": {
+      "label": "Distanza orizzontale (px)",
+      "info": "Distanza dal bordo dello schermo."
+    },
+    "offsetY": {
+      "label": "Distanza verticale (px)",
+      "info": "Distanza dal bordo dello schermo."
+    },
+    "primaryColor": {
+      "label": "Colore del brand",
+      "info": "Colore del pulsante fluttuante."
+    },
+    "locale": {
+      "label": "Lingua",
+      "info": "Lingua del pannello. “Automatica” segue la lingua della pagina o del browser."
+    },
+    "fallbackLocale": {
+      "label": "Lingua di riserva",
+      "info": "Usata con “Automatica” quando il pannello non supporta né la lingua della pagina né quella del browser."
+    },
+    "buttonLabel": {
+      "label": "Etichetta del pulsante",
+      "info": "Etichetta accessibile del pulsante. Se il campo è vuoto, viene usato il testo predefinito nella lingua del pannello."
+    },
+    "draggableFab": {
+      "label": "Pulsante trascinabile",
+      "info": "Consente ai visitatori di trascinare il pulsante per spostarlo."
+    },
+    "textSizeMode": {
+      "label": "Metodo di ingrandimento del testo",
+      "info": "“zoom” ingrandisce l’intera pagina, “rem” solo il testo definito in rem o em. Usa “rem” se menu o descrizioni a comparsa appaiono nel punto sbagliato."
+    },
+    "hideOnPrint": {
+      "label": "Nascondi in stampa",
+      "info": "Nasconde il widget nelle pagine stampate."
+    },
+    "keyboardShortcut": {
+      "label": "Scorciatoia da tastiera",
+      "info": "Scorciatoia per aprire il widget (ad es. alt+shift+k). Lascia vuoto per disattivarla."
+    },
+    "statementUrl": {
+      "label": "Dichiarazione di accessibilità",
+      "info": "Scegli la pagina con la tua dichiarazione di accessibilità."
+    },
+    "feedbackUrl": {
+      "label": "Segnala una barriera",
+      "info": "Scegli la pagina in cui i visitatori possono contattarti, ad esempio la tua pagina di contatto."
+    },
+    "easyLanguageUrl": {
+      "label": "Facile da leggere",
+      "info": "Scegli la tua pagina in linguaggio facile da leggere. Il pannello non semplifica alcun testo."
+    },
+    "signLanguageUrl": {
+      "label": "Lingua dei segni",
+      "info": "Scegli la tua pagina o il tuo video in lingua dei segni. Il pannello non traduce nulla."
+    },
+    "disclaimer": {
+      "label": "Testo di esclusione di responsabilità",
+      "info": "Breve nota mostrata nel pannello del widget."
+    }
+  },
+  "options": {
+    "bottom-right": "In basso a destra",
+    "bottom-left": "In basso a sinistra",
+    "top-right": "In alto a destra",
+    "top-left": "In alto a sinistra",
+    "auto": "Automatica"
+  },
+  "features_info": "Le funzioni senza segno di spunta non compaiono nel pannello.",
+  "features": {
+    "fontSize": "Dimensione testo",
+    "lineHeight": "Interlinea",
+    "letterSpacing": "Spaziatura lettere",
+    "textSpacing": "Spaziatura testo",
+    "textAlign": "Allinea testo a sinistra",
+    "contrast": "Contrasto",
+    "grayscale": "Scala di grigi",
+    "saturation": "Saturazione",
+    "invertColors": "Inverti colori",
+    "dyslexiaFont": "Carattere leggibile",
+    "highlightLinks": "Evidenzia link",
+    "pauseAnimations": "Pausa animazioni",
+    "hideImages": "Nascondi immagini",
+    "bigCursor": "Cursore grande",
+    "focusOutline": "Bordo focus spesso",
+    "readingMask": "Maschera di lettura",
+    "readingGuide": "Guida di lettura",
+    "tts": "Leggi ad alta voce",
+    "structureNav": "Navigazione struttura"
+  }
+}

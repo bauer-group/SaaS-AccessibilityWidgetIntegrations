@@ -1,0 +1,42 @@
+{
+  "panel": "Panneau d’accessibilité",
+  "home": {
+    "loading": "Chargement…",
+    "status": "Statut",
+    "active": "Activé",
+    "inactive": "Désactivé",
+    "activeText": "Vos visiteurs voient le bouton du panneau d’accessibilité sur chaque page de votre boutique.",
+    "inactiveText": "Il manque une étape : activez le panneau dans l’éditeur de thème, puis enregistrez.",
+    "switchOn": "Activer",
+    "settings": "Modifier les paramètres",
+    "error": "La connexion à Shopify a échoué",
+    "errorText": "Rechargez cette page. Si cela ne suffit pas, désactivez votre bloqueur de publicités pour Shopify.",
+    "how": "Comment le configurer",
+    "step1": "Choisissez « {switchOn} ». L’éditeur de thème s’ouvre dans un nouvel onglet, où le panneau est déjà activé.",
+    "step2": "Cliquez sur la petite flèche à côté de « {panel} » pour régler la couleur, la position et la langue.",
+    "step3": "Choisissez « Enregistrer » en haut à droite. Le panneau est maintenant actif dans votre thème publié.",
+    "off": "Pour désactiver le panneau, ouvrez l’éditeur de thème, choisissez « Intégrations d’applications » à gauche, désactivez « {panel} » et enregistrez. Le panneau ne peut pas s’afficher lors du paiement, car Shopify ne l’autorise pas à cet endroit.",
+    "good": "Bon à savoir",
+    "links": "Dans les paramètres, vous pouvez ajouter un lien vers votre déclaration d’accessibilité et vers votre page de contact. Les visiteurs les trouvent alors toutes les deux dans le panneau.",
+    "addPage": "Créer une page",
+    "honest": "Le panneau aide les visiteurs à adapter votre boutique à leurs besoins. Il ne remplace pas un thème accessible et ne suffit pas, à lui seul, à rendre une boutique conforme à la loi.",
+    "data": "L’application n’a pas accès à vos produits, à vos commandes ni à vos clients.",
+    "help": "Aide",
+    "openInShopify": "Ouvrez cette application dans votre interface administrateur Shopify."
+  },
+  "privacy": {
+    "title": "Confidentialité",
+    "scope": "Cette notice concerne l’application Shopify « {app} ».",
+    "responsible": "Responsable",
+    "country": "Géorgie",
+    "merchants": "Marchands",
+    "merchantsServer": "L’application ne demande aucun accès aux données de la boutique. Lorsque vous l’ouvrez dans l’interface administrateur Shopify, notre serveur reçoit l’adresse de votre boutique, un jeton de connexion Shopify de courte durée, votre adresse IP et votre type de navigateur. Il les utilise pour afficher la page et ne les enregistre pas dans une base de données.",
+    "merchantsSettings": "Vos paramètres du panneau font partie de votre thème et restent chez Shopify. Si vous désinstallez l’application, le panneau disparaît de votre boutique.",
+    "visitors": "Visiteurs de votre boutique",
+    "visitorsLoad": "Le navigateur du visiteur charge le panneau depuis {cdn}, diffusé via Cloudflare. Comme pour toute requête web, l’adresse IP, l’heure, le fichier demandé et le type de navigateur sont transmis. Le panneau ne dépose aucun cookie et n’effectue aucun suivi. Les réglages du visiteur restent dans son propre navigateur.",
+    "visitorsSpeech": "La lecture à voix haute utilise les voix du navigateur. Si l’appareil n’a pas de voix pour la langue de la page, le navigateur peut envoyer le texte à son propre éditeur. Détails : {widgetPrivacy}.",
+    "widgetPrivacy": "confidentialité du widget",
+    "requests": "Demandes de Shopify pour consulter ou supprimer des données",
+    "requestsText": "Nous n’enregistrons aucune donnée sur vos clients ; il n’y a donc rien à communiquer ni à supprimer. Nous confirmons ces demandes à Shopify."
+  }
+}

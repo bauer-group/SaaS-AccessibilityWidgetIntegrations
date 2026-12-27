@@ -1,0 +1,6 @@
+# For `shopify app dev`: starts the server with the app's ID and secret in the environment.
+name = "app-home"
+roles = ["frontend", "backend"]
+
+[commands]
+dev = "node server/index.mjs"

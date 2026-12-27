@@ -1,0 +1,104 @@
+{
+  "name": "Panou de accesibilitate",
+  "groups": {
+    "appearance": "Aspect",
+    "behavior": "Comportament",
+    "content": "Conținut",
+    "features": "Funcții"
+  },
+  "settings": {
+    "position": {
+      "label": "Poziție",
+      "info": "Locul în care apare butonul flotant."
+    },
+    "offsetX": {
+      "label": "Distanță orizontală (px)",
+      "info": "Distanța față de marginea ecranului."
+    },
+    "offsetY": {
+      "label": "Distanță verticală (px)",
+      "info": "Distanța față de marginea ecranului."
+    },
+    "primaryColor": {
+      "label": "Culoarea mărcii",
+      "info": "Culoarea butonului flotant."
+    },
+    "locale": {
+      "label": "Limbă",
+      "info": "Limba panoului. „Automat” urmează limba paginii sau a browserului."
+    },
+    "fallbackLocale": {
+      "label": "Limbă de rezervă",
+      "info": "Se folosește cu „Automat” când panoul nu acceptă nici limba paginii, nici pe cea a browserului."
+    },
+    "buttonLabel": {
+      "label": "Eticheta butonului",
+      "info": "Eticheta accesibilă a butonului. Dacă rămâne necompletată, se folosește textul implicit în limba panoului."
+    },
+    "draggableFab": {
+      "label": "Buton deplasabil",
+      "info": "Permite vizitatorilor să tragă butonul în alt loc."
+    },
+    "textSizeMode": {
+      "label": "Metodă de mărire a textului",
+      "info": "„zoom” mărește întreaga pagină, „rem” doar textul definit în rem sau em. Folosiți „rem” dacă meniurile sau casetele cu indicații apar în locul greșit."
+    },
+    "hideOnPrint": {
+      "label": "Ascundere la tipărire",
+      "info": "Ascunde widgetul în paginile tipărite."
+    },
+    "keyboardShortcut": {
+      "label": "Comandă rapidă de la tastatură",
+      "info": "Comandă rapidă pentru deschiderea widgetului (de ex. alt+shift+k). Lăsați necompletat pentru a o dezactiva."
+    },
+    "statementUrl": {
+      "label": "Declarație de accesibilitate",
+      "info": "Alegeți pagina cu declarația dvs. de accesibilitate."
+    },
+    "feedbackUrl": {
+      "label": "Raportează o barieră",
+      "info": "Alegeți pagina prin care vizitatorii vă pot contacta, de exemplu pagina de contact."
+    },
+    "easyLanguageUrl": {
+      "label": "Ușor de citit",
+      "info": "Alegeți propria pagină în limbaj ușor de citit. Panoul nu simplifică niciun text."
+    },
+    "signLanguageUrl": {
+      "label": "Limba semnelor",
+      "info": "Alegeți propria pagină sau propriul videoclip în limba semnelor. Panoul nu traduce nimic."
+    },
+    "disclaimer": {
+      "label": "Text de declinare a responsabilității",
+      "info": "Notă scurtă afișată în panoul widgetului."
+    }
+  },
+  "options": {
+    "bottom-right": "Dreapta jos",
+    "bottom-left": "Stânga jos",
+    "top-right": "Dreapta sus",
+    "top-left": "Stânga sus",
+    "auto": "Automat"
+  },
+  "features_info": "Funcțiile nebifate nu apar în panou.",
+  "features": {
+    "fontSize": "Dimensiune font",
+    "lineHeight": "Spațiere rânduri",
+    "letterSpacing": "Spațiere caractere",
+    "textSpacing": "Spațiere text",
+    "textAlign": "Aliniază textul la stânga",
+    "contrast": "Contrast",
+    "grayscale": "Tonuri de gri",
+    "saturation": "Saturație",
+    "invertColors": "Inversează culorile",
+    "dyslexiaFont": "Font lizibil",
+    "highlightLinks": "Evidențiază linkurile",
+    "pauseAnimations": "Întrerupe animațiile",
+    "hideImages": "Ascunde imaginile",
+    "bigCursor": "Cursor mare",
+    "focusOutline": "Contur de focalizare gros",
+    "readingMask": "Mască de citire",
+    "readingGuide": "Ghid de citire",
+    "tts": "Citește cu voce tare",
+    "structureNav": "Navigare pe structură"
+  }
+}

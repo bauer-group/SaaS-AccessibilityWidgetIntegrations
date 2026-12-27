@@ -1,0 +1,104 @@
+{
+  "name": "Toegankelijkheidspaneel",
+  "groups": {
+    "appearance": "Weergave",
+    "behavior": "Gedrag",
+    "content": "Inhoud",
+    "features": "Functies"
+  },
+  "settings": {
+    "position": {
+      "label": "Positie",
+      "info": "Waar de zwevende knop verschijnt."
+    },
+    "offsetX": {
+      "label": "Horizontale afstand (px)",
+      "info": "Afstand tot de rand van het scherm."
+    },
+    "offsetY": {
+      "label": "Verticale afstand (px)",
+      "info": "Afstand tot de rand van het scherm."
+    },
+    "primaryColor": {
+      "label": "Merkkleur",
+      "info": "Kleur van de zwevende knop."
+    },
+    "locale": {
+      "label": "Taal",
+      "info": "Taal van het paneel. “Automatisch” volgt de taal van de pagina of van de browser."
+    },
+    "fallbackLocale": {
+      "label": "Reservetaal",
+      "info": "Wordt bij “Automatisch” gebruikt als het paneel noch de taal van de pagina noch die van de browser ondersteunt."
+    },
+    "buttonLabel": {
+      "label": "Label van de knop",
+      "info": "Toegankelijk label voor de knop. Laat leeg voor de standaardtekst in de taal van het paneel."
+    },
+    "draggableFab": {
+      "label": "Versleepbare knop",
+      "info": "Bezoekers kunnen de knop naar een andere plek slepen."
+    },
+    "textSizeMode": {
+      "label": "Methode voor lettergrootte",
+      "info": "“zoom” vergroot de hele pagina, “rem” alleen tekst met een grootte in rem of em. Gebruik “rem” als tooltips of menu’s op de verkeerde plek verschijnen."
+    },
+    "hideOnPrint": {
+      "label": "Verbergen bij afdrukken",
+      "info": "Verberg de widget op afgedrukte pagina’s."
+    },
+    "keyboardShortcut": {
+      "label": "Sneltoets",
+      "info": "Sneltoets om de widget te openen (bijv. alt+shift+k). Laat leeg om de sneltoets uit te schakelen."
+    },
+    "statementUrl": {
+      "label": "Toegankelijkheidsverklaring",
+      "info": "Kies de pagina met je toegankelijkheidsverklaring."
+    },
+    "feedbackUrl": {
+      "label": "Toegankelijkheidsprobleem melden",
+      "info": "Kies de pagina waar bezoekers contact met je kunnen opnemen, zoals je contactpagina."
+    },
+    "easyLanguageUrl": {
+      "label": "Makkelijk lezen",
+      "info": "Kies je eigen pagina in makkelijke taal. Het paneel vereenvoudigt zelf geen tekst."
+    },
+    "signLanguageUrl": {
+      "label": "Gebarentaal",
+      "info": "Kies je eigen pagina of video in gebarentaal. Het paneel vertaalt zelf niets."
+    },
+    "disclaimer": {
+      "label": "Tekst van de disclaimer",
+      "info": "Korte opmerking die in het widgetpaneel wordt getoond."
+    }
+  },
+  "options": {
+    "bottom-right": "Rechtsonder",
+    "bottom-left": "Linksonder",
+    "top-right": "Rechtsboven",
+    "top-left": "Linksboven",
+    "auto": "Automatisch"
+  },
+  "features_info": "Functies zonder vinkje verschijnen niet in het paneel.",
+  "features": {
+    "fontSize": "Lettergrootte",
+    "lineHeight": "Regelafstand",
+    "letterSpacing": "Letterafstand",
+    "textSpacing": "Tekstafstand",
+    "textAlign": "Tekst links uitlijnen",
+    "contrast": "Contrast",
+    "grayscale": "Grijstinten",
+    "saturation": "Verzadiging",
+    "invertColors": "Kleuren omkeren",
+    "dyslexiaFont": "Leesbaar lettertype",
+    "highlightLinks": "Koppelingen markeren",
+    "pauseAnimations": "Animaties pauzeren",
+    "hideImages": "Afbeeldingen verbergen",
+    "bigCursor": "Grote cursor",
+    "focusOutline": "Dikke focusrand",
+    "readingMask": "Leesmasker",
+    "readingGuide": "Leeslineaal",
+    "tts": "Voorlezen (TTS)",
+    "structureNav": "Structuurnavigatie"
+  }
+}

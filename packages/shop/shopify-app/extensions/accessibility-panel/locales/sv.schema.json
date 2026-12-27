@@ -1,0 +1,104 @@
+{
+  "name": "Tillgänglighetspanel",
+  "groups": {
+    "appearance": "Utseende",
+    "behavior": "Beteende",
+    "content": "Innehåll",
+    "features": "Funktioner"
+  },
+  "settings": {
+    "position": {
+      "label": "Position",
+      "info": "Var den flytande knappen visas."
+    },
+    "offsetX": {
+      "label": "Vågrätt avstånd (px)",
+      "info": "Avstånd från skärmens kant."
+    },
+    "offsetY": {
+      "label": "Lodrätt avstånd (px)",
+      "info": "Avstånd från skärmens kant."
+    },
+    "primaryColor": {
+      "label": "Varumärkesfärg",
+      "info": "Färg på den flytande knappen."
+    },
+    "locale": {
+      "label": "Språk",
+      "info": "Panelens språk. ”Automatiskt” följer sidans eller webbläsarens språk."
+    },
+    "fallbackLocale": {
+      "label": "Reservspråk",
+      "info": "Används med ”Automatiskt” när panelen varken stöder sidans eller webbläsarens språk."
+    },
+    "buttonLabel": {
+      "label": "Knappens etikett",
+      "info": "Tillgänglig etikett för knappen. Lämna tomt för att använda standardtexten på panelens språk."
+    },
+    "draggableFab": {
+      "label": "Flyttbar knapp",
+      "info": "Låt besökare dra knappen till en annan plats."
+    },
+    "textSizeMode": {
+      "label": "Metod för teckenstorlek",
+      "info": "”zoom” förstorar hela sidan, ”rem” bara text med storlek i rem eller em. Använd ”rem” om verktygstips eller menyer visas på fel ställe."
+    },
+    "hideOnPrint": {
+      "label": "Dölj vid utskrift",
+      "info": "Dölj widgeten på utskrivna sidor."
+    },
+    "keyboardShortcut": {
+      "label": "Kortkommando",
+      "info": "Kortkommando som öppnar widgeten (t.ex. alt+shift+k). Lämna tomt för att stänga av det."
+    },
+    "statementUrl": {
+      "label": "Tillgänglighetsredogörelse",
+      "info": "Välj sidan med din tillgänglighetsredogörelse."
+    },
+    "feedbackUrl": {
+      "label": "Rapportera bristande tillgänglighet",
+      "info": "Välj sidan där besökare kan kontakta dig, till exempel din kontaktsida."
+    },
+    "easyLanguageUrl": {
+      "label": "Lättläst",
+      "info": "Välj din egen lättlästa sida. Panelen förenklar ingen text."
+    },
+    "signLanguageUrl": {
+      "label": "Teckenspråk",
+      "info": "Välj din egen sida eller video på teckenspråk. Panelen översätter ingenting."
+    },
+    "disclaimer": {
+      "label": "Text för ansvarsfriskrivning",
+      "info": "Kort meddelande som visas i widgetens panel."
+    }
+  },
+  "options": {
+    "bottom-right": "Nere till höger",
+    "bottom-left": "Nere till vänster",
+    "top-right": "Uppe till höger",
+    "top-left": "Uppe till vänster",
+    "auto": "Automatiskt"
+  },
+  "features_info": "Funktioner utan bock visas inte i panelen.",
+  "features": {
+    "fontSize": "Teckenstorlek",
+    "lineHeight": "Radavstånd",
+    "letterSpacing": "Bokstavsavstånd",
+    "textSpacing": "Textavstånd",
+    "textAlign": "Vänsterjustera text",
+    "contrast": "Kontrast",
+    "grayscale": "Gråskala",
+    "saturation": "Mättnad",
+    "invertColors": "Invertera färger",
+    "dyslexiaFont": "Lättläst typsnitt",
+    "highlightLinks": "Markera länkar",
+    "pauseAnimations": "Pausa animationer",
+    "hideImages": "Dölj bilder",
+    "bigCursor": "Stor pekare",
+    "focusOutline": "Tjock fokusram",
+    "readingMask": "Läsmask",
+    "readingGuide": "Läslinjal",
+    "tts": "Läs upp (TTS)",
+    "structureNav": "Strukturnavigering"
+  }
+}

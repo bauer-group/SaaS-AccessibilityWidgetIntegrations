@@ -1,0 +1,104 @@
+{
+  "name": "Akadálymentességi panel",
+  "groups": {
+    "appearance": "Megjelenés",
+    "behavior": "Működés",
+    "content": "Tartalom",
+    "features": "Funkciók"
+  },
+  "settings": {
+    "position": {
+      "label": "Elhelyezés",
+      "info": "Hol jelenjen meg a lebegő gomb."
+    },
+    "offsetX": {
+      "label": "Vízszintes távolság (px)",
+      "info": "Távolság a képernyő szélétől."
+    },
+    "offsetY": {
+      "label": "Függőleges távolság (px)",
+      "info": "Távolság a képernyő szélétől."
+    },
+    "primaryColor": {
+      "label": "Márkaszín",
+      "info": "A lebegő gomb színe."
+    },
+    "locale": {
+      "label": "Nyelv",
+      "info": "A panel nyelve. Az „Automatikus” beállítás az oldal vagy a böngésző nyelvét követi."
+    },
+    "fallbackLocale": {
+      "label": "Tartalék nyelv",
+      "info": "Az „Automatikus” beállításnál használatos, ha a panel sem az oldal, sem a böngésző nyelvét nem támogatja."
+    },
+    "buttonLabel": {
+      "label": "Gomb felirata",
+      "info": "A gomb felirata a képernyőolvasók számára. Ha üres, a panel nyelvén megadott alapértelmezett szöveg érvényes."
+    },
+    "draggableFab": {
+      "label": "Áthelyezhető gomb",
+      "info": "A látogatók húzással máshová helyezhetik a gombot."
+    },
+    "textSizeMode": {
+      "label": "Betűméret-növelés módja",
+      "info": "A „zoom” az egész oldalt nagyítja, a „rem” csak a rem vagy em egységben megadott méretű szöveget. Válassza a „rem” értéket, ha a súgóbuborékok vagy menük rossz helyen jelennek meg."
+    },
+    "hideOnPrint": {
+      "label": "Elrejtés nyomtatáskor",
+      "info": "A widget ne jelenjen meg a kinyomtatott oldalakon."
+    },
+    "keyboardShortcut": {
+      "label": "Billentyűparancs",
+      "info": "Billentyűparancs a widget megnyitásához (pl. alt+shift+k). Ha üres, ki van kapcsolva."
+    },
+    "statementUrl": {
+      "label": "Akadálymentességi nyilatkozat",
+      "info": "Válassza ki az akadálymentességi nyilatkozatát tartalmazó oldalt."
+    },
+    "feedbackUrl": {
+      "label": "Akadály bejelentése",
+      "info": "Válassza ki azt az oldalt, ahol a látogatók kapcsolatba léphetnek Önnel, például a kapcsolati oldalt."
+    },
+    "easyLanguageUrl": {
+      "label": "Könnyen érthető nyelv",
+      "info": "Válassza ki saját, könnyen érthető nyelven írt oldalát. A panel nem egyszerűsíti a szövegeket."
+    },
+    "signLanguageUrl": {
+      "label": "Jelnyelv",
+      "info": "Válassza ki saját jelnyelvi oldalát vagy videóját. A panel semmit sem fordít le."
+    },
+    "disclaimer": {
+      "label": "Felelősségkizáró szöveg",
+      "info": "Rövid megjegyzés, amely a widget paneljén jelenik meg."
+    }
+  },
+  "options": {
+    "bottom-right": "Jobb alul",
+    "bottom-left": "Bal alul",
+    "top-right": "Jobb felül",
+    "top-left": "Bal felül",
+    "auto": "Automatikus"
+  },
+  "features_info": "A be nem jelölt funkciók nem jelennek meg a panelen.",
+  "features": {
+    "fontSize": "Betűméret",
+    "lineHeight": "Sorköz",
+    "letterSpacing": "Betűköz",
+    "textSpacing": "Szövegtérközök",
+    "textAlign": "Szöveg balra igazítása",
+    "contrast": "Kontraszt",
+    "grayscale": "Szürkeárnyalat",
+    "saturation": "Telítettség",
+    "invertColors": "Színek invertálása",
+    "dyslexiaFont": "Olvasható betűtípus",
+    "highlightLinks": "Hivatkozások kiemelése",
+    "pauseAnimations": "Animációk szüneteltetése",
+    "hideImages": "Képek elrejtése",
+    "bigCursor": "Nagy kurzor",
+    "focusOutline": "Vastag fókuszkeret",
+    "readingMask": "Olvasómaszk",
+    "readingGuide": "Olvasási segéd",
+    "tts": "Felolvasás (TTS)",
+    "structureNav": "Struktúranavigáció"
+  }
+}

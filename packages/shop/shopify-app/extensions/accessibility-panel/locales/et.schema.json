@@ -1,0 +1,104 @@
+{
+  "name": "Juurdepääsetavuse paneel",
+  "groups": {
+    "appearance": "Välimus",
+    "behavior": "Käitumine",
+    "content": "Sisu",
+    "features": "Funktsioonid"
+  },
+  "settings": {
+    "position": {
+      "label": "Asukoht",
+      "info": "Kus hõljuv nupp kuvatakse."
+    },
+    "offsetX": {
+      "label": "Horisontaalne kaugus (px)",
+      "info": "Kaugus ekraani servast."
+    },
+    "offsetY": {
+      "label": "Vertikaalne kaugus (px)",
+      "info": "Kaugus ekraani servast."
+    },
+    "primaryColor": {
+      "label": "Brändi värv",
+      "info": "Hõljuva nupu värv."
+    },
+    "locale": {
+      "label": "Keel",
+      "info": "Paneeli keel. „Automaatne“ järgib lehe või brauseri keelt."
+    },
+    "fallbackLocale": {
+      "label": "Varukeel",
+      "info": "Kasutatakse valiku „Automaatne“ korral, kui paneel ei toeta ei lehe ega brauseri keelt."
+    },
+    "buttonLabel": {
+      "label": "Nupu silt",
+      "info": "Nupu juurdepääsetav silt. Tühja välja korral kasutatakse paneeli keeles vaiketeksti."
+    },
+    "draggableFab": {
+      "label": "Lohistatav nupp",
+      "info": "Külastajad saavad nupu teise kohta lohistada."
+    },
+    "textSizeMode": {
+      "label": "Kirja suuruse muutmise viis",
+      "info": "„zoom“ suurendab kogu lehte, „rem“ ainult teksti, mille suurus on määratud ühikutes rem või em. Kasutage väärtust „rem“, kui kohtspikrid või menüüd ilmuvad valesse kohta."
+    },
+    "hideOnPrint": {
+      "label": "Peida printimisel",
+      "info": "Peida vidin prinditud lehtedel."
+    },
+    "keyboardShortcut": {
+      "label": "Kiirklahv",
+      "info": "Kiirklahv vidina avamiseks (nt alt+shift+k). Tühja välja korral on kiirklahv välja lülitatud."
+    },
+    "statementUrl": {
+      "label": "Juurdepääsetavuse avaldus",
+      "info": "Valige leht, kus on teie juurdepääsetavuse avaldus."
+    },
+    "feedbackUrl": {
+      "label": "Teata juurdepääsetavuse probleemist",
+      "info": "Valige leht, mille kaudu külastajad saavad teiega ühendust võtta, näiteks teie kontaktileht."
+    },
+    "easyLanguageUrl": {
+      "label": "Lihtne keel",
+      "info": "Valige oma lihtsas keeles leht. Paneel ise teksti ei lihtsusta."
+    },
+    "signLanguageUrl": {
+      "label": "Viipekeel",
+      "info": "Valige oma viipekeelne leht või video. Paneel ise midagi ei tõlgi."
+    },
+    "disclaimer": {
+      "label": "Vastutusest loobumise tekst",
+      "info": "Lühike märkus, mida kuvatakse vidina paneelis."
+    }
+  },
+  "options": {
+    "bottom-right": "All paremal",
+    "bottom-left": "All vasakul",
+    "top-right": "Üleval paremal",
+    "top-left": "Üleval vasakul",
+    "auto": "Automaatne"
+  },
+  "features_info": "Linnukeseta funktsioone paneelis ei kuvata.",
+  "features": {
+    "fontSize": "Kirja suurus",
+    "lineHeight": "Reavahe",
+    "letterSpacing": "Tähevahe",
+    "textSpacing": "Teksti vahed",
+    "textAlign": "Joonda tekst vasakule",
+    "contrast": "Kontrastsus",
+    "grayscale": "Halltoonid",
+    "saturation": "Küllastus",
+    "invertColors": "Pööra värvid ümber",
+    "dyslexiaFont": "Hästi loetav kiri",
+    "highlightLinks": "Tõsta lingid esile",
+    "pauseAnimations": "Peata animatsioonid",
+    "hideImages": "Peida pildid",
+    "bigCursor": "Suur kursor",
+    "focusOutline": "Paks fookusraam",
+    "readingMask": "Lugemismask",
+    "readingGuide": "Lugemisjoonlaud",
+    "tts": "Ettelugemine (TTS)",
+    "structureNav": "Struktuuris navigeerimine"
+  }
+}

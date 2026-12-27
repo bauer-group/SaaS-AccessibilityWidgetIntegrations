@@ -1,0 +1,104 @@
+{
+  "name": "Panneau d’accessibilité",
+  "groups": {
+    "appearance": "Apparence",
+    "behavior": "Comportement",
+    "content": "Contenu",
+    "features": "Fonctions"
+  },
+  "settings": {
+    "position": {
+      "label": "Position",
+      "info": "Emplacement du bouton flottant."
+    },
+    "offsetX": {
+      "label": "Décalage horizontal (px)",
+      "info": "Distance par rapport au bord de l’écran."
+    },
+    "offsetY": {
+      "label": "Décalage vertical (px)",
+      "info": "Distance par rapport au bord de l’écran."
+    },
+    "primaryColor": {
+      "label": "Couleur de la marque",
+      "info": "Couleur du bouton flottant."
+    },
+    "locale": {
+      "label": "Langue",
+      "info": "Langue du panneau. « Automatique » suit la langue de la page ou du navigateur."
+    },
+    "fallbackLocale": {
+      "label": "Langue de remplacement",
+      "info": "Utilisée avec « Automatique » lorsque le panneau ne prend en charge ni la langue de la page ni celle du navigateur."
+    },
+    "buttonLabel": {
+      "label": "Libellé du bouton",
+      "info": "Libellé accessible du bouton. Si le champ est vide, le texte par défaut dans la langue du panneau est utilisé."
+    },
+    "draggableFab": {
+      "label": "Bouton déplaçable",
+      "info": "Permet aux visiteurs de faire glisser le bouton pour le déplacer."
+    },
+    "textSizeMode": {
+      "label": "Méthode d’agrandissement du texte",
+      "info": "« zoom » agrandit toute la page, « rem » uniquement le texte défini en rem ou en em. Choisissez « rem » si des infobulles ou des menus s’affichent au mauvais endroit."
+    },
+    "hideOnPrint": {
+      "label": "Masquer à l’impression",
+      "info": "Masque le widget sur les pages imprimées."
+    },
+    "keyboardShortcut": {
+      "label": "Raccourci clavier",
+      "info": "Raccourci pour ouvrir le widget (par ex. alt+shift+k). Laissez le champ vide pour le désactiver."
+    },
+    "statementUrl": {
+      "label": "Déclaration d’accessibilité",
+      "info": "Choisissez la page contenant votre déclaration d’accessibilité."
+    },
+    "feedbackUrl": {
+      "label": "Signaler un obstacle",
+      "info": "Choisissez la page sur laquelle les visiteurs peuvent vous contacter, par exemple votre page de contact."
+    },
+    "easyLanguageUrl": {
+      "label": "Facile à lire",
+      "info": "Choisissez votre propre page rédigée en langage facile à lire. Le panneau ne simplifie aucun texte."
+    },
+    "signLanguageUrl": {
+      "label": "Langue des signes",
+      "info": "Choisissez votre propre page ou vidéo en langue des signes. Le panneau ne traduit rien."
+    },
+    "disclaimer": {
+      "label": "Texte d’avertissement",
+      "info": "Courte note affichée dans le panneau du widget."
+    }
+  },
+  "options": {
+    "bottom-right": "En bas à droite",
+    "bottom-left": "En bas à gauche",
+    "top-right": "En haut à droite",
+    "top-left": "En haut à gauche",
+    "auto": "Automatique"
+  },
+  "features_info": "Les fonctions non cochées n’apparaissent pas dans le panneau.",
+  "features": {
+    "fontSize": "Taille du texte",
+    "lineHeight": "Interligne",
+    "letterSpacing": "Espacement des lettres",
+    "textSpacing": "Espacement du texte",
+    "textAlign": "Aligner le texte à gauche",
+    "contrast": "Contraste",
+    "grayscale": "Niveaux de gris",
+    "saturation": "Saturation",
+    "invertColors": "Inverser les couleurs",
+    "dyslexiaFont": "Police lisible",
+    "highlightLinks": "Surligner les liens",
+    "pauseAnimations": "Suspendre les animations",
+    "hideImages": "Masquer les images",
+    "bigCursor": "Grand curseur",
+    "focusOutline": "Contour de focus épais",
+    "readingMask": "Masque de lecture",
+    "readingGuide": "Guide de lecture",
+    "tts": "Lecture à voix haute",
+    "structureNav": "Navigation par structure"
+  }
+}

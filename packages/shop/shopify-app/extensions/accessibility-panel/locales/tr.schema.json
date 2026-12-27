@@ -1,0 +1,104 @@
+{
+  "name": "Erişilebilirlik paneli",
+  "groups": {
+    "appearance": "Görünüm",
+    "behavior": "Davranış",
+    "content": "İçerik",
+    "features": "Özellikler"
+  },
+  "settings": {
+    "position": {
+      "label": "Konum",
+      "info": "Kayan düğmenin görüneceği yer."
+    },
+    "offsetX": {
+      "label": "Yatay uzaklık (px)",
+      "info": "Ekran kenarına uzaklık."
+    },
+    "offsetY": {
+      "label": "Dikey uzaklık (px)",
+      "info": "Ekran kenarına uzaklık."
+    },
+    "primaryColor": {
+      "label": "Marka rengi",
+      "info": "Kayan düğmenin rengi."
+    },
+    "locale": {
+      "label": "Dil",
+      "info": "Panelin dili. “Otomatik” seçeneği sayfanın veya tarayıcının dilini izler."
+    },
+    "fallbackLocale": {
+      "label": "Yedek dil",
+      "info": "“Otomatik” seçiliyken panel ne sayfanın ne de tarayıcının dilini desteklediğinde kullanılır."
+    },
+    "buttonLabel": {
+      "label": "Düğme etiketi",
+      "info": "Düğmenin ekran okuyucular için etiketi. Boş bırakılırsa panel dilindeki varsayılan metin kullanılır."
+    },
+    "draggableFab": {
+      "label": "Sürüklenebilir düğme",
+      "info": "Ziyaretçiler düğmeyi sürükleyerek yerini değiştirebilir."
+    },
+    "textSizeMode": {
+      "label": "Yazı büyütme yöntemi",
+      "info": "“zoom” tüm sayfayı, “rem” ise yalnızca boyutu rem veya em ile belirlenen metni büyütür. İpuçları veya menüler yanlış yerde görünüyorsa “rem” seçin."
+    },
+    "hideOnPrint": {
+      "label": "Yazdırırken gizle",
+      "info": "Yazdırılan sayfalarda widget’ı gizler."
+    },
+    "keyboardShortcut": {
+      "label": "Klavye kısayolu",
+      "info": "Widget’ı açan kısayol (ör. alt+shift+k). Boş bırakılırsa devre dışı kalır."
+    },
+    "statementUrl": {
+      "label": "Erişilebilirlik beyanı",
+      "info": "Erişilebilirlik beyanınızın bulunduğu sayfayı seçin."
+    },
+    "feedbackUrl": {
+      "label": "Erişilebilirlik sorunu bildir",
+      "info": "Ziyaretçilerin size ulaşabileceği sayfayı seçin, örneğin iletişim sayfanızı."
+    },
+    "easyLanguageUrl": {
+      "label": "Kolay okunur",
+      "info": "Kolay okunur biçimde hazırlanmış kendi sayfanızı seçin. Panel hiçbir metni sadeleştirmez."
+    },
+    "signLanguageUrl": {
+      "label": "İşaret dili",
+      "info": "İşaret dilindeki kendi sayfanızı veya videonuzu seçin. Panel hiçbir şeyi çevirmez."
+    },
+    "disclaimer": {
+      "label": "Sorumluluk reddi metni",
+      "info": "Widget panelinde gösterilen kısa not."
+    }
+  },
+  "options": {
+    "bottom-right": "Sağ alt",
+    "bottom-left": "Sol alt",
+    "top-right": "Sağ üst",
+    "top-left": "Sol üst",
+    "auto": "Otomatik"
+  },
+  "features_info": "Onay işareti olmayan özellikler panelde görünmez.",
+  "features": {
+    "fontSize": "Yazı boyutu",
+    "lineHeight": "Satır aralığı",
+    "letterSpacing": "Harf aralığı",
+    "textSpacing": "Metin aralıkları",
+    "textAlign": "Metni sola hizala",
+    "contrast": "Kontrast",
+    "grayscale": "Gri tonlama",
+    "saturation": "Doygunluk",
+    "invertColors": "Renkleri ters çevir",
+    "dyslexiaFont": "Okunaklı yazı tipi",
+    "highlightLinks": "Bağlantıları vurgula",
+    "pauseAnimations": "Animasyonları duraklat",
+    "hideImages": "Görselleri gizle",
+    "bigCursor": "Büyük imleç",
+    "focusOutline": "Kalın odak çerçevesi",
+    "readingMask": "Okuma maskesi",
+    "readingGuide": "Okuma kılavuzu",
+    "tts": "Sesli oku",
+    "structureNav": "Yapı gezintisi"
+  }
+}

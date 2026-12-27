@@ -1,0 +1,42 @@
+{
+  "panel": "Painel de acessibilidade",
+  "home": {
+    "loading": "A carregar…",
+    "status": "Estado",
+    "active": "Ativado",
+    "inactive": "Desativado",
+    "activeText": "Os seus visitantes veem o botão do painel de acessibilidade em todas as páginas da sua loja.",
+    "inactiveText": "Falta um passo: ative o painel no editor de temas e guarde.",
+    "switchOn": "Ativar",
+    "settings": "Alterar definições",
+    "error": "A ligação à Shopify falhou",
+    "errorText": "Recarregue esta página. Se não resultar, desative o seu bloqueador de anúncios para a Shopify.",
+    "how": "Como configurar",
+    "step1": "Escolha «{switchOn}». O editor de temas abre num novo separador, com o painel já ativado.",
+    "step2": "Clique na pequena seta ao lado de «{panel}» para definir a cor, a posição e o idioma.",
+    "step3": "Escolha «Guardar» no canto superior direito. O painel está agora ativo no seu tema publicado.",
+    "off": "Para desativar o painel, abra o editor de temas, escolha «Incorporações de aplicações» à esquerda, desative «{panel}» e guarde. O painel não pode ser apresentado na finalização da compra, porque a Shopify não o permite aí.",
+    "good": "É bom saber",
+    "links": "Nas definições, pode adicionar ligações para a sua declaração de acessibilidade e para a sua página de contacto. Os visitantes passam a encontrar ambas no painel.",
+    "addPage": "Criar uma página",
+    "honest": "O painel ajuda os visitantes a adaptar a sua loja às necessidades deles. Não substitui um tema acessível e, por si só, não torna uma loja conforme com a lei.",
+    "data": "A aplicação não tem acesso aos seus produtos, encomendas ou clientes.",
+    "help": "Ajuda",
+    "openInShopify": "Abra esta aplicação na área de administração da sua loja Shopify."
+  },
+  "privacy": {
+    "title": "Privacidade",
+    "scope": "Este aviso refere-se à aplicação para Shopify «{app}».",
+    "responsible": "Responsável",
+    "country": "Geórgia",
+    "merchants": "Comerciantes",
+    "merchantsServer": "A aplicação não pede acesso aos dados da loja. Quando a abre na área de administração da Shopify, o nosso servidor recebe o endereço da sua loja, um token de início de sessão da Shopify de curta duração, o seu endereço IP e o seu tipo de navegador. Utiliza-os para mostrar a página e não os guarda numa base de dados.",
+    "merchantsSettings": "As suas definições do painel fazem parte do seu tema e ficam na Shopify. Se desinstalar a aplicação, o painel é removido da sua loja.",
+    "visitors": "Visitantes da sua loja",
+    "visitorsLoad": "O navegador do visitante carrega o painel a partir de {cdn}, distribuído através da Cloudflare. Como em qualquer pedido web, são transmitidos o endereço IP, a hora, o ficheiro pedido e o tipo de navegador. O painel não instala cookies nem faz qualquer rastreio. As definições do visitante ficam no próprio navegador.",
+    "visitorsSpeech": "A leitura em voz alta utiliza as vozes do navegador. Se o dispositivo não tiver uma voz para o idioma da página, o navegador pode enviar o texto ao respetivo fabricante. Mais informações: {widgetPrivacy}.",
+    "widgetPrivacy": "privacidade do widget",
+    "requests": "Pedidos da Shopify para consultar ou eliminar dados",
+    "requestsText": "Não guardamos dados sobre os seus clientes, pelo que não há nada a entregar ou eliminar. Confirmamos estes pedidos à Shopify."
+  }
+}

@@ -149,6 +149,23 @@ the repo is MIT).
 3. Each release pushes the module subtree + tag to Drupal.org, which packages it for
    `composer require drupal/...`.
 
+## Shopify App Store
+
+The app lives in [`packages/shop/shopify-app`](../packages/shop/shopify-app/); its README lists the
+one-time setup, and `LISTING.md` holds the texts and the test steps for the submission. It has two parts
+that ship separately:
+
+- **App embed** (what the store loads): Shopify hosts it. Each release publishes a new version with
+  `shopify app deploy`. In the Dev Dashboard, open the app, go to **Settings** and choose **Manage** under
+  "App CLI automation token". Add a service account with the permission **App development** for this
+  app, save its token as the secret `SHOPIFY_SERVICE_ACCOUNT_TOKEN` and set the variable
+  `PUBLISH_SHOPIFY_APP=true`. The token expires after at most 180 days: create a new one before
+  that and update the secret, or the release cannot publish the embed.
+- **Server** (the page in the Shopify admin and the privacy webhooks): Coolify builds
+  `docker-compose.coolify.yml` on every push that changes the folder.
+
+This is the only integration that needs a server of ours. All other plugins run on the customer's server.
+
 ## Review-gated stores (manual submit)
 
 Shopify, Shopware Store, Magento Marketplace and TYPO3 TER require manual review.

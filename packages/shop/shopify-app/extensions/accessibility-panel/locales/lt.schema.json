@@ -1,0 +1,104 @@
+{
+  "name": "Prieinamumo skydelis",
+  "groups": {
+    "appearance": "Išvaizda",
+    "behavior": "Veikimas",
+    "content": "Turinys",
+    "features": "Funkcijos"
+  },
+  "settings": {
+    "position": {
+      "label": "Padėtis",
+      "info": "Kur rodomas slankusis mygtukas."
+    },
+    "offsetX": {
+      "label": "Horizontalus atstumas (px)",
+      "info": "Atstumas nuo ekrano krašto."
+    },
+    "offsetY": {
+      "label": "Vertikalus atstumas (px)",
+      "info": "Atstumas nuo ekrano krašto."
+    },
+    "primaryColor": {
+      "label": "Prekės ženklo spalva",
+      "info": "Slankiojo mygtuko spalva."
+    },
+    "locale": {
+      "label": "Kalba",
+      "info": "Skydelio kalba. Pasirinkus „Automatiškai“, naudojama puslapio arba naršyklės kalba."
+    },
+    "fallbackLocale": {
+      "label": "Atsarginė kalba",
+      "info": "Naudojama pasirinkus „Automatiškai“, kai skydelis nepalaiko nei puslapio, nei naršyklės kalbos."
+    },
+    "buttonLabel": {
+      "label": "Mygtuko pavadinimas",
+      "info": "Mygtuko pavadinimas ekrano skaitytuvams. Jei laukas tuščias, naudojamas numatytasis tekstas skydelio kalba."
+    },
+    "draggableFab": {
+      "label": "Perkeliamas mygtukas",
+      "info": "Leisti lankytojams nutempti mygtuką į kitą vietą."
+    },
+    "textSizeMode": {
+      "label": "Šrifto didinimo būdas",
+      "info": "„zoom“ padidina visą puslapį, „rem“ – tik tekstą, kurio dydis nurodytas rem arba em. Rinkitės „rem“, jei paaiškinimai ar meniu rodomi ne vietoje."
+    },
+    "hideOnPrint": {
+      "label": "Slėpti spausdinant",
+      "info": "Nerodyti valdiklio spausdintuose puslapiuose."
+    },
+    "keyboardShortcut": {
+      "label": "Spartusis klavišas",
+      "info": "Klavišų derinys valdikliui atidaryti (pvz., alt+shift+k). Jei laukas tuščias, derinys išjungtas."
+    },
+    "statementUrl": {
+      "label": "Pareiškimas dėl prieinamumo",
+      "info": "Pasirinkite puslapį su savo pareiškimu dėl prieinamumo."
+    },
+    "feedbackUrl": {
+      "label": "Pranešti apie kliūtį",
+      "info": "Pasirinkite puslapį, kuriame lankytojai gali su jumis susisiekti, pavyzdžiui, kontaktų puslapį."
+    },
+    "easyLanguageUrl": {
+      "label": "Lengvai suprantama kalba",
+      "info": "Pasirinkite savo puslapį lengvai suprantama kalba. Skydelis tekstų nesupaprastina."
+    },
+    "signLanguageUrl": {
+      "label": "Gestų kalba",
+      "info": "Pasirinkite savo puslapį arba vaizdo įrašą gestų kalba. Skydelis nieko neverčia."
+    },
+    "disclaimer": {
+      "label": "Atsakomybės ribojimo tekstas",
+      "info": "Trumpa pastaba, rodoma valdiklio skydelyje."
+    }
+  },
+  "options": {
+    "bottom-right": "Apačioje dešinėje",
+    "bottom-left": "Apačioje kairėje",
+    "top-right": "Viršuje dešinėje",
+    "top-left": "Viršuje kairėje",
+    "auto": "Automatiškai"
+  },
+  "features_info": "Varnele nepažymėtos funkcijos skydelyje nerodomos.",
+  "features": {
+    "fontSize": "Šrifto dydis",
+    "lineHeight": "Eilučių tarpai",
+    "letterSpacing": "Tarpai tarp raidžių",
+    "textSpacing": "Teksto tarpai",
+    "textAlign": "Lygiuoti tekstą kairėje",
+    "contrast": "Kontrastas",
+    "grayscale": "Pilkumo skalė",
+    "saturation": "Sodrumas",
+    "invertColors": "Invertuoti spalvas",
+    "dyslexiaFont": "Įskaitomas šriftas",
+    "highlightLinks": "Paryškinti nuorodas",
+    "pauseAnimations": "Pristabdyti animacijas",
+    "hideImages": "Slėpti paveikslėlius",
+    "bigCursor": "Didelis žymeklis",
+    "focusOutline": "Storas fokuso rėmelis",
+    "readingMask": "Skaitymo kaukė",
+    "readingGuide": "Skaitymo liniuotė",
+    "tts": "Skaityti garsiai (TTS)",
+    "structureNav": "Struktūros naršymas"
+  }
+}

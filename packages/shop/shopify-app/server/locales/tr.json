@@ -1,0 +1,42 @@
+{
+  "panel": "Erişilebilirlik paneli",
+  "home": {
+    "loading": "Yükleniyor…",
+    "status": "Durum",
+    "active": "Açık",
+    "inactive": "Kapalı",
+    "activeText": "Ziyaretçileriniz, erişilebilirlik panelinin düğmesini mağazanızın her sayfasında görür.",
+    "inactiveText": "Bir adım kaldı: Tema düzenleyicisinde paneli açın ve kaydedin.",
+    "switchOn": "Aç",
+    "settings": "Ayarları değiştir",
+    "error": "Shopify bağlantısı kurulamadı",
+    "errorText": "Bu sayfayı yeniden yükleyin. Sorun devam ederse reklam engelleyicinizi Shopify için kapatın.",
+    "how": "Nasıl kurulur?",
+    "step1": "“{switchOn}” düğmesine tıklayın. Tema düzenleyicisi yeni bir sekmede, panel açık durumda görüntülenir.",
+    "step2": "Rengi, konumu ve dili ayarlamak için “{panel}” yanındaki küçük oka tıklayın.",
+    "step3": "Sağ üstteki “Kaydet” düğmesine tıklayın. Panel artık yayınlanan temanızda etkindir.",
+    "off": "Paneli kapatmak için tema düzenleyicisini açın, soldan “Uygulama eklemeleri” seçeneğini belirleyin, “{panel}” öğesini kapatın ve kaydedin. Shopify izin vermediği için panel ödeme sayfasında gösterilemez.",
+    "good": "Bilmenizde yarar var",
+    "links": "Ayarlarda erişilebilirlik beyanınızın ve iletişim sayfanızın bağlantılarını ekleyebilirsiniz. Ziyaretçiler ikisini de panelde bulur.",
+    "addPage": "Sayfa oluştur",
+    "honest": "Panel, ziyaretçilerin mağazanızı kendi ihtiyaçlarına göre uyarlamasına yardımcı olur. Erişilebilir bir temanın yerini tutmaz ve tek başına bir mağazayı yasalara uygun hâle getirmez.",
+    "data": "Uygulamanın ürünlerinize, siparişlerinize veya müşterilerinize erişimi yoktur.",
+    "help": "Yardım",
+    "openInShopify": "Bu uygulamayı Shopify yöneticinizde açın."
+  },
+  "privacy": {
+    "title": "Gizlilik",
+    "scope": "Bu bildirim, “{app}” adlı Shopify uygulaması için geçerlidir.",
+    "responsible": "Kim sorumlu?",
+    "country": "Gürcistan",
+    "merchants": "Mağaza sahipleri",
+    "merchantsServer": "Uygulama, mağaza verilerine erişim istemez. Uygulamayı Shopify yöneticisinde açtığınızda sunucumuz mağazanızın adresini, Shopify’dan gelen kısa süreli bir oturum açma belirtecini, IP adresinizi ve tarayıcı türünüzü alır. Bu bilgileri sayfayı göstermek için kullanır ve bir veritabanında saklamaz.",
+    "merchantsSettings": "Panel ayarlarınız temanızın bir parçasıdır ve Shopify’da kalır. Uygulamayı kaldırdığınızda panel de mağazanızdan kalkar.",
+    "visitors": "Mağazanızın ziyaretçileri",
+    "visitorsLoad": "Ziyaretçinin tarayıcısı paneli, Cloudflare üzerinden sunulan {cdn} adresinden yükler. Her web isteğinde olduğu gibi IP adresi, saat, istenen dosya ve tarayıcı türü iletilir. Panel çerez kullanmaz ve izleme yapmaz. Ziyaretçinin ayarları kendi tarayıcısında kalır.",
+    "visitorsSpeech": "Sesli okuma, tarayıcının seslerini kullanır. Cihazda sayfanın dili için bir ses yoksa tarayıcı metni kendi üreticisine gönderebilir. Ayrıntılar: {widgetPrivacy}.",
+    "widgetPrivacy": "widget’ın gizlilik bilgileri",
+    "requests": "Shopify’dan gelen veri görüntüleme veya silme talepleri",
+    "requestsText": "Müşterileriniz hakkında hiçbir veri saklamıyoruz; bu nedenle teslim edilecek veya silinecek bir şey yoktur. Bu taleplerin bize ulaştığını Shopify’a onaylarız."
+  }
+}

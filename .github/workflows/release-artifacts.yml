@@ -15,7 +15,8 @@
 #       dist URLs point at the ZIPs attached here
 #   - WordPress.org ............... this workflow, if vars.PUBLISH_WORDPRESS_ORG
 #   - Drupal.org .................. this workflow, if vars.PUBLISH_DRUPAL_ORG
-#   - Shopify / Shopware Store / Magento Marketplace / TYPO3 TER
+#   - Shopify App Store ........... this workflow, if vars.PUBLISH_SHOPIFY_APP
+#   - Shopware Store / Magento Marketplace / TYPO3 TER
 #       ......................... review-gated: ZIP artifacts here, manual submit
 # =============================================================================
 
@@ -178,3 +179,33 @@ jobs:
           DRUPALORG_REPO: ${{ vars.DRUPALORG_REPO }}
           DRUPALORG_BRANCH: ${{ vars.DRUPALORG_BRANCH }}
           VERSION: ${{ needs.resolve.outputs.version }}
+
+  deploy-shopify-app:
+    name: 🛍️ Publish the Shopify app embed
+    needs: resolve
+    # Enable once the app exists in the Dev Dashboard, see packages/shop/shopify-app/README.md.
+    # The server of the app is not deployed here: Coolify builds it from the repository.
+    # Not on manual runs: they rebuild the ZIPs of an old tag and would roll the stores back.
+    if: ${{ github.event_name == 'workflow_run' && vars.PUBLISH_SHOPIFY_APP == 'true' && needs.resolve.outputs.publish == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 📥 Checkout release tag
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.resolve.outputs.tag }}
+
+      - name: 📦 Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      # Without --allow-deletes, so that a mistake cannot remove the embed from the stores.
+      - name: 🚀 Deploy the app
+        run: |
+          npx --yes @shopify/cli@5 app deploy --path packages/shop/shopify-app --allow-updates \
+            --source-control-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$TAG"
+        env:
+          SHOPIFY_SERVICE_ACCOUNT_TOKEN: ${{ secrets.SHOPIFY_SERVICE_ACCOUNT_TOKEN }}
+          SHOPIFY_CLI_NO_ANALYTICS: '1'
+          TAG: ${{ needs.resolve.outputs.tag }}

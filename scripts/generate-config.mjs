@@ -982,6 +982,179 @@ ${LINKS.map(
 `;
 }
 
+// ── Shopify app emitters ────────────────────────────────────────────────────
+// The app embed of the App Store app. Unlike a theme block it brings its own locale
+// files, so the labels follow the language of the admin. English and German come from here;
+// the other languages are translated by hand from en.default.schema.json.
+const SHOPIFY_APP_EXT_DIR = 'packages/shop/shopify-app/extensions/accessibility-panel';
+
+/**
+ * Left out of the app: self-hosting (the app may load only from the servers it declares),
+ * developer options, and the provider credit, which Shopify allows only as a 24x24 px mark.
+ */
+const SHOPIFY_APP_OMIT = ['zIndex', 'storageKey', 'hidePoweredBy', 'debug'];
+const SHOPIFY_APP_SCALARS = SCALARS.filter(
+  (o) => o.group !== 'advanced' && !SHOPIFY_APP_OMIT.includes(o.key),
+);
+
+/** Texts that differ from the other platforms: merchants pick a page instead of typing a URL. */
+const SHOPIFY_APP_TEXTS = {
+  locale: {
+    label: { en: 'Language', de: 'Sprache' },
+    help: {
+      en: 'Language of the panel. “Automatic” follows the language of the page or of the browser.',
+      de: 'Sprache des Panels. „Automatisch“ richtet sich nach der Seite oder dem Browser.',
+    },
+  },
+  fallbackLocale: {
+    label: { en: 'Fallback language', de: 'Ersatzsprache' },
+    help: {
+      en: 'Used with “Automatic” when the panel supports neither the language of the page nor that of the browser.',
+      de: 'Gilt bei „Automatisch“, wenn das Panel weder die Sprache der Seite noch die des Browsers kennt.',
+    },
+  },
+  statementUrl: {
+    label: { en: 'Accessibility statement', de: 'Erklärung zur Barrierefreiheit' },
+    help: {
+      en: 'Choose the page with your accessibility statement.',
+      de: 'Seite mit Ihrer Erklärung zur Barrierefreiheit auswählen.',
+    },
+  },
+  feedbackUrl: {
+    label: { en: 'Report a barrier', de: 'Barriere melden' },
+    help: {
+      en: 'Choose the page where visitors can contact you, such as your contact page.',
+      de: 'Seite auswählen, über die Besucher Sie erreichen, z. B. Ihre Kontaktseite.',
+    },
+  },
+  easyLanguageUrl: {
+    label: { en: 'Easy read', de: 'Leichte Sprache' },
+    help: {
+      en: 'Choose your own page in easy read. The panel does not simplify any text.',
+      de: 'Ihre eigene Seite in Leichter Sprache auswählen. Das Panel vereinfacht selbst keinen Text.',
+    },
+  },
+  signLanguageUrl: {
+    label: { en: 'Sign language', de: 'Gebärdensprache' },
+    help: {
+      en: 'Choose your own page or video in sign language. The panel does not translate anything.',
+      de: 'Ihre eigene Seite oder Ihr Video in Gebärdensprache auswählen. Das Panel übersetzt selbst nichts.',
+    },
+  },
+};
+
+const SHOPIFY_APP_OPTIONS = {
+  'bottom-right': { en: 'Bottom right', de: 'Unten rechts' },
+  'bottom-left': { en: 'Bottom left', de: 'Unten links' },
+  'top-right': { en: 'Top right', de: 'Oben rechts' },
+  'top-left': { en: 'Top left', de: 'Oben links' },
+  auto: { en: 'Automatic', de: 'Automatisch' },
+};
+
+function shopifyAppSetting(o) {
+  const s = {
+    type: { int: 'range', url: 'url' }[o.type] ?? shopifySettingType(o),
+    id: o.key,
+    label: `t:settings.${o.key}.label`,
+    info: `t:settings.${o.key}.info`,
+  };
+  if (o.type === 'int') Object.assign(s, { min: 0, max: 100, step: 1, unit: 'px' });
+  if (o.type === 'enum') {
+    s.options = S.enumValues(o.source).map((value) => ({
+      value,
+      label: SHOPIFY_APP_OPTIONS[value] ? `t:options.${value}` : S.enumLabel(value),
+    }));
+  }
+  if (o.default !== undefined) s.default = o.default;
+  return s;
+}
+
+function shopifyAppSettings() {
+  return S.GROUPS.filter((g) => g.id !== 'advanced').flatMap((g) => [
+    { type: 'header', content: `t:groups.${g.id}` },
+    ...(g.id === 'features'
+      ? [
+          { type: 'paragraph', content: 't:features_info' },
+          ...S.FEATURES.map((f) => ({
+            type: 'checkbox',
+            id: featureKey(f.id),
+            label: `t:features.${f.id}`,
+            default: true,
+          })),
+        ]
+      : SHOPIFY_APP_SCALARS.filter((o) => o.group === g.id).map(shopifyAppSetting)),
+  ]);
+}
+
+/** One `key: value,` line of the config. Text and link fields are left out while they are empty. */
+function shopifyAppConfigLine(o) {
+  const value = `block.settings.${o.key}`;
+  if (o.special === 'keyboardShortcut') {
+    return `    ${o.key}: {% if ${value} == blank %}false{% else %}{{ ${value} | json }}{% endif %},`;
+  }
+  if (o.nullable) {
+    return `    {%- if ${value} != blank %}\n    ${o.key}: {{ ${value} | json }},\n    {%- endif %}`;
+  }
+  return `    ${o.key}: {{ ${value} | json }},`;
+}
+
+function emitShopifyAppEmbed() {
+  const schema = { name: 't:name', target: 'body', settings: shopifyAppSettings() };
+  const plain = SHOPIFY_APP_SCALARS.filter((o) => !o.runtimeKey);
+  return `{%- comment -%}
+  App embed that loads the accessibility panel on every page of the online store.
+  AUTO-GENERATED by scripts/generate-config.mjs — do not edit by hand.
+{%- endcomment -%}
+<script>
+  window.AccessibilityWidgetConfig = {
+    offset: { x: {{ block.settings.offsetX | json }}, y: {{ block.settings.offsetY | json }} },
+${plain.map(shopifyAppConfigLine).join('\n')}
+    hidePoweredBy: true,
+    disabledFeatures: [
+${S.FEATURES.map(
+  (f) => `      {%- unless block.settings.${featureKey(f.id)} %}"${f.id}",{% endunless -%}`,
+).join('\n')}
+    ]
+  };
+</script>
+{%- comment -%}
+  theme-check-disable RemoteAsset
+  The loader finds the rest of the panel through its own address, and this way
+  stores get updates of the panel without a new version of the app.
+{%- endcomment -%}
+<script src="${S.CDN_BASE}/${S.ASSET_FILES.loader}" defer data-aw-loader="1"></script>
+
+{% schema %}
+${JSON.stringify(schema, null, 2)}
+{% endschema %}
+`;
+}
+
+function emitShopifyAppLocale(lang) {
+  const texts = (o) => SHOPIFY_APP_TEXTS[o.key] ?? o.i18n;
+  const pick = (entries) => Object.fromEntries(entries.map(([key, text]) => [key, text[lang]]));
+  return `${JSON.stringify(
+    {
+      name: { en: 'Accessibility panel', de: 'Barrierefreiheits-Panel' }[lang],
+      groups: pick(S.GROUPS.filter((g) => g.id !== 'advanced').map((g) => [g.id, g.label])),
+      settings: Object.fromEntries(
+        SHOPIFY_APP_SCALARS.map((o) => [
+          o.key,
+          { label: texts(o).label[lang], info: texts(o).help[lang] },
+        ]),
+      ),
+      options: pick(Object.entries(SHOPIFY_APP_OPTIONS)),
+      features_info: {
+        en: 'Functions without a check mark do not appear in the panel.',
+        de: 'Funktionen ohne Häkchen erscheinen nicht im Panel.',
+      }[lang],
+      features: pick(S.FEATURES.map((f) => [f.id, f.label])),
+    },
+    null,
+    2,
+  )}\n`;
+}
+
 // ── TYPO3 emitters ──────────────────────────────────────────────────────────
 // Settings live in Extension Configuration (ext_conf_template.txt, auto-rendered
 // GUI). Like Shopify, the 19 features collapse to two comma-separated string
@@ -1330,6 +1503,23 @@ const TARGETS = [
     begin: SHOPIFY_BEGIN,
     end: SHOPIFY_END,
     inner: emitShopifySnippetRegion,
+  },
+
+  // Shopify app — app embed with its own locale files (en + de).
+  {
+    file: `${SHOPIFY_APP_EXT_DIR}/blocks/accessibility-panel.liquid`,
+    mode: 'full',
+    content: emitShopifyAppEmbed,
+  },
+  {
+    file: `${SHOPIFY_APP_EXT_DIR}/locales/en.default.schema.json`,
+    mode: 'full',
+    content: () => emitShopifyAppLocale('en'),
+  },
+  {
+    file: `${SHOPIFY_APP_EXT_DIR}/locales/de.schema.json`,
+    mode: 'full',
+    content: () => emitShopifyAppLocale('de'),
   },
 
   // TYPO3 — Extension Configuration template + descriptor + XLIFF (en + de).

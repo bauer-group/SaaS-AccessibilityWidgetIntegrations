@@ -1,0 +1,104 @@
+{
+  "name": "Accessibility panel",
+  "groups": {
+    "appearance": "Appearance",
+    "behavior": "Behavior",
+    "content": "Content",
+    "features": "Features"
+  },
+  "settings": {
+    "position": {
+      "label": "Position",
+      "info": "Where the floating button appears."
+    },
+    "offsetX": {
+      "label": "Horizontal offset (px)",
+      "info": "Distance from the screen edge."
+    },
+    "offsetY": {
+      "label": "Vertical offset (px)",
+      "info": "Distance from the screen edge."
+    },
+    "primaryColor": {
+      "label": "Brand color",
+      "info": "Color of the floating button."
+    },
+    "locale": {
+      "label": "Language",
+      "info": "Language of the panel. “Automatic” follows the language of the page or of the browser."
+    },
+    "fallbackLocale": {
+      "label": "Fallback language",
+      "info": "Used with “Automatic” when the panel supports neither the language of the page nor that of the browser."
+    },
+    "buttonLabel": {
+      "label": "Button label",
+      "info": "Accessible label for the button. Empty uses the localized default."
+    },
+    "draggableFab": {
+      "label": "Draggable button",
+      "info": "Let visitors drag the button to reposition it."
+    },
+    "textSizeMode": {
+      "label": "Font size method",
+      "info": "\"zoom\" enlarges the whole page, \"rem\" only text sized in rem or em. Use \"rem\" if tooltips or menus appear in the wrong place."
+    },
+    "hideOnPrint": {
+      "label": "Hide on print",
+      "info": "Hide the widget on printed pages."
+    },
+    "keyboardShortcut": {
+      "label": "Keyboard shortcut",
+      "info": "Shortcut to open the widget (e.g. alt+shift+k). Empty disables it."
+    },
+    "statementUrl": {
+      "label": "Accessibility statement",
+      "info": "Choose the page with your accessibility statement."
+    },
+    "feedbackUrl": {
+      "label": "Report a barrier",
+      "info": "Choose the page where visitors can contact you, such as your contact page."
+    },
+    "easyLanguageUrl": {
+      "label": "Easy read",
+      "info": "Choose your own page in easy read. The panel does not simplify any text."
+    },
+    "signLanguageUrl": {
+      "label": "Sign language",
+      "info": "Choose your own page or video in sign language. The panel does not translate anything."
+    },
+    "disclaimer": {
+      "label": "Disclaimer text",
+      "info": "Short note shown in the widget panel."
+    }
+  },
+  "options": {
+    "bottom-right": "Bottom right",
+    "bottom-left": "Bottom left",
+    "top-right": "Top right",
+    "top-left": "Top left",
+    "auto": "Automatic"
+  },
+  "features_info": "Functions without a check mark do not appear in the panel.",
+  "features": {
+    "fontSize": "Font size",
+    "lineHeight": "Line height",
+    "letterSpacing": "Letter spacing",
+    "textSpacing": "Text spacing",
+    "textAlign": "Align text left",
+    "contrast": "Contrast",
+    "grayscale": "Grayscale",
+    "saturation": "Saturation",
+    "invertColors": "Invert colors",
+    "dyslexiaFont": "Readable font",
+    "highlightLinks": "Highlight links",
+    "pauseAnimations": "Pause animations",
+    "hideImages": "Hide images",
+    "bigCursor": "Big cursor",
+    "focusOutline": "Focus outline",
+    "readingMask": "Reading mask",
+    "readingGuide": "Reading guide",
+    "tts": "Text to speech",
+    "structureNav": "Structure navigation"
+  }
+}

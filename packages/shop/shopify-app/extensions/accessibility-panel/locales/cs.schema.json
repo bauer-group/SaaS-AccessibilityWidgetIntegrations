@@ -1,0 +1,104 @@
+{
+  "name": "Panel přístupnosti",
+  "groups": {
+    "appearance": "Vzhled",
+    "behavior": "Chování",
+    "content": "Obsah",
+    "features": "Funkce"
+  },
+  "settings": {
+    "position": {
+      "label": "Umístění",
+      "info": "Kde se zobrazí plovoucí tlačítko."
+    },
+    "offsetX": {
+      "label": "Vodorovné odsazení (px)",
+      "info": "Vzdálenost od okraje obrazovky."
+    },
+    "offsetY": {
+      "label": "Svislé odsazení (px)",
+      "info": "Vzdálenost od okraje obrazovky."
+    },
+    "primaryColor": {
+      "label": "Barva značky",
+      "info": "Barva plovoucího tlačítka."
+    },
+    "locale": {
+      "label": "Jazyk",
+      "info": "Jazyk panelu. Volba „Automaticky“ se řídí jazykem stránky nebo prohlížeče."
+    },
+    "fallbackLocale": {
+      "label": "Náhradní jazyk",
+      "info": "Použije se při volbě „Automaticky“, když panel nepodporuje jazyk stránky ani jazyk prohlížeče."
+    },
+    "buttonLabel": {
+      "label": "Popisek tlačítka",
+      "info": "Popisek tlačítka pro čtečky obrazovky. Prázdné pole znamená výchozí text v jazyce panelu."
+    },
+    "draggableFab": {
+      "label": "Přesouvatelné tlačítko",
+      "info": "Umožní návštěvníkům přetáhnout tlačítko na jiné místo."
+    },
+    "textSizeMode": {
+      "label": "Způsob změny velikosti písma",
+      "info": "„zoom“ zvětší celou stránku, „rem“ jen text s velikostí v jednotkách rem nebo em. Zvolte „rem“, pokud se bublinová nápověda nebo nabídky zobrazují na nesprávném místě."
+    },
+    "hideOnPrint": {
+      "label": "Skrýt při tisku",
+      "info": "Skryje widget na vytištěných stránkách."
+    },
+    "keyboardShortcut": {
+      "label": "Klávesová zkratka",
+      "info": "Zkratka pro otevření widgetu (např. alt+shift+k). Prázdné pole ji vypne."
+    },
+    "statementUrl": {
+      "label": "Prohlášení o přístupnosti",
+      "info": "Vyberte stránku se svým prohlášením o přístupnosti."
+    },
+    "feedbackUrl": {
+      "label": "Nahlásit bariéru",
+      "info": "Vyberte stránku, přes kterou vás mohou návštěvníci kontaktovat, například kontaktní stránku."
+    },
+    "easyLanguageUrl": {
+      "label": "Snadné čtení",
+      "info": "Vyberte vlastní stránku ve formě pro snadné čtení. Panel žádný text nezjednodušuje."
+    },
+    "signLanguageUrl": {
+      "label": "Znakový jazyk",
+      "info": "Vyberte vlastní stránku nebo video ve znakovém jazyce. Panel nic nepřekládá."
+    },
+    "disclaimer": {
+      "label": "Text upozornění",
+      "info": "Krátká poznámka zobrazená v panelu widgetu."
+    }
+  },
+  "options": {
+    "bottom-right": "Vpravo dole",
+    "bottom-left": "Vlevo dole",
+    "top-right": "Vpravo nahoře",
+    "top-left": "Vlevo nahoře",
+    "auto": "Automaticky"
+  },
+  "features_info": "Funkce bez zaškrtnutí se v panelu nezobrazí.",
+  "features": {
+    "fontSize": "Velikost písma",
+    "lineHeight": "Řádkování",
+    "letterSpacing": "Mezery mezi písmeny",
+    "textSpacing": "Mezery v textu",
+    "textAlign": "Zarovnat text vlevo",
+    "contrast": "Kontrast",
+    "grayscale": "Stupně šedi",
+    "saturation": "Sytost",
+    "invertColors": "Invertovat barvy",
+    "dyslexiaFont": "Čitelné písmo",
+    "highlightLinks": "Zvýraznit odkazy",
+    "pauseAnimations": "Pozastavit animace",
+    "hideImages": "Skrýt obrázky",
+    "bigCursor": "Velký kurzor",
+    "focusOutline": "Tlustý rámeček fokusu",
+    "readingMask": "Maska pro čtení",
+    "readingGuide": "Vodítko pro čtení",
+    "tts": "Předčítání (TTS)",
+    "structureNav": "Navigace podle struktury"
+  }
+}

@@ -2,8 +2,8 @@
 # Pull Request validation
 # =============================================================================
 # Validates both ecosystems: the JS wrappers (lint/format/typecheck/build/test +
-# version-drift guard) and the PHP plugins (syntax lint, injector smoke test and
-# composer validate). Contributions from outside also need a sign-off (DCO).
+# version-drift guard), the PHP plugins (syntax lint, injector smoke test and
+# composer validate) and the container of the Shopify app. Contributions from outside also need a sign-off (DCO).
 # =============================================================================
 
 name: ✅ PR
@@ -66,6 +66,8 @@ jobs:
             cp -r "packages/shop/shopify/$blocks" "$theme/blocks"
             npx --yes @shopify/cli@5 theme check --path "$theme" --fail-level warning --no-color
           done
+          npx --yes @shopify/cli@5 theme check --path packages/shop/shopify-app/extensions/accessibility-panel \
+            --config theme-check:theme-app-extension --fail-level warning --no-color
 
       - name: 🏗️ Build
         run: pnpm build
@@ -75,6 +77,22 @@ jobs:
 
       - name: 🧪 Test
         run: pnpm test
+
+  shopify-app:
+    name: 🐳 Shopify app server
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v7
+
+      # Coolify builds the same compose file and waits for the same health check.
+      - name: 🐳 Build and start the container
+        run: docker compose -f docker-compose.coolify.yml up --build --wait --wait-timeout 60
+        working-directory: packages/shop/shopify-app
+        env:
+          SHOPIFY_API_KEY: test
+          SHOPIFY_API_SECRET: test
 
   dco:
     name: ✍️ Sign-off (DCO)

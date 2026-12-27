@@ -1,0 +1,104 @@
+{
+  "name": "Panel dostępności",
+  "groups": {
+    "appearance": "Wygląd",
+    "behavior": "Działanie",
+    "content": "Treść",
+    "features": "Funkcje"
+  },
+  "settings": {
+    "position": {
+      "label": "Położenie",
+      "info": "Miejsce, w którym pojawia się pływający przycisk."
+    },
+    "offsetX": {
+      "label": "Odstęp w poziomie (px)",
+      "info": "Odległość od krawędzi ekranu."
+    },
+    "offsetY": {
+      "label": "Odstęp w pionie (px)",
+      "info": "Odległość od krawędzi ekranu."
+    },
+    "primaryColor": {
+      "label": "Kolor marki",
+      "info": "Kolor pływającego przycisku."
+    },
+    "locale": {
+      "label": "Język",
+      "info": "Język panelu. Opcja „Automatycznie” dopasowuje go do języka strony lub przeglądarki."
+    },
+    "fallbackLocale": {
+      "label": "Język zastępczy",
+      "info": "Używany przy opcji „Automatycznie”, gdy panel nie obsługuje ani języka strony, ani języka przeglądarki."
+    },
+    "buttonLabel": {
+      "label": "Etykieta przycisku",
+      "info": "Etykieta przycisku dla czytników ekranu. Puste pole oznacza domyślny tekst w języku panelu."
+    },
+    "draggableFab": {
+      "label": "Przesuwany przycisk",
+      "info": "Pozwól odwiedzającym przeciągnąć przycisk w inne miejsce."
+    },
+    "textSizeMode": {
+      "label": "Sposób zmiany rozmiaru czcionki",
+      "info": "„zoom” powiększa całą stronę, a „rem” tylko tekst o rozmiarze podanym w rem lub em. Wybierz „rem”, jeśli podpowiedzi lub menu pojawiają się w niewłaściwym miejscu."
+    },
+    "hideOnPrint": {
+      "label": "Ukryj przy drukowaniu",
+      "info": "Ukrywa widget na drukowanych stronach."
+    },
+    "keyboardShortcut": {
+      "label": "Skrót klawiszowy",
+      "info": "Skrót otwierający widget (np. alt+shift+k). Puste pole wyłącza skrót."
+    },
+    "statementUrl": {
+      "label": "Oświadczenie o dostępności",
+      "info": "Wybierz stronę ze swoim oświadczeniem o dostępności."
+    },
+    "feedbackUrl": {
+      "label": "Zgłoś barierę",
+      "info": "Wybierz stronę, na której odwiedzający mogą się z Tobą skontaktować, np. stronę kontaktową."
+    },
+    "easyLanguageUrl": {
+      "label": "Tekst łatwy do czytania",
+      "info": "Wybierz własną stronę z tekstem łatwym do czytania. Panel nie upraszcza żadnych tekstów."
+    },
+    "signLanguageUrl": {
+      "label": "Język migowy",
+      "info": "Wybierz własną stronę lub film w języku migowym. Panel niczego nie tłumaczy."
+    },
+    "disclaimer": {
+      "label": "Tekst zastrzeżenia",
+      "info": "Krótka informacja wyświetlana w panelu widgetu."
+    }
+  },
+  "options": {
+    "bottom-right": "Prawy dolny róg",
+    "bottom-left": "Lewy dolny róg",
+    "top-right": "Prawy górny róg",
+    "top-left": "Lewy górny róg",
+    "auto": "Automatycznie"
+  },
+  "features_info": "Funkcje bez zaznaczenia nie pojawiają się w panelu.",
+  "features": {
+    "fontSize": "Rozmiar czcionki",
+    "lineHeight": "Interlinia",
+    "letterSpacing": "Odstępy między literami",
+    "textSpacing": "Odstępy w tekście",
+    "textAlign": "Wyrównaj tekst do lewej",
+    "contrast": "Kontrast",
+    "grayscale": "Skala szarości",
+    "saturation": "Nasycenie",
+    "invertColors": "Odwróć kolory",
+    "dyslexiaFont": "Czytelna czcionka",
+    "highlightLinks": "Wyróżnij linki",
+    "pauseAnimations": "Wstrzymaj animacje",
+    "hideImages": "Ukryj obrazy",
+    "bigCursor": "Duży kursor",
+    "focusOutline": "Gruba ramka fokusu",
+    "readingMask": "Maska do czytania",
+    "readingGuide": "Linijka do czytania",
+    "tts": "Czytaj na głos",
+    "structureNav": "Nawigacja po strukturze"
+  }
+}

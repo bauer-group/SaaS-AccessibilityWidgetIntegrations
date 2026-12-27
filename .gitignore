@@ -24,6 +24,9 @@ site/composer/packages.json
 .env.*.local
 !.env.example
 
+# Shopify CLI
+.shopify
+
 # editor / os
 .DS_Store
 Thumbs.db

@@ -1,0 +1,42 @@
+{
+  "panel": "Ploča za pristupačnost",
+  "home": {
+    "loading": "Učitavanje…",
+    "status": "Status",
+    "active": "Uključeno",
+    "inactive": "Isključeno",
+    "activeText": "Posjetitelji vide gumb ploče za pristupačnost na svakoj stranici vaše trgovine.",
+    "inactiveText": "Nedostaje još jedan korak: uključite ploču u uređivaču tema i spremite promjene.",
+    "switchOn": "Uključi",
+    "settings": "Promijeni postavke",
+    "error": "Povezivanje sa Shopifyjem nije uspjelo",
+    "errorText": "Ponovno učitajte ovu stranicu. Ako to ne pomogne, isključite blokiranje oglasa za Shopify.",
+    "how": "Kako postaviti ploču",
+    "step1": "Odaberite „{switchOn}”. Uređivač tema otvara se u novoj kartici, a ploča je u njemu već uključena.",
+    "step2": "Kliknite malu strelicu pokraj stavke „{panel}” kako biste postavili boju, položaj i jezik.",
+    "step3": "Gore desno odaberite „Save”. Ploča je sada aktivna u vašoj objavljenoj temi.",
+    "off": "Da biste isključili ploču, otvorite uređivač tema, s lijeve strane odaberite „App embeds”, isključite stavku „{panel}” i spremite promjene. Ploča se ne može prikazati na stranici za plaćanje jer Shopify to ondje ne dopušta.",
+    "good": "Dobro je znati",
+    "links": "U postavkama možete dodati poveznice na svoju izjavu o pristupačnosti i stranicu za kontakt. Posjetitelji će tada oboje pronaći na ploči.",
+    "addPage": "Izradi stranicu",
+    "honest": "Ploča pomaže posjetiteljima da vašu trgovinu prilagode svojim potrebama. Ne zamjenjuje pristupačnu temu i sama po sebi ne čini trgovinu usklađenom sa zakonom.",
+    "data": "Aplikacija nema pristup vašim proizvodima, narudžbama ni kupcima.",
+    "help": "Pomoć",
+    "openInShopify": "Otvorite ovu aplikaciju u administraciji Shopifyja."
+  },
+  "privacy": {
+    "title": "Privatnost",
+    "scope": "Ova se obavijest odnosi na aplikaciju za Shopify „{app}”.",
+    "responsible": "Tko je odgovoran",
+    "country": "Gruzija",
+    "merchants": "Trgovci",
+    "merchantsServer": "Aplikacija ne traži pristup podacima trgovine. Kada je otvorite u administraciji Shopifyja, naš poslužitelj prima adresu vaše trgovine, kratkotrajni token za prijavu od Shopifyja, vašu IP adresu i vrstu preglednika. Koristi ih za prikaz stranice i ne pohranjuje ih u bazu podataka.",
+    "merchantsSettings": "Vaše postavke ploče dio su teme i ostaju kod Shopifyja. Deinstalacijom aplikacije ploča se uklanja iz trgovine.",
+    "visitors": "Posjetitelji vaše trgovine",
+    "visitorsLoad": "Preglednik posjetitelja učitava ploču s adrese {cdn}, koja se isporučuje putem usluge Cloudflare. Kao i pri svakom web-zahtjevu, prenose se IP adresa, vrijeme, zatražena datoteka i vrsta preglednika. Ploča ne postavlja kolačiće i ne prati posjetitelje. Postavke posjetitelja ostaju u njegovu pregledniku.",
+    "visitorsSpeech": "Čitanje naglas koristi glasove preglednika. Ako uređaj nema glas za jezik stranice, preglednik može poslati tekst svojem proizvođaču. Pojedinosti: {widgetPrivacy}.",
+    "widgetPrivacy": "privatnost widgeta",
+    "requests": "Zahtjevi Shopifyja za uvid u podatke ili njihovo brisanje",
+    "requestsText": "Ne pohranjujemo podatke o vašim kupcima, pa nema ničega što bismo mogli predati ili izbrisati. Te zahtjeve potvrđujemo Shopifyju."
+  }
+}

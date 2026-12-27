@@ -1,0 +1,104 @@
+{
+  "name": "Painéal inrochtaineachta",
+  "groups": {
+    "appearance": "Cuma",
+    "behavior": "Iompar",
+    "content": "Ábhar",
+    "features": "Feidhmeanna"
+  },
+  "settings": {
+    "position": {
+      "label": "Suíomh",
+      "info": "An áit a dtaispeántar an cnaipe ar foluain."
+    },
+    "offsetX": {
+      "label": "Fad cothrománach (px)",
+      "info": "Fad ó imeall an scáileáin."
+    },
+    "offsetY": {
+      "label": "Fad ingearach (px)",
+      "info": "Fad ó imeall an scáileáin."
+    },
+    "primaryColor": {
+      "label": "Dath an bhranda",
+      "info": "Dath an chnaipe ar foluain."
+    },
+    "locale": {
+      "label": "Teanga",
+      "info": "Teanga an phainéil. Leanann “Uathoibríoch” teanga an leathanaigh nó teanga an bhrabhsálaí."
+    },
+    "fallbackLocale": {
+      "label": "Teanga chúltaca",
+      "info": "Úsáidtear í le “Uathoibríoch” nuair nach dtacaíonn an painéal le teanga an leathanaigh ná le teanga an bhrabhsálaí."
+    },
+    "buttonLabel": {
+      "label": "Lipéad an chnaipe",
+      "info": "Lipéad inrochtana don chnaipe. Má fhágtar folamh é, úsáidtear an téacs réamhshocraithe i dteanga an phainéil."
+    },
+    "draggableFab": {
+      "label": "Cnaipe inbhogtha",
+      "info": "Lig do chuairteoirí an cnaipe a tharraingt go háit eile."
+    },
+    "textSizeMode": {
+      "label": "Modh clómhéide",
+      "info": "Méadaíonn “zoom” an leathanach ar fad, ach ní mhéadaíonn “rem” ach téacs a bhfuil a mhéid socraithe in rem nó em. Úsáid “rem” má thaispeántar leideanna uirlise nó roghchláir san áit mhícheart."
+    },
+    "hideOnPrint": {
+      "label": "Folaigh agus tú ag priontáil",
+      "info": "Folaigh an ghiuirléid ar leathanaigh phriontáilte."
+    },
+    "keyboardShortcut": {
+      "label": "Aicearra méarchláir",
+      "info": "Aicearra chun an ghiuirléid a oscailt (m.sh. alt+shift+k). Má fhágtar folamh é, bíonn an t-aicearra múchta."
+    },
+    "statementUrl": {
+      "label": "Ráiteas inrochtaineachta",
+      "info": "Roghnaigh an leathanach a bhfuil do ráiteas inrochtaineachta air."
+    },
+    "feedbackUrl": {
+      "label": "Tuairiscigh bacainn",
+      "info": "Roghnaigh an leathanach inar féidir le cuairteoirí dul i dteagmháil leat, mar shampla do leathanach teagmhála."
+    },
+    "easyLanguageUrl": {
+      "label": "Éasca le léamh",
+      "info": "Roghnaigh do leathanach féin atá éasca le léamh. Ní shimplíonn an painéal aon téacs."
+    },
+    "signLanguageUrl": {
+      "label": "Teanga chomharthaíochta",
+      "info": "Roghnaigh do leathanach nó d’fhíseán féin i dteanga chomharthaíochta. Ní aistríonn an painéal aon rud."
+    },
+    "disclaimer": {
+      "label": "Téacs an tséanta",
+      "info": "Nóta gearr a thaispeántar i bpainéal na giuirléide."
+    }
+  },
+  "options": {
+    "bottom-right": "Bun ar dheis",
+    "bottom-left": "Bun ar chlé",
+    "top-right": "Barr ar dheis",
+    "top-left": "Barr ar chlé",
+    "auto": "Uathoibríoch"
+  },
+  "features_info": "Feidhmeanna nach bhfuil tic leo, ní thaispeántar sa phainéal iad.",
+  "features": {
+    "fontSize": "Clómhéid",
+    "lineHeight": "Spásáil línte",
+    "letterSpacing": "Spásáil litreacha",
+    "textSpacing": "Spásáil téacs",
+    "textAlign": "Ailínigh téacs ar chlé",
+    "contrast": "Codarsnacht",
+    "grayscale": "Liathscála",
+    "saturation": "Sáithiú",
+    "invertColors": "Inbhéartaigh dathanna",
+    "dyslexiaFont": "Cló inléite",
+    "highlightLinks": "Aibhsigh naisc",
+    "pauseAnimations": "Cuir beochan ar sos",
+    "hideImages": "Folaigh íomhánna",
+    "bigCursor": "Cúrsóir mór",
+    "focusOutline": "Fráma fócais tiubh",
+    "readingMask": "Masc léitheoireachta",
+    "readingGuide": "Treoirlíne léitheoireachta",
+    "tts": "Léigh os ard (TTS)",
+    "structureNav": "Nascleanúint struchtúir"
+  }
+}

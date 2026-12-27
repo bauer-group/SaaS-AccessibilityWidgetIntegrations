@@ -1,0 +1,104 @@
+{
+  "name": "Piekļūstamības panelis",
+  "groups": {
+    "appearance": "Izskats",
+    "behavior": "Darbība",
+    "content": "Saturs",
+    "features": "Funkcijas"
+  },
+  "settings": {
+    "position": {
+      "label": "Novietojums",
+      "info": "Kur tiek rādīta peldošā poga."
+    },
+    "offsetX": {
+      "label": "Horizontālā atstarpe (px)",
+      "info": "Attālums no ekrāna malas."
+    },
+    "offsetY": {
+      "label": "Vertikālā atstarpe (px)",
+      "info": "Attālums no ekrāna malas."
+    },
+    "primaryColor": {
+      "label": "Zīmola krāsa",
+      "info": "Peldošās pogas krāsa."
+    },
+    "locale": {
+      "label": "Valoda",
+      "info": "Paneļa valoda. Ja ir izvēlēts „Automātiski”, tiek izmantota lapas vai pārlūkprogrammas valoda."
+    },
+    "fallbackLocale": {
+      "label": "Rezerves valoda",
+      "info": "Tiek izmantota, ja ir izvēlēts „Automātiski” un panelis neatbalsta ne lapas, ne pārlūkprogrammas valodu."
+    },
+    "buttonLabel": {
+      "label": "Pogas nosaukums",
+      "info": "Pogas nosaukums ekrāna lasītājiem. Ja lauks ir tukšs, tiek izmantots noklusējuma teksts paneļa valodā."
+    },
+    "draggableFab": {
+      "label": "Pārvietojama poga",
+      "info": "Ļaut apmeklētājiem pārvilkt pogu uz citu vietu."
+    },
+    "textSizeMode": {
+      "label": "Fonta palielināšanas veids",
+      "info": "„zoom” palielina visu lapu, „rem” — tikai tekstu, kura lielums norādīts rem vai em vienībās. Izvēlieties „rem”, ja paskaidrojumi vai izvēlnes parādās nepareizā vietā."
+    },
+    "hideOnPrint": {
+      "label": "Paslēpt drukājot",
+      "info": "Nerādīt logrīku izdrukātajās lapās."
+    },
+    "keyboardShortcut": {
+      "label": "Īsinājumtaustiņi",
+      "info": "Taustiņu kombinācija logrīka atvēršanai (piem., alt+shift+k). Ja lauks ir tukšs, tā ir izslēgta."
+    },
+    "statementUrl": {
+      "label": "Piekļūstamības paziņojums",
+      "info": "Izvēlieties lapu ar savu piekļūstamības paziņojumu."
+    },
+    "feedbackUrl": {
+      "label": "Ziņot par šķērsli",
+      "info": "Izvēlieties lapu, kurā apmeklētāji var ar jums sazināties, piemēram, kontaktu lapu."
+    },
+    "easyLanguageUrl": {
+      "label": "Viegli lasīt",
+      "info": "Izvēlieties savu lapu vieglajā valodā. Panelis tekstus nevienkāršo."
+    },
+    "signLanguageUrl": {
+      "label": "Zīmju valoda",
+      "info": "Izvēlieties savu lapu vai video zīmju valodā. Panelis neko netulko."
+    },
+    "disclaimer": {
+      "label": "Atrunas teksts",
+      "info": "Īsa piezīme, kas tiek rādīta logrīka panelī."
+    }
+  },
+  "options": {
+    "bottom-right": "Apakšā pa labi",
+    "bottom-left": "Apakšā pa kreisi",
+    "top-right": "Augšā pa labi",
+    "top-left": "Augšā pa kreisi",
+    "auto": "Automātiski"
+  },
+  "features_info": "Funkcijas bez atzīmes panelī netiek rādītas.",
+  "features": {
+    "fontSize": "Fonta lielums",
+    "lineHeight": "Rindu atstarpe",
+    "letterSpacing": "Burtu atstarpe",
+    "textSpacing": "Teksta atstarpes",
+    "textAlign": "Līdzināt tekstu pa kreisi",
+    "contrast": "Kontrasts",
+    "grayscale": "Pelēktoņi",
+    "saturation": "Piesātinājums",
+    "invertColors": "Apgriezt krāsas",
+    "dyslexiaFont": "Viegli lasāms fonts",
+    "highlightLinks": "Izcelt saites",
+    "pauseAnimations": "Apturēt animācijas",
+    "hideImages": "Paslēpt attēlus",
+    "bigCursor": "Liels kursors",
+    "focusOutline": "Biezs fokusa rāmis",
+    "readingMask": "Lasīšanas maska",
+    "readingGuide": "Lasīšanas josla",
+    "tts": "Lasīt skaļi (TTS)",
+    "structureNav": "Struktūras navigācija"
+  }
+}

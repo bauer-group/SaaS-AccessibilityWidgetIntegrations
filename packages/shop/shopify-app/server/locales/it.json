@@ -1,0 +1,42 @@
+{
+  "panel": "Pannello accessibilità",
+  "home": {
+    "loading": "Caricamento…",
+    "status": "Stato",
+    "active": "Attivo",
+    "inactive": "Non attivo",
+    "activeText": "I tuoi visitatori vedono il pulsante del pannello accessibilità in ogni pagina del tuo negozio.",
+    "inactiveText": "Manca un passaggio: attiva il pannello nell’editor del tema e salva.",
+    "switchOn": "Attiva",
+    "settings": "Modifica le impostazioni",
+    "error": "La connessione a Shopify non è riuscita",
+    "errorText": "Ricarica questa pagina. Se non basta, disattiva il blocco degli annunci per Shopify.",
+    "how": "Come configurarlo",
+    "step1": "Scegli “{switchOn}”. L’editor del tema si apre in una nuova scheda, con il pannello già attivo.",
+    "step2": "Clicca sulla piccola freccia accanto a “{panel}” per impostare colore, posizione e lingua.",
+    "step3": "Scegli “Salva” in alto a destra. Il pannello è ora attivo nel tuo tema pubblicato.",
+    "off": "Per disattivare il pannello, apri l’editor del tema, scegli “Incorporazioni app” a sinistra, disattiva “{panel}” e salva. Il pannello non può comparire nel check-out, perché Shopify non lo consente.",
+    "good": "Buono a sapersi",
+    "links": "Nelle impostazioni puoi inserire il link alla tua dichiarazione di accessibilità e alla tua pagina di contatto. I visitatori le troveranno entrambe nel pannello.",
+    "addPage": "Crea una pagina",
+    "honest": "Il pannello aiuta i visitatori ad adattare il tuo negozio alle loro esigenze. Non sostituisce un tema accessibile e da solo non rende un negozio conforme alla legge.",
+    "data": "L’app non ha accesso ai tuoi prodotti, ordini o clienti.",
+    "help": "Aiuto",
+    "openInShopify": "Apri questa app nel tuo pannello di controllo Shopify."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "scope": "Questa informativa riguarda l’app Shopify “{app}”.",
+    "responsible": "Titolare del trattamento",
+    "country": "Georgia",
+    "merchants": "Commercianti",
+    "merchantsServer": "L’app non chiede alcun accesso ai dati del negozio. Quando la apri nel pannello di controllo Shopify, il nostro server riceve l’indirizzo del tuo negozio, un token di accesso di breve durata fornito da Shopify, il tuo indirizzo IP e il tipo di browser. Li usa per mostrare la pagina e non li salva in un database.",
+    "merchantsSettings": "Le tue impostazioni del pannello fanno parte del tuo tema e restano presso Shopify. Se disinstalli l’app, il pannello viene rimosso dal tuo negozio.",
+    "visitors": "Visitatori del tuo negozio",
+    "visitorsLoad": "Il browser del visitatore carica il pannello da {cdn}, distribuito tramite Cloudflare. Come per ogni richiesta web, vengono trasmessi l’indirizzo IP, l’ora, il file richiesto e il tipo di browser. Il pannello non imposta cookie e non effettua alcun tracciamento. Le impostazioni del visitatore restano nel suo browser.",
+    "visitorsSpeech": "La lettura ad alta voce usa le voci del browser. Se il dispositivo non dispone di una voce per la lingua della pagina, il browser può inviare il testo al proprio produttore. Dettagli: {widgetPrivacy}.",
+    "widgetPrivacy": "privacy del widget",
+    "requests": "Richieste di Shopify per consultare o eliminare dati",
+    "requestsText": "Non conserviamo dati sui tuoi clienti, quindi non c’è nulla da consegnare o eliminare. Confermiamo queste richieste a Shopify."
+  }
+}
