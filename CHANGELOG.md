@@ -4,6 +4,12 @@ All notable changes to this project are documented here. This file is maintained
 automatically by [semantic-release](https://github.com/semantic-release/semantic-release)
 on every release to `main`.
 
+## [3.4.0](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/compare/v3.3.0...v3.4.0) (2026-12-27)
+
+### 🚀 Features
+
+* **typo3:** changed the license of the extension to GPL ([d3963d4](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/commit/d3963d471ee7c9462294870b0530b4f97c7f642f))
+
 ## [3.3.0](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/compare/v3.2.0...v3.3.0) (2026-12-27)
 
 ### 🚀 Features
