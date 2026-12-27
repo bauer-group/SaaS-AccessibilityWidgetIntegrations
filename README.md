@@ -79,11 +79,11 @@ Version 3 loads widget 2.x. What changes per platform is in the **[upgrade guide
 
 ## Contributing
 
-Integrations here are maintained by the team and the community. They are **MIT-licensed** (the Drupal module GPL-2.0-or-later), so contributions follow the standard **inbound = outbound** model — just sign off your commits per the [DCO](./CLA.md) (`git commit -s`). Conventional Commits (past tense), tests for new wrappers.
+Integrations here are maintained by the team and the community. They are **MIT-licensed** (the Drupal module and the TYPO3 extension GPL-2.0-or-later), so contributions follow the standard **inbound = outbound** model — just sign off your commits per the [DCO](./CLA.md) (`git commit -s`). Conventional Commits (past tense), tests for new wrappers.
 
 ## License
 
-**MIT** ([LICENSE](./LICENSE)) — the Drupal module is GPL-2.0-or-later (Drupal.org requirement). The Accessibility Widget loaded at runtime is a **separate work**, licensed AGPL-3.0-only or commercially. See [LICENSING.md](./LICENSING.md).
+**MIT** ([LICENSE](./LICENSE)) — the Drupal module and the TYPO3 extension are GPL-2.0-or-later, like Drupal and TYPO3 themselves. The Accessibility Widget loaded at runtime is a **separate work**, licensed AGPL-3.0-only or commercially. See [LICENSING.md](./LICENSING.md).
 
 ---
 
@@ -168,8 +168,8 @@ Version 3 lädt Widget 2.x. Was sich je Plattform ändert, steht in der **[Upgra
 
 ### Mitwirken
 
-Integrationen werden hier vom Team und der Community gepflegt. Sie sind **MIT-lizenziert** (das Drupal-Modul GPL-2.0-or-later), daher folgen Beiträge dem Standardmodell **inbound = outbound** — signiere einfach deine Commits gemäß [DCO](./CLA.md) (`git commit -s`). Conventional Commits (Past Tense), Tests für neue Wrapper.
+Integrationen werden hier vom Team und der Community gepflegt. Sie sind **MIT-lizenziert** (das Drupal-Modul und die TYPO3-Extension GPL-2.0-or-later), daher folgen Beiträge dem Standardmodell **inbound = outbound** — signiere einfach deine Commits gemäß [DCO](./CLA.md) (`git commit -s`). Conventional Commits (Past Tense), Tests für neue Wrapper.
 
 ### Lizenz
 
-**MIT** ([LICENSE](./LICENSE)) — das Drupal-Modul steht unter GPL-2.0-or-later (Drupal.org-Vorgabe). Das zur Laufzeit geladene Accessibility Widget ist ein **separates Werk**, lizenziert unter AGPL-3.0-only oder kommerziell. Siehe [LICENSING.md](./LICENSING.md).
+**MIT** ([LICENSE](./LICENSE)) — das Drupal-Modul und die TYPO3-Extension stehen unter GPL-2.0-or-later, wie Drupal und TYPO3 selbst. Das zur Laufzeit geladene Accessibility Widget ist ein **separates Werk**, lizenziert unter AGPL-3.0-only oder kommerziell. Siehe [LICENSING.md](./LICENSING.md).

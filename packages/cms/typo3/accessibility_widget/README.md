@@ -40,7 +40,7 @@ Get the new version with `composer require bauer-group/accessibility-widget-typo
 
 ## License
 
-MIT · © 2026 BAUER GROUP — the widget loaded at runtime is separately licensed (AGPL-3.0-only or commercial).
+GPL-2.0-or-later · © 2026 BAUER GROUP — like TYPO3 itself; versions of this extension up to 3.3.0 are MIT. The widget loaded at runtime is separately licensed (AGPL-3.0-only or commercial).
 
 ---
 
@@ -86,4 +86,4 @@ Die neue Version mit `composer require bauer-group/accessibility-widget-typo3:^3
 
 ### Lizenz
 
-MIT · © 2026 BAUER GROUP — das zur Laufzeit geladene Widget ist separat lizenziert (AGPL-3.0-only oder kommerziell).
+GPL-2.0-or-later · © 2026 BAUER GROUP — wie TYPO3 selbst; Versionen dieser Extension bis 3.3.0 stehen unter MIT. Das zur Laufzeit geladene Widget ist separat lizenziert (AGPL-3.0-only oder kommerziell).

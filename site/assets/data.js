@@ -173,8 +173,8 @@ export const INTEGRATIONS = [
     assetPrefix: 'typo3-accessibility-widget',
     req: { en: 'TYPO3 13 · PHP', de: 'TYPO3 13 · PHP' },
     desc: {
-      en: 'Extension. Upload in the Extension Manager or install via Composer.',
-      de: 'Extension. Upload im Extension-Manager oder Installation per Composer.',
+      en: 'Extension (GPL-2.0-or-later). Upload in the Extension Manager or install via Composer.',
+      de: 'Extension (GPL-2.0-or-later). Upload im Extension-Manager oder Installation per Composer.',
     },
     source: 'packages/cms/typo3',
   },
@@ -304,7 +304,7 @@ export const I18N = {
     footer_impressum: 'Legal notice',
     footer_statement: 'Accessibility statement',
     footer_license:
-      'MIT licensed — the Drupal module is GPL-2.0-or-later. The Accessibility Widget loaded at runtime is a separate work (AGPL-3.0-only or commercial).',
+      'MIT licensed — the Drupal module and the TYPO3 extension are GPL-2.0-or-later. The Accessibility Widget loaded at runtime is a separate work (AGPL-3.0-only or commercial).',
     api_error:
       'Could not load live version data from GitHub. Download links fall back to the Releases page.',
   },
@@ -358,7 +358,7 @@ export const I18N = {
     footer_impressum: 'Impressum',
     footer_statement: 'Barrierefreiheitserklärung',
     footer_license:
-      'MIT-lizenziert — das Drupal-Modul GPL-2.0-or-later. Das zur Laufzeit geladene Accessibility Widget ist ein separates Werk (AGPL-3.0-only oder kommerziell).',
+      'MIT-lizenziert — das Drupal-Modul und die TYPO3-Extension GPL-2.0-or-later. Das zur Laufzeit geladene Accessibility Widget ist ein separates Werk (AGPL-3.0-only oder kommerziell).',
     api_error:
       'Live-Versionsdaten konnten nicht von GitHub geladen werden. Download-Links verweisen ersatzweise auf die Releases-Seite.',
   },

@@ -141,8 +141,8 @@ the review will look at:
 
 ## Drupal.org
 
-The Drupal module is **GPL-2.0-or-later** (Drupal.org requires GPL-2.0+; the rest of
-the repo is MIT).
+The Drupal module is **GPL-2.0-or-later** (Drupal.org requires GPL-2.0+; apart from
+the TYPO3 extension, the rest of the repo is MIT).
 
 1. Register a personal Drupal.org account for one named person (shared accounts may not
    commit) and accept the Git agreement. Create a **Module project**, type **Full project**,
@@ -184,14 +184,14 @@ This is the only integration that needs a server of ours. All other plugins run 
 What is left to do per store, in the recommended order. The owner needs the accounts; the code is ready
 unless a line says otherwise. Researched in December 2026.
 
-| Store               | Cost              | Review                      | Ready                         |
-| ------------------- | ----------------- | --------------------------- | ----------------------------- |
-| WordPress.org       | free              | by hand, before the listing | yes, see above                |
-| Shopify App Store   | one-time fee      | by hand, before the listing | yes, see above                |
-| Shopware Store      | see your contract | automatic, then by hand     | yes                           |
-| Drupal.org          | free              | none                        | yes, see above                |
-| TYPO3 TER           | free              | automatic checks only       | open: licence, texts, archive |
-| Magento Marketplace | free              | up to 90 business days      | open: code and user guide     |
+| Store               | Cost              | Review                      | Ready                     |
+| ------------------- | ----------------- | --------------------------- | ------------------------- |
+| WordPress.org       | free              | by hand, before the listing | yes, see above            |
+| Shopify App Store   | one-time fee      | by hand, before the listing | yes, see above            |
+| Shopware Store      | see your contract | automatic, then by hand     | yes                       |
+| Drupal.org          | free              | none                        | yes, see above            |
+| TYPO3 TER           | free              | automatic checks only       | open: texts, archive      |
+| Magento Marketplace | free              | up to 90 business days      | open: code and user guide |
 
 ### Shopware Store
 
@@ -211,9 +211,8 @@ cannot install plugins; they would need a separate app package.
 
 1. Create an account on TYPO3.org and register the key `accessibility_widget`. Do this before anyone
    publishes the package on Packagist, because a key that was there first cannot be claimed.
-2. Decide on the licence: the TYPO3 documentation asks for GPL-2.0-or-later, the extension is MIT.
-3. Set the state in `ext_emconf.php` from `alpha` to `stable` and write its texts in English.
-4. Publish with `typo3/tailor` (`tailor ter:publish <version> accessibility_widget --path=…`). The web form
+2. Set the state in `ext_emconf.php` from `alpha` to `stable` and write its texts in English.
+3. Publish with `typo3/tailor` (`tailor ter:publish <version> accessibility_widget --path=…`). The web form
    rejects the ZIP from the GitHub Release, because its files are inside a folder.
 
 Recommended before that: support for TYPO3 14.

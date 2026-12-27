@@ -5,7 +5,7 @@
 **🇬🇧 English** · [🇩🇪 Deutsch](#-deutsch)
 
 This repository contains the **integrations** for the BAUER GROUP Accessibility
-Widget. They are permissively licensed (MIT; the Drupal module GPL-2.0-or-later).
+Widget. They are permissively licensed (MIT; the Drupal module and the TYPO3 extension GPL-2.0-or-later).
 Because there is **no dual-licensing** here, no copyright-assignment or relicensing
 CLA is required — contributions follow the standard **inbound = outbound** model.
 
@@ -17,7 +17,8 @@ the **same license as the file(s) you modify**:
 
 - **MIT License** for everything in this repository, **except**
 - **GNU GPL-2.0-or-later** for the Drupal module (`packages/cms/drupal/...`), as
-  required by Drupal.org.
+  required by Drupal.org, and the TYPO3 extension (`packages/cms/typo3/...`), as
+  requested by TYPO3.
 
 You retain copyright to your contribution; you simply license it under the terms
 above so the project can use, ship, and sublicense it.
@@ -54,7 +55,7 @@ git push --force-with-lease
 [🇬🇧 English](#english) · **🇩🇪 Deutsch**
 
 Dieses Repository enthält die **Integrationen** für das BAUER GROUP Accessibility
-Widget. Sie sind permissiv lizenziert (MIT; das Drupal-Modul GPL-2.0-or-later). Da
+Widget. Sie sind permissiv lizenziert (MIT; das Drupal-Modul und die TYPO3-Extension GPL-2.0-or-later). Da
 es hier **kein Dual-Licensing** gibt, ist kein Copyright-Assignment- oder
 Relicensing-CLA nötig — Beiträge folgen dem Standardmodell **inbound = outbound**.
 
@@ -66,7 +67,8 @@ Code, Dokumentation oder Material) stimmst du zu, dass dein Beitrag unter
 
 - **MIT-Lizenz** für alles in diesem Repository, **außer**
 - **GNU GPL-2.0-or-later** für das Drupal-Modul (`packages/cms/drupal/...`), wie von
-  Drupal.org gefordert.
+  Drupal.org gefordert, und die TYPO3-Extension (`packages/cms/typo3/...`), wie von
+  TYPO3 gewünscht.
 
 Du behältst das Urheberrecht an deinem Beitrag; du lizenzierst ihn lediglich unter
 den obigen Bedingungen, damit das Projekt ihn nutzen, ausliefern und sublizenzieren
