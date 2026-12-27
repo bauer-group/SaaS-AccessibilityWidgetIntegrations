@@ -219,35 +219,47 @@ if ($platform === 'drupal') {
     foreach ([false, true] as $isAdminRoute) {
         \Drupal::$isAdminRoute = $isAdminRoute;
         $attachments = ['#cache' => ['tags' => ['other']]];
-        bg_accessibility_widget_page_attachments($attachments);
+        bauergroup_accessibility_widget_page_attachments($attachments);
         $page = $isAdminRoute ? 'admin page' : 'public page';
         $same("$page: loads the widget", !$isAdminRoute, isset($attachments['#attached']));
-        $same("$page: cache tags", ['other', 'config:bg_accessibility_widget.settings'], $attachments['#cache']['tags']);
+        $same("$page: cache tags", ['other', 'config:bauergroup_accessibility_widget.settings'], $attachments['#cache']['tags']);
         $same("$page: cache contexts", ['route'], $attachments['#cache']['contexts']);
     }
 
     // Drupal looks the German texts up by the English literal, so none may be missing or left over.
-    $dir = "$root/packages/cms/drupal/bg_accessibility_widget";
+    $dir = "$root/packages/cms/drupal/bauergroup_accessibility_widget";
     $literals = [];
-    foreach (['src/WidgetSettings.php', 'src/Form/SettingsForm.php', 'src/Hook/BgAccessibilityWidgetHooks.php'] as $file) {
-        preg_match_all('~(?:TranslatableMarkup|->t)\((?|\'([^\']+)\'|"([^"]+)"), \[.*?\], \[\'context\' => \'bg_accessibility_widget\'\]~', file_get_contents("$dir/$file"), $matches);
+    foreach (['src/WidgetSettings.php', 'src/Form/SettingsForm.php', 'src/Hook/BauergroupAccessibilityWidgetHooks.php'] as $file) {
+        preg_match_all('~(?:TranslatableMarkup|->t)\((?|\'([^\']+)\'|"([^"]+)"), \[.*?\], \[\'context\' => \'bauergroup_accessibility_widget\'\]~', file_get_contents("$dir/$file"), $matches);
         $literals = [...$literals, ...$matches[1]];
     }
-    preg_match_all("~^  description: '(.+)'$~m", file_get_contents("$dir/bg_accessibility_widget.links.menu.yml"), $matches);
+    preg_match_all("~^  description: '(.+)'$~m", file_get_contents("$dir/bauergroup_accessibility_widget.links.menu.yml"), $matches);
     $german = require "$dir/translations/de.php";
     $texts = array_unique([...$literals, ...$matches[1]]);
-    $same('texts without German', [], array_values(array_diff($texts, array_keys($german['bg_accessibility_widget']))));
-    $same('German without a text', [], array_values(array_diff(array_keys($german['bg_accessibility_widget']), $texts)));
+    $same('texts without German', [], array_values(array_diff($texts, array_keys($german['bauergroup_accessibility_widget']))));
+    $same('German without a text', [], array_values(array_diff(array_keys($german['bauergroup_accessibility_widget']), $texts)));
 
     // The same for the texts that Drupal looks up without a context.
-    preg_match("~^description: '(.+)'$~m", file_get_contents("$dir/bg_accessibility_widget.info.yml"), $match);
-    preg_match_all("~type: (?:label|text)\n +label: '(.+)'~", file_get_contents("$dir/config/schema/bg_accessibility_widget.schema.yml"), $matches);
+    preg_match("~^description: '(.+)'$~m", file_get_contents("$dir/bauergroup_accessibility_widget.info.yml"), $match);
+    preg_match_all("~type: (?:label|text)\n +label: '(.+)'~", file_get_contents("$dir/config/schema/bauergroup_accessibility_widget.schema.yml"), $matches);
     $same('German texts without context', [$match[1], ...$matches[1]], array_keys($german['']));
 }
 
 // The update changes the old default shortcut, but no choice of the admin.
 foreach ($migrate ? ['ctrl+alt+a' => 'alt+shift+k', 'alt+w' => 'alt+w', '' => ''] : [] as $before => $after) {
     $same("update: shortcut '$before'", $after, $migrate($before));
+}
+
+if ($platform === 'drupal') {
+    // In 3.3 and 3.4 the module was called bg_accessibility_widget. Its settings win over even older ones.
+    eval('function bg_accessibility_widget_fields() {}');
+    \Drupal::$stored = [];
+    \Drupal::$oldBg = ['keyboardShortcut' => 'ctrl+alt+a', 'position' => 'top-left'];
+    bauergroup_accessibility_widget_install(true);
+    $same('update from 3.4: nothing during a config import', [], \Drupal::$stored);
+    bauergroup_accessibility_widget_install(false);
+    ksort(\Drupal::$stored);
+    $same('update from 3.4: settings', ['keyboardShortcut' => 'ctrl+alt+a', 'langcode' => 'de', 'position' => 'top-left'], \Drupal::$stored);
 }
 
 foreach ($failures as $failure) {

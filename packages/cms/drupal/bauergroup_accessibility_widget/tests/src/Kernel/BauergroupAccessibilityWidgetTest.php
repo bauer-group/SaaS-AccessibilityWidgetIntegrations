@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Drupal\Tests\bg_accessibility_widget\Kernel;
+namespace Drupal\Tests\bauergroup_accessibility_widget\Kernel;
 
 use Drupal\Core\Url;
 use Drupal\KernelTests\KernelTestBase;
-use Drupal\bg_accessibility_widget\WidgetSettings;
+use Drupal\bauergroup_accessibility_widget\WidgetSettings;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Symfony\Component\HttpFoundation\Request;
@@ -18,28 +18,28 @@ use Symfony\Component\Routing\Route;
 /**
  * Tests the settings, the page attachments and the German texts.
  */
-#[Group('bg_accessibility_widget')]
+#[Group('bauergroup_accessibility_widget')]
 #[RunTestsInSeparateProcesses]
-final class BgAccessibilityWidgetTest extends KernelTestBase {
+final class BauergroupAccessibilityWidgetTest extends KernelTestBase {
 
   /**
    * {@inheritdoc}
    */
-  protected static $modules = ['system', 'user', 'bg_accessibility_widget'];
+  protected static $modules = ['system', 'user', 'bauergroup_accessibility_widget'];
 
   /**
    * {@inheritdoc}
    */
   protected function setUp(): void {
     parent::setUp();
-    $this->installConfig(['bg_accessibility_widget']);
+    $this->installConfig(['bauergroup_accessibility_widget']);
   }
 
   /**
    * Tests that the default settings are valid and wrong values are not.
    */
   public function testConfigSchema(): void {
-    $data = $this->config('bg_accessibility_widget.settings')->getRawData();
+    $data = $this->config('bauergroup_accessibility_widget.settings')->getRawData();
     $this->assertSame([], $this->getViolations($data));
 
     $wrong = [
@@ -60,7 +60,7 @@ final class BgAccessibilityWidgetTest extends KernelTestBase {
    * Tests that the settings have the same keys in the form and in the config.
    */
   public function testSettingsMatchConfig(): void {
-    $data = $this->config('bg_accessibility_widget.settings')->getRawData();
+    $data = $this->config('bauergroup_accessibility_widget.settings')->getRawData();
     unset($data['langcode'], $data['_core']);
     $this->assertSame(array_column(WidgetSettings::schema()['fields'], 'key'), array_keys($data));
   }
@@ -69,44 +69,30 @@ final class BgAccessibilityWidgetTest extends KernelTestBase {
    * Tests that the widget is on public pages only, and once.
    */
   public function testPageAttachments(): void {
-    $this->config('bg_accessibility_widget.settings')->set('disclaimer', '</script>')->save();
+    $this->config('bauergroup_accessibility_widget.settings')->set('disclaimer', '</script>')->save();
 
     $attachments = $this->getAttachments('<front>', new Route('/'));
     $html_head = $attachments['#attached']['html_head'];
-    $this->assertSame(['bg_accessibility_widget_config', 'bg_accessibility_widget_loader'], array_column($html_head, 1));
+    $this->assertSame(['bauergroup_accessibility_widget_config', 'bauergroup_accessibility_widget_loader'], array_column($html_head, 1));
     $script = (string) $html_head[0][0]['#value'];
     $this->assertStringContainsString('"position":"bottom-right"', $script);
     $this->assertStringNotContainsString('</script>', $script);
     $this->assertStringEndsWith('/accessibility-widget-loader.min.js', $html_head[1][0]['#attributes']['src']);
 
-    $admin = $this->getAttachments('bg_accessibility_widget.settings', new Route('/admin', [], [], ['_admin_route' => TRUE]));
+    $admin = $this->getAttachments('bauergroup_accessibility_widget.settings', new Route('/admin', [], [], ['_admin_route' => TRUE]));
     $this->assertArrayNotHasKey('#attached', $admin);
 
     foreach ([$attachments, $admin] as $build) {
-      $this->assertContains('config:bg_accessibility_widget.settings', $build['#cache']['tags']);
+      $this->assertContains('config:bauergroup_accessibility_widget.settings', $build['#cache']['tags']);
       $this->assertContains('route', $build['#cache']['contexts']);
     }
-  }
-
-  /**
-   * Tests that the update adds the language and changes nothing else.
-   */
-  public function testPostUpdate(): void {
-    $config = $this->config('bg_accessibility_widget.settings');
-    $config->clear('langcode')->set('position', 'top-left')->save();
-    $before = $config->getRawData();
-
-    require_once dirname(__DIR__, 3) . '/bg_accessibility_widget.post_update.php';
-    bg_accessibility_widget_post_update_add_langcode();
-
-    $this->assertEquals($before + ['langcode' => 'en'], $this->config('bg_accessibility_widget.settings')->getRawData());
   }
 
   /**
    * Tests that German works without Locale and touches only our texts.
    */
   public function testGermanTexts(): void {
-    $context = ['context' => 'bg_accessibility_widget'];
+    $context = ['context' => 'bauergroup_accessibility_widget'];
     $translation = $this->container->get('string_translation');
     foreach (['de', 'de-at'] as $langcode) {
       $options = ['langcode' => $langcode];
@@ -137,7 +123,7 @@ final class BgAccessibilityWidgetTest extends KernelTestBase {
     $storage = $this->container->get('locale.storage');
     $source = $storage->createString([
       'source' => 'Content',
-      'context' => 'bg_accessibility_widget',
+      'context' => 'bauergroup_accessibility_widget',
     ])->save();
     $storage->createTranslation([
       'lid' => $source->getId(),
@@ -145,7 +131,7 @@ final class BgAccessibilityWidgetTest extends KernelTestBase {
       'translation' => 'Inhalt der Website',
     ])->save();
 
-    $options = ['langcode' => 'de', 'context' => 'bg_accessibility_widget'];
+    $options = ['langcode' => 'de', 'context' => 'bauergroup_accessibility_widget'];
     $translation = $this->container->get('string_translation');
     $this->assertSame('Inhalt der Website', (string) $translation->translate('Content', [], $options));
     $this->assertSame('Funktionen', (string) $translation->translate('Features', [], $options));
@@ -155,12 +141,12 @@ final class BgAccessibilityWidgetTest extends KernelTestBase {
    * Tests the help page.
    */
   public function testHelp(): void {
-    $help = $this->container->get('module_handler')->invoke('bg_accessibility_widget', 'help', [
-      'help.page.bg_accessibility_widget',
+    $help = $this->container->get('module_handler')->invoke('bauergroup_accessibility_widget', 'help', [
+      'help.page.bauergroup_accessibility_widget',
       $this->container->get('current_route_match'),
     ]);
     $this->assertStringStartsWith('<h2>About</h2>', $help);
-    $this->assertStringContainsString(Url::fromRoute('bg_accessibility_widget.settings')->toString(), $help);
+    $this->assertStringContainsString(Url::fromRoute('bauergroup_accessibility_widget.settings')->toString(), $help);
   }
 
   /**
@@ -168,7 +154,7 @@ final class BgAccessibilityWidgetTest extends KernelTestBase {
    */
   private function getViolations(array $data): array {
     $violations = $this->container->get('config.typed')
-      ->createFromNameAndData('bg_accessibility_widget.settings', $data)
+      ->createFromNameAndData('bauergroup_accessibility_widget.settings', $data)
       ->validate();
     $keys = [];
     foreach ($violations as $violation) {
@@ -189,7 +175,7 @@ final class BgAccessibilityWidgetTest extends KernelTestBase {
 
     $attachments = [];
     $this->container->get('module_handler')->invokeAllWith('page_attachments', function (callable $hook, string $module) use (&$attachments): void {
-      if ($module === 'bg_accessibility_widget') {
+      if ($module === 'bauergroup_accessibility_widget') {
         $hook($attachments);
       }
     });

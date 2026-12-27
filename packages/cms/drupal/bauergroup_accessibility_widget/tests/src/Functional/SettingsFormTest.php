@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Drupal\Tests\bg_accessibility_widget\Functional;
+namespace Drupal\Tests\bauergroup_accessibility_widget\Functional;
 
 use Drupal\Tests\BrowserTestBase;
 use Drupal\language\Entity\ConfigurableLanguage;
@@ -14,16 +14,16 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 /**
  * Tests the settings form and the public page.
  */
-#[Group('bg_accessibility_widget')]
+#[Group('bauergroup_accessibility_widget')]
 #[RunTestsInSeparateProcesses]
 final class SettingsFormTest extends BrowserTestBase {
 
-  private const PATH = 'admin/config/user-interface/bg-accessibility-widget';
+  private const PATH = 'admin/config/user-interface/bauergroup-accessibility-widget';
 
   /**
    * {@inheritdoc}
    */
-  protected static $modules = ['bg_accessibility_widget', 'help'];
+  protected static $modules = ['bauergroup_accessibility_widget', 'help'];
 
   /**
    * {@inheritdoc}
@@ -67,7 +67,7 @@ final class SettingsFormTest extends BrowserTestBase {
       'hidePoweredBy' => TRUE,
     ], 'Save configuration');
     $this->assertSession()->pageTextContains('The configuration options have been saved.');
-    $config = $this->config('bg_accessibility_widget.settings');
+    $config = $this->config('bauergroup_accessibility_widget.settings');
     $this->assertSame('#123456', $config->get('primaryColor'));
     $this->assertTrue($config->get('hidePoweredBy'));
 
@@ -84,7 +84,7 @@ final class SettingsFormTest extends BrowserTestBase {
    */
   public function testHelp(): void {
     $this->drupalLogin($this->drupalCreateUser(['access help pages', 'administer site configuration']));
-    $this->drupalGet('admin/help/bg_accessibility_widget');
+    $this->drupalGet('admin/help/bauergroup_accessibility_widget');
     $this->assertSession()->pageTextContains('Configuring the button and the panel');
     $this->clickLink('settings page');
     $this->assertSession()->addressEquals(self::PATH);
@@ -97,7 +97,7 @@ final class SettingsFormTest extends BrowserTestBase {
     $this->container->get('module_installer')->install(['config_translation']);
     ConfigurableLanguage::createFromLangcode('de')->save();
     $this->rebuildContainer();
-    $this->config('bg_accessibility_widget.settings')->set('statementUrl', '/accessibility')->save();
+    $this->config('bauergroup_accessibility_widget.settings')->set('statementUrl', '/accessibility')->save();
 
     $this->drupalLogin($this->drupalCreateUser(['administer site configuration', 'translate configuration']));
     $this->drupalGet('de/' . self::PATH);
@@ -108,7 +108,7 @@ final class SettingsFormTest extends BrowserTestBase {
     $this->drupalGet('de/' . self::PATH . '/translate/de/add');
     $this->assertSession()->pageTextContains('URL der Barrierefreiheitserklärung (Barrierefreiheits-Panel)');
     $this->submitForm([
-      'translation[config_names][bg_accessibility_widget.settings][statementUrl]' => '/barrierefreiheit',
+      'translation[config_names][bauergroup_accessibility_widget.settings][statementUrl]' => '/barrierefreiheit',
     ], 'op');
 
     $this->drupalLogout();

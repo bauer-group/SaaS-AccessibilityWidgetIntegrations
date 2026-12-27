@@ -10,10 +10,10 @@ The widget helps visitors. It does not make a site conform to WCAG, EN 301 549
 or any law by itself.
 
 For a full description of the module, visit the
-[project page](https://www.drupal.org/project/bg_accessibility_widget).
+[project page](https://www.drupal.org/project/bauergroup_accessibility_widget).
 
 Submit bug reports and feature suggestions, or track changes in the
-[issue queue](https://www.drupal.org/project/issues/bg_accessibility_widget).
+[issue queue](https://www.drupal.org/project/issues/bauergroup_accessibility_widget).
 
 ## Table of contents
 
@@ -41,16 +41,17 @@ information, see
 [Installing Drupal Modules](https://www.drupal.org/docs/extending-drupal/installing-drupal-modules).
 
 ```shell
-composer require drupal/bg_accessibility_widget
-drush en bg_accessibility_widget
+composer require drupal/bauergroup_accessibility_widget
+drush en bauergroup_accessibility_widget
 ```
 
 Without Drush, enable the module under Administration > Extend or, from Drupal
-11.4, with `vendor/bin/dr en bg_accessibility_widget`.
+11.4, with `vendor/bin/dr en bauergroup_accessibility_widget`.
 
 Without Composer: download `drupal-accessibility-widget-<version>.zip` from the
 [GitHub releases](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/releases/latest)
-and extract the folder `bg_accessibility_widget` into `web/modules/custom`.
+and extract the folder `bauergroup_accessibility_widget` into
+`web/modules/custom`.
 
 ## Configuration
 
@@ -94,28 +95,28 @@ Run the database updates after every update of the module, with
 `drush updatedb` or at `/update.php`.
 
 If you used the ZIP from GitHub and now install with Composer, delete the folder
-`web/modules/custom/bg_accessibility_widget` first. The settings stay.
+`web/modules/custom/bauergroup_accessibility_widget` first. The settings stay.
 
-### From 3.2 or older
+### From 3.4 or older
 
-Up to 3.2 the module was called `accessibility_widget`. That name belongs to
-another vendor on Drupal.org, so Drupal treats this one as a new module:
+The module was called `bg_accessibility_widget` in 3.3 and 3.4, and
+`accessibility_widget` before. Drupal therefore treats this one as a new module:
 
 1. Install and enable the new module while the old one is still enabled. It
    takes over the settings.
-1. Uninstall the old module (`drush pm:uninstall accessibility_widget`) and
-   delete its folder. As long as it is enabled, it keeps loading the widget and
-   the new one stays silent.
+1. Uninstall the old module (for example
+   `drush pm:uninstall bg_accessibility_widget`) and delete its folder. As long
+   as it is enabled, it keeps loading the widget and the new one stays silent.
 
 If the site exports its configuration, export it again afterwards
 (`drush config:export`). Overrides in `settings.php` need the new name
-`bg_accessibility_widget.settings`.
+`bauergroup_accessibility_widget.settings`.
 
 If you deploy the site from Git, use two deployments, because Drupal stops when
 the folder of an enabled module is missing. The first contains both folders and
-the new export. Only the second deletes the folder `accessibility_widget`.
+the new export. Only the second deletes the old folder.
 
-Self-hosted widget files must be replaced, too. See the
+From 2.x or older, self-hosted widget files must be replaced, too. See the
 [upgrade guide](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md).
 
 ## Generated files and third-party assets

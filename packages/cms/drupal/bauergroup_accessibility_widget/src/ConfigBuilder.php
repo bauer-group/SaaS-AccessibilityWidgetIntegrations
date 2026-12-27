@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace undefined;
+namespace Drupal\bauergroup_accessibility_widget;
 
 /**
  * Turns stored plugin settings into window.AccessibilityWidgetConfig.

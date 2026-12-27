@@ -87,10 +87,10 @@ const PLUGINS = [
     out: `bauergroup_accessibility_${version}`,
   },
   {
-    src: 'packages/cms/drupal/bg_accessibility_widget',
-    folder: 'bg_accessibility_widget',
+    src: 'packages/cms/drupal/bauergroup_accessibility_widget',
+    folder: 'bauergroup_accessibility_widget',
     out: `drupal-accessibility-widget-${version}`,
-    rewrite: ['bg_accessibility_widget.info.yml', withInfoVersion],
+    rewrite: ['bauergroup_accessibility_widget.info.yml', withInfoVersion],
   },
   {
     src: 'packages/shop/shopify',

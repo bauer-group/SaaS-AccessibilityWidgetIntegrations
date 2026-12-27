@@ -1,7 +1,7 @@
 # Listing on Drupal.org
 
 Texts and pictures for the project page
-`https://www.drupal.org/project/bg_accessibility_widget`. The page is filled in by hand: once at
+`https://www.drupal.org/project/bauergroup_accessibility_widget`. The page is filled in by hand: once at
 [Add project → Module project](https://www.drupal.org/project/add), later under "Edit". Change the
 texts here first, so that the page and the repository do not drift apart.
 
@@ -10,17 +10,17 @@ Drupal.org as a repository of its own.
 
 ## Fields
 
-| Field              | Value                                                                              |
-| ------------------ | ---------------------------------------------------------------------------------- |
-| Project type       | Full project                                                                       |
-| Name               | BAUER GROUP Accessibility Widget                                                   |
-| Short name         | `bg_accessibility_widget` (cannot be changed later)                                |
-| Categories         | Accessibility, Integrations                                                        |
-| Maintenance status | Actively maintained                                                                |
-| Development status | Under active development                                                           |
-| Home page          | <https://accessibility-integration.widget.professional-hosting.com>                |
-| Documentation      | <https://git.drupalcode.org/project/bg_accessibility_widget/-/blob/HEAD/README.md> |
-| Changelog          | <https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/releases>     |
+| Field              | Value                                                                                      |
+| ------------------ | ------------------------------------------------------------------------------------------ |
+| Project type       | Full project                                                                               |
+| Name               | BAUER GROUP Accessibility Widget                                                           |
+| Short name         | `bauergroup_accessibility_widget` (cannot be changed later)                                |
+| Categories         | Accessibility, Integrations                                                                |
+| Maintenance status | Actively maintained                                                                        |
+| Development status | Under active development                                                                   |
+| Home page          | <https://accessibility-integration.widget.professional-hosting.com>                        |
+| Documentation      | <https://git.drupalcode.org/project/bauergroup_accessibility_widget/-/blob/HEAD/README.md> |
+| Changelog          | <https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/releases>             |
 
 The logo is not uploaded. Drupal.org reads `logo.png` from the default branch.
 
@@ -101,8 +101,8 @@ HTML, to be pasted in the source view of the editor.
 <h3 id="module-project--support">Supporting this Module</h3>
 <p>
   Report errors and wishes in the
-  <a href="https://www.drupal.org/project/issues/bg_accessibility_widget">issue queue</a>. The
-  module is developed on
+  <a href="https://www.drupal.org/project/issues/bauergroup_accessibility_widget">issue queue</a>.
+  The module is developed on
   <a href="https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations">GitHub</a> together
   with the integrations for other systems.
 </p>
@@ -125,7 +125,7 @@ Take new pictures when the panel or the settings page looks different.
 ## Release notes
 
 Form "Add new release" on the project page: choose the tag, then paste the notes. A published
-release cannot be changed. Type for 3.5.0: "New features".
+release cannot be changed. Type for 4.0.0: "New features".
 
 ```html
 <p>First release on Drupal.org. It supports Drupal 10, 11 and 12.</p>
@@ -141,9 +141,8 @@ release cannot be changed. Type for 3.5.0: "New features".
   <li>No deprecated code on Drupal 12</li>
 </ul>
 <p>
-  If you used the ZIP from GitHub, delete the folder
-  <code>web/modules/custom/bg_accessibility_widget</code> before you install with Composer, then run
-  the database updates. Your settings stay.
+  On GitHub the module was called <code>bg_accessibility_widget</code>. Install and enable this one
+  while the old one is still enabled: it takes over the settings. Then uninstall the old one.
 </p>
 ```
 
@@ -159,7 +158,7 @@ status "Needs review".
 Title:
 
 ```text
-[3.x] BAUER GROUP Accessibility Widget
+[4.x] BAUER GROUP Accessibility Widget
 ```
 
 Text:
@@ -181,5 +180,5 @@ Text:
   other systems. A script generates the files marked "AUTO-GENERATED" from one shared description of
   the options.
 </p>
-<p>Project page: https://www.drupal.org/project/bg_accessibility_widget</p>
+<p>Project page: https://www.drupal.org/project/bauergroup_accessibility_widget</p>
 ```

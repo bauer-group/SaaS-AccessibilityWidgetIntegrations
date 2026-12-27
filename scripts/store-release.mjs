@@ -76,7 +76,7 @@ export const STORES = {
       ),
   },
   drupal: {
-    path: 'packages/cms/drupal/bg_accessibility_widget',
+    path: 'packages/cms/drupal/bauergroup_accessibility_widget',
     // Releases up to 3.4.0 still had this line.
     ignore: '^version:',
     published: async () =>
@@ -86,7 +86,7 @@ export const STORES = {
         'ls-remote',
         '--tags',
         '--refs',
-        'https://git.drupalcode.org/project/bg_accessibility_widget.git',
+        'https://git.drupalcode.org/project/bauergroup_accessibility_widget.git',
       ])
         .split('\n')
         .map((line) => line.split('refs/tags/')[1]),

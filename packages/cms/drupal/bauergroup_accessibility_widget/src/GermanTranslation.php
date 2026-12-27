@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Drupal\bg_accessibility_widget;
+namespace Drupal\bauergroup_accessibility_widget;
 
 use Drupal\Core\StringTranslation\Translator\StaticTranslation;
 

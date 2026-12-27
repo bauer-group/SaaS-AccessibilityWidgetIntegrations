@@ -1,0 +1,7 @@
+bauergroup_accessibility_widget.settings:
+  path: '/admin/config/user-interface/bauergroup-accessibility-widget'
+  defaults:
+    _form: '\Drupal\bauergroup_accessibility_widget\Form\SettingsForm'
+    _title: 'BAUER GROUP Accessibility Widget'
+  requirements:
+    _permission: 'administer site configuration'

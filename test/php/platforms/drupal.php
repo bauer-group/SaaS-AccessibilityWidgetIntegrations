@@ -80,6 +80,8 @@ namespace {
         public static array $stored = [];
         /** Settings and schema version of the module up to 3.2. */
         public static array $old = [];
+        /** Settings of the module in 3.3 and 3.4. */
+        public static array $oldBg = [];
         public static int $oldSchema = 10301;
         public static bool $isAdminRoute = false;
 
@@ -128,7 +130,11 @@ namespace {
 
                         public function get(string $key): mixed
                         {
-                            return ($this->name === 'accessibility_widget.settings' ? \Drupal::$old : \Drupal::$stored)[$key] ?? null;
+                            return (match ($this->name) {
+                                'bg_accessibility_widget.settings' => \Drupal::$oldBg,
+                                'accessibility_widget.settings' => \Drupal::$old,
+                                default => \Drupal::$stored,
+                            })[$key] ?? null;
                         }
 
                         public function set(string $key, mixed $value): void
@@ -163,17 +169,17 @@ namespace {
         }
     }
 
-    $dir = $root . '/packages/cms/drupal/bg_accessibility_widget';
+    $dir = $root . '/packages/cms/drupal/bauergroup_accessibility_widget';
     require $dir . '/src/ConfigBuilder.php';
     require $dir . '/src/WidgetSettings.php';
-    require $dir . '/src/Hook/BgAccessibilityWidgetHooks.php';
-    require $dir . '/bg_accessibility_widget.module';
-    require $dir . '/bg_accessibility_widget.install';
+    require $dir . '/src/Hook/BauergroupAccessibilityWidgetHooks.php';
+    require $dir . '/bauergroup_accessibility_widget.module';
+    require $dir . '/bauergroup_accessibility_widget.install';
 
     $render = static function (array $stored): string {
         \Drupal::$stored = $stored;
         $attachments = [];
-        bg_accessibility_widget_page_attachments($attachments);
+        bauergroup_accessibility_widget_page_attachments($attachments);
         $html = '';
         foreach ($attachments['#attached']['html_head'] ?? [] as [$element]) {
             $src = $element['#attributes']['src'] ?? null;
@@ -189,7 +195,7 @@ namespace {
         \Drupal::$old = ['keyboardShortcut' => $shortcut, 'cssPath' => '/a.css', 'feature_textAlign' => 'on'];
         if (!function_exists('accessibility_widget_fields')) {
             \Drupal::$stored = [];
-            bg_accessibility_widget_install(false);
+            bauergroup_accessibility_widget_install(false);
             if (\Drupal::$stored !== []) {
                 throw new LogicException('Took over settings of a module that is not ours.');
             }
@@ -198,7 +204,7 @@ namespace {
         $results = [];
         foreach ([10301, 8000] as \Drupal::$oldSchema) {
             \Drupal::$stored = [];
-            bg_accessibility_widget_install(false);
+            bauergroup_accessibility_widget_install(false);
             ksort(\Drupal::$stored);
             if (array_keys(\Drupal::$stored) !== ['feature_textAlign', 'keyboardShortcut', 'langcode'] || \Drupal::$stored['feature_textAlign'] !== 'on') {
                 throw new LogicException('Wrong settings taken over: ' . json_encode(\Drupal::$stored));
@@ -209,7 +215,7 @@ namespace {
             throw new LogicException('A shortcut set since 3.0 must stay.');
         }
         $attachments = [];
-        bg_accessibility_widget_page_attachments($attachments);
+        bauergroup_accessibility_widget_page_attachments($attachments);
         if (isset($attachments['#attached'])) {
             throw new LogicException('The widget must not load twice next to the old module.');
         }

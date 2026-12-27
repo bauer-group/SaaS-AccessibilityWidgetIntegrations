@@ -1,0 +1,47 @@
+<?php
+
+/**
+ * @file
+ * Install function for the BAUER GROUP Accessibility Widget module.
+ */
+
+declare(strict_types=1);
+
+use Drupal\bauergroup_accessibility_widget\WidgetSettings;
+
+/**
+ * Implements hook_install().
+ *
+ * Takes over the settings of older versions, which had other names:
+ * bg_accessibility_widget in 3.3 and 3.4, accessibility_widget before. Another
+ * vendor has a module of the second name on Drupal.org, so check for functions
+ * that only ours have.
+ */
+function bauergroup_accessibility_widget_install(bool $is_syncing): void {
+  $old_name = match (TRUE) {
+    function_exists('bg_accessibility_widget_fields') => 'bg_accessibility_widget',
+    function_exists('accessibility_widget_fields') => 'accessibility_widget',
+    default => NULL,
+  };
+  if ($is_syncing || $old_name === NULL) {
+    return;
+  }
+  // Editable, because the other way includes the overrides of settings.php.
+  $old = \Drupal::configFactory()->getEditable("$old_name.settings");
+  $config = \Drupal::configFactory()->getEditable('bauergroup_accessibility_widget.settings');
+  foreach (WidgetSettings::schema()['fields'] as $field) {
+    if (($value = $old->get($field['key'])) !== NULL) {
+      $config->set($field['key'], $value);
+    }
+  }
+
+  // The default of widget 1.x is a VoiceOver command. Custom and empty (= off)
+  // shortcuts stay.
+  $registry = \Drupal::service('update.update_hook_registry');
+  $has_old_default = $old_name === 'accessibility_widget' && $registry->getInstalledVersion($old_name) < 10301;
+  if ($has_old_default && $old->get('keyboardShortcut') === 'ctrl+alt+a') {
+    $config->set('keyboardShortcut', 'alt+shift+k');
+  }
+  $config->set('langcode', \Drupal::languageManager()->getDefaultLanguage()->getId());
+  $config->save();
+}

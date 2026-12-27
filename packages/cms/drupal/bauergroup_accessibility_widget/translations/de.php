@@ -20,7 +20,7 @@ return [
     'Sign language page URL (accessibility panel)' => 'URL der Seite in Gebärdensprache (Barrierefreiheits-Panel)',
     'Disclaimer text (accessibility panel)' => 'Haftungsausschluss-Text (Barrierefreiheits-Panel)',
   ],
-  'bg_accessibility_widget' => [
+  'bauergroup_accessibility_widget' => [
     'Appearance' => 'Darstellung',
     'Behavior' => 'Verhalten',
     'Content' => 'Inhalt',

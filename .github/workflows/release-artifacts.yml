@@ -350,7 +350,7 @@ jobs:
           existing="$(gh issue list --state all --limit 100 --search "in:title \"$title\"" --json number --jq length)"
           if [ "$existing" != 0 ]; then exit 0; fi
           {
-            echo "1. Sign in, open https://www.drupal.org/project/bg_accessibility_widget and choose **Add new release**."
+            echo "1. Sign in, open https://www.drupal.org/project/bauergroup_accessibility_widget and choose **Add new release**."
             echo "2. Select the tag \`$VERSION\` and save the form."
             echo "3. Choose the release type, paste the release notes, choose **Save** and close this issue."
             printf '\n```html\n<ul>\n'
@@ -366,11 +366,11 @@ jobs:
         if: ${{ steps.gate.outputs.publish == 'true' }}
         run: |
           set -euo pipefail
-          sha="$(git subtree split --quiet --prefix=packages/cms/drupal/bg_accessibility_widget HEAD)"
+          sha="$(git subtree split --quiet --prefix=packages/cms/drupal/bauergroup_accessibility_widget HEAD)"
           # shellcheck disable=SC2016 # git runs the helper, so the token is in no command line
           git -c credential.helper= \
             -c credential.helper='!f() { echo username=oauth2; echo "password=$DRUPALORG_TOKEN"; }; f' \
-            push --atomic https://git.drupalcode.org/project/bg_accessibility_widget.git \
+            push --atomic https://git.drupalcode.org/project/bauergroup_accessibility_widget.git \
             "$sha:refs/heads/${VERSION%%.*}.x" "$sha:refs/tags/$VERSION"
         env:
           DRUPALORG_TOKEN: ${{ secrets.DRUPALORG_TOKEN }}

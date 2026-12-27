@@ -1,0 +1,5 @@
+bauergroup_accessibility_widget.settings:
+  title: 'BAUER GROUP Accessibility Widget'
+  base_route_name: bauergroup_accessibility_widget.settings
+  names:
+    - bauergroup_accessibility_widget.settings

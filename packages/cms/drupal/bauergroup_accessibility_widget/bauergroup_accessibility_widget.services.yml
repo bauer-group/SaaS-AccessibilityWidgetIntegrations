@@ -1,6 +1,6 @@
 services:
   # Comes after the Locale module (priority 0), so that its translations win.
-  bg_accessibility_widget.german_translation:
-    class: Drupal\bg_accessibility_widget\GermanTranslation
+  bauergroup_accessibility_widget.german_translation:
+    class: Drupal\bauergroup_accessibility_widget\GermanTranslation
     tags:
       - { name: string_translator, priority: -10 }

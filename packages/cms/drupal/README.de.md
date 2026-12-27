@@ -4,7 +4,7 @@ Dieses Modul für Drupal 10 bis 12 zeigt auf jeder öffentlichen Seite eine Scha
 
 Das Widget hilft Besuchern. Es macht eine Website nicht von allein konform zu WCAG, EN 301 549 oder einem Gesetz.
 
-Die englische Fassung ist die [README des Moduls](./bg_accessibility_widget/README.md).
+Die englische Fassung ist die [README des Moduls](./bauergroup_accessibility_widget/README.md).
 
 ## Voraussetzungen
 
@@ -14,10 +14,10 @@ Die Browser der Besucher laden ein Skript von `widgets.professional-hosting.com`
 
 ## Installation
 
-1. `drupal-accessibility-widget-<version>.zip` von den [GitHub Releases](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/releases/latest) herunterladen und den Ordner `bg_accessibility_widget` nach `web/modules/custom` entpacken.
-2. Das Modul unter **Erweitern** aktivieren oder mit `drush en bg_accessibility_widget`.
+1. `drupal-accessibility-widget-<version>.zip` von den [GitHub Releases](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/releases/latest) herunterladen und den Ordner `bauergroup_accessibility_widget` nach `web/modules/custom` entpacken.
+2. Das Modul unter **Erweitern** aktivieren oder mit `drush en bauergroup_accessibility_widget`.
 
-Sobald das Modul auf Drupal.org steht, geht es auch mit Composer: `composer require drupal/bg_accessibility_widget`.
+Sobald das Modul auf Drupal.org steht, geht es auch mit Composer: `composer require drupal/bauergroup_accessibility_widget`.
 
 ## Einstellungen
 
@@ -49,18 +49,18 @@ Sendet die Website eine Content Security Policy, helfen die [CSP-Rezepte](https:
 
 Nach jeder Aktualisierung des Moduls die Datenbank-Aktualisierungen ausführen, mit `drush updatedb` oder unter `/update.php`.
 
-### Umstieg von 3.2 oder älter
+### Umstieg von 3.4 oder älter
 
-Bis 3.2 hieß das Modul `accessibility_widget`. Dieser Name gehört auf Drupal.org einem anderen Anbieter. Drupal behandelt das Modul deshalb als neues Modul:
+Das Modul hieß in 3.3 und 3.4 `bg_accessibility_widget`, davor `accessibility_widget`. Drupal behandelt es deshalb als neues Modul:
 
 1. Das neue Modul installieren und aktivieren, solange das alte noch aktiv ist. Es übernimmt die Einstellungen.
-2. Das alte Modul deinstallieren (`drush pm:uninstall accessibility_widget`) und seinen Ordner löschen. Solange es aktiv ist, lädt es weiter das Widget, und das neue bleibt still.
+2. Das alte Modul deinstallieren (zum Beispiel `drush pm:uninstall bg_accessibility_widget`) und seinen Ordner löschen. Solange es aktiv ist, lädt es weiter das Widget, und das neue bleibt still.
 
-Exportiert die Website ihre Konfiguration, danach erneut exportieren (`drush config:export`). Overrides in `settings.php` brauchen den neuen Namen `bg_accessibility_widget.settings`.
+Exportiert die Website ihre Konfiguration, danach erneut exportieren (`drush config:export`). Overrides in `settings.php` brauchen den neuen Namen `bauergroup_accessibility_widget.settings`.
 
-**Wird die Website aus Git bereitgestellt, sind zwei Bereitstellungen nötig**, weil Drupal abbricht, wenn der Ordner eines aktiven Moduls fehlt. Die erste enthält beide Ordner und den neuen Export. Erst die zweite löscht den Ordner `accessibility_widget`.
+**Wird die Website aus Git bereitgestellt, sind zwei Bereitstellungen nötig**, weil Drupal abbricht, wenn der Ordner eines aktiven Moduls fehlt. Die erste enthält beide Ordner und den neuen Export. Erst die zweite löscht den alten Ordner.
 
-Selbst gehostete Widget-Dateien müssen ebenfalls ersetzt werden. Details: [Upgrade-Anleitung](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md#-deutsch).
+Beim Umstieg von 2.x oder älter müssen auch selbst gehostete Widget-Dateien ersetzt werden. Details: [Upgrade-Anleitung](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/upgrade-to-3.0.md#-deutsch).
 
 ## Lizenz
 

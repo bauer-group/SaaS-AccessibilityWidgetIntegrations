@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Drupal\bg_accessibility_widget\Form;
+namespace Drupal\bauergroup_accessibility_widget\Form;
 
 use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
-use Drupal\bg_accessibility_widget\ConfigBuilder;
-use Drupal\bg_accessibility_widget\WidgetSettings;
+use Drupal\bauergroup_accessibility_widget\ConfigBuilder;
+use Drupal\bauergroup_accessibility_widget\WidgetSettings;
 
 /**
  * Configure Accessibility Widget settings.
@@ -17,13 +17,13 @@ use Drupal\bg_accessibility_widget\WidgetSettings;
  */
 final class SettingsForm extends ConfigFormBase {
 
-  private const SETTINGS = 'bg_accessibility_widget.settings';
+  private const SETTINGS = 'bauergroup_accessibility_widget.settings';
 
   /**
    * {@inheritdoc}
    */
   public function getFormId(): string {
-    return 'bg_accessibility_widget_settings';
+    return 'bauergroup_accessibility_widget_settings';
   }
 
   /**
@@ -118,13 +118,13 @@ final class SettingsForm extends ConfigFormBase {
       if ($field['type'] === 'color' && !preg_match('/^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i', $value)) {
         $form_state->setErrorByName(
           $field['key'],
-          $this->t('Enter a valid hex color, for example #0058a3.', [], ['context' => 'bg_accessibility_widget'])
+          $this->t('Enter a valid hex color, for example #0058a3.', [], ['context' => 'bauergroup_accessibility_widget'])
         );
       }
       if (($field['validate'] ?? '') === 'url-safe' && !ConfigBuilder::isSafeUrl($value)) {
         $form_state->setErrorByName(
           $field['key'],
-          $this->t('Enter an http(s) or mailto URL, or a path such as /accessibility.', [], ['context' => 'bg_accessibility_widget'])
+          $this->t('Enter an http(s) or mailto URL, or a path such as /accessibility.', [], ['context' => 'bauergroup_accessibility_widget'])
         );
       }
     }

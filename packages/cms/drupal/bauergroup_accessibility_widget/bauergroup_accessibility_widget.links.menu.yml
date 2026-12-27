@@ -1,6 +1,6 @@
-bg_accessibility_widget.settings:
+bauergroup_accessibility_widget.settings:
   title: 'BAUER GROUP Accessibility Widget'
   description: 'Configure color, position, language and functions of the accessibility panel.'
-  description_context: 'bg_accessibility_widget'
-  route_name: bg_accessibility_widget.settings
+  description_context: 'bauergroup_accessibility_widget'
+  route_name: bauergroup_accessibility_widget.settings
   parent: system.admin_config_ui
