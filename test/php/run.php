@@ -139,6 +139,16 @@ if ($platform === 'wordpress') {
     preg_match('~^ \* Update URI:\s+https://([^/\s]+)~m', $plugin, $match);
     $same('updates never come from WordPress.org', 'github.com', $match[1] ?? null);
 
+    // Texts in the main file are written by hand, their catalogs are not.
+    $dir = "$root/packages/cms/wordpress/bauer-group-accessibility-widget";
+    preg_match('~^ \* Description:\s+(.+)$~m', $plugin, $description);
+    preg_match_all("~\b(?:__|esc_html_e)\('((?:[^'\\\\]|\\\\.)*)', 'bauer-group-accessibility-widget'\)~", $plugin . file_get_contents("$dir/inc/config-schema.php"), $used);
+    preg_match_all('~^msgid "(.+)"$~m', file_get_contents("$dir/languages/bauer-group-accessibility-widget.pot"), $known);
+    $used = array_unique([$description[1], ...array_map('stripslashes', $used[1])]);
+    $known = array_map('stripslashes', $known[1]);
+    $same('every text is in the catalogs', [], array_values(array_diff($used, $known)));
+    $same('the catalogs have no other text', [], array_values(array_diff($known, $used)));
+
     // Plugin versions up to 3.1 can be active next to this one and must not load the widget, too.
     foreach (['enqueue', 'sanitize', 'settings_page'] as $name) {
         eval("function accessibility_widget_$name() {}");

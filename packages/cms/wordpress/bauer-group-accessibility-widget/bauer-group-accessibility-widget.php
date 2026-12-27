@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       BAUER GROUP Accessibility Widget
- * Description:       Accessibility panel for your visitors — BFSG / EN 301 549 / WCAG 2.2 AA. Loaded from the CDN, always current.
+ * Description:       Adds an accessibility panel for your visitors: text size, contrast, read aloud and more. Loaded from the BAUER GROUP CDN.
  * Version:           3.4.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
@@ -34,7 +34,7 @@ const BGAW_OPTION = 'bgaw_options';
 /** Raise this when bgaw_upgrade() has something new to migrate. */
 const BGAW_SETTINGS_VERSION = 1;
 
-/** The generated config schema (groups + fields + defaults + asset metadata). */
+/** The generated config schema with translated labels; call it on init or later. */
 function bgaw_schema(): array
 {
     static $schema = null;
@@ -44,15 +44,9 @@ function bgaw_schema(): array
     return $schema;
 }
 
-/** Translate a generated (variable) string against this plugin's text domain. */
-function bgaw_t(string $text): string
-{
-    // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- strings are generated; catalogs ship with the plugin.
-    return $text === '' ? '' : translate($text, 'bauer-group-accessibility-widget');
-}
-
 /** Load the German (and any other) translations. */
 add_action('init', static function (): void {
+    // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- WordPress below 6.8 does not find the bundled German itself.
     load_plugin_textdomain('bauer-group-accessibility-widget', false, dirname(plugin_basename(__FILE__)) . '/languages');
 });
 
@@ -104,7 +98,7 @@ function bgaw_replace_old_plugin(): void
     remove_action('admin_menu', 'accessibility_widget_settings_page');
     add_action('admin_notices', static function (): void {
         if (current_user_can('activate_plugins')) {
-            $text = bgaw_t('BAUER GROUP Accessibility Widget has replaced the old plugin “Accessibility Widget” and taken over its settings. You can delete the old plugin.');
+            $text = __('BAUER GROUP Accessibility Widget has replaced the old plugin “Accessibility Widget” and taken over its settings. You can delete the old plugin.', 'bauer-group-accessibility-widget');
             echo '<div class="notice notice-warning"><p>' . esc_html($text) . '</p></div>';
         }
     });
@@ -122,11 +116,12 @@ function bgaw_enqueue(): void
     wp_enqueue_script('bgaw-config');
     wp_add_inline_script('bgaw-config', 'window.AccessibilityWidgetConfig = ' . ConfigBuilder::toJson($config) . ';', 'before');
 
+    // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- the CDN URL carries the major version.
     wp_enqueue_script(
         'bgaw-loader',
         esc_url($loader),
         [],
-        null, // The CDN URL carries the major version; no query string.
+        null,
         ['strategy' => 'defer', 'in_footer' => true]
     );
 }
@@ -206,16 +201,14 @@ function bgaw_render_field(array $field, array $opts): void
     $id = 'aw_' . $key;
     $name = BGAW_OPTION . '[' . $key . ']';
     $value = (string) ($opts[$key] ?? ($field['default'] ?? ''));
-    $label = bgaw_t($field['label']);
 
-    echo '<tr><th scope="row"><label for="' . esc_attr($id) . '">' . esc_html($label) . '</label></th><td>';
+    echo '<tr><th scope="row"><label for="' . esc_attr($id) . '">' . esc_html($field['label']) . '</label></th><td>';
     switch ($field['type']) {
         case 'enum':
         case 'feature_state':
             echo '<select id="' . esc_attr($id) . '" name="' . esc_attr($name) . '">';
             foreach ($field['options'] as $opt) {
-                $opt_label = !empty($field['optionsTranslatable']) ? bgaw_t($opt['label']) : $opt['label'];
-                echo '<option value="' . esc_attr($opt['value']) . '" ' . selected($value, $opt['value'], false) . '>' . esc_html($opt_label) . '</option>';
+                echo '<option value="' . esc_attr($opt['value']) . '" ' . selected($value, $opt['value'], false) . '>' . esc_html($opt['label']) . '</option>';
             }
             echo '</select>';
             break;
@@ -234,7 +227,7 @@ function bgaw_render_field(array $field, array $opts): void
             echo '<input type="text" id="' . esc_attr($id) . '" name="' . esc_attr($name) . '" value="' . esc_attr($value) . '" class="regular-text" />';
     }
     if (!empty($field['help'])) {
-        echo '<p class="description">' . esc_html(bgaw_t($field['help'])) . '</p>';
+        echo '<p class="description">' . esc_html($field['help']) . '</p>';
     }
     echo '</td></tr>';
 }
@@ -247,19 +240,17 @@ function bgaw_render_settings(): void
     }
     $schema = bgaw_schema();
     $opts = wp_parse_args(get_option(BGAW_OPTION, []), bgaw_defaults());
-    $intro = bgaw_t('Configure the lazy-loading widget. It loads from the CDN and stays current automatically.');
-    $docs = bgaw_t('Documentation');
     ?>
     <div class="wrap">
       <h1>Accessibility Widget</h1>
       <p>
-        <?php echo esc_html($intro); ?>
-        <a href="https://github.com/bauer-group/SaaS-AccessibilityWidget" target="_blank" rel="noopener"><?php echo esc_html($docs); ?></a>
+        <?php esc_html_e('Configure the lazy-loading widget. It loads from the CDN and stays current automatically.', 'bauer-group-accessibility-widget'); ?>
+        <a href="https://github.com/bauer-group/SaaS-AccessibilityWidget" target="_blank" rel="noopener"><?php esc_html_e('Documentation', 'bauer-group-accessibility-widget'); ?></a>
       </p>
       <form method="post" action="options.php">
         <?php settings_fields(BGAW_SLUG); ?>
         <?php foreach ($schema['groups'] as $group): ?>
-          <h2><?php echo esc_html(bgaw_t($group['label'])); ?></h2>
+          <h2><?php echo esc_html($group['label']); ?></h2>
           <table class="form-table" role="presentation">
             <?php
             foreach ($schema['fields'] as $field) {

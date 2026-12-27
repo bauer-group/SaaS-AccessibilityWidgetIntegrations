@@ -156,9 +156,6 @@ msgstr ""
 msgid "Subresource Integrity hash of a self-hosted core. Update it with every new core file, otherwise the browser blocks the widget. Has no effect while the asset base URL and the core URL are empty."
 msgstr ""
 
-msgid "Per-feature default state. \"Hidden\" removes the feature from the panel."
-msgstr ""
-
 msgid "Font size"
 msgstr ""
 
@@ -241,6 +238,9 @@ msgid "Off by default"
 msgstr ""
 
 msgid "Hidden"
+msgstr ""
+
+msgid "Adds an accessibility panel for your visitors: text size, contrast, read aloud and more. Loaded from the BAUER GROUP CDN."
 msgstr ""
 
 msgid "Configure the lazy-loading widget. It loads from the CDN and stays current automatically."

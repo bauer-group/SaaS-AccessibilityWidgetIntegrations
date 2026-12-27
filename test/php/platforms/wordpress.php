@@ -23,6 +23,10 @@ function update_option(string $name, mixed $value): void
 {
     $GLOBALS['wp'][$name] = $value;
 }
+function __(string $text, string $domain): string
+{
+    return $text;
+}
 function wp_parse_args(array $args, array $defaults): array
 {
     return array_merge($defaults, $args);

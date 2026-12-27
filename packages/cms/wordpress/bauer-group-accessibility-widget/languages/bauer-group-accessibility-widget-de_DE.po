@@ -156,9 +156,6 @@ msgstr "Core-SRI-Hash"
 msgid "Subresource Integrity hash of a self-hosted core. Update it with every new core file, otherwise the browser blocks the widget. Has no effect while the asset base URL and the core URL are empty."
 msgstr "Subresource-Integrity-Hash eines selbst gehosteten Core. Bei jeder neuen Core-Datei anpassen, sonst blockiert der Browser das Widget. Ohne Wirkung, solange Asset-Basis-URL und Core-URL leer sind."
 
-msgid "Per-feature default state. \"Hidden\" removes the feature from the panel."
-msgstr "Standardzustand je Funktion. „Ausgeblendet“ entfernt die Funktion aus dem Panel."
-
 msgid "Font size"
 msgstr "Schriftgröße"
 
@@ -242,6 +239,9 @@ msgstr "Standardmäßig aus"
 
 msgid "Hidden"
 msgstr "Ausgeblendet"
+
+msgid "Adds an accessibility panel for your visitors: text size, contrast, read aloud and more. Loaded from the BAUER GROUP CDN."
+msgstr "Fügt ein Bedienfeld für Barrierefreiheit hinzu: Schriftgröße, Kontrast, Vorlesen und mehr. Wird vom CDN der BAUER GROUP geladen."
 
 msgid "Configure the lazy-loading widget. It loads from the CDN and stays current automatically."
 msgstr "Konfiguration des Lazy-Loading-Widgets. Es wird vom CDN geladen und bleibt automatisch aktuell."
