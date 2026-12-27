@@ -187,10 +187,10 @@ export const INTEGRATIONS = [
     onColor: '#ffffff',
     delivery: 'zip',
     assetPrefix: 'drupal-accessibility-widget',
-    req: { en: 'Drupal 10/11 · PHP', de: 'Drupal 10/11 · PHP' },
+    req: { en: 'Drupal 10–12 · PHP', de: 'Drupal 10–12 · PHP' },
     desc: {
-      en: 'Module (GPL-2.0-or-later). Install via Extend → Add new module.',
-      de: 'Modul (GPL-2.0-or-later). Installation über Erweitern → Neues Modul.',
+      en: 'Module (GPL-2.0-or-later). Extract into web/modules/custom and enable it under Extend.',
+      de: 'Modul (GPL-2.0-or-later). Nach web/modules/custom entpacken und unter Erweitern aktivieren.',
     },
     source: 'packages/cms/drupal',
   },

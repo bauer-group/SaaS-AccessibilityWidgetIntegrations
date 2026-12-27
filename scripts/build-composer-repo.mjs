@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Build a static Composer repository (`site/composer/packages.json`) for the
- * three PHP plugins, so they can be installed via Composer WITHOUT splitting the
+ * PHP plugins, so they can be installed via Composer WITHOUT splitting the
  * monorepo into per-package repos and WITHOUT public Packagist (which only reads
  * a root composer.json).
  *
@@ -29,10 +29,20 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 /** Composer distribution starts at this version (earlier tags predate parity). */
 const MIN_VERSION = [2, 0, 0];
 
-/** The three Composer plugins: source dir + the release ZIP file stem. */
+/** The Composer plugins: source dir + the release ZIP file stem. */
 const PACKAGES = [
   { dir: 'packages/cms/typo3/accessibility_widget', zipStem: 'typo3-accessibility-widget' },
-  { dir: 'packages/shop/shopware/AccessibilityWidget', zipStem: 'shopware-accessibility-widget' },
+  {
+    dir: 'packages/shop/shopware/BAUERGROUPAccessibilityWidget',
+    zipStem: 'shopware-accessibility-widget',
+  },
+  // Up to 3.2 with another plugin and package name. Shops that have it can still install it, and
+  // Composer tells them the name of the new package.
+  {
+    dir: 'packages/shop/shopware/AccessibilityWidget',
+    zipStem: 'shopware-accessibility-widget',
+    replacedBy: 'bauer-group/accessibility-widget-shopware6',
+  },
   {
     dir: 'packages/shop/magento/BauerGroup_AccessibilityWidget',
     zipStem: 'magento-accessibility-widget',
@@ -47,6 +57,18 @@ function repoSlug() {
   const m = url.match(/github\.com[/:]([^/]+\/[^/]+?)(?:\.git)?$/);
   if (!m) throw new Error(`Cannot derive repo slug from: ${url}`);
   return m[1];
+}
+
+/** The manifest as it was released, or null if the tag does not contain the package. */
+function manifestAt(tag, dir) {
+  const inTag = execFileSync('git', ['ls-tree', '--name-only', tag, `${dir}/composer.json`], {
+    cwd: ROOT,
+    encoding: 'utf8',
+  });
+  if (!inTag) return null;
+  return JSON.parse(
+    execFileSync('git', ['show', `${tag}:${dir}/composer.json`], { cwd: ROOT, encoding: 'utf8' }),
+  );
 }
 
 const cmp = (a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
@@ -74,14 +96,16 @@ function build() {
   }
 
   const packages = {};
-  for (const { dir, zipStem } of PACKAGES) {
-    // Version-less by design; we inject version + dist per tag.
-    const manifest = readJson(`${dir}/composer.json`);
-    const byVersion = {};
+  for (const { dir, zipStem, replacedBy } of PACKAGES) {
     for (const version of tags) {
-      byVersion[version] = {
+      // Version-less by design; we inject version + dist per tag.
+      const manifest = manifestAt(`v${version}`, dir);
+      if (!manifest) continue;
+      packages[manifest.name] ??= {};
+      packages[manifest.name][version] = {
         ...manifest,
         version,
+        abandoned: replacedBy,
         dist: {
           type: 'zip',
           url: `https://github.com/${slug}/releases/download/v${version}/${zipStem}-${version}.zip`,
@@ -89,7 +113,6 @@ function build() {
         },
       };
     }
-    packages[manifest.name] = byVersion;
   }
 
   const out = join(ROOT, 'site/composer/packages.json');

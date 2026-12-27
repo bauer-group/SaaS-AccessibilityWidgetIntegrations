@@ -77,8 +77,8 @@ const PLUGINS = [
     out: `typo3-accessibility-widget-${version}`,
   },
   {
-    src: 'packages/cms/drupal/accessibility_widget',
-    folder: 'accessibility_widget',
+    src: 'packages/cms/drupal/bg_accessibility_widget',
+    folder: 'bg_accessibility_widget',
     out: `drupal-accessibility-widget-${version}`,
   },
   {
@@ -87,8 +87,8 @@ const PLUGINS = [
     out: `shopify-accessibility-widget-${version}`,
   },
   {
-    src: 'packages/shop/shopware/AccessibilityWidget',
-    folder: 'AccessibilityWidget',
+    src: 'packages/shop/shopware/BAUERGROUPAccessibilityWidget',
+    folder: 'BAUERGROUPAccessibilityWidget',
     out: `shopware-accessibility-widget-${version}`,
     rewrite: ['composer.json', withVersion],
   },

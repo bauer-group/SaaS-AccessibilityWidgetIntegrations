@@ -396,7 +396,7 @@ function emitWpMoDe() {
 }
 
 // ── Drupal emitters ─────────────────────────────────────────────────────────
-const DRUPAL_DIR = 'packages/cms/drupal/accessibility_widget';
+const DRUPAL_DIR = 'packages/cms/drupal/bg_accessibility_widget';
 
 /** Field descriptor PHP (bilingual) shared by the module + settings form. */
 function emitDrupalFields() {
@@ -423,7 +423,7 @@ return ${phpValue(data)};
 
 function emitDrupalSchemaYml() {
   const lines = [
-    'accessibility_widget.settings:',
+    'bg_accessibility_widget.settings:',
     '  type: config_object',
     "  label: 'Accessibility Widget settings'",
     '  mapping:',
@@ -657,13 +657,14 @@ const emitMagentoI18n = (translated) =>
     .join('\n')}\n`;
 
 // ── Shopware emitters ───────────────────────────────────────────────────────
-const SHOPWARE_DIR = 'packages/shop/shopware/AccessibilityWidget';
+/** Starts with the manufacturer prefix that Shopware registered for BAUER GROUP. */
+const SHOPWARE_NAME = 'BAUERGROUPAccessibilityWidget';
+const SHOPWARE_DIR = `packages/shop/shopware/${SHOPWARE_NAME}`;
 
 /** Shopware refuses to install a plugin with an underscore in a setting name: `featureFontSize`. */
 const shopwareName = (f) => f.key.replace(/_(.)/g, (_, first) => first.toUpperCase());
 
-const shopwareFields = () =>
-  descriptorFields((f) => `AccessibilityWidget.config.${shopwareName(f)}`);
+const shopwareFields = () => descriptorFields((f) => `${SHOPWARE_NAME}.config.${shopwareName(f)}`);
 
 const shopwareFieldType = (f) => {
   if (f.type === 'enum' || f.type === 'feature_state') return 'single-select';
@@ -1166,9 +1167,9 @@ const PHP_BUILDERS = [
     // Not the namespace of versions up to 3.1: the old plugin can be active next to this one.
     namespace: 'BauerGroup\\AccessibilityWidget\\WordPress',
   },
-  { file: `${DRUPAL_DIR}/src/ConfigBuilder.php`, namespace: 'Drupal\\accessibility_widget' },
+  { file: `${DRUPAL_DIR}/src/ConfigBuilder.php`, namespace: 'Drupal\\bg_accessibility_widget' },
   { file: `${TYPO3_DIR}/Classes/ConfigBuilder.php`, namespace: 'BauerGroup\\AccessibilityWidget' },
-  { file: `${SHOPWARE_DIR}/src/ConfigBuilder.php`, namespace: 'BauerGroup\\AccessibilityWidget' },
+  { file: `${SHOPWARE_DIR}/src/ConfigBuilder.php`, namespace: SHOPWARE_NAME },
   {
     file: `${MAGENTO_DIR}/Model/ConfigBuilder.php`,
     namespace: 'BauerGroup\\AccessibilityWidget\\Model',
@@ -1235,17 +1236,17 @@ const TARGETS = [
 
   // Drupal — bilingual field descriptors + config schema/install (camelCase keys).
   {
-    file: `${DRUPAL_DIR}/accessibility_widget.fields.php`,
+    file: `${DRUPAL_DIR}/bg_accessibility_widget.fields.php`,
     mode: 'full',
     content: emitDrupalFields,
   },
   {
-    file: `${DRUPAL_DIR}/config/schema/accessibility_widget.schema.yml`,
+    file: `${DRUPAL_DIR}/config/schema/bg_accessibility_widget.schema.yml`,
     mode: 'full',
     content: emitDrupalSchemaYml,
   },
   {
-    file: `${DRUPAL_DIR}/config/install/accessibility_widget.settings.yml`,
+    file: `${DRUPAL_DIR}/config/install/bg_accessibility_widget.settings.yml`,
     mode: 'full',
     content: emitDrupalInstallYml,
   },

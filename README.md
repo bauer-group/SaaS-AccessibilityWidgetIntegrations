@@ -38,7 +38,7 @@ The wrappers are **dependency-free** and load the widget from the **CDN (floatin
 | ----------------------------------------------------- | ---------------- | -------- |
 | [`packages/cms/wordpress`](./packages/cms/wordpress/) | WordPress 6/7    | PHP      |
 | [`packages/cms/typo3`](./packages/cms/typo3/)         | TYPO3 13         | PHP      |
-| [`packages/cms/drupal`](./packages/cms/drupal/)       | Drupal 10/11     | PHP      |
+| [`packages/cms/drupal`](./packages/cms/drupal/)       | Drupal 10–12     | PHP      |
 | [`packages/shop/shopify`](./packages/shop/shopify/)   | Shopify (OS 2.0) | Liquid   |
 | [`packages/shop/shopware`](./packages/shop/shopware/) | Shopware 6       | PHP      |
 | [`packages/shop/magento`](./packages/shop/magento/)   | Magento 2.4      | PHP      |
@@ -126,7 +126,7 @@ Die Wrapper sind **abhängigkeitsfrei** und laden das Widget standardmäßig vom
 | ----------------------------------------------------- | ---------------- | ------- |
 | [`packages/cms/wordpress`](./packages/cms/wordpress/) | WordPress 6/7    | PHP     |
 | [`packages/cms/typo3`](./packages/cms/typo3/)         | TYPO3 13         | PHP     |
-| [`packages/cms/drupal`](./packages/cms/drupal/)       | Drupal 10/11     | PHP     |
+| [`packages/cms/drupal`](./packages/cms/drupal/)       | Drupal 10–12     | PHP     |
 | [`packages/shop/shopify`](./packages/shop/shopify/)   | Shopify (OS 2.0) | Liquid  |
 | [`packages/shop/shopware`](./packages/shop/shopware/) | Shopware 6       | PHP     |
 | [`packages/shop/magento`](./packages/shop/magento/)   | Magento 2.4      | PHP     |

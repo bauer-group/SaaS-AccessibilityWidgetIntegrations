@@ -1,0 +1,12 @@
+{% sw_extends '@Storefront/storefront/layout/meta.html.twig' %}
+
+{% block layout_head_javascript_tracking %}
+  {{ parent() }}
+
+  {# Config is assembled tag-break-safe in StorefrontConfigSubscriber (JSON_HEX_*).
+     `accessibilityWidget` comes from the plugin up to 3.2; while that is active, it loads the widget. #}
+  {% if bauergroupAccessibilityWidget is defined and accessibilityWidget is not defined %}
+    <script>window.AccessibilityWidgetConfig = {{ bauergroupAccessibilityWidget.config|raw }};</script>
+    <script src="{{ bauergroupAccessibilityWidget.loader|escape('html_attr') }}" defer data-aw-loader="1"></script>
+  {% endif %}
+{% endblock %}

@@ -46,7 +46,7 @@ const REGEX_TARGETS = [
     edits: [{ re: /('version'\s*=>\s*')([^']+)(')/ }],
   },
   {
-    file: 'packages/cms/drupal/accessibility_widget/accessibility_widget.info.yml',
+    file: 'packages/cms/drupal/bg_accessibility_widget/bg_accessibility_widget.info.yml',
     edits: [{ re: /^(version:\s*')([^']+)(')$/m }],
   },
   {

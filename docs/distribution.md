@@ -99,7 +99,7 @@ Pages site and reuse the GitHub Release ZIPs as `dist`:
 ```
 
 ```bash
-composer require bauer-group/accessibility-widget-magento   # or -typo3 / -shopware
+composer require bauer-group/accessibility-widget-magento   # or -typo3 / -shopware6
 ```
 
 Keep the `version` field **absent** from every `composer.json` — the generator injects

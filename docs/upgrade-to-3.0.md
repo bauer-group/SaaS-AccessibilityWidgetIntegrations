@@ -59,14 +59,14 @@ The update replaces a stored shortcut `ctrl+alt+a` with `alt+shift+k`, once. Oth
 
 With Composer, first get the new version, for example `composer require bauer-group/accessibility-widget-magento:^3.0`.
 
-| System    | After installing the new version                                                                                                                         |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| WordPress | Since 3.2 the plugin has a new name and folder: install and activate it, then delete the old one. Settings are kept. Mind the optimizer exclusion above. |
-| Drupal    | `drush updatedb`, then export the configuration again if your site does that.                                                                            |
-| TYPO3     | `typo3 extension:setup`, then `typo3 upgrade:run accessibilityWidgetDefaultShortcut` (or the upgrade wizard in the backend).                             |
-| Shopware  | `bin/console plugin:refresh`, `plugin:update AccessibilityWidget`, `cache:clear`; with a ZIP, click **Update** under My extensions                       |
-| Magento   | `bin/magento setup:upgrade`, `cache:flush`; in production mode also `setup:di:compile` and `setup:static-content:deploy` before the flush                |
-| Shopify   | Replace the block, section and snippet and check the shortcut in the block by hand. Since 3.2 no labels have to be merged.                               |
+| System    | After installing the new version                                                                                                                                                                                                                                            |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| WordPress | Since 3.2 the plugin has a new name and folder: install and activate it, then delete the old one. Settings are kept. Mind the optimizer exclusion above.                                                                                                                    |
+| Drupal    | Since 3.3 the module is called `bg_accessibility_widget`: enable it, then uninstall the old one. Settings are kept. With config export or Git, mind the order in its [README](../packages/cms/drupal/bg_accessibility_widget/README.md#upgrading-from-32-or-older).         |
+| TYPO3     | `typo3 extension:setup`, then `typo3 upgrade:run accessibilityWidgetDefaultShortcut` (or the upgrade wizard in the backend).                                                                                                                                                |
+| Shopware  | Since 3.3 the plugin is called `BAUERGROUPAccessibilityWidget`: install and activate it, then uninstall the old one. Settings are kept. With Composer the package is `bauer-group/accessibility-widget-shopware6`; remove `bauer-group/accessibility-widget-shopware` last. |
+| Magento   | `bin/magento setup:upgrade`, `cache:flush`; in production mode also `setup:di:compile` and `setup:static-content:deploy` before the flush                                                                                                                                   |
+| Shopify   | Replace the block, section and snippet and check the shortcut in the block by hand. Since 3.2 no labels have to be merged.                                                                                                                                                  |
 
 ---
 
@@ -131,11 +131,11 @@ Das Update ersetzt ein gespeichertes Tastenkürzel `ctrl+alt+a` einmalig durch `
 
 Mit Composer zuerst die neue Version holen, zum Beispiel `composer require bauer-group/accessibility-widget-magento:^3.0`.
 
-| System    | Nach der Installation der neuen Version                                                                                                                                                          |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| WordPress | Seit 3.2 hat das Plugin einen neuen Namen und Ordner: installieren und aktivieren, dann das alte löschen. Die Einstellungen bleiben. An die Ausnahme für die JavaScript-Optimierung oben denken. |
-| Drupal    | `drush updatedb`, danach die Konfiguration erneut exportieren, falls Ihre Website das nutzt.                                                                                                     |
-| TYPO3     | `typo3 extension:setup`, dann `typo3 upgrade:run accessibilityWidgetDefaultShortcut` (oder der Upgrade-Assistent im Backend).                                                                    |
-| Shopware  | `bin/console plugin:refresh`, `plugin:update AccessibilityWidget`, `cache:clear`; mit ZIP unter „Meine Erweiterungen“ auf **Aktualisieren** klicken                                              |
-| Magento   | `bin/magento setup:upgrade`, `cache:flush`; im Produktionsmodus vor dem Flush auch `setup:di:compile` und `setup:static-content:deploy`                                                          |
-| Shopify   | Block, Sektion und Snippet ersetzen und das Tastenkürzel im Block selbst prüfen. Seit 3.2 müssen keine Beschriftungen mehr übernommen werden.                                                    |
+| System    | Nach der Installation der neuen Version                                                                                                                                                                                                                                                    |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| WordPress | Seit 3.2 hat das Plugin einen neuen Namen und Ordner: installieren und aktivieren, dann das alte löschen. Die Einstellungen bleiben. An die Ausnahme für die JavaScript-Optimierung oben denken.                                                                                           |
+| Drupal    | Seit 3.3 heißt das Modul `bg_accessibility_widget`: aktivieren, dann das alte deinstallieren. Die Einstellungen bleiben. Bei Konfigurationsexport oder Git die Reihenfolge im [README](../packages/cms/drupal/bg_accessibility_widget/README.md#umstieg-von-32-oder-älter) beachten.       |
+| TYPO3     | `typo3 extension:setup`, dann `typo3 upgrade:run accessibilityWidgetDefaultShortcut` (oder der Upgrade-Assistent im Backend).                                                                                                                                                              |
+| Shopware  | Seit 3.3 heißt das Plugin `BAUERGROUPAccessibilityWidget`: installieren und aktivieren, dann das alte deinstallieren. Die Einstellungen bleiben. Mit Composer heißt das Paket `bauer-group/accessibility-widget-shopware6`; `bauer-group/accessibility-widget-shopware` zuletzt entfernen. |
+| Magento   | `bin/magento setup:upgrade`, `cache:flush`; im Produktionsmodus vor dem Flush auch `setup:di:compile` und `setup:static-content:deploy`                                                                                                                                                    |
+| Shopify   | Block, Sektion und Snippet ersetzen und das Tastenkürzel im Block selbst prüfen. Seit 3.2 müssen keine Beschriftungen mehr übernommen werden.                                                                                                                                              |

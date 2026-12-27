@@ -162,10 +162,10 @@ if ($platform === 'drupal') {
     foreach ([false, true] as $isAdminRoute) {
         \Drupal::$isAdminRoute = $isAdminRoute;
         $attachments = ['#cache' => ['tags' => ['other']]];
-        accessibility_widget_page_attachments($attachments);
+        bg_accessibility_widget_page_attachments($attachments);
         $page = $isAdminRoute ? 'admin page' : 'public page';
         $same("$page: loads the widget", !$isAdminRoute, isset($attachments['#attached']));
-        $same("$page: cache tags", ['other', 'config:accessibility_widget.settings'], $attachments['#cache']['tags']);
+        $same("$page: cache tags", ['other', 'config:bg_accessibility_widget.settings'], $attachments['#cache']['tags']);
         $same("$page: cache contexts", ['route'], $attachments['#cache']['contexts']);
     }
 }

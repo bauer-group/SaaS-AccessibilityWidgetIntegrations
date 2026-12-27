@@ -1,0 +1,41 @@
+{
+  "name": "bauer-group/accessibility-widget-shopware6",
+  "description": "BAUER GROUP Accessibility Widget für Shopware 6.6+.",
+  "type": "shopware-platform-plugin",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "BAUER GROUP",
+      "email": "info@ge.bauer-group.com"
+    }
+  ],
+  "require": {
+    "php": "^8.2",
+    "shopware/core": "~6.6.0 || ~6.7.0",
+    "shopware/storefront": "~6.6.0 || ~6.7.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "BAUERGROUPAccessibilityWidget\\": "src/"
+    }
+  },
+  "extra": {
+    "shopware-plugin-class": "BAUERGROUPAccessibilityWidget\\BAUERGROUPAccessibilityWidget",
+    "label": {
+      "en-GB": "BAUER GROUP Accessibility Widget",
+      "de-DE": "BAUER GROUP Barrierefreiheits-Widget"
+    },
+    "description": {
+      "en-GB": "Adds an accessibility panel to your storefront. Visitors adapt text size, contrast, spacing and more to their needs. It loads from the servers of BAUER GROUP; you host nothing yourself.",
+      "de-DE": "Ergänzt Ihren Shop um ein Barrierefreiheits-Panel. Besucher passen Schriftgröße, Kontrast, Abstände und mehr an. Es lädt von den Servern der BAUER GROUP; Sie hosten nichts selbst."
+    },
+    "manufacturerLink": {
+      "en-GB": "https://bauer-group.com/",
+      "de-DE": "https://bauer-group.com/"
+    },
+    "supportLink": {
+      "en-GB": "https://support.bauer-group.com/",
+      "de-DE": "https://support.bauer-group.com/"
+    }
+  }
+}

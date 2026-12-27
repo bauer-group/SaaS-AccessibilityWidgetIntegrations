@@ -1,0 +1,87 @@
+<?php
+
+/**
+ * @file
+ * BAUER GROUP Accessibility Widget — Drupal integration.
+ *
+ * The widget loads from the CDN (floating `v2` alias) and stays current
+ * automatically; no assets are bundled. Set "assetBase" in the settings only to
+ * self-host or mirror. Every option of window.AccessibilityWidgetConfig is
+ * exposed in the settings form, generated from the shared schema
+ * (bg_accessibility_widget.fields.php).
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Cache\CacheableMetadata;
+use Drupal\bg_accessibility_widget\ConfigBuilder;
+
+/**
+ * The generated bilingual field descriptors (groups + fields + asset metadata).
+ */
+function bg_accessibility_widget_fields(): array {
+  static $fields = NULL;
+  if ($fields === NULL) {
+    $fields = require __DIR__ . '/bg_accessibility_widget.fields.php';
+  }
+  return $fields;
+}
+
+/**
+ * The active interface language reduced to a shipped catalog ('de' or 'en').
+ */
+function bg_accessibility_widget_lang(): string {
+  $id = \Drupal::languageManager()
+    ->getCurrentLanguage(\Drupal\Core\Language\LanguageInterface::TYPE_INTERFACE)
+    ->getId();
+  return str_starts_with($id, 'de') ? 'de' : 'en';
+}
+
+/**
+ * Implements hook_page_attachments().
+ */
+function bg_accessibility_widget_page_attachments(array &$attachments): void {
+  $config = \Drupal::config('bg_accessibility_widget.settings');
+
+  // Cached pages must change with the settings and must not be shared between
+  // admin and public routes.
+  CacheableMetadata::createFromRenderArray($attachments)
+    ->addCacheableDependency($config)
+    ->addCacheContexts(['route'])
+    ->applyTo($attachments);
+
+  // Up to 3.2 the module was called accessibility_widget. While that is active,
+  // it loads the widget.
+  if (\Drupal::service('router.admin_context')->isAdminRoute() || function_exists('accessibility_widget_fields')) {
+    return;
+  }
+
+  ['config' => $values, 'loader' => $loader] = ConfigBuilder::build(
+    bg_accessibility_widget_fields(),
+    static fn (array $field) => $config->get($field['key'])
+  );
+
+  // toJson() escapes every <, >, &, ' and " so the value cannot break out of
+  // the <script> element; Markup::create then emits it verbatim (valid JS).
+  $attachments['#attached']['html_head'][] = [
+    [
+      '#type' => 'html_tag',
+      '#tag' => 'script',
+      '#value' => \Drupal\Core\Render\Markup::create('window.AccessibilityWidgetConfig = ' . ConfigBuilder::toJson($values) . ';'),
+    ],
+    'bg_accessibility_widget_config',
+  ];
+
+  $attachments['#attached']['html_head'][] = [
+    [
+      '#type' => 'html_tag',
+      '#tag' => 'script',
+      '#attributes' => [
+        'src' => $loader,
+        'defer' => 'defer',
+        'data-aw-loader' => '1',
+      ],
+    ],
+    'bg_accessibility_widget_loader',
+  ];
+}

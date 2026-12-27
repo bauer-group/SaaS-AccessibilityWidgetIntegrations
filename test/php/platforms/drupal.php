@@ -52,14 +52,18 @@ namespace {
     final class Drupal
     {
         public static array $stored = [];
+        /** Settings and schema version of the module up to 3.2. */
+        public static array $old = [];
+        public static int $oldSchema = 10301;
         public static bool $isAdminRoute = false;
 
+        /** Stands for the two services that the module uses. */
         public static function service(string $id): object
         {
-            return new class ($id) {
-                public function __construct(string $id)
+            return new class () {
+                public function getInstalledVersion(string $module): int
                 {
-                    assert($id === 'router.admin_context');
+                    return \Drupal::$oldSchema;
                 }
 
                 public function isAdminRoute(): bool
@@ -74,10 +78,12 @@ namespace {
             return new class () {
                 public function getEditable(string $name): object
                 {
-                    return new class () {
+                    return new class ($name) {
+                        public function __construct(private readonly string $name) {}
+
                         public function get(string $key): mixed
                         {
-                            return \Drupal::$stored[$key] ?? null;
+                            return ($this->name === 'accessibility_widget.settings' ? \Drupal::$old : \Drupal::$stored)[$key] ?? null;
                         }
 
                         public function set(string $key, mixed $value): void
@@ -85,12 +91,7 @@ namespace {
                             \Drupal::$stored[$key] = $value;
                         }
 
-                        public function clear(string $key): void
-                        {
-                            unset(\Drupal::$stored[$key]);
-                        }
-
-                        public function save(bool $hasTrustedData): void {}
+                        public function save(): void {}
                     };
                 }
             };
@@ -98,7 +99,10 @@ namespace {
 
         public static function config(string $name): object
         {
-            return new class ($name, self::$stored) {
+            // The old settings only through getEditable(): these would include overrides of settings.php.
+            $override = ['keyboardShortcut' => 'override', 'feature_textAlign' => 'override'];
+
+            return new class ($name, $name === 'accessibility_widget.settings' ? $override : self::$stored) {
                 public function __construct(private readonly string $name, private readonly array $stored) {}
 
                 public function getCacheTags(): array
@@ -114,20 +118,15 @@ namespace {
         }
     }
 
-    function t(string $text): string
-    {
-        return $text;
-    }
-
-    $dir = $root . '/packages/cms/drupal/accessibility_widget';
+    $dir = $root . '/packages/cms/drupal/bg_accessibility_widget';
     require $dir . '/src/ConfigBuilder.php';
-    require $dir . '/accessibility_widget.module';
-    require $dir . '/accessibility_widget.install';
+    require $dir . '/bg_accessibility_widget.module';
+    require $dir . '/bg_accessibility_widget.install';
 
     $render = static function (array $stored): string {
         \Drupal::$stored = $stored;
         $attachments = [];
-        accessibility_widget_page_attachments($attachments);
+        bg_accessibility_widget_page_attachments($attachments);
         $html = '';
         foreach ($attachments['#attached']['html_head'] ?? [] as [$element]) {
             $src = $element['#attributes']['src'] ?? null;
@@ -140,19 +139,35 @@ namespace {
     };
 
     $migrate = static function (string $shortcut): string {
-        \Drupal::$stored = ['keyboardShortcut' => $shortcut, 'cssPath' => '/a.css', 'feature_textAlign' => 'on'];
-        accessibility_widget_update_10301();
-
-        // Afterwards the store holds exactly the keys of a new installation.
-        $keys = array_column(accessibility_widget_fields()['fields'], 'key');
-        if ($unknown = array_diff(array_keys(\Drupal::$stored), $keys)) {
-            throw new LogicException('Not in the config schema: ' . implode(', ', $unknown));
+        \Drupal::$old = ['keyboardShortcut' => $shortcut, 'cssPath' => '/a.css', 'feature_textAlign' => 'on'];
+        if (!function_exists('accessibility_widget_fields')) {
+            \Drupal::$stored = [];
+            bg_accessibility_widget_install(false);
+            if (\Drupal::$stored !== []) {
+                throw new LogicException('Took over settings of a module that is not ours.');
+            }
+            eval('function accessibility_widget_fields() {}');
         }
-        if (\Drupal::$stored['feature_textAlign'] !== 'on') {
-            throw new LogicException('The update must keep stored values.');
+        $results = [];
+        foreach ([10301, 8000] as \Drupal::$oldSchema) {
+            \Drupal::$stored = [];
+            bg_accessibility_widget_install(false);
+            ksort(\Drupal::$stored);
+            if (array_keys(\Drupal::$stored) !== ['feature_textAlign', 'keyboardShortcut'] || \Drupal::$stored['feature_textAlign'] !== 'on') {
+                throw new LogicException('Wrong settings taken over: ' . json_encode(\Drupal::$stored));
+            }
+            $results[] = \Drupal::$stored['keyboardShortcut'];
+        }
+        if ($results[0] !== $shortcut) {
+            throw new LogicException('A shortcut set since 3.0 must stay.');
+        }
+        $attachments = [];
+        bg_accessibility_widget_page_attachments($attachments);
+        if (isset($attachments['#attached'])) {
+            throw new LogicException('The widget must not load twice next to the old module.');
         }
 
-        return \Drupal::$stored['keyboardShortcut'];
+        return $results[1];
     };
 
     return ['render' => $render, 'migrate' => $migrate];
