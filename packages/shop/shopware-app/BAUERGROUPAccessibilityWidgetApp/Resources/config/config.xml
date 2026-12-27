@@ -1,0 +1,913 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/platform/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
+  <card>
+    <title>Appearance</title>
+    <title lang="de-DE">Darstellung</title>
+
+    <input-field cache-relevant="true" type="bool">
+      <name>active</name>
+      <defaultValue>true</defaultValue>
+      <label>Show the widget</label>
+      <label lang="de-DE">Widget anzeigen</label>
+      <helpText>Can be switched off for single sales channels: select the sales channel at the top first.</helpText>
+      <helpText lang="de-DE">Lässt sich für einzelne Verkaufskanäle ausschalten: dazu oben zuerst den Verkaufskanal wählen.</helpText>
+    </input-field>
+
+    <input-field cache-relevant="true" type="single-select">
+      <name>position</name>
+      <defaultValue>bottom-right</defaultValue>
+      <label>Position</label>
+      <label lang="de-DE">Position</label>
+      <helpText>Where the floating button appears.</helpText>
+      <helpText lang="de-DE">Wo die Schaltfläche erscheint.</helpText>
+      <options>
+        <option>
+          <id>bottom-right</id>
+          <name>Bottom right</name>
+          <name lang="de-DE">Unten rechts</name>
+        </option>
+        <option>
+          <id>bottom-left</id>
+          <name>Bottom left</name>
+          <name lang="de-DE">Unten links</name>
+        </option>
+        <option>
+          <id>top-right</id>
+          <name>Top right</name>
+          <name lang="de-DE">Oben rechts</name>
+        </option>
+        <option>
+          <id>top-left</id>
+          <name>Top left</name>
+          <name lang="de-DE">Oben links</name>
+        </option>
+      </options>
+    </input-field>
+
+    <input-field cache-relevant="true" type="int">
+      <name>offsetX</name>
+      <defaultValue>20</defaultValue>
+      <label>Horizontal offset (px)</label>
+      <label lang="de-DE">Horizontaler Abstand (px)</label>
+      <helpText>Distance from the screen edge.</helpText>
+      <helpText lang="de-DE">Abstand zum Bildschirmrand.</helpText>
+    </input-field>
+
+    <input-field cache-relevant="true" type="int">
+      <name>offsetY</name>
+      <defaultValue>20</defaultValue>
+      <label>Vertical offset (px)</label>
+      <label lang="de-DE">Vertikaler Abstand (px)</label>
+      <helpText>Distance from the screen edge.</helpText>
+      <helpText lang="de-DE">Abstand zum Bildschirmrand.</helpText>
+    </input-field>
+
+    <input-field cache-relevant="true" type="int">
+      <name>zIndex</name>
+      <defaultValue>2147483646</defaultValue>
+      <label>z-index</label>
+      <label lang="de-DE">z-index</label>
+      <helpText>Stacking order of the widget. Increase if it sits behind other elements.</helpText>
+      <helpText lang="de-DE">Stapelreihenfolge des Widgets. Erhöhen, falls es hinter anderen Elementen liegt.</helpText>
+    </input-field>
+
+    <input-field cache-relevant="true" type="colorpicker">
+      <name>primaryColor</name>
+      <defaultValue>#0058a3</defaultValue>
+      <label>Brand color</label>
+      <label lang="de-DE">Markenfarbe</label>
+      <helpText>Color of the floating button.</helpText>
+      <helpText lang="de-DE">Farbe der Schaltfläche.</helpText>
+    </input-field>
+
+    <input-field cache-relevant="true" type="single-select">
+      <name>locale</name>
+      <defaultValue>auto</defaultValue>
+      <label>Language</label>
+      <label lang="de-DE">Sprache</label>
+      <helpText>Widget UI language. &quot;Auto&quot; detects the browser/page language.</helpText>
+      <helpText lang="de-DE">Sprache der Widget-Oberfläche. „Auto“ erkennt die Browser-/Seitensprache.</helpText>
+      <options>
+        <option><id>auto</id><name>Auto</name></option>
+        <option><id>de</id><name>Deutsch</name></option>
+        <option><id>en</id><name>English</name></option>
+        <option><id>fr</id><name>Français</name></option>
+        <option><id>es</id><name>Español</name></option>
+        <option><id>it</id><name>Italiano</name></option>
+        <option><id>pl</id><name>Polski</name></option>
+        <option><id>tr</id><name>Türkçe</name></option>
+        <option><id>ar</id><name>العربية</name></option>
+        <option><id>zh</id><name>中文</name></option>
+        <option><id>hi</id><name>हिन्दी</name></option>
+        <option><id>pt</id><name>Português</name></option>
+        <option><id>bn</id><name>বাংলা</name></option>
+        <option><id>ru</id><name>Русский</name></option>
+        <option><id>ja</id><name>日本語</name></option>
+        <option><id>ko</id><name>한국어</name></option>
+        <option><id>vi</id><name>Tiếng Việt</name></option>
+        <option><id>fa</id><name>فارسی</name></option>
+        <option><id>ur</id><name>اردو</name></option>
+        <option><id>th</id><name>ไทย</name></option>
+        <option><id>id</id><name>Bahasa Indonesia</name></option>
+        <option><id>he</id><name>עברית</name></option>
+        <option><id>nl</id><name>Nederlands</name></option>
+        <option><id>sv</id><name>Svenska</name></option>
+        <option><id>cs</id><name>Čeština</name></option>
+        <option><id>el</id><name>Ελληνικά</name></option>
+        <option><id>hu</id><name>Magyar</name></option>
+        <option><id>ro</id><name>Română</name></option>
+        <option><id>uk</id><name>Українська</name></option>
+        <option><id>lv</id><name>Latviešu</name></option>
+        <option><id>bg</id><name>Български</name></option>
+        <option><id>hr</id><name>Hrvatski</name></option>
+        <option><id>da</id><name>Dansk</name></option>
+        <option><id>et</id><name>Eesti</name></option>
+        <option><id>fi</id><name>Suomi</name></option>
+        <option><id>ga</id><name>Gaeilge</name></option>
+        <option><id>lt</id><name>Lietuvių</name></option>
+        <option><id>mt</id><name>Malti</name></option>
+        <option><id>sk</id><name>Slovenčina</name></option>
+        <option><id>sl</id><name>Slovenščina</name></option>
+      </options>
+    </input-field>
+
+    <input-field cache-relevant="true" type="single-select">
+      <name>fallbackLocale</name>
+      <defaultValue>en</defaultValue>
+      <label>Fallback language</label>
+      <label lang="de-DE">Ersatzsprache</label>
+      <helpText>Used with &quot;Auto&quot; when the widget supports neither the page language nor the browser language.</helpText>
+      <helpText lang="de-DE">Gilt bei „Auto“, wenn das Widget weder die Seiten- noch die Browsersprache unterstützt.</helpText>
+      <options>
+        <option><id>de</id><name>Deutsch</name></option>
+        <option><id>en</id><name>English</name></option>
+        <option><id>fr</id><name>Français</name></option>
+        <option><id>es</id><name>Español</name></option>
+        <option><id>it</id><name>Italiano</name></option>
+        <option><id>pl</id><name>Polski</name></option>
+        <option><id>tr</id><name>Türkçe</name></option>
+        <option><id>ar</id><name>العربية</name></option>
+        <option><id>zh</id><name>中文</name></option>
+        <option><id>hi</id><name>हिन्दी</name></option>
+        <option><id>pt</id><name>Português</name></option>
+        <option><id>bn</id><name>বাংলা</name></option>
+        <option><id>ru</id><name>Русский</name></option>
+        <option><id>ja</id><name>日本語</name></option>
+        <option><id>ko</id><name>한국어</name></option>
+        <option><id>vi</id><name>Tiếng Việt</name></option>
+        <option><id>fa</id><name>فارسی</name></option>
+        <option><id>ur</id><name>اردو</name></option>
+        <option><id>th</id><name>ไทย</name></option>
+        <option><id>id</id><name>Bahasa Indonesia</name></option>
+        <option><id>he</id><name>עברית</name></option>
+        <option><id>nl</id><name>Nederlands</name></option>
+        <option><id>sv</id><name>Svenska</name></option>
+        <option><id>cs</id><name>Čeština</name></option>
+        <option><id>el</id><name>Ελληνικά</name></option>
+        <option><id>hu</id><name>Magyar</name></option>
+        <option><id>ro</id><name>Română</name></option>
+        <option><id>uk</id><name>Українська</name></option>
+        <option><id>lv</id><name>Latviešu</name></option>
+        <option><id>bg</id><name>Български</name></option>
+        <option><id>hr</id><name>Hrvatski</name></option>
+        <option><id>da</id><name>Dansk</name></option>
+        <option><id>et</id><name>Eesti</name></option>
+        <option><id>fi</id><name>Suomi</name></option>
+        <option><id>ga</id><name>Gaeilge</name></option>
+        <option><id>lt</id><name>Lietuvių</name></option>
+        <option><id>mt</id><name>Malti</name></option>
+        <option><id>sk</id><name>Slovenčina</name></option>
+        <option><id>sl</id><name>Slovenščina</name></option>
+      </options>
+    </input-field>
+
+    <input-field cache-relevant="true" type="text">
+      <name>buttonLabel</name>
+      <label>Button label</label>
+      <label lang="de-DE">Schaltflächen-Beschriftung</label>
+      <helpText>Accessible label for the button. Empty uses the localized default.</helpText>
+      <helpText lang="de-DE">Barrierefreie Beschriftung der Schaltfläche. Leer = lokalisierter Standard.</helpText>
+    </input-field>
+  </card>
+
+  <card>
+    <title>Behavior</title>
+    <title lang="de-DE">Verhalten</title>
+
+    <input-field cache-relevant="true" type="bool">
+      <name>draggableFab</name>
+      <defaultValue>false</defaultValue>
+      <label>Draggable button</label>
+      <label lang="de-DE">Verschiebbare Schaltfläche</label>
+      <helpText>Let visitors drag the button to reposition it.</helpText>
+      <helpText lang="de-DE">Besucher können die Schaltfläche verschieben.</helpText>
+    </input-field>
+
+    <input-field cache-relevant="true" type="single-select">
+      <name>textSizeMode</name>
+      <defaultValue>zoom</defaultValue>
+      <label>Font size method</label>
+      <label lang="de-DE">Methode der Schriftvergrößerung</label>
+      <helpText>&quot;zoom&quot; enlarges the whole page, &quot;rem&quot; only text sized in rem or em. Use &quot;rem&quot; if tooltips or menus appear in the wrong place.</helpText>
+      <helpText lang="de-DE">„zoom“ vergrößert die ganze Seite, „rem“ nur Text mit rem- oder em-Größen. „rem“ wählen, wenn Tooltips oder Menüs falsch platziert sind.</helpText>
+      <options>
+        <option>
+          <id>zoom</id>
+          <name>Whole page (zoom)</name>
+          <name lang="de-DE">Ganze Seite (zoom)</name>
+        </option>
+        <option>
+          <id>rem</id>
+          <name>Text only (rem)</name>
+          <name lang="de-DE">Nur Text (rem)</name>
+        </option>
+      </options>
+    </input-field>
+
+    <input-field cache-relevant="true" type="bool">
+      <name>hideOnPrint</name>
+      <defaultValue>true</defaultValue>
+      <label>Hide on print</label>
+      <label lang="de-DE">Beim Drucken ausblenden</label>
+      <helpText>Hide the widget on printed pages.</helpText>
+      <helpText lang="de-DE">Widget in der Druckansicht ausblenden.</helpText>
+    </input-field>
+
+    <input-field cache-relevant="true" type="text">
+      <name>keyboardShortcut</name>
+      <defaultValue>alt+shift+k</defaultValue>
+      <label>Keyboard shortcut</label>
+      <label lang="de-DE">Tastenkürzel</label>
+      <helpText>Shortcut to open the widget (e.g. alt+shift+k). Empty disables it.</helpText>
+      <helpText lang="de-DE">Tastenkürzel zum Öffnen (z. B. alt+shift+k). Leer = deaktiviert.</helpText>
+    </input-field>
+
+    <input-field cache-relevant="true" type="text">
+      <name>storageKey</name>
+      <defaultValue>accessibility-widget</defaultValue>
+      <label>Storage key</label>
+      <label lang="de-DE">Speicher-Schlüssel</label>
+      <helpText>localStorage key for saved visitor preferences. Change only to avoid conflicts.</helpText>
+      <helpText lang="de-DE">localStorage-Schlüssel für gespeicherte Einstellungen. Nur bei Konflikten ändern.</helpText>
+    </input-field>
+
+    <input-field cache-relevant="true" type="bool">
+      <name>hidePoweredBy</name>
+      <defaultValue>false</defaultValue>
+      <label>Hide &quot;powered by&quot;</label>
+      <label lang="de-DE">„Powered by“ ausblenden</label>
+      <helpText>Hide the provider credit in the widget panel.</helpText>
+      <helpText lang="de-DE">Den Anbieter-Hinweis im Widget ausblenden.</helpText>
+    </input-field>
+
+    <input-field cache-relevant="true" type="bool">
+      <name>debug</name>
+      <defaultValue>false</defaultValue>
+      <label>Debug logging</label>
+      <label lang="de-DE">Debug-Protokollierung</label>
+      <helpText>Log diagnostic messages to the browser console.</helpText>
+      <helpText lang="de-DE">Diagnosemeldungen in der Browser-Konsole ausgeben.</helpText>
+    </input-field>
+  </card>
+
+  <card>
+    <title>Content</title>
+    <title lang="de-DE">Inhalt</title>
+
+    <input-field cache-relevant="true" type="text">
+      <name>statementUrl</name>
+      <label>Accessibility statement URL</label>
+      <label lang="de-DE">URL der Barrierefreiheitserklärung</label>
+      <helpText>Link to your accessibility statement: an http(s) or mailto URL, or a path such as /accessibility.</helpText>
+      <helpText lang="de-DE">Link zu Ihrer Barrierefreiheitserklärung: http(s)- oder mailto-URL oder ein Pfad wie /barrierefreiheit.</helpText>
+    </input-field>
+
+    <input-field cache-relevant="true" type="text">
+      <name>feedbackUrl</name>
+      <label>Feedback page URL</label>
+      <label lang="de-DE">URL der Feedback-Seite</label>
+      <helpText>Page or e-mail address where visitors report a barrier, such as /contact or mailto:access@example.com.</helpText>
+      <helpText lang="de-DE">Seite oder E-Mail-Adresse, um Barrieren zu melden, z. B. /kontakt oder mailto:barrierefreiheit@example.com.</helpText>
+    </input-field>
+
+    <input-field cache-relevant="true" type="text">
+      <name>easyLanguageUrl</name>
+      <label>Easy read page URL</label>
+      <label lang="de-DE">URL der Seite in Leichter Sprache</label>
+      <helpText>Link to your own page in easy read. The widget does not simplify any text.</helpText>
+      <helpText lang="de-DE">Link zu Ihrer eigenen Seite in Leichter Sprache. Das Widget vereinfacht selbst keinen Text.</helpText>
+    </input-field>
+
+    <input-field cache-relevant="true" type="text">
+      <name>signLanguageUrl</name>
+      <label>Sign language page URL</label>
+      <label lang="de-DE">URL der Seite in Gebärdensprache</label>
+      <helpText>Link to your own page or video in sign language. The widget does not translate anything.</helpText>
+      <helpText lang="de-DE">Link zu Ihrer eigenen Seite oder Ihrem Video in Gebärdensprache. Das Widget übersetzt selbst nichts.</helpText>
+    </input-field>
+
+    <input-field cache-relevant="true" type="text">
+      <name>disclaimer</name>
+      <label>Disclaimer text</label>
+      <label lang="de-DE">Haftungsausschluss-Text</label>
+      <helpText>Short note shown in the widget panel.</helpText>
+      <helpText lang="de-DE">Kurzer Hinweis im Widget-Panel.</helpText>
+    </input-field>
+  </card>
+
+  <card>
+    <title>Features</title>
+    <title lang="de-DE">Funktionen</title>
+
+    <input-field cache-relevant="true" type="single-select">
+      <name>featureFontSize</name>
+      <defaultValue>default</defaultValue>
+      <label>Font size</label>
+      <label lang="de-DE">Schriftgröße</label>
+      <helpText>On by default: 1.2 times the font size.</helpText>
+      <helpText lang="de-DE">Standardmäßig an: 1,2-fache Schriftgröße.</helpText>
+      <options>
+        <option>
+          <id>default</id>
+          <name>Default (widget decides)</name>
+          <name lang="de-DE">Standard (Widget entscheidet)</name>
+        </option>
+        <option>
+          <id>on</id>
+          <name>On by default</name>
+          <name lang="de-DE">Standardmäßig an</name>
+        </option>
+        <option>
+          <id>off</id>
+          <name>Off by default</name>
+          <name lang="de-DE">Standardmäßig aus</name>
+        </option>
+        <option>
+          <id>disabled</id>
+          <name>Hidden</name>
+          <name lang="de-DE">Ausgeblendet</name>
+        </option>
+      </options>
+    </input-field>
+
+    <input-field cache-relevant="true" type="single-select">
+      <name>featureLineHeight</name>
+      <defaultValue>default</defaultValue>
+      <label>Line height</label>
+      <label lang="de-DE">Zeilenhöhe</label>
+      <helpText>On by default: line height 1.8.</helpText>
+      <helpText lang="de-DE">Standardmäßig an: 1,8-fache Zeilenhöhe.</helpText>
+      <options>
+        <option>
+          <id>default</id>
+          <name>Default (widget decides)</name>
+          <name lang="de-DE">Standard (Widget entscheidet)</name>
+        </option>
+        <option>
+          <id>on</id>
+          <name>On by default</name>
+          <name lang="de-DE">Standardmäßig an</name>
+        </option>
+        <option>
+          <id>off</id>
+          <name>Off by default</name>
+          <name lang="de-DE">Standardmäßig aus</name>
+        </option>
+        <option>
+          <id>disabled</id>
+          <name>Hidden</name>
+          <name lang="de-DE">Ausgeblendet</name>
+        </option>
+      </options>
+    </input-field>
+
+    <input-field cache-relevant="true" type="single-select">
+      <name>featureLetterSpacing</name>
+      <defaultValue>default</defaultValue>
+      <label>Letter spacing</label>
+      <label lang="de-DE">Buchstabenabstand</label>
+      <helpText>On by default: 0.05 em more spacing.</helpText>
+      <helpText lang="de-DE">Standardmäßig an: 0,05 em mehr Abstand.</helpText>
+      <options>
+        <option>
+          <id>default</id>
+          <name>Default (widget decides)</name>
+          <name lang="de-DE">Standard (Widget entscheidet)</name>
+        </option>
+        <option>
+          <id>on</id>
+          <name>On by default</name>
+          <name lang="de-DE">Standardmäßig an</name>
+        </option>
+        <option>
+          <id>off</id>
+          <name>Off by default</name>
+          <name lang="de-DE">Standardmäßig aus</name>
+        </option>
+        <option>
+          <id>disabled</id>
+          <name>Hidden</name>
+          <name lang="de-DE">Ausgeblendet</name>
+        </option>
+      </options>
+    </input-field>
+
+    <input-field cache-relevant="true" type="single-select">
+      <name>featureTextSpacing</name>
+      <defaultValue>default</defaultValue>
+      <label>Text spacing</label>
+      <label lang="de-DE">Textabstände</label>
+      <options>
+        <option>
+          <id>default</id>
+          <name>Default (widget decides)</name>
+          <name lang="de-DE">Standard (Widget entscheidet)</name>
+        </option>
+        <option>
+          <id>on</id>
+          <name>On by default</name>
+          <name lang="de-DE">Standardmäßig an</name>
+        </option>
+        <option>
+          <id>off</id>
+          <name>Off by default</name>
+          <name lang="de-DE">Standardmäßig aus</name>
+        </option>
+        <option>
+          <id>disabled</id>
+          <name>Hidden</name>
+          <name lang="de-DE">Ausgeblendet</name>
+        </option>
+      </options>
+    </input-field>
+
+    <input-field cache-relevant="true" type="single-select">
+      <name>featureTextAlign</name>
+      <defaultValue>default</defaultValue>
+      <label>Align text left</label>
+      <label lang="de-DE">Text linksbündig</label>
+      <options>
+        <option>
+          <id>default</id>
+          <name>Default (widget decides)</name>
+          <name lang="de-DE">Standard (Widget entscheidet)</name>
+        </option>
+        <option>
+          <id>on</id>
+          <name>On by default</name>
+          <name lang="de-DE">Standardmäßig an</name>
+        </option>
+        <option>
+          <id>off</id>
+          <name>Off by default</name>
+          <name lang="de-DE">Standardmäßig aus</name>
+        </option>
+        <option>
+          <id>disabled</id>
+          <name>Hidden</name>
+          <name lang="de-DE">Ausgeblendet</name>
+        </option>
+      </options>
+    </input-field>
+
+    <input-field cache-relevant="true" type="single-select">
+      <name>featureContrast</name>
+      <defaultValue>default</defaultValue>
+      <label>Contrast</label>
+      <label lang="de-DE">Kontrast</label>
+      <helpText>On by default: high contrast.</helpText>
+      <helpText lang="de-DE">Standardmäßig an: hoher Kontrast.</helpText>
+      <options>
+        <option>
+          <id>default</id>
+          <name>Default (widget decides)</name>
+          <name lang="de-DE">Standard (Widget entscheidet)</name>
+        </option>
+        <option>
+          <id>on</id>
+          <name>On by default</name>
+          <name lang="de-DE">Standardmäßig an</name>
+        </option>
+        <option>
+          <id>off</id>
+          <name>Off by default</name>
+          <name lang="de-DE">Standardmäßig aus</name>
+        </option>
+        <option>
+          <id>disabled</id>
+          <name>Hidden</name>
+          <name lang="de-DE">Ausgeblendet</name>
+        </option>
+      </options>
+    </input-field>
+
+    <input-field cache-relevant="true" type="single-select">
+      <name>featureGrayscale</name>
+      <defaultValue>default</defaultValue>
+      <label>Grayscale</label>
+      <label lang="de-DE">Graustufen</label>
+      <options>
+        <option>
+          <id>default</id>
+          <name>Default (widget decides)</name>
+          <name lang="de-DE">Standard (Widget entscheidet)</name>
+        </option>
+        <option>
+          <id>on</id>
+          <name>On by default</name>
+          <name lang="de-DE">Standardmäßig an</name>
+        </option>
+        <option>
+          <id>off</id>
+          <name>Off by default</name>
+          <name lang="de-DE">Standardmäßig aus</name>
+        </option>
+        <option>
+          <id>disabled</id>
+          <name>Hidden</name>
+          <name lang="de-DE">Ausgeblendet</name>
+        </option>
+      </options>
+    </input-field>
+
+    <input-field cache-relevant="true" type="single-select">
+      <name>featureSaturation</name>
+      <defaultValue>default</defaultValue>
+      <label>Saturation</label>
+      <label lang="de-DE">Sättigung</label>
+      <helpText>On by default: less color (half the saturation).</helpText>
+      <helpText lang="de-DE">Standardmäßig an: weniger Farbe (halbe Sättigung).</helpText>
+      <options>
+        <option>
+          <id>default</id>
+          <name>Default (widget decides)</name>
+          <name lang="de-DE">Standard (Widget entscheidet)</name>
+        </option>
+        <option>
+          <id>on</id>
+          <name>On by default</name>
+          <name lang="de-DE">Standardmäßig an</name>
+        </option>
+        <option>
+          <id>off</id>
+          <name>Off by default</name>
+          <name lang="de-DE">Standardmäßig aus</name>
+        </option>
+        <option>
+          <id>disabled</id>
+          <name>Hidden</name>
+          <name lang="de-DE">Ausgeblendet</name>
+        </option>
+      </options>
+    </input-field>
+
+    <input-field cache-relevant="true" type="single-select">
+      <name>featureInvertColors</name>
+      <defaultValue>default</defaultValue>
+      <label>Invert colors</label>
+      <label lang="de-DE">Farben invertieren</label>
+      <options>
+        <option>
+          <id>default</id>
+          <name>Default (widget decides)</name>
+          <name lang="de-DE">Standard (Widget entscheidet)</name>
+        </option>
+        <option>
+          <id>on</id>
+          <name>On by default</name>
+          <name lang="de-DE">Standardmäßig an</name>
+        </option>
+        <option>
+          <id>off</id>
+          <name>Off by default</name>
+          <name lang="de-DE">Standardmäßig aus</name>
+        </option>
+        <option>
+          <id>disabled</id>
+          <name>Hidden</name>
+          <name lang="de-DE">Ausgeblendet</name>
+        </option>
+      </options>
+    </input-field>
+
+    <input-field cache-relevant="true" type="single-select">
+      <name>featureDyslexiaFont</name>
+      <defaultValue>default</defaultValue>
+      <label>Readable font</label>
+      <label lang="de-DE">Lesefreundliche Schrift</label>
+      <options>
+        <option>
+          <id>default</id>
+          <name>Default (widget decides)</name>
+          <name lang="de-DE">Standard (Widget entscheidet)</name>
+        </option>
+        <option>
+          <id>on</id>
+          <name>On by default</name>
+          <name lang="de-DE">Standardmäßig an</name>
+        </option>
+        <option>
+          <id>off</id>
+          <name>Off by default</name>
+          <name lang="de-DE">Standardmäßig aus</name>
+        </option>
+        <option>
+          <id>disabled</id>
+          <name>Hidden</name>
+          <name lang="de-DE">Ausgeblendet</name>
+        </option>
+      </options>
+    </input-field>
+
+    <input-field cache-relevant="true" type="single-select">
+      <name>featureHighlightLinks</name>
+      <defaultValue>default</defaultValue>
+      <label>Highlight links</label>
+      <label lang="de-DE">Links hervorheben</label>
+      <options>
+        <option>
+          <id>default</id>
+          <name>Default (widget decides)</name>
+          <name lang="de-DE">Standard (Widget entscheidet)</name>
+        </option>
+        <option>
+          <id>on</id>
+          <name>On by default</name>
+          <name lang="de-DE">Standardmäßig an</name>
+        </option>
+        <option>
+          <id>off</id>
+          <name>Off by default</name>
+          <name lang="de-DE">Standardmäßig aus</name>
+        </option>
+        <option>
+          <id>disabled</id>
+          <name>Hidden</name>
+          <name lang="de-DE">Ausgeblendet</name>
+        </option>
+      </options>
+    </input-field>
+
+    <input-field cache-relevant="true" type="single-select">
+      <name>featurePauseAnimations</name>
+      <defaultValue>default</defaultValue>
+      <label>Pause animations</label>
+      <label lang="de-DE">Animationen pausieren</label>
+      <options>
+        <option>
+          <id>default</id>
+          <name>Default (widget decides)</name>
+          <name lang="de-DE">Standard (Widget entscheidet)</name>
+        </option>
+        <option>
+          <id>on</id>
+          <name>On by default</name>
+          <name lang="de-DE">Standardmäßig an</name>
+        </option>
+        <option>
+          <id>off</id>
+          <name>Off by default</name>
+          <name lang="de-DE">Standardmäßig aus</name>
+        </option>
+        <option>
+          <id>disabled</id>
+          <name>Hidden</name>
+          <name lang="de-DE">Ausgeblendet</name>
+        </option>
+      </options>
+    </input-field>
+
+    <input-field cache-relevant="true" type="single-select">
+      <name>featureHideImages</name>
+      <defaultValue>default</defaultValue>
+      <label>Hide images</label>
+      <label lang="de-DE">Bilder ausblenden</label>
+      <options>
+        <option>
+          <id>default</id>
+          <name>Default (widget decides)</name>
+          <name lang="de-DE">Standard (Widget entscheidet)</name>
+        </option>
+        <option>
+          <id>on</id>
+          <name>On by default</name>
+          <name lang="de-DE">Standardmäßig an</name>
+        </option>
+        <option>
+          <id>off</id>
+          <name>Off by default</name>
+          <name lang="de-DE">Standardmäßig aus</name>
+        </option>
+        <option>
+          <id>disabled</id>
+          <name>Hidden</name>
+          <name lang="de-DE">Ausgeblendet</name>
+        </option>
+      </options>
+    </input-field>
+
+    <input-field cache-relevant="true" type="single-select">
+      <name>featureBigCursor</name>
+      <defaultValue>default</defaultValue>
+      <label>Big cursor</label>
+      <label lang="de-DE">Großer Mauszeiger</label>
+      <options>
+        <option>
+          <id>default</id>
+          <name>Default (widget decides)</name>
+          <name lang="de-DE">Standard (Widget entscheidet)</name>
+        </option>
+        <option>
+          <id>on</id>
+          <name>On by default</name>
+          <name lang="de-DE">Standardmäßig an</name>
+        </option>
+        <option>
+          <id>off</id>
+          <name>Off by default</name>
+          <name lang="de-DE">Standardmäßig aus</name>
+        </option>
+        <option>
+          <id>disabled</id>
+          <name>Hidden</name>
+          <name lang="de-DE">Ausgeblendet</name>
+        </option>
+      </options>
+    </input-field>
+
+    <input-field cache-relevant="true" type="single-select">
+      <name>featureFocusOutline</name>
+      <defaultValue>default</defaultValue>
+      <label>Focus outline</label>
+      <label lang="de-DE">Fokus-Umrandung</label>
+      <options>
+        <option>
+          <id>default</id>
+          <name>Default (widget decides)</name>
+          <name lang="de-DE">Standard (Widget entscheidet)</name>
+        </option>
+        <option>
+          <id>on</id>
+          <name>On by default</name>
+          <name lang="de-DE">Standardmäßig an</name>
+        </option>
+        <option>
+          <id>off</id>
+          <name>Off by default</name>
+          <name lang="de-DE">Standardmäßig aus</name>
+        </option>
+        <option>
+          <id>disabled</id>
+          <name>Hidden</name>
+          <name lang="de-DE">Ausgeblendet</name>
+        </option>
+      </options>
+    </input-field>
+
+    <input-field cache-relevant="true" type="single-select">
+      <name>featureReadingMask</name>
+      <defaultValue>default</defaultValue>
+      <label>Reading mask</label>
+      <label lang="de-DE">Lesemaske</label>
+      <options>
+        <option>
+          <id>default</id>
+          <name>Default (widget decides)</name>
+          <name lang="de-DE">Standard (Widget entscheidet)</name>
+        </option>
+        <option>
+          <id>on</id>
+          <name>On by default</name>
+          <name lang="de-DE">Standardmäßig an</name>
+        </option>
+        <option>
+          <id>off</id>
+          <name>Off by default</name>
+          <name lang="de-DE">Standardmäßig aus</name>
+        </option>
+        <option>
+          <id>disabled</id>
+          <name>Hidden</name>
+          <name lang="de-DE">Ausgeblendet</name>
+        </option>
+      </options>
+    </input-field>
+
+    <input-field cache-relevant="true" type="single-select">
+      <name>featureReadingGuide</name>
+      <defaultValue>default</defaultValue>
+      <label>Reading guide</label>
+      <label lang="de-DE">Leselineal</label>
+      <options>
+        <option>
+          <id>default</id>
+          <name>Default (widget decides)</name>
+          <name lang="de-DE">Standard (Widget entscheidet)</name>
+        </option>
+        <option>
+          <id>on</id>
+          <name>On by default</name>
+          <name lang="de-DE">Standardmäßig an</name>
+        </option>
+        <option>
+          <id>off</id>
+          <name>Off by default</name>
+          <name lang="de-DE">Standardmäßig aus</name>
+        </option>
+        <option>
+          <id>disabled</id>
+          <name>Hidden</name>
+          <name lang="de-DE">Ausgeblendet</name>
+        </option>
+      </options>
+    </input-field>
+
+    <input-field cache-relevant="true" type="single-select">
+      <name>featureTts</name>
+      <defaultValue>default</defaultValue>
+      <label>Text to speech</label>
+      <label lang="de-DE">Vorlesefunktion</label>
+      <options>
+        <option>
+          <id>default</id>
+          <name>Default (widget decides)</name>
+          <name lang="de-DE">Standard (Widget entscheidet)</name>
+        </option>
+        <option>
+          <id>on</id>
+          <name>On by default</name>
+          <name lang="de-DE">Standardmäßig an</name>
+        </option>
+        <option>
+          <id>off</id>
+          <name>Off by default</name>
+          <name lang="de-DE">Standardmäßig aus</name>
+        </option>
+        <option>
+          <id>disabled</id>
+          <name>Hidden</name>
+          <name lang="de-DE">Ausgeblendet</name>
+        </option>
+      </options>
+    </input-field>
+
+    <input-field cache-relevant="true" type="single-select">
+      <name>featureStructureNav</name>
+      <defaultValue>default</defaultValue>
+      <label>Structure navigation</label>
+      <label lang="de-DE">Struktur-Navigation</label>
+      <options>
+        <option>
+          <id>default</id>
+          <name>Default (widget decides)</name>
+          <name lang="de-DE">Standard (Widget entscheidet)</name>
+        </option>
+        <option>
+          <id>on</id>
+          <name>On by default</name>
+          <name lang="de-DE">Standardmäßig an</name>
+        </option>
+        <option>
+          <id>off</id>
+          <name>Off by default</name>
+          <name lang="de-DE">Standardmäßig aus</name>
+        </option>
+        <option>
+          <id>disabled</id>
+          <name>Hidden</name>
+          <name lang="de-DE">Ausgeblendet</name>
+        </option>
+      </options>
+    </input-field>
+  </card>
+
+  <card>
+    <title>Advanced / self-hosting</title>
+    <title lang="de-DE">Erweitert / Self-Hosting</title>
+
+    <input-field cache-relevant="true" type="text">
+      <name>assetBase</name>
+      <label>Asset base URL</label>
+      <label lang="de-DE">Asset-Basis-URL</label>
+      <helpText>Empty loads from the BAUER GROUP CDN (recommended, always current). To self-host, enter the folder with the loader, the core and the i18n folder of one 2.x release; the feedback, easy read and sign language links need 2.1 or later.</helpText>
+      <helpText lang="de-DE">Leer = Laden vom BAUER GROUP CDN (empfohlen, immer aktuell). Zum Self-Hosting den Ordner mit Loader, Core und i18n-Ordner eines 2.x-Release angeben; die Links für Feedback, Leichte Sprache und Gebärdensprache brauchen 2.1 oder neuer.</helpText>
+    </input-field>
+
+    <input-field cache-relevant="true" type="text">
+      <name>corePath</name>
+      <label>Core script URL</label>
+      <label lang="de-DE">Core-Skript-URL</label>
+      <helpText>Only if the core is not in the same folder as the loader. The i18n folder must be next to the core.</helpText>
+      <helpText lang="de-DE">Nur nötig, wenn der Core nicht im selben Ordner wie der Loader liegt. Der i18n-Ordner muss neben dem Core liegen.</helpText>
+    </input-field>
+
+    <input-field cache-relevant="true" type="text">
+      <name>coreIntegrity</name>
+      <label>Core SRI hash</label>
+      <label lang="de-DE">Core-SRI-Hash</label>
+      <helpText>Subresource Integrity hash of a self-hosted core. Update it with every new core file, otherwise the browser blocks the widget. Has no effect while the asset base URL and the core URL are empty.</helpText>
+      <helpText lang="de-DE">Subresource-Integrity-Hash eines selbst gehosteten Core. Bei jeder neuen Core-Datei anpassen, sonst blockiert der Browser das Widget. Ohne Wirkung, solange Asset-Basis-URL und Core-URL leer sind.</helpText>
+    </input-field>
+  </card>
+</config>

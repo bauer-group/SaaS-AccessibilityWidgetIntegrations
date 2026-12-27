@@ -12,7 +12,7 @@
 
 declare(strict_types=1);
 
-const PLATFORMS = ['wordpress', 'drupal', 'typo3', 'shopware', 'magento'];
+const PLATFORMS = ['wordpress', 'drupal', 'typo3', 'shopware', 'shopware-app', 'magento'];
 
 $platform = $argv[1] ?? null;
 if ($platform === null) {
@@ -36,7 +36,7 @@ set_error_handler(static function (int $level, string $message, string $file, in
 $root = dirname(__DIR__, 2);
 /**
  * @var callable(array<string, mixed>): string $render Renders a page with these stored settings.
- * @var callable(string): string $migrate Updates a store that has this shortcut and returns the new one.
+ * @var (callable(string): string)|null $migrate Updates a store that has this shortcut and returns the new one.
  */
 ['render' => $render, 'migrate' => $migrate] = $tools = require __DIR__ . "/platforms/$platform.php";
 
@@ -127,6 +127,10 @@ foreach (['statementUrl', 'feedbackUrl', 'easyLanguageUrl', 'signLanguageUrl'] a
         [$config] = $run([$key => $url]);
         $same("$key target $url is kept", $url, $config[$key] ?? null);
     }
+    // Twig has no such check; the widget drops them.
+    if ($platform === 'shopware-app') {
+        continue;
+    }
     foreach (['tel:+49123', '//example.com', '\\\\example.com', '/\\example.com', 'javascript:alert(1)', "java\tscript:alert(1)", 'data:text/html,x', 'https://'] as $url) {
         [$config] = $run([$key => $url]);
         $same("$key target $url is dropped", false, isset($config[$key]));
@@ -193,6 +197,13 @@ if ($platform === 'shopware') {
     $same('cache: all sales channels', ['system.config-'], $tools['changeSetting']($color, null));
     $same('cache: setting of another plugin', [], $tools['changeSetting']('Other.config.primaryColor', null));
 }
+if ($platform === 'shopware-app') {
+    $silent = static fn (array $stored, array $variables = []): bool => !str_contains($render($stored, $variables), '<script');
+    $same('keeps the content of the shop', true, str_contains($render(['active' => false]), '<!-- shop -->'));
+    $same('switched off', true, $silent(['active' => false]));
+    $same('switched on', false, $silent(['active' => true]));
+    $same('silent next to the plugin', true, $silent([], ['bauergroupAccessibilityWidget' => []]));
+}
 if ($platform === 'drupal') {
     foreach ([false, true] as $isAdminRoute) {
         \Drupal::$isAdminRoute = $isAdminRoute;
@@ -206,7 +217,7 @@ if ($platform === 'drupal') {
 }
 
 // The update changes the old default shortcut, but no choice of the admin.
-foreach (['ctrl+alt+a' => 'alt+shift+k', 'alt+w' => 'alt+w', '' => ''] as $before => $after) {
+foreach ($migrate ? ['ctrl+alt+a' => 'alt+shift+k', 'alt+w' => 'alt+w', '' => ''] : [] as $before => $after) {
     $same("update: shortcut '$before'", $after, $migrate($before));
 }
 

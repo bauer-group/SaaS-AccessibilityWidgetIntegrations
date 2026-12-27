@@ -160,7 +160,9 @@ jobs:
           exit $fail
 
       - name: 🧪 Smoke-test the plugin injectors
-        run: php test/php/run.php
+        run: |
+          composer install --working-dir=test/php --no-interaction --no-progress
+          php test/php/run.php
 
       - name: ✅ Validate composer manifests
         run: |

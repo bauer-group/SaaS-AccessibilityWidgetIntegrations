@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/Framework/App/Manifest/Schema/manifest-3.0.xsd">
+    <meta>
+        <name>BAUERGROUPAccessibilityWidgetApp</name>
+        <label>BAUER GROUP Accessibility Widget (App)</label>
+        <label lang="de-DE">BAUER GROUP Barrierefreiheits-Widget (App)</label>
+        <description>Adds an accessibility panel to your storefront. Visitors adapt text size, contrast, spacing and more to their needs. It loads from the servers of BAUER GROUP; you host nothing yourself.</description>
+        <description lang="de-DE">Ergänzt Ihren Shop um ein Barrierefreiheits-Panel. Besucher passen Schriftgröße, Kontrast, Abstände und mehr an. Es lädt von den Servern der BAUER GROUP; Sie hosten nichts selbst.</description>
+        <author>BAUER GROUP</author>
+        <copyright>(c) BAUER GROUP</copyright>
+        <version>3.4.0</version>
+        <icon>Resources/config/plugin.png</icon>
+        <license>MIT</license>
+        <compatibility>~6.7.12</compatibility>
+    </meta>
+</manifest>

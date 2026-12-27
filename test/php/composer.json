@@ -1,0 +1,7 @@
+{
+  "description": "Twig for the smoke test of the Shopware app.",
+  "license": "MIT",
+  "require-dev": {
+    "twig/twig": "^3.0"
+  }
+}

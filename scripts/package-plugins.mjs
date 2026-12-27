@@ -95,6 +95,12 @@ const PLUGINS = [
     rewrite: ['composer.json', withVersion],
   },
   {
+    src: 'packages/shop/shopware-app/BAUERGROUPAccessibilityWidgetApp',
+    folder: 'BAUERGROUPAccessibilityWidgetApp',
+    out: `shopware-cloud-accessibility-widget-${version}`,
+    exclude: ['.config'],
+  },
+  {
     src: 'packages/shop/magento/BauerGroup_AccessibilityWidget',
     folder: 'BauerGroup_AccessibilityWidget',
     out: `magento-accessibility-widget-${version}`,

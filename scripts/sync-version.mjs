@@ -52,6 +52,10 @@ const REGEX_TARGETS = [
     edits: [{ re: /^(version:\s*')([^']+)(')$/m }],
   },
   {
+    file: 'packages/shop/shopware-app/BAUERGROUPAccessibilityWidgetApp/manifest.xml',
+    edits: [{ re: /(<version>)([^<]+)(<\/version>)/ }],
+  },
+  {
     file: 'packages/shop/magento/BauerGroup_AccessibilityWidget/etc/module.xml',
     edits: [{ re: /(setup_version=")([^"]+)(")/ }],
   },
