@@ -34,7 +34,7 @@ Only the owner can fill these fields. Apart from them, only the pictures and the
 | Support e-mail          | info@ge.bauer-group.com                                                                       |
 | Demo store hint         | Choose the round button at the bottom right, then “Easier to see”. The store changes at once. |
 
-**Languages.** Only languages of the app's own pages count. These are the 41 files in [`server/locales`](./server/locales/): Arabic, Bengali, Bulgarian, Chinese (Simplified), Chinese (Traditional), Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Irish, Italian, Japanese, Korean, Latvian, Lithuanian, Maltese, Persian, Polish, Portuguese (Brazil), Portuguese (Portugal), Romanian, Russian, Slovak, Slovenian, Spanish, Swedish, Thai, Turkish, Ukrainian, Urdu, Vietnamese. Leave out what the form does not offer.
+**Languages.** Only languages of the app's own pages count. These are the 41 files in [`services/app-server/server/shopify/locales`](../../../services/app-server/server/shopify/locales/): Arabic, Bengali, Bulgarian, Chinese (Simplified), Chinese (Traditional), Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Irish, Italian, Japanese, Korean, Latvian, Lithuanian, Maltese, Persian, Polish, Portuguese (Brazil), Portuguese (Portugal), Romanian, Russian, Slovak, Slovenian, Spanish, Swedish, Thai, Turkish, Ukrainian, Urdu, Vietnamese. Leave out what the form does not offer.
 
 **Structured features.** The names come from public listings in this category; the form may offer more. Tick only what the panel does:
 
