@@ -91,6 +91,7 @@ They are deleted, too. Deactivating or updating the plugin keeps them.
 = 3.5.0 =
 * Deleting the plugin now also deletes its settings. Updating and deactivating keep them.
 * All texts of the settings page can be translated on translate.wordpress.org.
+* The field for the z-index shows the whole number.
 
 = 3.4.0 =
 * No changes for WordPress.
