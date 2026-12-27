@@ -15,10 +15,13 @@ packages:
 # tar 8 dropped the stream form of extract(), which breaks `node-pre-gyp
 # install`. Nothing here runs that: @vercel/nft calls only its find(). Drop the
 # tar line once node-pre-gyp itself asks for tar 8.
+#
+# Name the first fixed version as the minimum, not the newest one: Dependabot takes
+# only versions that are at least 3 days old, and fails if the minimum is younger.
 overrides:
   'next>postcss': ^8.5.23
   'glob@>=9.0.0 <14.0.6': ^14.0.8
   'minimatch@>=7.0.0 <11.0.10': ^11.0.10
-  'tar@<8.0.2': ^8.2.1
+  'tar@<8.0.2': ^8.0.2
   'css-what@<8.1.0': ^8.1.0
   'domutils@<4.1.0': ^4.1.0
