@@ -14,10 +14,11 @@
 #   - Composer (TYPO3/Shopware/Magento) ... pages.yml, static repository whose
 #       dist URLs point at the ZIPs attached here
 #   - WordPress.org ............... this workflow, if vars.PUBLISH_WORDPRESS_ORG
+#   - TYPO3 TER ................... this workflow, if vars.PUBLISH_TYPO3_TER
+#   - Shopware Store .............. this workflow, if vars.PUBLISH_SHOPWARE_STORE
 #   - Drupal.org .................. this workflow, if vars.PUBLISH_DRUPAL_ORG
 #   - Shopify App Store ........... this workflow, if vars.PUBLISH_SHOPIFY_APP
-#   - Shopware Store / Magento Marketplace / TYPO3 TER
-#       ......................... review-gated: ZIP artifacts here, manual submit
+#   - Magento Marketplace ......... magento-marketplace.yml, if vars.PUBLISH_MAGENTO_MARKETPLACE
 # =============================================================================
 
 name: 📦 Release Artifacts
@@ -109,74 +110,248 @@ jobs:
           TAG: ${{ needs.resolve.outputs.tag }}
           GH_TOKEN: ${{ github.token }}
 
+  # The store jobs below skip a release that leaves their plugin unchanged, see
+  # scripts/store-release.mjs. A failed upload turns the run red; no other job depends on it.
   deploy-wordpress-org:
     name: 🌐 Deploy to WordPress.org
     needs: [resolve, package-zips]
-    # Enable once WordPress.org has approved the plugin, see docs/distribution.md.
+    # Enable once WordPress.org has approved the plugin, see docs/stores/wordpress.md.
     if: ${{ vars.PUBLISH_WORDPRESS_ORG == 'true' }}
-    continue-on-error: true
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      TAG: ${{ needs.resolve.outputs.tag }}
+      VERSION: ${{ needs.resolve.outputs.version }}
     steps:
-      - name: 📥 Checkout release tag
+      - name: 📥 Checkout release tag (full history for the comparison)
         uses: actions/checkout@v7
         with:
           ref: ${{ needs.resolve.outputs.tag }}
+          fetch-depth: 0
+          persist-credentials: false
 
       - name: 📦 Setup Node.js
         uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
 
+      - name: 🔎 Compare the plugin with the version in the store
+        id: gate
+        run: node scripts/store-release.mjs wordpress "$VERSION"
+
       # The action copies BUILD_DIR as it is, so give it the content of the ZIP for WordPress.org.
       - name: 🗜️ Build and unpack the plugin
+        if: ${{ steps.gate.outputs.publish == 'true' }}
         run: |
           node scripts/package-plugins.mjs "$VERSION"
           unzip -q "dist-artifacts/wordpress-org/$SLUG.zip" -d dist-artifacts/wordpress-org
         env:
           SLUG: bauer-group-accessibility-widget
-          VERSION: ${{ needs.resolve.outputs.version }}
 
       - name: 🚀 WordPress.org plugin deploy (SVN)
+        if: ${{ steps.gate.outputs.publish == 'true' }}
         uses: 10up/action-wordpress-plugin-deploy@2.3.0
-        with:
-          generate-zip: true
         env:
           SVN_USERNAME: ${{ secrets.WPORG_SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.WPORG_SVN_PASSWORD }}
           SLUG: bauer-group-accessibility-widget
-          VERSION: ${{ needs.resolve.outputs.version }}
           BUILD_DIR: dist-artifacts/wordpress-org/bauer-group-accessibility-widget
+          # Replaces all pictures in the store with the ones in this folder.
+          ASSETS_DIR: packages/cms/wordpress/.wordpress-org
 
-  deploy-drupal-org:
-    name: 🌐 Deploy to Drupal.org
+  deploy-typo3-ter:
+    name: 🌐 Publish to TYPO3 TER
     needs: [resolve, package-zips]
-    # Enable once the project exists on Drupal.org and the git credentials exist.
-    if: ${{ vars.PUBLISH_DRUPAL_ORG == 'true' }}
-    continue-on-error: true
+    # Enable once the extension key is registered, see docs/stores/typo3.md.
+    if: ${{ vars.PUBLISH_TYPO3_TER == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      TAG: ${{ needs.resolve.outputs.tag }}
+      VERSION: ${{ needs.resolve.outputs.version }}
     steps:
-      - name: 📥 Checkout (full history for subtree split)
+      - name: 📥 Checkout release tag (full history for the comparison)
         uses: actions/checkout@v7
         with:
           ref: ${{ needs.resolve.outputs.tag }}
           fetch-depth: 0
+          persist-credentials: false
 
-      - name: 🚀 Push module subtree + tag to Drupal.org
+      - name: 📦 Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: 🔎 Compare the plugin with the version in the store
+        id: gate
+        run: node scripts/store-release.mjs typo3 "$VERSION"
+
+      - name: 🐘 Setup PHP
+        if: ${{ steps.gate.outputs.publish == 'true' }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: curl, intl, mbstring, zip
+          tools: composer:v2
+
+      # Never add --raw: with it, tailor reports success even when TER rejects the upload.
+      - name: 🚀 Publish to TER
+        if: ${{ steps.gate.outputs.publish == 'true' }}
         run: |
           set -euo pipefail
-          git config user.name "BAUER GROUP Bot"
-          git config user.email "info@ge.bauer-group.com"
-          remote="https://oauth2:${DRUPALORG_TOKEN}@${DRUPALORG_REPO}"
-          # Isolate the module to its own commit history, then push branch + tag. Without --force:
-          # a published release must not change, and a manual run for an old tag would reset the branch.
-          subtree_sha="$(git subtree split --prefix=packages/cms/drupal/bg_accessibility_widget HEAD)"
-          git push "${remote}" "${subtree_sha}:refs/heads/${VERSION%%.*}.x" "${subtree_sha}:refs/tags/${VERSION}"
+          composer global require typo3/tailor:2.1.0 --no-interaction --no-progress
+          gh release download "$TAG" --pattern "accessibility_widget_$VERSION.zip"
+          php "$(composer global config bin-dir --absolute --quiet)/tailor" \
+            ter:publish "$VERSION" accessibility_widget --no-interaction \
+            --artefact="$PWD/accessibility_widget_$VERSION.zip" --comment="$(cat store-notes.txt)"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TYPO3_API_TOKEN: ${{ secrets.TYPO3_API_TOKEN }}
+
+  deploy-shopware-store:
+    name: 🛒 Publish to the Shopware Store
+    needs: [resolve, package-zips]
+    # Enable once the extension is listed in the store, see docs/stores/shopware.md.
+    if: ${{ vars.PUBLISH_SHOPWARE_STORE == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      TAG: ${{ needs.resolve.outputs.tag }}
+      VERSION: ${{ needs.resolve.outputs.version }}
+    steps:
+      - name: 📥 Checkout release tag (full history for the comparison)
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.resolve.outputs.tag }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: 📦 Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: 🔎 Compare the plugin with the version in the store
+        id: gate
+        run: node scripts/store-release.mjs shopware "$VERSION"
+
+      - name: 🔎 Look for changes of the store page
+        id: page
+        run: |
+          set -euo pipefail
+          changed=false
+          git diff --quiet "v$PREVIOUS" "$TAG" -- "$PLUGIN"/{.config,store,composer.json} || changed=true
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+        env:
+          PLUGIN: packages/shop/shopware/BAUERGROUPAccessibilityWidget
+          PREVIOUS: ${{ steps.gate.outputs.previous }}
+
+      - name: 🧰 Install shopware-cli
+        if: ${{ steps.gate.outputs.publish == 'true' || steps.page.outputs.changed == 'true' }}
+        uses: shopware/shopware-cli-action@v3.0.0
+        with:
+          version: '0.23.0'
+
+      # Sends the ZIP with its changelog and requests the review. The command waits about 160 s and
+      # then ends without an error, even if the review is still running.
+      - name: 🚀 Upload the version and request the review
+        if: ${{ steps.gate.outputs.publish == 'true' }}
+        run: |
+          set -euo pipefail
+          zip="shopware-accessibility-widget-$VERSION.zip"
+          gh release download "$TAG" --pattern "$zip"
+          shopware-cli extension validate "$zip" --only builtin
+          shopware-cli --no-interaction account producer extension upload "$zip" 2>&1 | tee upload.log
+          if grep -q 'took too long' upload.log; then
+            echo "::warning title=Shopware Store::The review of $VERSION is still running. Look at the result in the Shopware account."
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHOPWARE_CLI_ACCOUNT_CLIENT_ID: ${{ secrets.SHOPWARE_CLI_ACCOUNT_CLIENT_ID }}
+          SHOPWARE_CLI_ACCOUNT_CLIENT_SECRET: ${{ secrets.SHOPWARE_CLI_ACCOUNT_CLIENT_SECRET }}
+          DO_NOT_TRACK: '1'
+
+      # Goes live at once. Not on manual runs: an old tag would bring back old texts.
+      - name: 📝 Update the store page
+        if: ${{ steps.page.outputs.changed == 'true' && github.event_name == 'workflow_run' }}
+        run: |
+          shopware-cli --no-interaction account producer extension info push \
+            packages/shop/shopware/BAUERGROUPAccessibilityWidget
+        env:
+          SHOPWARE_CLI_ACCOUNT_CLIENT_ID: ${{ secrets.SHOPWARE_CLI_ACCOUNT_CLIENT_ID }}
+          SHOPWARE_CLI_ACCOUNT_CLIENT_SECRET: ${{ secrets.SHOPWARE_CLI_ACCOUNT_CLIENT_SECRET }}
+          DO_NOT_TRACK: '1'
+
+  deploy-drupal-org:
+    name: 🌐 Deploy to Drupal.org
+    needs: [resolve, package-zips]
+    # Enable once Drupal.org has approved the automation, see docs/stores/drupal.md.
+    if: ${{ vars.PUBLISH_DRUPAL_ORG == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    env:
+      TAG: ${{ needs.resolve.outputs.tag }}
+      VERSION: ${{ needs.resolve.outputs.version }}
+    steps:
+      - name: 📥 Checkout release tag (full history for the comparison)
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.resolve.outputs.tag }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: 📦 Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: 🔎 Compare the plugin with the version in the store
+        id: gate
+        run: node scripts/store-release.mjs drupal "$VERSION"
+
+      # Drupal.org has no API to publish a release, so a person gets a prepared task. It comes
+      # before the push: a second run after a failed push would otherwise find nothing left to do.
+      - name: 📝 Create the task for the manual step
+        if: ${{ steps.gate.outputs.publish == 'true' }}
+        run: |
+          set -euo pipefail
+          title="Publish release $VERSION on Drupal.org"
+          existing="$(gh issue list --state all --limit 100 --search "in:title \"$title\"" --json number --jq length)"
+          if [ "$existing" != 0 ]; then exit 0; fi
+          {
+            echo "1. Sign in, open https://www.drupal.org/project/bg_accessibility_widget and choose **Add new release**."
+            echo "2. Select the tag \`$VERSION\` and save the form."
+            echo "3. Choose the release type, paste the release notes, choose **Save** and close this issue."
+            printf '\n```html\n<ul>\n'
+            sed -e 's/&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g' -e 's|^- \(.*\)|<li>\1</li>|' store-notes.txt
+            printf '</ul>\n```\n'
+          } > issue.md
+          gh issue create --title "$title" --body-file issue.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      # Branch and tag together or not at all, and never with --force: a published release is final.
+      - name: 🚀 Push the module and its tag
+        if: ${{ steps.gate.outputs.publish == 'true' }}
+        run: |
+          set -euo pipefail
+          sha="$(git subtree split --quiet --prefix=packages/cms/drupal/bg_accessibility_widget HEAD)"
+          # shellcheck disable=SC2016 # git runs the helper, so the token is in no command line
+          git -c credential.helper= \
+            -c credential.helper='!f() { echo username=oauth2; echo "password=$DRUPALORG_TOKEN"; }; f' \
+            push --atomic https://git.drupalcode.org/project/bg_accessibility_widget.git \
+            "$sha:refs/heads/${VERSION%%.*}.x" "$sha:refs/tags/$VERSION"
         env:
           DRUPALORG_TOKEN: ${{ secrets.DRUPALORG_TOKEN }}
-          DRUPALORG_REPO: ${{ vars.DRUPALORG_REPO }}
-          VERSION: ${{ needs.resolve.outputs.version }}
 
   deploy-shopify-app:
     name: 🛍️ Publish the Shopify app embed

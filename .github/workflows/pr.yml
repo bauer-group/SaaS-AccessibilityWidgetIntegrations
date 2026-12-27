@@ -25,8 +25,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: 📥 Checkout
+      - name: 📥 Checkout (with tags for the changelog check)
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: 📦 Setup pnpm
         uses: pnpm/action-setup@v6
@@ -48,6 +50,9 @@ jobs:
 
       - name: 🔖 Version sync drift check
         run: pnpm sync-version:check
+
+      - name: 📝 Changelogs of the stores
+        run: node scripts/store-release.mjs --check-changelogs
 
       - name: 🧬 Config sync drift check
         run: pnpm generate-config:check

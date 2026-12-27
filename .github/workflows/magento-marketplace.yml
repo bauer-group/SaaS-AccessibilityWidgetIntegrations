@@ -1,0 +1,61 @@
+# =============================================================================
+# Magento Marketplace
+# =============================================================================
+# Submits a release to the Adobe Commerce Marketplace once the first version is
+# listed there, see docs/stores/magento.md. Adobe reviews every version, so this
+# is a workflow of its own: the daily run submits what had to wait for a review
+# and turns red when Adobe rejects a version.
+#
+# GitHub switches off the schedule after 60 days without activity in the
+# repository; turn it on again in the Actions tab.
+# =============================================================================
+
+name: 🛒 Magento Marketplace
+
+on:
+  workflow_run:
+    workflows: ['📦 Release Artifacts']
+    types: [completed]
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: magento-marketplace
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    name: 🛒 Submit to the Magento Marketplace
+    # Also after a failed run: a problem with another store must not stop this one.
+    if: ${{ vars.PUBLISH_MAGENTO_MARKETPLACE == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: 📥 Checkout (full history for the comparison)
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: 📦 Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: 🚀 Submit the latest release if the module changed
+        run: |
+          set -euo pipefail
+          tag="$(gh release view --json tagName --jq .tagName)"
+          zip="magento-accessibility-widget-${tag#v}.zip"
+          gh release download "$tag" --pattern "$zip"
+          node scripts/publish-magento.mjs "${tag#v}" "$zip"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAGENTO_EQP_APP_ID: ${{ secrets.MAGENTO_EQP_APP_ID }}
+          MAGENTO_EQP_APP_SECRET: ${{ secrets.MAGENTO_EQP_APP_SECRET }}

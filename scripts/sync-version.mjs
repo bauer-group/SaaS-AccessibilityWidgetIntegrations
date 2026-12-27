@@ -25,6 +25,8 @@ const SEMVER = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 
 const JS_PKGS = ['react', 'vue', 'angular', 'svelte', 'nextjs', 'nuxt', 'astro'];
 
+const SHOPWARE = 'packages/shop/shopware/BAUERGROUPAccessibilityWidget';
+
 /**
  * Regex targets. Each edit's regex captures the version in group 2 (group 1 =
  * prefix, group 3 = optional suffix) so the same pattern drives both write and check.
@@ -59,6 +61,20 @@ const REGEX_TARGETS = [
   },
 ];
 
+/**
+ * Changelogs that a store shows. Authors write under "Unreleased", because only semantic-release
+ * knows the next version; store-release.mjs checks that the entry exists when a plugin changed.
+ */
+const CHANGELOGS = [
+  [
+    'packages/cms/wordpress/bauer-group-accessibility-widget/readme.txt',
+    /^= Unreleased =$/m,
+    '= % =',
+  ],
+  [`${SHOPWARE}/CHANGELOG_en-GB.md`, /^## Unreleased$/m, '## %'],
+  [`${SHOPWARE}/CHANGELOG_de-DE.md`, /^## Unreleased$/m, '## %'],
+];
+
 const JSON_TARGETS = ['package.json', ...JS_PKGS.map((p) => `packages/js/${p}/package.json`)];
 
 function read(rel) {
@@ -88,6 +104,13 @@ function applyVersion(version) {
       content = content.replace(re, (_m, p1, _v, p3 = '') => `${p1}${version}${p3}`);
     }
     write(file, content);
+    touched.push(file);
+  }
+
+  for (const [file, unreleased, heading] of CHANGELOGS) {
+    const content = read(file);
+    if (!unreleased.test(content)) continue;
+    write(file, content.replace(unreleased, heading.replace('%', version)));
     touched.push(file);
   }
 
