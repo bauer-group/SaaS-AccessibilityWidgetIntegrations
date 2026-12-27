@@ -32,6 +32,9 @@ final class StorefrontConfigSubscriber implements EventSubscriberInterface
         $salesChannelId = $event->getSalesChannelContext()->getSalesChannelId();
         // Null: the plugin was updated, but its new settings are not stored yet.
         if ($this->systemConfig->get('BAUERGROUPAccessibilityWidget.config.active', $salesChannelId) === false) {
+            // Tells our app for the Shopware Cloud that the plugin is active and decides here.
+            $event->setParameter('bauergroupAccessibilityWidget', null);
+
             return;
         }
 

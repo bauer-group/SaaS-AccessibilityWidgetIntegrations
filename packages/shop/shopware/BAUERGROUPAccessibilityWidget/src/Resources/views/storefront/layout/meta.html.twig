@@ -5,7 +5,7 @@
 
   {# Config is assembled tag-break-safe in StorefrontConfigSubscriber (JSON_HEX_*).
      `accessibilityWidget` comes from the plugin up to 3.2; while that is active, it loads the widget. #}
-  {% if bauergroupAccessibilityWidget is defined and accessibilityWidget is not defined %}
+  {% if (bauergroupAccessibilityWidget ?? null) and accessibilityWidget is not defined %}
     <script>window.AccessibilityWidgetConfig = {{ bauergroupAccessibilityWidget.config|raw }};</script>
     <script src="{{ bauergroupAccessibilityWidget.loader|escape('html_attr') }}" defer data-aw-loader="1"></script>
     {# Keeps the button (48px) off the cookie notice's buttons and Shopware's "back to top". #}

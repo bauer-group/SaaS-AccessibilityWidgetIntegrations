@@ -227,12 +227,12 @@ namespace {
     };
 
     /** What the template gets with this value of the switch; null if the widget is off. */
-    $pageData = static function (?bool $active) use ($switch): ?array {
+    $pageData = static function (?bool $active) use ($switch): array {
         SystemConfigService::$stored = [$switch => $active];
         $event = new StorefrontRenderEvent();
         (new StorefrontConfigSubscriber(new SystemConfigService()))->onRender($event);
 
-        return $event->parameters['bauergroupAccessibilityWidget'] ?? null;
+        return $event->parameters;
     };
 
     /** Settings of the plugin's own that are left after the uninstallation. */

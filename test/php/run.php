@@ -221,10 +221,10 @@ if ($platform === 'magento') {
     }
 }
 if ($platform === 'shopware') {
-    $data = $tools['pageData'](true);
+    $data = $tools['pageData'](true)['bauergroupAccessibilityWidget'];
     $same('template: place of the button', ['bottom-right', ['x' => 20, 'y' => 20]], [$data['position'], $data['offset']]);
-    $same('switched off', null, $tools['pageData'](false));
-    $same('switch not stored yet: on', true, $tools['pageData'](null) !== null);
+    $same('switched off, and our app can tell', ['bauergroupAccessibilityWidget' => null], $tools['pageData'](false));
+    $same('switch not stored yet: on', true, isset($tools['pageData'](null)['bauergroupAccessibilityWidget']));
 
     $marker = 'BAUERGROUPAccessibilityWidget.oldSettingsTakenOver';
     $same('uninstall, keep data', [$marker], $tools['uninstall'](true));
@@ -241,6 +241,7 @@ if ($platform === 'shopware-app') {
     $same('switched off', true, $silent(['active' => false]));
     $same('switched on', false, $silent(['active' => true]));
     $same('silent next to the plugin', true, $silent([], ['bauergroupAccessibilityWidget' => []]));
+    $same('silent next to the switched-off plugin', true, $silent([], ['bauergroupAccessibilityWidget' => null]));
 }
 if ($platform === 'drupal') {
     foreach ([false, true] as $isAdminRoute) {
