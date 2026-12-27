@@ -2,6 +2,18 @@
 <xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
   <file source-language="en" target-language="de" datatype="plaintext" original="EXT:accessibility_widget/Resources/Private/Language/locallang.xlf" product-name="accessibility_widget">
     <body>
+      <trans-unit id="category.appearance" resname="category.appearance">
+        <source>Appearance</source>
+        <target>Darstellung</target>
+      </trans-unit>
+      <trans-unit id="category.behavior" resname="category.behavior">
+        <source>Behavior</source>
+        <target>Verhalten</target>
+      </trans-unit>
+      <trans-unit id="category.features" resname="category.features">
+        <source>Features</source>
+        <target>Funktionen</target>
+      </trans-unit>
       <trans-unit id="option.position.label" resname="option.position.label">
         <source>Position</source>
         <target>Position</target>

@@ -1351,8 +1351,14 @@ const typo3ConfDefault = (o) => {
   return o.default !== undefined ? String(o.default) : '';
 };
 
+/** TYPO3 itself has labels for the categories "content" and "advanced". */
+const TYPO3_CATEGORIES = S.GROUPS.filter((g) => !['content', 'advanced'].includes(g.id));
+
 function emitTypo3ConfTemplate() {
-  const lines = [];
+  const lines = TYPO3_CATEGORIES.map(
+    (g) => `# customcategory=${g.id}=${TYPO3_LLL}category.${g.id}`,
+  );
+  lines.push('');
   for (const g of S.GROUPS) {
     let order = 0;
     if (g.id === 'features') {
@@ -1394,11 +1400,10 @@ return ${phpValue(data)};
 }
 
 function typo3XlfUnits() {
-  const units = SCALARS.map((o) => ({
-    id: `option.${o.key}.label`,
-    en: o.i18n.label.en,
-    de: o.i18n.label.de,
-  }));
+  const units = TYPO3_CATEGORIES.map((g) => ({ id: `category.${g.id}`, ...g.label }));
+  for (const o of SCALARS) {
+    units.push({ id: `option.${o.key}.label`, en: o.i18n.label.en, de: o.i18n.label.de });
+  }
   units.push({
     id: 'option.initiallyEnabled.label',
     en: `Initially enabled features (comma-separated IDs): ${FEATURE_LEVELS.en}`,

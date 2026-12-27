@@ -1,3 +1,7 @@
+# customcategory=appearance=LLL:EXT:accessibility_widget/Resources/Private/Language/locallang.xlf:category.appearance
+# customcategory=behavior=LLL:EXT:accessibility_widget/Resources/Private/Language/locallang.xlf:category.behavior
+# customcategory=features=LLL:EXT:accessibility_widget/Resources/Private/Language/locallang.xlf:category.features
+
 # cat=appearance/a/10; type=options[bottom-right=bottom-right,bottom-left=bottom-left,top-right=top-right,top-left=top-left]; label=LLL:EXT:accessibility_widget/Resources/Private/Language/locallang.xlf:option.position.label
 position = bottom-right
 
