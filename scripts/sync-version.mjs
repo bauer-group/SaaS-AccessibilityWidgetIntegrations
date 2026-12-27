@@ -26,6 +26,7 @@ const SEMVER = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 const JS_PKGS = ['react', 'vue', 'angular', 'svelte', 'nextjs', 'nuxt', 'astro'];
 
 const SHOPWARE = 'packages/shop/shopware/BAUERGROUPAccessibilityWidget';
+const SHOPWARE_APP = 'packages/shop/shopware-app/BAUERGROUPAccessibilityWidgetApp';
 
 /**
  * Regex targets. Each edit's regex captures the version in group 2 (group 1 =
@@ -52,7 +53,7 @@ const REGEX_TARGETS = [
     edits: [{ re: /^(version:\s*')([^']+)(')$/m }],
   },
   {
-    file: 'packages/shop/shopware-app/BAUERGROUPAccessibilityWidgetApp/manifest.xml',
+    file: `${SHOPWARE_APP}/manifest.xml`,
     edits: [{ re: /(<version>)([^<]+)(<\/version>)/ }],
   },
   {
@@ -75,8 +76,13 @@ const CHANGELOGS = [
     /^= Unreleased =$/m,
     '= % =',
   ],
-  [`${SHOPWARE}/CHANGELOG_en-GB.md`, /^## Unreleased$/m, '## %'],
-  [`${SHOPWARE}/CHANGELOG_de-DE.md`, /^## Unreleased$/m, '## %'],
+  ...[SHOPWARE, SHOPWARE_APP].flatMap((folder) =>
+    ['en-GB', 'de-DE'].map((lang) => [
+      `${folder}/CHANGELOG_${lang}.md`,
+      /^## Unreleased$/m,
+      '## %',
+    ]),
+  ),
 ];
 
 const JSON_TARGETS = ['package.json', ...JS_PKGS.map((p) => `packages/js/${p}/package.json`)];

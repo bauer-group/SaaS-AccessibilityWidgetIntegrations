@@ -27,6 +27,9 @@
           "packages/cms/drupal/bg_accessibility_widget/bg_accessibility_widget.info.yml",
           "packages/shop/shopware/BAUERGROUPAccessibilityWidget/CHANGELOG_de-DE.md",
           "packages/shop/shopware/BAUERGROUPAccessibilityWidget/CHANGELOG_en-GB.md",
+          "packages/shop/shopware-app/BAUERGROUPAccessibilityWidgetApp/CHANGELOG_de-DE.md",
+          "packages/shop/shopware-app/BAUERGROUPAccessibilityWidgetApp/CHANGELOG_en-GB.md",
+          "packages/shop/shopware-app/BAUERGROUPAccessibilityWidgetApp/manifest.xml",
           "packages/shop/magento/BauerGroup_AccessibilityWidget/etc/module.xml",
           "packages/shop/shopify/snippets/accessibility-widget.liquid"
         ],

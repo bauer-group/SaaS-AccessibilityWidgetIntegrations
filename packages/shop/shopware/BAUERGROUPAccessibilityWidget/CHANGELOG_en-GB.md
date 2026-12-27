@@ -1,6 +1,6 @@
 # Changelog
 
-## 3.5.0
+## Unreleased
 
 - New setting “Show the widget”: switches the widget off, also for single sales channels. After the update it stays on.
 - The options of “Position” and “Font size method” now have readable names. Your choice is kept.

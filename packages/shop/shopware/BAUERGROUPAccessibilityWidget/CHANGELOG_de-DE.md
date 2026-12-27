@@ -1,6 +1,6 @@
 # Änderungsverlauf
 
-## 3.5.0
+## Unreleased
 
 - Neue Einstellung „Widget anzeigen“: schaltet das Widget aus, auch für einzelne Verkaufskanäle. Nach dem Update bleibt es eingeschaltet.
 - Die Optionen von „Position“ und „Methode der Schriftvergrößerung“ haben jetzt verständliche Namen. Ihre Auswahl bleibt erhalten.

@@ -38,6 +38,12 @@ async function get(url, { missing } = {}) {
   return response.text();
 }
 
+/** Shopware takes both languages. */
+const SHOPWARE_CHANGELOGS = ['CHANGELOG_en-GB.md', 'CHANGELOG_de-DE.md'].map((file) => [
+  file,
+  (version) => `## ${version}`,
+]);
+
 /**
  * path       — the plugin's folder
  * exclude    — parts of it that do not reach the site owner
@@ -85,10 +91,13 @@ export const STORES = {
   shopware: {
     path: 'packages/shop/shopware/BAUERGROUPAccessibilityWidget',
     exclude: ['.config', 'store'],
-    changelogs: [
-      ['CHANGELOG_en-GB.md', (version) => `## ${version}`],
-      ['CHANGELOG_de-DE.md', (version) => `## ${version}`],
-    ],
+    changelogs: SHOPWARE_CHANGELOGS,
+  },
+  'shopware-app': {
+    path: 'packages/shop/shopware-app/BAUERGROUPAccessibilityWidgetApp',
+    exclude: ['.config'],
+    ignore: '^ *<version>',
+    changelogs: SHOPWARE_CHANGELOGS,
   },
   magento: {
     path: 'packages/shop/magento/BauerGroup_AccessibilityWidget',

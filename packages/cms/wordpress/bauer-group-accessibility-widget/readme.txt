@@ -88,7 +88,7 @@ They are deleted, too. Deactivating or updating the plugin keeps them.
 
 == Changelog ==
 
-= 3.5.0 =
+= Unreleased =
 * Deleting the plugin now also deletes its settings. Updating and deactivating keep them.
 * All texts of the settings page can be translated on translate.wordpress.org.
 * The field for the z-index shows the whole number.

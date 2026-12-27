@@ -213,12 +213,27 @@ jobs:
           TYPO3_API_TOKEN: ${{ secrets.TYPO3_API_TOKEN }}
 
   deploy-shopware-store:
-    name: 🛒 Publish to the Shopware Store
+    name: 🛒 Publish to the Shopware Store (${{ matrix.package }})
     needs: [resolve, package-zips]
-    # Enable once the extension is listed in the store, see docs/stores/shopware.md.
-    if: ${{ vars.PUBLISH_SHOPWARE_STORE == 'true' }}
+    # Enable once the extensions are listed in the store, see docs/stores/shopware.md.
+    if: ${{ vars.PUBLISH_SHOPWARE_STORE == 'true' || vars.PUBLISH_SHOPWARE_APP == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - package: shopware
+            enabled: ${{ vars.PUBLISH_SHOPWARE_STORE == 'true' }}
+            folder: packages/shop/shopware/BAUERGROUPAccessibilityWidget
+            manifest: composer.json
+            zip: shopware-accessibility-widget
+          # The app for the Shopware Cloud, an entry of its own in the store.
+          - package: shopware-app
+            enabled: ${{ vars.PUBLISH_SHOPWARE_APP == 'true' }}
+            folder: packages/shop/shopware-app/BAUERGROUPAccessibilityWidgetApp
+            manifest: manifest.xml
+            zip: shopware-cloud-accessibility-widget
     permissions:
       contents: read
     env:
@@ -239,17 +254,24 @@ jobs:
 
       - name: 🔎 Compare the plugin with the version in the store
         id: gate
-        run: node scripts/store-release.mjs shopware "$VERSION"
+        if: ${{ matrix.enabled }}
+        run: node scripts/store-release.mjs "$PACKAGE" "$VERSION"
+        env:
+          PACKAGE: ${{ matrix.package }}
 
       - name: 🔎 Look for changes of the store page
         id: page
+        if: ${{ matrix.enabled }}
         run: |
           set -euo pipefail
+          # Both share the folder `store`; the version line of the app changes with every release.
           changed=false
-          git diff --quiet "v$PREVIOUS" "$TAG" -- "$PLUGIN"/{.config,store,composer.json} || changed=true
+          git diff --quiet -I'^ *<version>' "v$PREVIOUS" "$TAG" -- "$FOLDER/.config" "$FOLDER/$MANIFEST" \
+            packages/shop/shopware/BAUERGROUPAccessibilityWidget/store || changed=true
           echo "changed=$changed" >> "$GITHUB_OUTPUT"
         env:
-          PLUGIN: packages/shop/shopware/BAUERGROUPAccessibilityWidget
+          FOLDER: ${{ matrix.folder }}
+          MANIFEST: ${{ matrix.manifest }}
           PREVIOUS: ${{ steps.gate.outputs.previous }}
 
       - name: 🧰 Install shopware-cli
@@ -264,7 +286,7 @@ jobs:
         if: ${{ steps.gate.outputs.publish == 'true' }}
         run: |
           set -euo pipefail
-          zip="shopware-accessibility-widget-$VERSION.zip"
+          zip="$ZIP-$VERSION.zip"
           gh release download "$TAG" --pattern "$zip"
           shopware-cli extension validate "$zip" --only builtin
           shopware-cli --no-interaction account producer extension upload "$zip" 2>&1 | tee upload.log
@@ -272,6 +294,7 @@ jobs:
             echo "::warning title=Shopware Store::The review of $VERSION is still running. Look at the result in the Shopware account."
           fi
         env:
+          ZIP: ${{ matrix.zip }}
           GH_TOKEN: ${{ github.token }}
           SHOPWARE_CLI_ACCOUNT_CLIENT_ID: ${{ secrets.SHOPWARE_CLI_ACCOUNT_CLIENT_ID }}
           SHOPWARE_CLI_ACCOUNT_CLIENT_SECRET: ${{ secrets.SHOPWARE_CLI_ACCOUNT_CLIENT_SECRET }}
@@ -280,10 +303,9 @@ jobs:
       # Goes live at once. Not on manual runs: an old tag would bring back old texts.
       - name: 📝 Update the store page
         if: ${{ steps.page.outputs.changed == 'true' && github.event_name == 'workflow_run' }}
-        run: |
-          shopware-cli --no-interaction account producer extension info push \
-            packages/shop/shopware/BAUERGROUPAccessibilityWidget
+        run: shopware-cli --no-interaction account producer extension info push "$FOLDER"
         env:
+          FOLDER: ${{ matrix.folder }}
           SHOPWARE_CLI_ACCOUNT_CLIENT_ID: ${{ secrets.SHOPWARE_CLI_ACCOUNT_CLIENT_ID }}
           SHOPWARE_CLI_ACCOUNT_CLIENT_SECRET: ${{ secrets.SHOPWARE_CLI_ACCOUNT_CLIENT_SECRET }}
           DO_NOT_TRACK: '1'
