@@ -11,6 +11,9 @@ use Magento\Framework\Data\OptionSourceInterface;
  */
 class TextSizeMode implements OptionSourceInterface
 {
+    /**
+     * @inheritdoc
+     */
     public function toOptionArray(): array
     {
         return [

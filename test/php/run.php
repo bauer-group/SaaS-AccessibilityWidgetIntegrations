@@ -192,6 +192,16 @@ if ($platform === 'typo3') {
 if ($platform === 'magento') {
     $html = $render(['assetBase' => '/media/aw']);
     $same('CSP: both scripts carry the nonce', 2, substr_count($html, ' nonce="test-nonce"'));
+
+    // The Marketplace rejects a module with any of these, even with a constant path.
+    $forbidden = [T_FINAL, T_INCLUDE, T_INCLUDE_ONCE, T_REQUIRE, T_REQUIRE_ONCE];
+    $module = "$root/packages/shop/magento/BauerGroup_AccessibilityWidget";
+    foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($module, FilesystemIterator::SKIP_DOTS)) as $file) {
+        if (in_array($file->getExtension(), ['php', 'phtml'], true)) {
+            $tokens = array_column(array_filter(token_get_all(file_get_contents((string) $file)), 'is_array'), 0);
+            $same($file->getFilename() . ' has no final, include or require', [], array_values(array_intersect($tokens, $forbidden)));
+        }
+    }
 }
 if ($platform === 'shopware') {
     $data = $tools['pageData'](true);

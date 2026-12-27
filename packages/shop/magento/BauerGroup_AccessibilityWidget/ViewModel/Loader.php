@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace BauerGroup\AccessibilityWidget\ViewModel;
 
 use BauerGroup\AccessibilityWidget\Model\ConfigBuilder;
+use BauerGroup\AccessibilityWidget\Model\ConfigSchema;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
 use Magento\Store\Model\ScopeInterface;
@@ -14,22 +15,29 @@ use Magento\Store\Model\ScopeInterface;
  */
 class Loader implements ArgumentInterface
 {
+    /**
+     * @param ScopeConfigInterface $scopeConfig
+     */
     public function __construct(private readonly ScopeConfigInterface $scopeConfig)
     {
     }
 
     /**
+     * Runtime config and loader URL for the current store.
+     *
      * @return array{config: array<string, mixed>, loader: string}
      */
     public function getWidget(): array
     {
         return ConfigBuilder::build(
-            require dirname(__DIR__) . '/config-schema.php',
+            ConfigSchema::SCHEMA,
             fn (array $field): ?string => $this->read($field)
         );
     }
 
     /**
+     * Stored value of one setting in the current store.
+     *
      * @param array<string, mixed> $field
      */
     private function read(array $field): ?string

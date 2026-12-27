@@ -11,6 +11,9 @@ use Magento\Framework\Data\OptionSourceInterface;
  */
 class Locale implements OptionSourceInterface
 {
+    /**
+     * @inheritdoc
+     */
     public function toOptionArray(): array
     {
         return [

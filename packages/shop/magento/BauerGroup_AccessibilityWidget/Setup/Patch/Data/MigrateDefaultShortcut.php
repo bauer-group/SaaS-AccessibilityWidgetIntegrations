@@ -13,10 +13,16 @@ use Magento\Framework\Setup\Patch\DataPatchInterface;
  */
 class MigrateDefaultShortcut implements DataPatchInterface
 {
+    /**
+     * @param ModuleDataSetupInterface $setup
+     */
     public function __construct(private readonly ModuleDataSetupInterface $setup)
     {
     }
 
+    /**
+     * @inheritdoc
+     */
     public function apply(): self
     {
         $this->setup->getConnection()->update(
@@ -31,11 +37,17 @@ class MigrateDefaultShortcut implements DataPatchInterface
         return $this;
     }
 
+    /**
+     * @inheritdoc
+     */
     public static function getDependencies(): array
     {
         return [];
     }
 
+    /**
+     * @inheritdoc
+     */
     public function getAliases(): array
     {
         return [];

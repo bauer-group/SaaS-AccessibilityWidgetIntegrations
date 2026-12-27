@@ -15,20 +15,18 @@ namespace BauerGroup\AccessibilityWidget;
  * Turns stored plugin settings into window.AccessibilityWidgetConfig.
  *
  * Free of platform APIs: the plugin passes its generated schema and a callback
- * that reads one stored setting.
+ * that reads one stored setting. Not final: the Magento Marketplace rejects that.
  */
-final class ConfigBuilder
+class ConfigBuilder
 {
     /**
      * Builds the runtime config and the address of the loader.
      *
-     * @param array<string, mixed> $schema
-     *   The plugin's generated config schema.
-     * @param callable(array<string, mixed>): mixed $read
-     *   Returns the stored value of a field, or null when it was never saved.
+     * @param array<string, mixed> $schema The plugin's generated config schema.
+     * @param callable(array<string, mixed>): mixed $read Returns the stored value of a field,
+     *     or null when it was never saved.
      *
-     * @return array{config: array<string, mixed>, loader: string}
-     *   The config and the URL of the loader.
+     * @return array{config: array<string, mixed>, loader: string} The config and the URL of the loader.
      */
     public static function build(array $schema, callable $read): array
     {
@@ -96,11 +94,9 @@ final class ConfigBuilder
      * JSON_HEX_* escapes <, >, &, ' and ", so no stored value can end the script
      * element.
      *
-     * @param array<string, mixed> $config
-     *   The runtime config.
+     * @param array<string, mixed> $config The runtime config.
      *
-     * @return string
-     *   The JSON object.
+     * @return string The JSON object.
      */
     public static function toJson(array $config): string
     {
@@ -118,11 +114,9 @@ final class ConfigBuilder
      * the same site. It drops anything else (tel:, javascript:, //host), so
      * accepting such a value here would store a link that never shows up.
      *
-     * @param string $url
-     *   The link target.
+     * @param string $url The link target.
      *
-     * @return bool
-     *   True for a link that the widget shows.
+     * @return bool True for a link that the widget shows.
      */
     public static function isSafeUrl(string $url): bool
     {
@@ -147,13 +141,10 @@ final class ConfigBuilder
     /**
      * Returns the runtime value of one field.
      *
-     * @param array<string, mixed> $field
-     *   The field from the schema.
-     * @param mixed $raw
-     *   The stored value.
+     * @param array<string, mixed> $field The field from the schema.
+     * @param mixed $raw The stored value.
      *
-     * @return mixed
-     *   The value, or null to leave the widget's own default.
+     * @return mixed The value, or null to leave the widget's own default.
      */
     private static function coerce(array $field, mixed $raw): mixed
     {

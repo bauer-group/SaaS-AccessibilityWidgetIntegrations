@@ -28,6 +28,7 @@ namespace Magento\Framework\Setup\Patch {
 }
 
 namespace {
+    use BauerGroup\AccessibilityWidget\Model\ConfigSchema;
     use BauerGroup\AccessibilityWidget\Setup\Patch\Data\MigrateDefaultShortcut;
     use BauerGroup\AccessibilityWidget\ViewModel\Loader;
     use Magento\Framework\App\Config\ScopeConfigInterface;
@@ -77,6 +78,7 @@ namespace {
 
     $dir = $root . '/packages/shop/magento/BauerGroup_AccessibilityWidget';
     require $dir . '/Model/ConfigBuilder.php';
+    require $dir . '/Model/ConfigSchema.php';
     require $dir . '/ViewModel/Loader.php';
     require $dir . '/Setup/Patch/Data/MigrateDefaultShortcut.php';
 
@@ -116,7 +118,7 @@ namespace {
             }
         };
         (new MigrateDefaultShortcut($setup))->apply();
-        if (!in_array($setup->path, array_column((require $dir . '/config-schema.php')['fields'], 'path'), true)) {
+        if (!in_array($setup->path, array_column(ConfigSchema::SCHEMA['fields'], 'path'), true)) {
             throw new LogicException("No such setting: $setup->path");
         }
 
