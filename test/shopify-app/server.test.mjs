@@ -136,6 +136,17 @@ test('answers 401 to webhooks that are not from Shopify', async () => {
   assert.equal((await webhook(' {}')).status, 401);
 });
 
+test('link checkers that ask with HEAD get the same answer as with GET', async () => {
+  for (const path of ['/', `/?shop=${shop}`, '/privacy', '/health', '/api/setup', '/webhooks']) {
+    const [head, get] = await Promise.all(
+      ['HEAD', 'GET'].map((method) => fetch(base + path, { method })),
+    );
+    assert.equal(head.status, get.status, path);
+    assert.equal(head.headers.get('content-type'), get.headers.get('content-type'), path);
+    assert.equal(await head.text(), '', path);
+  }
+});
+
 test('unknown addresses are not found', async () => {
   for (const path of ['/server/index.mjs', '/constructor', '/webhooks']) {
     assert.equal((await fetch(base + path)).status, 404, path);

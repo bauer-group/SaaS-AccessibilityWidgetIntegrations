@@ -84,7 +84,9 @@ export function createHandler({ apiKey, secret, log = () => {} }) {
   return async (request, response) => {
     try {
       const url = URL.parse(request.url, 'http://localhost');
-      const key = `${request.method} ${url?.pathname}`;
+      // Node leaves the body out of answers to HEAD by itself.
+      const method = request.method === 'HEAD' ? 'GET' : request.method;
+      const key = `${method} ${url?.pathname}`;
       if (!Object.hasOwn(routes, key)) return send(response, 404, 'text/plain', 'Not found');
       await routes[key](request, response, url);
     } catch (error) {
