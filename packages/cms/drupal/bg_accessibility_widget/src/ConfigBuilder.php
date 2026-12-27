@@ -18,10 +18,15 @@ namespace Drupal\bg_accessibility_widget;
 final class ConfigBuilder
 {
     /**
-     * @param array<string, mixed> $schema The plugin's generated config schema.
-     * @param callable(array<string, mixed>): mixed $read Returns the stored value of a field, or null when it was never saved.
+     * Builds the runtime config and the address of the loader.
+     *
+     * @param array<string, mixed> $schema
+     *   The plugin's generated config schema.
+     * @param callable(array<string, mixed>): mixed $read
+     *   Returns the stored value of a field, or null when it was never saved.
      *
      * @return array{config: array<string, mixed>, loader: string}
+     *   The config and the URL of the loader.
      */
     public static function build(array $schema, callable $read): array
     {
@@ -71,23 +76,29 @@ final class ConfigBuilder
 
         $files = $schema['assetFiles'];
         $base = rtrim($assets['base'] !== '' ? $assets['base'] : $schema['cdnBase'], '/');
+        // Without corePath the loader takes the matching core from the CDN and
+        // checks it itself. A stored hash would override that check and block it.
         if ($assets['core'] !== '' || $base !== $schema['cdnBase']) {
             $config['corePath'] = $assets['core'] !== '' ? $assets['core'] : $base . '/' . $files['core'];
             if ($assets['coreIntegrity'] !== '') {
                 $config['coreIntegrity'] = $assets['coreIntegrity'];
             }
         }
-        // Without corePath the loader takes the matching core from the CDN and checks
-        // it itself. A stored hash would override that check and block the core.
 
         return ['config' => $config, 'loader' => $base . '/' . $files['loader']];
     }
 
     /**
-     * JSON for an inline script: JSON_HEX_* escapes <, >, &, ' and ", so no stored
-     * value can end the script element.
+     * Encodes the config as JSON for an inline script.
+     *
+     * JSON_HEX_* escapes <, >, &, ' and ", so no stored value can end the script
+     * element.
      *
      * @param array<string, mixed> $config
+     *   The runtime config.
+     *
+     * @return string
+     *   The JSON object.
      */
     public static function toJson(array $config): string
     {
@@ -99,14 +110,22 @@ final class ConfigBuilder
     }
 
     /**
-     * True for an http, https or mailto URL and for a path, query or fragment on
-     * the same site: the rule the widget applies to links. It drops anything else
-     * (tel:, javascript:, //host), so accepting such a value here would store a
-     * link that never shows up.
+     * Checks whether the widget accepts a link target.
+     *
+     * It accepts an http, https or mailto URL and a path, query or fragment on
+     * the same site. It drops anything else (tel:, javascript:, //host), so
+     * accepting such a value here would store a link that never shows up.
+     *
+     * @param string $url
+     *   The link target.
+     *
+     * @return bool
+     *   True for a link that the widget shows.
      */
     public static function isSafeUrl(string $url): bool
     {
-        // Browsers ignore these characters when they parse a URL, so they must not hide a scheme.
+        // Browsers ignore these characters when they parse a URL, so they must not
+        // hide a scheme.
         $url = preg_replace('/^[\p{Z}\p{Cc}\x{FEFF}]+|[\p{Z}\p{Cc}\x{FEFF}]+$|[\t\n\r]/u', '', $url) ?? '';
 
         if ($url === '' || preg_match('~^[/\\\\]{2}~', $url)) {
@@ -124,9 +143,15 @@ final class ConfigBuilder
     }
 
     /**
-     * The runtime value of one field, or null to leave the widget's own default.
+     * Returns the runtime value of one field.
      *
      * @param array<string, mixed> $field
+     *   The field from the schema.
+     * @param mixed $raw
+     *   The stored value.
+     *
+     * @return mixed
+     *   The value, or null to leave the widget's own default.
      */
     private static function coerce(array $field, mixed $raw): mixed
     {
