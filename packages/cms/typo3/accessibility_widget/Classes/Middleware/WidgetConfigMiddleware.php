@@ -41,14 +41,14 @@ final class WidgetConfigMiddleware implements MiddlewareInterface
             return $response;
         }
 
-        $merged = substr($body, 0, $pos) . $this->buildHtml($nonce) . substr($body, $pos);
+        $merged = substr($body, 0, $pos) . $this->buildHtml($request, $nonce) . substr($body, $pos);
 
         return $response->withBody(
             GeneralUtility::makeInstance(StreamFactory::class)->createStream($merged)
         );
     }
 
-    private function buildHtml(string $nonce): string
+    private function buildHtml(ServerRequestInterface $request, string $nonce): string
     {
         $schema = require dirname(__DIR__, 2) . '/Configuration/config-schema.php';
 
@@ -64,10 +64,24 @@ final class WidgetConfigMiddleware implements MiddlewareInterface
             static fn (array $field): mixed => $conf[$field['key']] ?? null
         );
 
+        $script = 'window.AccessibilityWidgetConfig = ' . ConfigBuilder::toJson($config) . ';';
+        $this->allowByHash($request, $script);
+
         $nonceAttribute = $nonce === '' ? '' : ' nonce="' . htmlspecialchars($nonce, ENT_QUOTES) . '"';
 
-        return '<script' . $nonceAttribute . '>window.AccessibilityWidgetConfig = ' . ConfigBuilder::toJson($config) . ';</script>'
+        return '<script' . $nonceAttribute . '>' . $script . '</script>'
             . '<script src="' . htmlspecialchars($loader, ENT_QUOTES) . '" defer data-aw-loader="1"' . $nonceAttribute . '></script>';
+    }
+
+    /**
+     * Since TYPO3 14.2 a site can allow inline scripts by hash instead of nonce
+     * (csp.yaml: useNonce false, useHash true). TYPO3 builds the header after this
+     * middleware and uses the hash only in that mode. TYPO3 13 has no such collection.
+     */
+    private function allowByHash(ServerRequestInterface $request, string $script): void
+    {
+        $hashes = $request->getAttribute('csp.policyBag')?->directiveHashCollection ?? null;
+        $hashes?->addInlineHash(Directive::ScriptSrcElem, $script);
     }
 
     /**

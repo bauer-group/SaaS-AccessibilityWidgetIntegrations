@@ -68,6 +68,16 @@ namespace TYPO3\CMS\Core\Security\ContentSecurityPolicy {
             return 'test-nonce';
         }
     }
+
+    final class DirectiveHashCollection
+    {
+        public array $inline = [];
+
+        public function addInlineHash(Directive $directive, string $content): void
+        {
+            $this->inline[] = $content;
+        }
+    }
 }
 
 namespace TYPO3\CMS\Install\Attribute {
@@ -116,18 +126,18 @@ namespace {
     require $dir . '/Middleware/WidgetConfigMiddleware.php';
     require $dir . '/Updates/DefaultShortcutUpgradeWizard.php';
 
-    $render = static function (array $stored, ?ConsumableNonce $nonce = null): string {
+    $render = static function (array $stored, ?ConsumableNonce $nonce = null, ?object $policyBag = null): string {
         // Extension Configuration stores every value as a string.
         ExtensionConfiguration::$stored = array_map(
             static fn ($v) => is_bool($v) ? ($v ? '1' : '0') : (string) $v,
             $stored
         );
-        $request = new class ($nonce) implements ServerRequestInterface {
-            public function __construct(public readonly ?ConsumableNonce $nonce) {}
+        $request = new class ($nonce, $policyBag) implements ServerRequestInterface {
+            public function __construct(public readonly ?ConsumableNonce $nonce, private readonly ?object $policyBag) {}
 
-            public function getAttribute(string $name): ?ConsumableNonce
+            public function getAttribute(string $name): ?object
             {
-                return $name === 'nonce' ? $this->nonce : null;
+                return ['nonce' => $this->nonce, 'csp.policyBag' => $this->policyBag][$name] ?? null;
             }
         };
         $handler = new class () implements RequestHandlerInterface {

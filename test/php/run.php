@@ -176,8 +176,17 @@ if ($platform === 'wordpress') {
     $same('only the new plugin has a settings page', ['bauergroup_accessibility_widget_settings_page'], $GLOBALS['actions']['admin_menu']);
 }
 if ($platform === 'typo3') {
-    $html = $render([], new \TYPO3\CMS\Core\Security\ContentSecurityPolicy\ConsumableNonce());
+    $nonce = static fn () => new \TYPO3\CMS\Core\Security\ContentSecurityPolicy\ConsumableNonce();
+    $html = $render([], $nonce());
     $same('CSP: both scripts carry the nonce', 2, substr_count($html, ' nonce="test-nonce"'));
+
+    // TYPO3 14.2+ hands over a collection for the hashes, TYPO3 13 a policy bag without one.
+    $hashes = new \TYPO3\CMS\Core\Security\ContentSecurityPolicy\DirectiveHashCollection();
+    $html = $render(['buttonLabel' => 'Größe </script>'], $nonce(), (object) ['directiveHashCollection' => $hashes]);
+    preg_match('~<script[^>]*>(.+?)</script>~s', $html, $match);
+    $same('CSP: hash of exactly the inline script', [$match[1] ?? null], $hashes->inline);
+    $html = $render([], $nonce(), new \stdClass());
+    $same('CSP without hashes: both scripts carry the nonce', 2, substr_count($html, ' nonce="test-nonce"'));
     $same('no CSP: no nonce', false, str_contains($render([]), 'nonce'));
 }
 if ($platform === 'magento') {
