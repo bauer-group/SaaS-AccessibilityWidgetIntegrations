@@ -216,7 +216,7 @@ function bgaw_render_field(array $field, array $opts): void
             break;
         case 'int':
             // An empty min sets no limit.
-            echo '<input type="number" id="' . esc_attr($id) . '" name="' . esc_attr($name) . '" value="' . esc_attr($value) . '" min="' . esc_attr((string) ($field['min'] ?? '')) . '" class="small-text" />';
+            echo '<input type="number" id="' . esc_attr($id) . '" name="' . esc_attr($name) . '" value="' . esc_attr($value) . '" min="' . esc_attr((string) ($field['min'] ?? '')) . '" />';
             break;
         case 'url':
             // Not type="url": browsers reject a path such as /accessibility there.
