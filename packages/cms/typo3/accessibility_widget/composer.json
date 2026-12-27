@@ -1,7 +1,14 @@
 {
   "name": "bauer-group/accessibility-widget-typo3",
   "type": "typo3-cms-extension",
-  "description": "BAUER GROUP Accessibility Widget für TYPO3 13.",
+  "description": "BAUER GROUP Accessibility Widget - Adds a button with 19 accessibility functions (font size, contrast, read aloud and more) to every page. Loads the hosted widget, settings in the backend.",
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "barrierefreiheit",
+    "wcag"
+  ],
+  "homepage": "https://accessibility-integration.widget.professional-hosting.com/",
   "license": "GPL-2.0-or-later",
   "authors": [
     {
@@ -9,10 +16,15 @@
       "email": "info@ge.bauer-group.com"
     }
   ],
+  "support": {
+    "issues": "https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/issues",
+    "source": "https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations",
+    "docs": "https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/packages/cms/typo3/accessibility_widget/README.md"
+  },
   "require": {
     "php": "^8.2",
-    "typo3/cms-core": "^13.0",
-    "typo3/cms-install": "^13.0"
+    "typo3/cms-core": "^13.4 || ^14.3",
+    "typo3/cms-install": "^13.4 || ^14.3"
   },
   "extra": {
     "typo3/cms": {
