@@ -1,5 +1,17 @@
 # Änderungsverlauf
 
+## 3.5.0
+
+- Neue Einstellung „Widget anzeigen“: schaltet das Widget aus, auch für einzelne Verkaufskanäle. Nach dem Update bleibt es eingeschaltet.
+- Die Optionen von „Position“ und „Methode der Schriftvergrößerung“ haben jetzt verständliche Namen. Ihre Auswahl bleibt erhalten.
+- Geänderte Einstellungen erscheinen sofort im Shop, auch auf zwischengespeicherten Seiten.
+- Die Schaltfläche verdeckt keine Schaltflächen des Cookie-Hinweises und des Shopware-Knopfs „Zurück zum Seitenanfang“ mehr.
+- Wird das Plugin samt Daten deinstalliert, bleibt keine seiner Einstellungen im Shop zurück.
+
+## 3.4.0
+
+- Keine Änderungen an diesem Plugin; die Version entspricht der der anderen Integrationen.
+
 ## 3.3.0
 
 - Das Plugin heißt jetzt BAUERGROUPAccessibilityWidget, wie im Shopware Store. Shopware behandelt es als neues Plugin: installieren, dann das alte deinstallieren. Die Einstellungen werden übernommen.

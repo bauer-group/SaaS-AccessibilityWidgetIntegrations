@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.5.0
+
+- New setting “Show the widget”: switches the widget off, also for single sales channels. After the update it stays on.
+- The options of “Position” and “Font size method” now have readable names. Your choice is kept.
+- Changed settings show up in the shop at once, also in cached pages.
+- The button no longer covers buttons of the cookie notice and Shopware's “back to top” button.
+- If you uninstall the plugin and delete its data, none of its settings stay in the shop.
+
+## 3.4.0
+
+- No changes to this plugin; the version matches the other integrations.
+
 ## 3.3.0
 
 - The plugin is now called BAUERGROUPAccessibilityWidget, the name it gets in the Shopware Store. Shopware treats it as a new plugin: install it, then uninstall the old one. The settings are taken over.

@@ -1,0 +1,150 @@
+# Listing in the Shopware Store. `shopware-cli account producer extension info push <this folder>`
+# sends it; that goes live at once and replaces all pictures. Name and short description come from
+# composer.json. German and English must say the same.
+compatibility_date: '2026-12-27'
+
+store:
+  type: extension
+  default_locale: en_GB
+  localizations: [de_DE, en_GB]
+  availabilities: [German, International]
+  automatic_bugfix_version_compatibility: true
+  icon: src/Resources/config/plugin.png
+
+  # At most 50 characters.
+  meta_title:
+    en: Accessibility panel for your online store
+    de: Barrierefreiheits-Panel für Ihren Onlineshop
+  # At most 185 characters.
+  meta_description:
+    en: Visitors adapt text size, contrast, spacing and more to their needs. Color, position, language and features can be set for each sales channel.
+    de: Besucher passen Schriftgröße, Kontrast, Abstände und mehr an ihre Bedürfnisse an. Farbe, Position, Sprache und Funktionen sind je Verkaufskanal einstellbar.
+
+  description:
+    en: file:store/description.en.html
+    de: file:store/description.de.html
+  installation_manual:
+    en: file:store/manual.en.html
+    de: file:store/manual.de.html
+
+  # At most 5 per language.
+  tags:
+    en: [accessibility, text size, contrast, reading aloud, usability]
+    de: [Barrierefreiheit, Schriftgröße, Kontrast, Vorlesen, Bedienbarkeit]
+
+  # At most 5 per language.
+  highlights:
+    en:
+      - 19 features for reading, seeing and operating the shop
+      - Works right after switching on, without changes to the theme
+      - Can be set separately for each sales channel
+      - Panel in 39 languages, settings in English and German
+      - No cookies, no tracking
+    de:
+      - 19 Funktionen zum Lesen, Sehen und Bedienen des Shops
+      - Funktioniert gleich nach dem Einschalten, ohne Änderungen am Theme
+      - Für jeden Verkaufskanal getrennt einstellbar
+      - Panel in 39 Sprachen, Einstellungen auf Deutsch und Englisch
+      - Keine Cookies, kein Tracking
+
+  # At most 15 per language.
+  features:
+    en:
+      - Font size, line height, letter spacing and text spacing
+      - Contrast, saturation, grayscale and inverted colors
+      - Readable font and left-aligned text
+      - Highlighted links, focus outline and large cursor
+      - Reading aloud, reading mask and reading guide
+      - Navigation by headings and page areas
+      - Pause animations and hide images
+      - Profiles that switch on several matching features at once
+      - Each feature can be hidden or switched on from the start
+      - Color, position, distance to the edge and keyboard shortcut can be set
+      - Links to your accessibility statement and to a page for reporting barriers
+      - Links to your pages in easy read and sign language
+      - Can be switched off for single sales channels
+      - The files of the panel can be hosted on your own server
+    de:
+      - Schriftgröße, Zeilenhöhe, Buchstabenabstand und Textabstände
+      - Kontrast, Sättigung, Graustufen und invertierte Farben
+      - Lesefreundliche Schrift und linksbündiger Text
+      - Hervorgehobene Links, Fokus-Umrandung und großer Mauszeiger
+      - Vorlesen, Lesemaske und Leselineal
+      - Navigation über Überschriften und Seitenbereiche
+      - Animationen pausieren und Bilder ausblenden
+      - Profile, die mehrere passende Funktionen auf einmal einschalten
+      - Jede Funktion lässt sich ausblenden oder von Anfang an einschalten
+      - Farbe, Position, Abstand zum Rand und Tastenkürzel einstellbar
+      - Links zu Ihrer Erklärung zur Barrierefreiheit und zu einer Seite zum Melden von Barrieren
+      - Links zu Ihren Seiten in Leichter Sprache und Gebärdensprache
+      - Für einzelne Verkaufskanäle ausschaltbar
+      - Dateien des Panels auch auf dem eigenen Server möglich
+
+  faq:
+    en:
+      - question: Does the panel make my shop legally compliant?
+        answer: No. It gives visitors more ways to adapt the shop, but it does not replace an accessible theme and accessible content.
+        position: 1
+      - question: Which data does the external server receive?
+        answer: The browser loads the files of the panel from widgets.professional-hosting.com. The server sees the IP address of the visitor. The choices in the panel stay in the browser.
+        position: 2
+      - question: Does the extension set cookies?
+        answer: No. When a visitor changes a setting in the panel, the browser keeps it in its local storage. Before that, the panel stores nothing.
+        position: 3
+      - question: Can I load the panel from my own server?
+        answer: Yes. Host the files yourself and enter their address in the settings under “Advanced / self-hosting”.
+        position: 4
+      - question: Can I hide the “Powered by” line?
+        answer: Yes, in the settings under “Behavior”.
+        position: 5
+    de:
+      - question: Macht das Panel meinen Shop rechtskonform?
+        answer: Nein. Es gibt Besuchern mehr Möglichkeiten, den Shop anzupassen, ersetzt aber kein barrierefreies Theme und keine barrierefreien Inhalte.
+        position: 1
+      - question: Welche Daten erhält der externe Server?
+        answer: Der Browser lädt die Dateien des Panels von widgets.professional-hosting.com. Der Server sieht dabei die IP-Adresse des Besuchers. Die Auswahl im Panel bleibt im Browser.
+        position: 2
+      - question: Setzt die Erweiterung Cookies?
+        answer: Nein. Stellt ein Besucher im Panel etwas ein, merkt sich der Browser das in seinem lokalen Speicher. Vorher speichert das Panel nichts.
+        position: 3
+      - question: Kann ich das Panel von meinem eigenen Server laden?
+        answer: Ja. Hosten Sie die Dateien selbst und tragen Sie ihre Adresse in den Einstellungen unter „Erweitert / Self-Hosting“ ein.
+        position: 4
+      - question: Kann ich die Zeile „Powered by“ ausblenden?
+        answer: Ja, in den Einstellungen unter „Verhalten“.
+        position: 5
+
+  # 1920 x 1080 px, at most 1 MB, one language per picture. The preview is the picture in the search.
+  images:
+    - file: store/images/en/1_panel.png
+      position: 1
+      activate: { de: false, en: true }
+      preview: { de: false, en: true }
+    - file: store/images/en/2_features.png
+      position: 2
+      activate: { de: false, en: true }
+      preview: { de: false, en: false }
+    - file: store/images/en/3_admin.png
+      position: 3
+      activate: { de: false, en: true }
+      preview: { de: false, en: false }
+    - file: store/images/en/4_mobile.png
+      position: 4
+      activate: { de: false, en: true }
+      preview: { de: false, en: false }
+    - file: store/images/de/1_panel.png
+      position: 1
+      activate: { de: true, en: false }
+      preview: { de: true, en: false }
+    - file: store/images/de/2_features.png
+      position: 2
+      activate: { de: true, en: false }
+      preview: { de: false, en: false }
+    - file: store/images/de/3_admin.png
+      position: 3
+      activate: { de: true, en: false }
+      preview: { de: false, en: false }
+    - file: store/images/de/4_mobile.png
+      position: 4
+      activate: { de: true, en: false }
+      preview: { de: false, en: false }

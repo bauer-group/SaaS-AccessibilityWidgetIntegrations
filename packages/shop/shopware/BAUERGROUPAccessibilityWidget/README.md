@@ -2,7 +2,7 @@
 
 <a id="english"></a>
 
-> Shopware 6 plugin that loads the BAUER GROUP Accessibility Widget (BFSG / EN 301 549 / WCAG 2.2 AA).
+> Shopware 6 plugin that adds the BAUER GROUP accessibility panel to your storefront.
 
 **🇬🇧 English** · [🇩🇪 Deutsch](#-deutsch)
 
@@ -28,7 +28,7 @@ bin/console cache:clear
 
 ## Configuration
 
-**Settings → System → Plugins → BAUER GROUP Accessibility Widget.** Every option is exposed, grouped into cards (**Appearance / Behavior / Content / Features / Advanced**) with native **bilingual (EN + DE)** labels — position, offset, colour, locale, the 19 accessibility features, behaviour, the panel links (accessibility statement, feedback, easy read, sign language) and advanced self-hosting. Full option list: **[configuration reference](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
+**Extensions → My extensions → BAUER GROUP Accessibility Widget → Configure.** At the top, choose all sales channels or a single one; the widget can also be switched off for single sales channels. Every option is exposed, grouped into cards (**Appearance / Behavior / Content / Features / Advanced**) with native **bilingual (EN + DE)** labels — position, offset, colour, locale, the 19 accessibility features, behaviour, the panel links (accessibility statement, feedback, easy read, sign language) and advanced self-hosting. Full option list: **[configuration reference](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
 
 ## JavaScript optimizers
 
@@ -53,7 +53,7 @@ MIT · © 2026 BAUER GROUP — the widget loaded at runtime is separately licens
 
 ## 🇩🇪 Deutsch
 
-> Shopware-6-Plugin, das das BAUER GROUP Accessibility Widget lädt (BFSG / EN 301 549 / WCAG 2.2 AA).
+> Shopware-6-Plugin, das den Shop um das Barrierefreiheits-Panel der BAUER GROUP ergänzt.
 
 [🇬🇧 English](#english) · **🇩🇪 Deutsch**
 
@@ -79,7 +79,7 @@ bin/console cache:clear
 
 ### Konfiguration
 
-**Einstellungen → System → Plugins → BAUER GROUP Accessibility Widget.** Jede Option ist verfügbar, gruppiert in Karten (**Darstellung / Verhalten / Inhalt / Funktionen / Erweitert**) mit nativen **zweisprachigen (EN + DE)** Labels — Position, Abstand, Farbe, Sprache, die 19 Barrierefreiheits-Funktionen, Verhalten, die Links im Panel (Barrierefreiheitserklärung, Feedback, Leichte Sprache, Gebärdensprache) und erweitertes Self-Hosting. Komplette Optionsliste: **[Konfigurations-Referenz](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
+**Erweiterungen → Meine Erweiterungen → BAUER GROUP Barrierefreiheits-Widget → Konfigurieren.** Oben alle Verkaufskanäle oder einen einzelnen wählen; das Widget lässt sich auch für einzelne Verkaufskanäle ausschalten. Jede Option ist verfügbar, gruppiert in Karten (**Darstellung / Verhalten / Inhalt / Funktionen / Erweitert**) mit nativen **zweisprachigen (EN + DE)** Labels — Position, Abstand, Farbe, Sprache, die 19 Barrierefreiheits-Funktionen, Verhalten, die Links im Panel (Barrierefreiheitserklärung, Feedback, Leichte Sprache, Gebärdensprache) und erweitertes Self-Hosting. Komplette Optionsliste: **[Konfigurations-Referenz](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/docs/configuration.md)**.
 
 ### JavaScript-Optimierung
 

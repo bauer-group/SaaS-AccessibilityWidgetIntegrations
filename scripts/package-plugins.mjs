@@ -90,6 +90,8 @@ const PLUGINS = [
     src: 'packages/shop/shopware/BAUERGROUPAccessibilityWidget',
     folder: 'BAUERGROUPAccessibilityWidget',
     out: `shopware-accessibility-widget-${version}`,
+    // Material for the listing; the store rejects files that the plugin does not use.
+    exclude: ['.config', 'store'],
     rewrite: ['composer.json', withVersion],
   },
   {
