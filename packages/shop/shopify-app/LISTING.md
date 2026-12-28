@@ -10,7 +10,7 @@ Only the owner can fill these fields. Apart from them, only the pictures and the
 | ------------------------------- | -------------------------------------------------------------------------------------------- |
 | App submission contact, e-mail  | **OPEN.** Shopify writes there during the review; allow mail from `noreply@shopify.com`      |
 | API contact, e-mail             | **OPEN.** Must not contain the word “Shopify”                                                |
-| Emergency developer contact     | **OPEN.** E-mail and phone number, entered in the settings of the Partner account            |
+| Emergency developer contact     | Phone +995 32 250 12 20 (office in Georgia); e-mail **OPEN.** Entered in the Partner account |
 | Link to the screencast          | **OPEN.** See [Screencast for the review](#screencast-for-the-review)                        |
 | Demo store URL (recommended)    | **OPEN.** Home page of the development store; its password page does not appear on this link |
 | Help page or FAQ (optional)     | **OPEN.** A page of its own, no landing page                                                 |

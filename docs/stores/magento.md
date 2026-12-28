@@ -8,8 +8,8 @@ Module: `BAUERGROUP_AccessibilityWidget`, package `bauer-group/accessibility-wid
 
 ## Settle these points first
 
-- **Licence:** the Development Terms (section 19) forbid copyleft code in extensions. The module is MIT, but it loads the widget, which is AGPL-3.0-only or commercial. Ask Marketplace support or a lawyer.
-- **Fee:** the Master Terms (section 3) ask for 15 percent of the revenue from an external service that is offered with an extension. This matters if we sell commercial licences of the widget.
+- **Licence:** the Development Terms (section 19) forbid copyleft code in extensions. The module is MIT and contains no code of the widget. BAUER GROUP holds the rights to the widget, has the right to relicense outside contributions through the CLA, and is therefore not bound to the AGPL when it provides the widget itself. If the reviewer asks, answer with this.
+- **Fee:** the Master Terms (section 3) ask for 15 percent of the revenue from an external service that is offered with an extension. The extension and the service are free, so nothing is due. Check this again if we sell something with it.
 - **Own terms and privacy policy** for the extension are required (section 7). The privacy policy must name `widgets.professional-hosting.com`.
 
 ## First listing
@@ -49,8 +49,8 @@ Modul: `BAUERGROUP_AccessibilityWidget`, Paket `bauer-group/accessibility-widget
 
 ### Zuerst klären
 
-- **Lizenz:** Die Development Terms (Abschnitt 19) verbieten Copyleft-Code in Erweiterungen. Das Modul ist MIT, lädt aber das Widget, das unter AGPL-3.0-only oder kommerziell lizenziert ist. Den Marketplace-Support oder einen Anwalt fragen.
-- **Gebühr:** Die Master Terms (Abschnitt 3) verlangen 15 Prozent des Umsatzes mit einem externen Dienst, der mit einer Erweiterung angeboten wird. Das ist wichtig, wenn wir kommerzielle Lizenzen des Widgets verkaufen.
+- **Lizenz:** Die Development Terms (Abschnitt 19) verbieten Copyleft-Code in Erweiterungen. Das Modul ist MIT und enthält keinen Code des Widgets. BAUER GROUP hält die Rechte am Widget, darf fremde Beiträge dank CLA auch anders lizenzieren und ist deshalb nicht an die AGPL gebunden, wenn sie das Widget selbst bereitstellt. Bei einer Rückfrage so antworten.
+- **Gebühr:** Die Master Terms (Abschnitt 3) verlangen 15 Prozent des Umsatzes mit einem externen Dienst, der mit einer Erweiterung angeboten wird. Erweiterung und Dienst sind kostenlos, also fällt nichts an. Neu prüfen, falls wir damit etwas verkaufen.
 - **Eigene Nutzungsbedingungen und Datenschutzerklärung** für die Erweiterung sind Pflicht (Abschnitt 7). Die Datenschutzerklärung muss `widgets.professional-hosting.com` nennen.
 
 ### Zum ersten Mal einstellen

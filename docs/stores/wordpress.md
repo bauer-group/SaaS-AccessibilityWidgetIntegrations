@@ -13,7 +13,7 @@ Slug: `bauergroup-accessibility-widget`. All texts come from the plugin itself, 
 3. **Submit** it at <https://wordpress.org/plugins/developers/add/>. Check that the page shows the slug above. It can be changed once before the review starts, and never after the approval.
 4. **Answer the review** in the same e-mail thread. Likely questions:
    - _Script from a CDN:_ guideline 8 allows it for a hosted service. The section "External services" in `readme.txt` describes ours.
-   - _"Powered by":_ the hosted service prints this line, not the plugin, and the settings can hide it. If the reviewer objects, change the default of `hidePoweredBy` for WordPress.
+   - _"Powered by":_ the hosted service prints this line, not the plugin, and the settings can hide it. It stays on by default (decision of the owner), even if the store rejects the plugin for it. The plugin is then still available from GitHub.
    - _Other accessibility plugins:_ the first list in the description names the differences.
 
 ## Switching on the automatic updates
@@ -49,7 +49,7 @@ Slug: `bauergroup-accessibility-widget`. Alle Texte kommen aus dem Plugin selbst
 3. **Einreichen** unter <https://wordpress.org/plugins/developers/add/>. Prüfen, ob dort der Slug von oben steht. Er lässt sich einmal ändern, bevor die Prüfung beginnt, und nach der Freigabe nie mehr.
 4. **Rückfragen** im selben E-Mail-Verlauf beantworten. Wahrscheinlich sind:
    - _Skript von einem CDN:_ Richtlinie 8 erlaubt das für einen gehosteten Dienst. Der Abschnitt „External services“ in `readme.txt` beschreibt unseren.
-   - _„Powered by“:_ Die Zeile zeigt der gehostete Dienst an, nicht das Plugin, und die Einstellungen können sie ausblenden. Bei einem Einwand die Voreinstellung von `hidePoweredBy` für WordPress ändern.
+   - _„Powered by“:_ Die Zeile zeigt der gehostete Dienst an, nicht das Plugin, und die Einstellungen können sie ausblenden. Sie bleibt standardmäßig an (Entscheidung des Eigentümers), auch wenn der Store das Plugin deshalb ablehnt. Das Plugin gibt es dann weiter über GitHub.
    - _Andere Plugins für Barrierefreiheit:_ Die erste Liste der Beschreibung nennt die Unterschiede.
 
 ### Automatische Updates einschalten
