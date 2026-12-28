@@ -318,6 +318,7 @@ export const I18N = {
     footer_source_integrations: 'Integrations repo',
     footer_legal_title: 'Legal',
     footer_impressum: 'Legal notice',
+    footer_privacy: 'Privacy',
     footer_statement: 'Accessibility statement',
     footer_license:
       'MIT licensed — the Drupal module and the TYPO3 extension are GPL-2.0-or-later. The Accessibility Widget loaded at runtime is a separate work (AGPL-3.0-only or commercial).',
@@ -372,6 +373,7 @@ export const I18N = {
     footer_source_integrations: 'Integrations-Repo',
     footer_legal_title: 'Rechtliches',
     footer_impressum: 'Impressum',
+    footer_privacy: 'Datenschutz',
     footer_statement: 'Barrierefreiheitserklärung',
     footer_license:
       'MIT-lizenziert — das Drupal-Modul und die TYPO3-Extension GPL-2.0-or-later. Das zur Laufzeit geladene Accessibility Widget ist ein separates Werk (AGPL-3.0-only oder kommerziell).',

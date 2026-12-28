@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 export const EMBED_HANDLE = 'accessibility-panel';
 const APP = 'BAUER GROUP Accessibility';
 const SUPPORT = 'info@ge.bauer-group.com';
+const DATA_PROTECTION = 'dpo@ge.bauer-group.com';
 const ADDRESS = 'BAUER GROUP, 3 Ana Politkovskaia Street, Building 6, 0186 Tbilisi';
 const CDN = 'widgets.professional-hosting.com';
 const WIDGET_PRIVACY =
@@ -139,7 +140,7 @@ export function privacyPage(lang) {
     `<h1>${t.title}</h1>
       <p>${fill(t.scope, { app: APP })}</p>
       <h2>${t.responsible}</h2>
-      <p>${ADDRESS}, ${t.country}, <a href="mailto:${SUPPORT}">${SUPPORT}</a></p>
+      <p>${ADDRESS}, ${t.country}, <a href="mailto:${DATA_PROTECTION}">${DATA_PROTECTION}</a></p>
       <h2>${t.merchants}</h2>
       <p>${t.merchantsServer}</p>
       <p>${t.merchantsSettings}</p>

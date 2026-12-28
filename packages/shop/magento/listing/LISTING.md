@@ -85,7 +85,7 @@ In this order; the first one is the main picture.
 
 ### Long description
 
-Use the buttons of the editor for headings, lists and links. **Owner:** replace `OWNER-PRIVACY-PAGE` with the address of the published privacy policy.
+Use the buttons of the editor for headings, lists and links.
 
 > **[BAUER GROUP](https://accessibility.widget.professional-hosting.com)** develops the Accessibility Widget and runs the service that delivers it.
 >
@@ -114,7 +114,7 @@ Use the buttons of the editor for headings, lists and links. **Owner:** replace 
 >
 > #### Support and Terms
 >
-> Write to info@ge.bauer-group.com. The extension is available under the [MIT License](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/LICENSE). Read the [privacy policy](https://OWNER-PRIVACY-PAGE).
+> Write to info@ge.bauer-group.com. The extension is available under the [MIT License](https://github.com/bauer-group/SaaS-AccessibilityWidgetIntegrations/blob/main/LICENSE). Read the [privacy policy](https://accessibility-integration.widget.professional-hosting.com/datenschutz.html).
 
 ## 5. Company profile
 
@@ -123,23 +123,9 @@ Use the buttons of the editor for headings, lists and links. **Owner:** replace 
 | Vendor name                                                       | `bauer-group`. It must equal the first part of the package name and cannot be changed after the first sale                |
 | Support e-mail                                                    | info@ge.bauer-group.com                                                                                                   |
 | Company address on the web                                        | <https://accessibility.widget.professional-hosting.com>                                                                   |
-| Privacy policy                                                    | **Owner:** public page with the text below                                                                                |
+| Privacy policy                                                    | <https://accessibility-integration.widget.professional-hosting.com/datenschutz.html>                                      |
 | Bio                                                               | BAUER GROUP develops software for websites and shops. The Accessibility Widget lets visitors adapt a page to their needs. |
 | Logo, address, PayPal e-mail, tax form, trader details for the EU | **Owner**                                                                                                                 |
-
-### Privacy policy (draft)
-
-**Owner:** check it legally and publish it, for example on the page of the integrations.
-
-> This notice covers the extension Accessibility Widget for Magento Open Source.
->
-> Responsible: BAUER GROUP, 3 Ana Politkovskaia Street, Building 6, 0186 Tbilisi, Georgia, info@ge.bauer-group.com
->
-> **Merchants.** The settings of the extension are stored in the database of your store. The extension sends us no data about your store, your customers, orders or products.
->
-> **Visitors of your store.** The visitor's browser loads the panel from widgets.professional-hosting.com, which is served via Cloudflare. As with every web request, the IP address, the time, the requested file and the browser type are transmitted. The panel sets no cookies and does no tracking. The visitor's settings stay in the localStorage of their own browser.
->
-> **Reading aloud.** This function uses the voices of the browser. If the device has no voice for the language of the page, the browser may send the text to its own vendor.
 
 ## 6. Notes for the tester
 

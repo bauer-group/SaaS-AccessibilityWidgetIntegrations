@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Datenschutz / Privacy — Accessibility Widget Integrations</title>
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+
+    <!-- Honour the theme chosen on the main page, before first paint. -->
+    <script>
+      try {
+        const s = localStorage.getItem('theme');
+        if (s === 'light' || s === 'dark') document.documentElement.dataset.theme = s;
+        else if (matchMedia('(prefers-color-scheme: light)').matches)
+          document.documentElement.dataset.theme = 'light';
+      } catch {
+        /* ignore */
+      }
+    </script>
+    <link rel="stylesheet" href="./assets/styles.css" />
+
+    <script>
+      window.AccessibilityWidgetConfig = {
+        locale: 'auto',
+        fallbackLocale: 'de',
+        position: 'bottom-right',
+        primaryColor: '#0058a3',
+        statementUrl: '/barrierefreiheit.html',
+        feedbackUrl: '/barrierefreiheit.html#feedback',
+        easyLanguageUrl: '/leichte-sprache.html',
+        signLanguageUrl: '/gebaerdensprache.html',
+        hideOnPrint: true,
+      };
+    </script>
+    <script
+      src="https://widgets.professional-hosting.com/accessibility-widget/v2/accessibility-widget-loader.min.js"
+      defer
+    ></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Zum Inhalt springen / Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="./" aria-label="Accessibility Widget Integrations — Startseite">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="-4 -4 32 32" width="28" height="28">
+              <rect x="-4" y="-4" width="32" height="32" rx="7" fill="var(--accent)" />
+              <g
+                fill="none"
+                stroke="#fff"
+                stroke-width="2.25"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="16" cy="4" r="1" />
+                <path d="m18 19 1-7-6 1" />
+                <path d="m5 8 3-3 5.5 3-2.36 3.5" />
+                <path d="M4.24 14.5a5 5 0 0 0 6.88 6" />
+                <path d="M13.76 17.5a5 5 0 0 0-6.88-6" />
+              </g>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>Accessibility Widget</strong>
+            <small>Integrations</small>
+          </span>
+        </a>
+      </div>
+    </header>
+
+    <main id="main" class="legal">
+      <div class="wrap">
+        <a class="back" href="./">← Zurück zur Übersicht / Back to overview</a>
+        <article class="legal-doc">
+          <div class="lang-block">
+            <span class="lang-tag">Deutsch</span>
+            <h1>Datenschutz der Erweiterungen „Accessibility Widget“</h1>
+            <h2>Verantwortlich</h2>
+            <address>
+              <strong>BAUER GROUP</strong><br />
+              3 Ana Politkovskaia Street<br />
+              Building 6<br />
+              0186 Tbilisi<br />
+              Georgien<br /><br />
+              Telefon: <a href="tel:+995322501220">+995 32 250 12 20</a><br />
+              Datenschutz: <a href="mailto:dpo@ge.bauer-group.com">dpo@ge.bauer-group.com</a>
+            </address>
+            <h2>Betreiber von Websites und Shops</h2>
+            <p>
+              Die Einstellungen der Erweiterung bleiben in Ihrem eigenen System. Die Erweiterung
+              sendet uns keine Daten über Sie, Ihre Kunden oder Bestellungen. Für die Shopify-App
+              gelten zusätzlich die Hinweise in der App.
+            </p>
+            <h2>Besucher</h2>
+            <p>
+              Der Browser lädt das Panel von widgets.professional-hosting.com, ausgeliefert über
+              Cloudflare. Dabei werden IP-Adresse, Uhrzeit, abgerufene Datei und Browsertyp
+              übertragen. Das ist nötig, um das Panel auszuliefern (berechtigtes Interesse, Art. 6
+              Abs. 1 f DSGVO). Wie lange Cloudflare diese Daten speichert, legt Cloudflare fest; wir
+              haben darauf keinen Einfluss. Einzelheiten stehen in der
+              <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener" target="_blank"
+                >Datenschutzerklärung von Cloudflare</a
+              >.
+            </p>
+            <p>
+              Das Panel setzt keine Cookies und betreibt kein Tracking. Die Einstellungen der
+              Besucher bleiben in deren Browser.
+            </p>
+            <h2>Vorlesen</h2>
+            <p>
+              Hat das Gerät keine passende Stimme, kann der Browser den Text an seinen Hersteller
+              senden.
+            </p>
+            <h2>Ihre Rechte</h2>
+            <p>
+              Sie können Auskunft, Berichtigung, Löschung und Einschränkung verlangen, der
+              Verarbeitung widersprechen und sich bei einer Aufsichtsbehörde beschweren.
+            </p>
+          </div>
+
+          <div class="lang-block" lang="en">
+            <span class="lang-tag">English</span>
+            <h1>Privacy of the “Accessibility Widget” extensions</h1>
+            <h2>Responsible</h2>
+            <address>
+              <strong>BAUER GROUP</strong><br />
+              3 Ana Politkovskaia Street<br />
+              Building 6<br />
+              0186 Tbilisi<br />
+              Georgia<br /><br />
+              Phone: <a href="tel:+995322501220">+995 32 250 12 20</a><br />
+              Data protection: <a href="mailto:dpo@ge.bauer-group.com">dpo@ge.bauer-group.com</a>
+            </address>
+            <h2>Operators of websites and stores</h2>
+            <p>
+              The settings of the extension stay in your own system. The extension sends us no data
+              about you, your customers or orders. For the Shopify app, the notice inside the app
+              applies as well.
+            </p>
+            <h2>Visitors</h2>
+            <p>
+              The browser loads the panel from widgets.professional-hosting.com, which is served via
+              Cloudflare. This transmits the IP address, the time, the requested file and the
+              browser type. It is needed to deliver the panel (legitimate interest, Art. 6(1)(f)
+              GDPR). Cloudflare decides how long it stores this data; we have no influence on that.
+              Details are in the
+              <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener" target="_blank"
+                >privacy policy of Cloudflare</a
+              >.
+            </p>
+            <p>
+              The panel sets no cookies and does no tracking. The visitor's settings stay in their
+              own browser.
+            </p>
+            <h2>Read aloud</h2>
+            <p>
+              If the device has no suitable voice, the browser may send the text to its own vendor.
+            </p>
+            <h2>Your rights</h2>
+            <p>
+              You can ask for access, correction, deletion and restriction, object to the processing
+              and complain to a supervisory authority.
+            </p>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <strong>BAUER GROUP</strong>
+          <span>Today, Tomorrow, Together</span>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-h">Rechtliches / Legal</h2>
+          <nav class="footer-links" aria-label="Legal">
+            <a href="./impressum.html">Impressum / Legal notice</a>
+            <a href="./datenschutz.html">Datenschutz / Privacy</a>
+            <a href="./barrierefreiheit.html"
+              >Barrierefreiheitserklärung / Accessibility statement</a
+            >
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
