@@ -4,17 +4,17 @@ Everything for the submission form, field by field. The listing may not contain 
 
 ## Before the submission
 
-Only the owner can fill these fields. Apart from them, only the pictures and the screencast from the development store are missing, see [Pictures](#pictures).
+Only the owner can fill the fields marked **OPEN**. Apart from them, only the pictures and the screencast from the development store are missing, see [Pictures](#pictures).
 
-| Field                           | Value                                                                                        |
-| ------------------------------- | -------------------------------------------------------------------------------------------- |
-| App submission contact, e-mail  | **OPEN.** Shopify writes there during the review; allow mail from `noreply@shopify.com`      |
-| API contact, e-mail             | **OPEN.** Must not contain the word “Shopify”                                                |
-| Emergency developer contact     | Phone +995 32 250 12 20 (office in Georgia); e-mail **OPEN.** Entered in the Partner account |
-| Link to the screencast          | **OPEN.** See [Screencast for the review](#screencast-for-the-review)                        |
-| Demo store URL (recommended)    | **OPEN.** Home page of the development store; its password page does not appear on this link |
-| Help page or FAQ (optional)     | **OPEN.** A page of its own, no landing page                                                 |
-| Terms of Service URL (optional) | **OPEN.** Appears in the install dialog                                                      |
+| Field                           | Value                                                                                                  |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| App submission contact, e-mail  | info@ge.bauer-group.com. Shopify writes there during the review; allow mail from `noreply@shopify.com` |
+| API contact, e-mail             | info@ge.bauer-group.com. Must not contain the word “Shopify”                                           |
+| Emergency developer contact     | Phone +995 32 250 12 20 (office in Georgia), info@ge.bauer-group.com. Entered in the Partner account   |
+| Link to the screencast          | **OPEN.** See [Screencast for the review](#screencast-for-the-review)                                  |
+| Demo store URL (recommended)    | **OPEN.** Home page of the development store; its password page does not appear on this link           |
+| Help page or FAQ (optional)     | **OPEN.** A page of its own, no landing page                                                           |
+| Terms of Service URL (optional) | **OPEN.** Appears in the install dialog                                                                |
 
 ## Basics
 
