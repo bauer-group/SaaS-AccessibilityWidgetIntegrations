@@ -31,6 +31,7 @@
     "country": "Gürcistan",
     "merchants": "Mağaza sahipleri",
     "merchantsServer": "Uygulama, mağaza verilerine erişim istemez. Uygulamayı Shopify yöneticisinde açtığınızda sunucumuz mağazanızın adresini, Shopify’dan gelen kısa süreli bir oturum açma belirtecini, IP adresinizi ve tarayıcı türünüzü alır. Bu bilgileri sayfayı göstermek için kullanır ve bir veritabanında saklamaz.",
+    "merchantsContact": "Shopify, uygulamayı yükleyen mağazaların adını, adresini ve iletişim bilgilerini bize gösterir. Bunları reklam için değil, yalnızca hatalar ve güvenlik sorunları konusunda uyarmak için kullanırız.",
     "merchantsSettings": "Panel ayarlarınız temanızın bir parçasıdır ve Shopify’da kalır. Uygulamayı kaldırdığınızda panel de mağazanızdan kalkar.",
     "visitors": "Mağazanızın ziyaretçileri",
     "visitorsLoad": "Ziyaretçinin tarayıcısı paneli, Cloudflare üzerinden sunulan {cdn} adresinden yükler. Her web isteğinde olduğu gibi IP adresi, saat, istenen dosya ve tarayıcı türü iletilir. Panel çerez kullanmaz ve izleme yapmaz. Ziyaretçinin ayarları kendi tarayıcısında kalır.",

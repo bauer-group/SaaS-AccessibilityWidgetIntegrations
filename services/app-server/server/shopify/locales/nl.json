@@ -31,6 +31,7 @@
     "country": "Georgië",
     "merchants": "Winkeliers",
     "merchantsServer": "De app vraagt geen toegang tot winkelgegevens. Wanneer je de app in het Shopify-beheercentrum opent, ontvangt onze server het adres van je winkel, een kort geldig aanmeldtoken van Shopify, je IP-adres en je browsertype. De server gebruikt deze gegevens om de pagina te tonen en slaat ze niet op in een database.",
+    "merchantsContact": "Shopify toont ons de naam, het adres en de contactgegevens van de winkels die de app hebben geïnstalleerd. We gebruiken deze alleen om te waarschuwen voor fouten en beveiligingsproblemen, niet voor reclame.",
     "merchantsSettings": "Je instellingen voor het paneel horen bij je thema en blijven bij Shopify. Als je de app verwijdert, verdwijnt het paneel uit je winkel.",
     "visitors": "Bezoekers van je winkel",
     "visitorsLoad": "De browser van de bezoeker laadt het paneel van {cdn}, dat via Cloudflare wordt geleverd. Zoals bij elk webverzoek worden daarbij het IP-adres, het tijdstip, het opgevraagde bestand en het browsertype verzonden. Het paneel plaatst geen cookies en volgt bezoekers niet. De instellingen van de bezoeker blijven in de eigen browser.",

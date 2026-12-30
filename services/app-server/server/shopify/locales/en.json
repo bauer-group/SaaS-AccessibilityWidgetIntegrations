@@ -31,6 +31,7 @@
     "country": "Georgia",
     "merchants": "Merchants",
     "merchantsServer": "The app asks for no access to store data. When you open it in the Shopify admin, our server receives the address of your store, a short-lived sign-in token from Shopify, your IP address and your browser type. It uses them to show the page and does not store them in a database.",
+    "merchantsContact": "Shopify shows us the name, the address and the contact details of the stores that have installed the app. We use them only to warn of errors and security problems, not for advertising.",
     "merchantsSettings": "Your settings for the panel are part of your theme and stay with Shopify. Uninstalling the app removes the panel from your store.",
     "visitors": "Visitors of your store",
     "visitorsLoad": "The visitor's browser loads the panel from {cdn}, which is served via Cloudflare. As with every web request, the IP address, the time, the requested file and the browser type are transmitted. The panel sets no cookies and does no tracking. The visitor's settings stay in their own browser.",

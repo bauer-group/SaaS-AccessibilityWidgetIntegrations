@@ -31,6 +31,7 @@
     "country": "An tSeoirsia",
     "merchants": "Trádálaithe",
     "merchantsServer": "Ní iarrann an aip rochtain ar shonraí an tsiopa. Nuair a osclaíonn tú í i riarachán Shopify, faigheann ár bhfreastalaí seoladh do shiopa, comhartha gearrshaolach sínithe isteach ó Shopify, do sheoladh IP agus cineál do bhrabhsálaí. Úsáideann sé iad chun an leathanach a thaispeáint agus ní stórálann sé i mbunachar sonraí iad.",
+    "merchantsContact": "Taispeánann Shopify dúinn ainm, seoladh agus sonraí teagmhála na siopaí a bhfuil an aip suiteáilte acu. Ní úsáidimid iad ach chun rabhadh a thabhairt faoi earráidí agus fadhbanna slándála, ní le haghaidh fógraíochta.",
     "merchantsSettings": "Is cuid de do théama iad do shocruithe don phainéal agus fanann siad ag Shopify. Má dhíshuiteálann tú an aip, baintear an painéal de do shiopa.",
     "visitors": "Cuairteoirí do shiopa",
     "visitorsLoad": "Lódálann brabhsálaí an chuairteora an painéal ó {cdn}, a sheachadtar trí Cloudflare. Mar a tharlaíonn le gach iarratas gréasáin, seoltar an seoladh IP, an t-am, an comhad a iarradh agus cineál an bhrabhsálaí. Ní shocraíonn an painéal aon fhianán agus ní dhéanann sé aon rianú. Fanann socruithe an chuairteora ina bhrabhsálaí féin.",

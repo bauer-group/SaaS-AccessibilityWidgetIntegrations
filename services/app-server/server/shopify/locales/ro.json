@@ -31,6 +31,7 @@
     "country": "Georgia",
     "merchants": "Comercianți",
     "merchantsServer": "Aplicația nu solicită acces la datele magazinului. Când o deschideți în zona de administrare Shopify, serverul nostru primește adresa magazinului, un token de autentificare de scurtă durată de la Shopify, adresa dvs. IP și tipul browserului. Le folosește pentru a afișa pagina și nu le stochează într-o bază de date.",
+    "merchantsContact": "Shopify ne arată numele, adresa și datele de contact ale magazinelor care au instalat aplicația. Le folosim doar pentru a avertiza cu privire la erori și probleme de securitate, nu pentru publicitate.",
     "merchantsSettings": "Setările dvs. pentru panou fac parte din temă și rămân la Shopify. Dacă dezinstalați aplicația, panoul este eliminat din magazin.",
     "visitors": "Vizitatorii magazinului dvs.",
     "visitorsLoad": "Browserul vizitatorului încarcă panoul de la {cdn}, livrat prin Cloudflare. Ca la orice solicitare web, se transmit adresa IP, ora, fișierul solicitat și tipul browserului. Panoul nu plasează cookie-uri și nu urmărește vizitatorii. Setările vizitatorului rămân în propriul browser.",

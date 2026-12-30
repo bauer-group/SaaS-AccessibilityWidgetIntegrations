@@ -31,6 +31,7 @@
     "country": "Grúzia",
     "merchants": "Kereskedők",
     "merchantsServer": "Az alkalmazás nem kér hozzáférést az áruház adataihoz. Amikor megnyitja a Shopify adminfelületén, a szerverünk megkapja az áruház címét, egy rövid ideig érvényes bejelentkezési tokent a Shopifytól, valamint az Ön IP-címét és böngészőjének típusát. Ezeket az oldal megjelenítéséhez használja, és nem tárolja adatbázisban.",
+    "merchantsContact": "A Shopify megmutatja nekünk az alkalmazást telepítő üzletek nevét, címét és elérhetőségeit. Ezeket csak a hibákra és biztonsági problémákra való figyelmeztetéshez használjuk, reklámhoz nem.",
     "merchantsSettings": "A panel beállításai a sablon részét képezik, és a Shopifynál maradnak. Az alkalmazás eltávolításakor a panel eltűnik az áruházból.",
     "visitors": "Az áruház látogatói",
     "visitorsLoad": "A látogató böngészője a {cdn} címről tölti be a panelt, a kiszolgálás a Cloudflare-en keresztül történik. Mint minden webes kérésnél, ilyenkor is továbbítódik az IP-cím, az időpont, a kért fájl és a böngésző típusa. A panel nem használ sütiket, és nem követi a látogatókat. A látogató beállításai a saját böngészőjében maradnak.",

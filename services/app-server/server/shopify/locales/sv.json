@@ -31,6 +31,7 @@
     "country": "Georgien",
     "merchants": "Handlare",
     "merchantsServer": "Appen begär ingen åtkomst till butiksdata. När du öppnar den i Shopify admin får vår server adressen till din butik, en kortlivad inloggningstoken från Shopify, din IP-adress och din webbläsartyp. Servern använder uppgifterna för att visa sidan och lagrar dem inte i någon databas.",
+    "merchantsContact": "Shopify visar oss namn, adress och kontaktuppgifter för de butiker som har installerat appen. Vi använder dem bara för att varna för fel och säkerhetsproblem, inte för reklam.",
     "merchantsSettings": "Dina inställningar för panelen är en del av ditt tema och stannar hos Shopify. Om du avinstallerar appen försvinner panelen från din butik.",
     "visitors": "Besökare i din butik",
     "visitorsLoad": "Besökarens webbläsare laddar panelen från {cdn}, som levereras via Cloudflare. Precis som vid alla webbförfrågningar överförs IP-adress, tidpunkt, begärd fil och webbläsartyp. Panelen använder inga kakor och ingen spårning. Besökarens inställningar stannar i den egna webbläsaren.",

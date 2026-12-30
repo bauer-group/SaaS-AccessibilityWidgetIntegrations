@@ -31,6 +31,7 @@
     "country": "Georgia",
     "merchants": "Kauppiaat",
     "merchantsServer": "Sovellus ei pyydä pääsyä kaupan tietoihin. Kun avaat sen Shopifyn ohjausnäkymässä, palvelimemme saa kauppasi osoitteen, lyhytikäisen kirjautumistunnisteen Shopifylta, IP-osoitteesi ja selaimesi tyypin. Palvelin käyttää niitä sivun näyttämiseen eikä tallenna niitä tietokantaan.",
+    "merchantsContact": "Shopify näyttää meille sovelluksen asentaneiden kauppojen nimen, osoitteen ja yhteystiedot. Käytämme niitä vain virheistä ja tietoturvaongelmista varoittamiseen, emme mainontaan.",
     "merchantsSettings": "Paneelin asetukset ovat osa teemaasi ja pysyvät Shopifyssa. Kun poistat sovelluksen asennuksen, paneeli poistuu kaupastasi.",
     "visitors": "Kauppasi kävijät",
     "visitorsLoad": "Kävijän selain lataa paneelin osoitteesta {cdn}, jonka sisältö toimitetaan Cloudflaren kautta. Kuten kaikissa verkkopyynnöissä, tällöin välittyvät IP-osoite, kellonaika, pyydetty tiedosto ja selaimen tyyppi. Paneeli ei aseta evästeitä eikä seuraa kävijöitä. Kävijän asetukset pysyvät hänen omassa selaimessaan.",

@@ -143,6 +143,7 @@ export function privacyPage(lang) {
       <p>${ADDRESS}, ${t.country}, <a href="mailto:${DATA_PROTECTION}">${DATA_PROTECTION}</a></p>
       <h2>${t.merchants}</h2>
       <p>${t.merchantsServer}</p>
+      <p>${t.merchantsContact}</p>
       <p>${t.merchantsSettings}</p>
       <h2>${t.visitors}</h2>
       <p>${fill(t.visitorsLoad, { cdn: CDN })}</p>

@@ -31,6 +31,7 @@
     "country": "Gruzija",
     "merchants": "Tirgotāji",
     "merchantsServer": "Lietotne neprasa piekļuvi veikala datiem. Kad atverat to Shopify administrēšanas panelī, mūsu serveris saņem jūsu veikala adresi, īslaicīgu Shopify pierakstīšanās marķieri, jūsu IP adresi un pārlūkprogrammas veidu. Serveris šos datus izmanto, lai parādītu lapu, un neglabā tos datubāzē.",
+    "merchantsContact": "Shopify mums parāda to veikalu nosaukumu, adresi un kontaktinformāciju, kuros lietotne ir instalēta. Mēs to izmantojam tikai, lai brīdinātu par kļūdām un drošības problēmām, nevis reklāmai.",
     "merchantsSettings": "Jūsu paneļa iestatījumi ir daļa no motīva un paliek Shopify sistēmā. Kad lietotne tiek atinstalēta, panelis no jūsu veikala pazūd.",
     "visitors": "Jūsu veikala apmeklētāji",
     "visitorsLoad": "Apmeklētāja pārlūkprogramma ielādē paneli no {cdn}, un to piegādā Cloudflare. Tāpat kā katrā tīmekļa pieprasījumā, tiek pārsūtīta IP adrese, laiks, pieprasītais fails un pārlūkprogrammas veids. Panelis neizmanto sīkdatnes un neizseko apmeklētājus. Apmeklētāja iestatījumi paliek viņa pārlūkprogrammā.",

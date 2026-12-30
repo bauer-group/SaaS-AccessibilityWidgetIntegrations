@@ -31,6 +31,7 @@
     "country": "Gruzínsko",
     "merchants": "Obchodníci",
     "merchantsServer": "Aplikácia nežiada o prístup k údajom obchodu. Keď ju otvoríte v administrácii Shopify, náš server dostane adresu vášho obchodu, krátkodobý prihlasovací token od Shopify, vašu IP adresu a typ prehliadača. Použije ich na zobrazenie stránky a neukladá ich do databázy.",
+    "merchantsContact": "Shopify nám zobrazuje názov, adresu a kontaktné údaje obchodov, ktoré si aplikáciu nainštalovali. Používame ich iba na varovanie pred chybami a bezpečnostnými problémami, nie na reklamu.",
     "merchantsSettings": "Vaše nastavenia panela sú súčasťou témy a zostávajú v Shopify. Odinštalovaním aplikácie sa panel z obchodu odstráni.",
     "visitors": "Návštevníci vášho obchodu",
     "visitorsLoad": "Prehliadač návštevníka načíta panel z adresy {cdn} prostredníctvom služby Cloudflare. Ako pri každej webovej požiadavke sa prenáša IP adresa, čas, požadovaný súbor a typ prehliadača. Panel neukladá žiadne súbory cookie a návštevníkov nesleduje. Nastavenia návštevníka zostávajú v jeho vlastnom prehliadači.",

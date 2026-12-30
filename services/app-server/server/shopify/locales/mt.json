@@ -31,6 +31,7 @@
     "country": "Georgia",
     "merchants": "Negozjanti",
     "merchantsServer": "L-app ma titlob l-ebda aċċess għad-data tal-ħanut. Meta tiftaħha fl-amministrazzjoni ta' Shopify, is-server tagħna jirċievi l-indirizz tal-ħanut tiegħek, token tad-dħul ta' żmien qasir mingħand Shopify, l-indirizz IP tiegħek u t-tip ta' browser tiegħek. Jużahom biex juri l-paġna u ma jaħżinhomx f'bażi tad-data.",
+    "merchantsContact": "Shopify jurina l-isem, l-indirizz u d-dettalji ta’ kuntatt tal-ħwienet li installaw l-app. Nużawhom biss biex inwissu dwar żbalji u problemi ta’ sigurtà, mhux għar-reklamar.",
     "merchantsSettings": "L-issettjar tiegħek għall-pannell huwa parti mit-tema tiegħek u jibqa' għand Shopify. Jekk tiddisinstalla l-app, il-pannell jitneħħa mill-ħanut tiegħek.",
     "visitors": "Viżitaturi tal-ħanut tiegħek",
     "visitorsLoad": "Il-browser tal-viżitatur jgħabbi l-pannell minn {cdn}, li jitwassal permezz ta' Cloudflare. Bħal f'kull talba tal-web, jintbagħtu l-indirizz IP, il-ħin, il-fajl mitlub u t-tip ta' browser. Il-pannell ma jużax cookies u ma jagħmel l-ebda traċċar. L-issettjar tal-viżitatur jibqa' fil-browser tiegħu stess.",

@@ -1,5 +1,5 @@
 /** Checks that a request comes from Shopify. Both checks use the app's client secret. */
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { matches, parseObject } from '../signatures.mjs';
 
 const SHOP = /^[a-z0-9][a-z0-9-]*\.myshopify\.com$/;
 const COMPACT_JWT = /^[\w-]+\.[\w-]+\.[\w-]+$/;
@@ -7,21 +7,6 @@ const COMPACT_JWT = /^[\w-]+\.[\w-]+\.[\w-]+$/;
 const LEEWAY = 10;
 
 export const isShop = (value) => typeof value === 'string' && SHOP.test(value);
-
-function matches(secret, data, encoding, signature) {
-  const expected = Buffer.from(createHmac('sha256', secret).update(data).digest(encoding));
-  const actual = Buffer.from(signature);
-  return expected.length === actual.length && timingSafeEqual(expected, actual);
-}
-
-function parseObject(text) {
-  try {
-    const value = JSON.parse(text);
-    return value && typeof value === 'object' && !Array.isArray(value) ? value : null;
-  } catch {
-    return null;
-  }
-}
 
 /** A webhook counts only with a valid signature over the raw body and a JSON object in it. */
 export function isWebhook(secret, rawBody, signature) {

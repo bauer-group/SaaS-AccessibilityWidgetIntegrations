@@ -31,6 +31,7 @@
     "country": "Georgien",
     "merchants": "Händler",
     "merchantsServer": "Die App verlangt keinen Zugriff auf Daten Ihres Shops. Wenn Sie sie im Shopify-Adminbereich öffnen, erhält unser Server die Adresse Ihres Shops, ein kurzlebiges Anmelde-Token von Shopify, Ihre IP-Adresse und Ihren Browsertyp. Er zeigt damit die Seite an und speichert diese Daten nicht in einer Datenbank.",
+    "merchantsContact": "Shopify zeigt uns Name, Adresse und Kontaktdaten der Shops, die die App installiert haben. Wir verwenden sie nur, um vor Fehlern und Sicherheitsproblemen zu warnen, nicht für Werbung.",
     "merchantsSettings": "Ihre Einstellungen für das Panel gehören zu Ihrem Theme und bleiben bei Shopify. Wenn Sie die App deinstallieren, verschwindet das Panel aus Ihrem Shop.",
     "visitors": "Besucher Ihres Shops",
     "visitorsLoad": "Der Browser der Besucher lädt das Panel von {cdn}, ausgeliefert über Cloudflare. Wie bei jedem Seitenaufruf werden dabei IP-Adresse, Uhrzeit, abgerufene Datei und Browsertyp übertragen. Das Panel setzt keine Cookies und betreibt kein Tracking. Die Einstellungen der Besucher bleiben in deren eigenem Browser.",

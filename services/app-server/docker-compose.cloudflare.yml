@@ -32,8 +32,15 @@ services:
     <<: *logging
     environment:
       TZ: ${TZ:-Etc/UTC}
-      SHOPIFY_API_KEY: ${SHOPIFY_API_KEY:?Set SHOPIFY_API_KEY}
-      SHOPIFY_API_SECRET: ${SHOPIFY_API_SECRET:?Set SHOPIFY_API_SECRET}
+      SHOPIFY_API_KEY: ${SHOPIFY_API_KEY:-}
+      SHOPIFY_API_SECRET: ${SHOPIFY_API_SECRET:-}
+      SHOPWARE_APP_SECRET: ${SHOPWARE_APP_SECRET:-}
+      HUBSPOT_ACCESS_TOKEN: ${HUBSPOT_ACCESS_TOKEN:-}
+      HUBSPOT_PORTAL_ID: ${HUBSPOT_PORTAL_ID:-}
+      HUBSPOT_OFFERS_FORM_ID: ${HUBSPOT_OFFERS_FORM_ID:-}
+      HUBSPOT_OFFERS_SUBSCRIPTION_ID: ${HUBSPOT_OFFERS_SUBSCRIPTION_ID:-}
+      CLIENT_IP_HEADER: cf-connecting-ip
+      PUBLIC_URL: ${PUBLIC_URL:-https://accessibility-app.widget.professional-hosting.com}
     read_only: true
     cap_drop: [ALL]
     security_opt: ['no-new-privileges:true']

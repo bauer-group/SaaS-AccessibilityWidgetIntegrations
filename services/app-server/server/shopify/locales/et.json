@@ -31,6 +31,7 @@
     "country": "Gruusia",
     "merchants": "Poepidajad",
     "merchantsServer": "Rakendus ei küsi juurdepääsu poe andmetele. Kui avate selle Shopify halduskeskkonnas, saab meie server teie poe aadressi, Shopify lühiajalise sisselogimistõendi, teie IP-aadressi ja brauseri tüübi. Server kasutab neid lehe kuvamiseks ega salvesta neid andmebaasi.",
+    "merchantsContact": "Shopify näitab meile rakenduse paigaldanud poodide nime, aadressi ja kontaktandmeid. Kasutame neid ainult vigade ja turvaprobleemide eest hoiatamiseks, mitte reklaamiks.",
     "merchantsSettings": "Teie paneeliseaded on osa teie teemast ja jäävad Shopifysse. Rakenduse desinstallimisel kaob paneel teie poest.",
     "visitors": "Teie poe külastajad",
     "visitorsLoad": "Külastaja brauser laadib paneeli aadressilt {cdn}, mille sisu edastatakse Cloudflare’i kaudu. Nagu iga veebipäringu puhul, edastatakse IP-aadress, kellaaeg, küsitud fail ja brauseri tüüp. Paneel ei salvesta küpsiseid ega jälgi külastajaid. Külastaja seaded jäävad tema enda brauserisse.",

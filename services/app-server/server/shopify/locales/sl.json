@@ -31,6 +31,7 @@
     "country": "Gruzija",
     "merchants": "Trgovci",
     "merchantsServer": "Aplikacija ne zahteva dostopa do podatkov trgovine. Ko jo odprete v skrbniškem vmesniku Shopify, naš strežnik prejme naslov vaše trgovine, kratkotrajni prijavni žeton platforme Shopify, vaš naslov IP in vrsto brskalnika. Uporabi jih za prikaz strani in jih ne shrani v zbirko podatkov.",
+    "merchantsContact": "Shopify nam prikaže ime, naslov in kontaktne podatke trgovin, ki so namestile aplikacijo. Uporabljamo jih samo za opozorila o napakah in varnostnih težavah, ne za oglaševanje.",
     "merchantsSettings": "Vaše nastavitve plošče so del teme in ostanejo pri Shopify. Z odstranitvijo aplikacije se plošča odstrani iz trgovine.",
     "visitors": "Obiskovalci vaše trgovine",
     "visitorsLoad": "Brskalnik obiskovalca naloži ploščo z naslova {cdn}, ki deluje prek storitve Cloudflare. Kot pri vsaki spletni zahtevi se prenesejo naslov IP, čas, zahtevana datoteka in vrsta brskalnika. Plošča ne nastavlja piškotkov in ne sledi obiskovalcem. Nastavitve obiskovalca ostanejo v njegovem brskalniku.",

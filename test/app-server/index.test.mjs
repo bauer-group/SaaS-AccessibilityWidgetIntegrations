@@ -11,8 +11,8 @@ const script = fileURLToPath(
 );
 const credentials = { SHOPIFY_API_KEY: 'id', SHOPIFY_API_SECRET: 'secret' };
 
-async function start(t, port, ...args) {
-  const env = { ...process.env, ...credentials, PORT: String(port) };
+async function start(t, port, { args = [], variables = credentials } = {}) {
+  const env = { ...process.env, ...variables, PORT: String(port) };
   const child = spawn(process.execPath, [script, ...args], { env });
   t.after(() => child.kill('SIGKILL'));
   await once(child.stdout, 'data');
@@ -25,8 +25,18 @@ test('serves the Shopify app under its own path only', async (t) => {
 });
 
 test('serves it at the root as well for `shopify app dev`', async (t) => {
-  const { status } = await start(t, 38102, '/shopify');
+  const { status } = await start(t, 38102, { args: ['/shopify'] });
   assert.deepEqual(await Promise.all(['/', '/shopify/privacy'].map(status)), [200, 200]);
+});
+
+test('runs only what has its credentials', async (t) => {
+  // The compose files pass values that are not set as empty.
+  const variables = { SHOPIFY_API_KEY: '', SHOPIFY_API_SECRET: '', SHOPWARE_APP_SECRET: 'secret' };
+  const { status } = await start(t, 38104, { variables });
+  assert.deepEqual(
+    await Promise.all(['/health', '/shopify', '/installations', '/shopware/register'].map(status)),
+    [200, 404, 404, 401],
+  );
 });
 
 // Windows ends a process without a signal.

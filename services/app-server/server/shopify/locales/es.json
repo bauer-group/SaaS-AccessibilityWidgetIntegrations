@@ -31,6 +31,7 @@
     "country": "Georgia",
     "merchants": "Comerciantes",
     "merchantsServer": "La aplicación no solicita acceso a los datos de la tienda. Cuando la abres en el panel de control de Shopify, nuestro servidor recibe la dirección de tu tienda, un token de inicio de sesión de Shopify de corta duración, tu dirección IP y tu tipo de navegador. Los utiliza para mostrar la página y no los guarda en ninguna base de datos.",
+    "merchantsContact": "Shopify nos muestra el nombre, la dirección y los datos de contacto de las tiendas que han instalado la aplicación. Solo los usamos para avisar de errores y problemas de seguridad, no para publicidad.",
     "merchantsSettings": "Tus ajustes del panel forman parte de tu tema y permanecen en Shopify. Al desinstalar la aplicación, el panel desaparece de tu tienda.",
     "visitors": "Visitantes de tu tienda",
     "visitorsLoad": "El navegador del visitante carga el panel desde {cdn}, que se distribuye a través de Cloudflare. Como en cualquier solicitud web, se transmiten la dirección IP, la hora, el archivo solicitado y el tipo de navegador. El panel no instala cookies ni realiza ningún seguimiento. Los ajustes del visitante permanecen en su propio navegador.",

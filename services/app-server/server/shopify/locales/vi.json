@@ -31,6 +31,7 @@
     "country": "Gruzia",
     "merchants": "Người bán",
     "merchantsServer": "Ứng dụng không yêu cầu quyền truy cập vào dữ liệu cửa hàng. Khi bạn mở ứng dụng trong trang quản trị Shopify, máy chủ của chúng tôi nhận được địa chỉ web của cửa hàng, một mã thông báo đăng nhập ngắn hạn từ Shopify, địa chỉ IP và loại trình duyệt của bạn. Máy chủ dùng các thông tin này để hiển thị trang và không lưu chúng vào cơ sở dữ liệu.",
+    "merchantsContact": "Shopify cho chúng tôi thấy tên, địa chỉ và thông tin liên hệ của các cửa hàng đã cài đặt ứng dụng. Chúng tôi chỉ dùng những thông tin này để cảnh báo về lỗi và vấn đề bảo mật, không dùng cho quảng cáo.",
     "merchantsSettings": "Cài đặt bảng của bạn là một phần của chủ đề và được lưu tại Shopify. Khi bạn gỡ cài đặt ứng dụng, bảng sẽ bị xóa khỏi cửa hàng.",
     "visitors": "Khách truy cập cửa hàng của bạn",
     "visitorsLoad": "Trình duyệt của khách truy cập tải bảng từ {cdn}, được phân phối qua Cloudflare. Như với mọi yêu cầu web, địa chỉ IP, thời gian, tệp được yêu cầu và loại trình duyệt sẽ được truyền đi. Bảng không đặt cookie và không theo dõi. Cài đặt của khách truy cập chỉ nằm trong trình duyệt của chính họ.",

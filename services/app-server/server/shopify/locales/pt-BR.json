@@ -31,6 +31,7 @@
     "country": "Geórgia",
     "merchants": "Lojistas",
     "merchantsServer": "O app não solicita acesso aos dados da loja. Quando você o abre no admin da Shopify, nosso servidor recebe o endereço da sua loja, um token de login da Shopify de curta duração, seu endereço IP e seu tipo de navegador. Ele usa esses dados para exibir a página e não os armazena em um banco de dados.",
+    "merchantsContact": "A Shopify nos mostra o nome, o endereço e os dados de contato das lojas que instalaram o app. Usamos esses dados apenas para avisar sobre erros e problemas de segurança, não para publicidade.",
     "merchantsSettings": "Suas configurações do painel fazem parte do seu tema e ficam na Shopify. Ao desinstalar o app, o painel é removido da sua loja.",
     "visitors": "Visitantes da sua loja",
     "visitorsLoad": "O navegador do visitante carrega o painel de {cdn}, distribuído pela Cloudflare. Como em qualquer solicitação na web, são transmitidos o endereço IP, o horário, o arquivo solicitado e o tipo de navegador. O painel não usa cookies nem faz rastreamento. As configurações do visitante ficam no próprio navegador dele.",

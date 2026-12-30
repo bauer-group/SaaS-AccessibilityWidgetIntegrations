@@ -31,6 +31,7 @@
     "country": "Sakartvelas",
     "merchants": "Prekybininkai",
     "merchantsServer": "Programėlė neprašo prieigos prie parduotuvės duomenų. Kai ją atidarote „Shopify“ administravimo srityje, mūsų serveris gauna jūsų parduotuvės adresą, trumpai galiojantį „Shopify“ prisijungimo raktą, jūsų IP adresą ir naršyklės tipą. Šiuos duomenis jis naudoja puslapiui parodyti ir jų nesaugo duomenų bazėje.",
+    "merchantsContact": "„Shopify“ mums rodo programėlę įdiegusių parduotuvių pavadinimą, adresą ir kontaktinius duomenis. Juos naudojame tik įspėti apie klaidas ir saugumo problemas, o ne reklamai.",
     "merchantsSettings": "Jūsų skydelio nustatymai yra temos dalis ir lieka „Shopify“ sistemoje. Pašalinus programėlę, skydelis dingsta iš jūsų parduotuvės.",
     "visitors": "Jūsų parduotuvės lankytojai",
     "visitorsLoad": "Lankytojo naršyklė įkelia skydelį iš {cdn}; jis pateikiamas per „Cloudflare“. Kaip ir kiekvienos žiniatinklio užklausos metu, perduodamas IP adresas, laikas, prašomas failas ir naršyklės tipas. Skydelis nenaudoja slapukų ir neseka lankytojų. Lankytojo nustatymai lieka jo paties naršyklėje.",

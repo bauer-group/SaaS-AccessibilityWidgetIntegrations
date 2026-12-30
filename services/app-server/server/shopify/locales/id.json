@@ -31,6 +31,7 @@
     "country": "Georgia",
     "merchants": "Pemilik toko",
     "merchantsServer": "Aplikasi ini tidak meminta akses ke data toko. Saat Anda membukanya di admin Shopify, server kami menerima alamat web toko Anda, token masuk berumur pendek dari Shopify, alamat IP, dan jenis browser Anda. Server menggunakannya untuk menampilkan halaman dan tidak menyimpannya di basis data.",
+    "merchantsContact": "Shopify menampilkan kepada kami nama, alamat, dan detail kontak toko yang telah menginstal aplikasi. Kami menggunakannya hanya untuk memperingatkan tentang kesalahan dan masalah keamanan, bukan untuk iklan.",
     "merchantsSettings": "Pengaturan panel Anda merupakan bagian dari tema dan tetap berada di Shopify. Jika Anda menghapus instalan aplikasi ini, panel akan hilang dari toko Anda.",
     "visitors": "Pengunjung toko Anda",
     "visitorsLoad": "Browser pengunjung memuat panel dari {cdn}, yang disajikan melalui Cloudflare. Seperti pada setiap permintaan web, alamat IP, waktu, file yang diminta, dan jenis browser ikut terkirim. Panel tidak memasang cookie dan tidak melakukan pelacakan. Pengaturan pengunjung tetap berada di browser mereka sendiri.",

@@ -31,6 +31,7 @@
     "country": "Geórgia",
     "merchants": "Comerciantes",
     "merchantsServer": "A aplicação não pede acesso aos dados da loja. Quando a abre na área de administração da Shopify, o nosso servidor recebe o endereço da sua loja, um token de início de sessão da Shopify de curta duração, o seu endereço IP e o seu tipo de navegador. Utiliza-os para mostrar a página e não os guarda numa base de dados.",
+    "merchantsContact": "A Shopify mostra-nos o nome, a morada e os dados de contacto das lojas que instalaram a aplicação. Utilizamo-los apenas para avisar sobre erros e problemas de segurança, não para publicidade.",
     "merchantsSettings": "As suas definições do painel fazem parte do seu tema e ficam na Shopify. Se desinstalar a aplicação, o painel é removido da sua loja.",
     "visitors": "Visitantes da sua loja",
     "visitorsLoad": "O navegador do visitante carrega o painel a partir de {cdn}, distribuído através da Cloudflare. Como em qualquer pedido web, são transmitidos o endereço IP, a hora, o ficheiro pedido e o tipo de navegador. O painel não instala cookies nem faz qualquer rastreio. As definições do visitante ficam no próprio navegador.",

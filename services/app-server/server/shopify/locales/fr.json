@@ -31,6 +31,7 @@
     "country": "Géorgie",
     "merchants": "Marchands",
     "merchantsServer": "L’application ne demande aucun accès aux données de la boutique. Lorsque vous l’ouvrez dans l’interface administrateur Shopify, notre serveur reçoit l’adresse de votre boutique, un jeton de connexion Shopify de courte durée, votre adresse IP et votre type de navigateur. Il les utilise pour afficher la page et ne les enregistre pas dans une base de données.",
+    "merchantsContact": "Shopify nous indique le nom, l’adresse et les coordonnées des boutiques qui ont installé l’application. Nous les utilisons uniquement pour avertir d’erreurs et de problèmes de sécurité, pas pour la publicité.",
     "merchantsSettings": "Vos paramètres du panneau font partie de votre thème et restent chez Shopify. Si vous désinstallez l’application, le panneau disparaît de votre boutique.",
     "visitors": "Visiteurs de votre boutique",
     "visitorsLoad": "Le navigateur du visiteur charge le panneau depuis {cdn}, diffusé via Cloudflare. Comme pour toute requête web, l’adresse IP, l’heure, le fichier demandé et le type de navigateur sont transmis. Le panneau ne dépose aucun cookie et n’effectue aucun suivi. Les réglages du visiteur restent dans son propre navigateur.",
