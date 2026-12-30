@@ -2,6 +2,7 @@
  * Takes the reports of the extensions whose administrator agreed to receive security notices.
  * The address is public, so everything is checked, and one client can send only a few reports.
  */
+import { createHash, randomBytes } from 'node:crypto';
 import { isIPv6 } from 'node:net';
 import { domainToASCII } from 'node:url';
 import { readBody, send } from './http.mjs';
@@ -17,6 +18,8 @@ const REPORTS_PER_HOUR = 30;
 /** Anyone can report a strange address, so nobody may use us to fill mailboxes. */
 const CONFIRMATIONS_PER_HOUR = 100;
 const CONFIRMATIONS_PER_CLIENT = 5;
+/** An end of the notices deletes what HubSpot knows about it, so this copy remembers it as well. */
+const SAME_MAILBOX = 30 * 24 * HOUR;
 const MOST_CLIENTS = 10_000;
 /** How long a report can still arrive after the end of the notices has overtaken it. */
 const LATE = 10 * 60 * 1000;
@@ -40,6 +43,15 @@ export function emailAddress(value) {
   const at = value.lastIndexOf('@');
   const email = `${value.slice(0, at)}@${domainToASCII(value.slice(at + 1))}`;
   return EMAIL.test(email) ? email : null;
+}
+
+/** One name for all addresses that reach the same mailbox: name+anything@, and dots at Gmail. */
+export function mailboxOf(email) {
+  const [name, domain] = email.toLowerCase().split('@');
+  const base = name.replace(/(?<=.)\+.*/, '');
+  return /^(gmail|googlemail)\.com$/.test(domain)
+    ? `${base.replaceAll('.', '')}@gmail.com`
+    : `${base}@${domain}`;
 }
 
 export const isVersion = (value) => typeof value === 'string' && VERSION.test(value);
@@ -167,7 +179,9 @@ export function installationRoutes({
 }) {
   const order = createOrder();
   const isAllowed = createLimit(limit);
-  const isFirstForAddress = createLimit(1, 24 * HOUR);
+  const isFirstForAddress = createLimit(1, SAME_MAILBOX);
+  // Only a hash, so that no address stays in the memory. Nobody can compute it without the salt.
+  const salt = randomBytes(32);
   const mayAskMore = createLimit(CONFIRMATIONS_PER_CLIENT);
   const isWithinTotal = createLimit(CONFIRMATIONS_PER_HOUR);
 
@@ -207,20 +221,20 @@ export function installationRoutes({
       log('error', 'offers requested, but no form is set up');
       return true;
     }
-    // name+anything@ reaches the same mailbox.
-    const mailbox = email.toLowerCase().replace(/\+.*@/, '@');
-    if (!isFirstForAddress(mailbox)) return true;
+    const mailbox = mailboxOf(email);
+    const key = createHash('sha256').update(salt).update(mailbox).digest('base64');
+    if (!isFirstForAddress(key)) return true;
     if (!mayAskMore(client) || !isWithinTotal('all')) {
-      isFirstForAddress.forget(mailbox);
+      isFirstForAddress.forget(key);
       log('warn', 'too many requests for offers');
       return false;
     }
     const consentText = CONSENT_TEXTS[language] ?? CONSENT_TEXTS.en;
     try {
-      await hubspot.requestOffers({ id, email: email.toLowerCase(), url, consentText });
+      await hubspot.requestOffers({ id, email: email.toLowerCase(), mailbox, url, consentText });
     } catch (error) {
       if (error.status !== 400) {
-        isFirstForAddress.forget(mailbox);
+        isFirstForAddress.forget(key);
         throw error;
       }
       log('warn', 'offers refused', { error: error.message });

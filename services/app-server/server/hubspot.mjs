@@ -143,10 +143,10 @@ export function createHubSpot({
     if (!isShared) await call('DELETE', `${COMPANIES}/${company.id}`);
   }
 
-  /** HubSpot asks the person to confirm; only then the subscription counts. Asks an address only once,
+  /** HubSpot asks the person to confirm; only then the subscription counts. Asks a mailbox only once,
    *  whichever installation names it. */
-  async function requestOffers({ id, email, url, consentText }) {
-    const filter = { propertyName: 'accessibility_offers', operator: 'EQ', value: email };
+  async function requestOffers({ id, email, mailbox, url, consentText }) {
+    const filter = { propertyName: 'accessibility_offers', operator: 'EQ', value: mailbox };
     const asked = await call('POST', `${COMPANIES}/search`, {
       filterGroups: [{ filters: [filter] }],
       limit: 1,
@@ -175,9 +175,9 @@ export function createHubSpot({
       if (error.status !== 400) throw error;
       refusal = error;
     });
-    await call('PATCH', `${COMPANIES}/${encodeURIComponent(id)}?idProperty=${ID}`, {
-      properties: { accessibility_offers: email },
-    });
+    const company = `${COMPANIES}/${encodeURIComponent(id)}?idProperty=${ID}`;
+    // The last argument keeps the ID out of the log.
+    await call('PATCH', company, { properties: { accessibility_offers: mailbox } }, COMPANIES);
     if (refusal) throw refusal;
   }
 

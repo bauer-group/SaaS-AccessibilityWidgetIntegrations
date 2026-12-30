@@ -11,6 +11,7 @@ import {
   createLimit,
   createOrder,
   installationRoutes,
+  mailboxOf,
 } from '../../services/app-server/server/installations.mjs';
 
 const id = '0b0e7a52-6f3f-4c39-9d4e-1a2b3c4d5e6f';
@@ -337,6 +338,54 @@ test('other spellings of one address count as the same', async (t) => {
     forms.map(({ body }) => body.fields[0].value),
     ['a@xn--mller-kva.example'],
   );
+});
+
+test('knows the addresses that reach the same mailbox', async (t) => {
+  for (const [email, mailbox] of [
+    ['Admin+x+y@shop.example', 'admin@shop.example'],
+    ['a.d.min@shop.example', 'a.d.min@shop.example'],
+    ['V.ic.tim+1@GMAIL.com', 'victim@gmail.com'],
+    ['victim@googlemail.com', 'victim@gmail.com'],
+    ['+tag@shop.example', '+tag@shop.example'],
+  ]) {
+    assert.equal(mailboxOf(email), mailbox);
+  }
+  const { calls, post } = await start(t, { 'POST /search': notAsked, [`GET /${id}`]: company() });
+  const forms = () => calls.filter(({ path }) => path.endsWith('/form'));
+  assert.equal(await post({ ...report, email: 'v.ictim+1@gmail.com', offers: true }), 204);
+  // The e-mail goes to the address as it was entered, and HubSpot keeps the common name.
+  assert.equal(forms()[0].body.fields[0].value, 'v.ictim+1@gmail.com');
+  assert.deepEqual(calls.at(-1).body.properties, { accessibility_offers: 'victim@gmail.com' });
+  assert.equal(
+    calls.find(({ path }) => path.endsWith('/search')).body.filterGroups[0].filters[0].value,
+    'victim@gmail.com',
+  );
+
+  // An end deletes the record in HubSpot, but does not allow a second e-mail.
+  assert.equal(await post({ event: 'removed', id }), 204);
+  const other = id.replace(/^./, '1');
+  assert.equal(await post({ ...report, id: other, email: 'vic.tim@gmail.com', offers: true }), 204);
+  assert.equal(forms().length, 1);
+});
+
+test('the log never has the ID, whatever fails in HubSpot', async (t) => {
+  const failing = {
+    upsert: { 'POST /upsert': [500, {}] },
+    search: { 'POST /search': [500, {}] },
+    form: { 'POST /search': notAsked, 'POST /form': [500, {}] },
+    mark: { 'POST /search': notAsked, [`PATCH /${id}`]: [500, {}] },
+    read: { [`GET /${id}`]: [500, {}] },
+    empty: { [`GET /${id}`]: company(), 'PATCH /77': [500, {}] },
+    delete: { [`GET /${id}`]: company(), 'DELETE /77': [500, {}] },
+  };
+  for (const [step, answers] of Object.entries(failing)) {
+    const { logs, post } = await start(t, answers);
+    const isEnd = ['read', 'empty', 'delete'].includes(step);
+    const message = isEnd ? { event: 'removed', id } : { ...report, offers: true };
+    assert.equal(await post(message), 503, step);
+    assert.ok(logs.length, step);
+    assert.doesNotMatch(JSON.stringify(logs), /0b0e7a52|shop\.example/, step);
+  }
 });
 
 test('a wish for offers that HubSpot missed is asked again', async (t) => {
